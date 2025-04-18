@@ -7,6 +7,7 @@ import {AppController} from './app.controller';
 import {AppService} from './app.service';
 import {ScanModule} from './scan/scan.module';
 import {StorageModule} from './storage/storage.module';
+import { UserModule } from './user/user.module';
 
 @Module({
     imports    : [
@@ -19,6 +20,7 @@ import {StorageModule} from './storage/storage.module';
 
         ScanModule,
         StorageModule,
+        UserModule,
     ],
     controllers: [AppController],
     providers  : [AppService],

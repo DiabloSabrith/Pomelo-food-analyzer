@@ -2,7 +2,7 @@
 GET http://localhost:3000/scans
 
 ### Get a scan by id
-GET http://localhost:3000/scans/cm8yplg2f0000pfj0tcjvhx94
+GET http://localhost:3000/scans/cm9miixvo0000p7c0w3xos5xx
 
 ### Create a scan
 POST http://localhost:3000/scans

@@ -47,8 +47,8 @@ export class ScanService {
         );
 
         // Upload file to S3 and set photo URL
-        // const {url: photoUrl, filePath} = await this.s3Service.uploadFile(photo, "scans/");
-        // await scanEntity.setPhoto(photoUrl);
+        const {url: photoUrl, filePath} = await this.s3Service.uploadFile(photo, "scans/");
+        await scanEntity.setPhoto(photoUrl);
 
         // Save scan to db
         const result = await this.scanRepository.create(scanEntity);
