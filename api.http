@@ -1,3 +1,6 @@
+### Ping all services
+GET http://localhost:3030/ping
+
 ### Get all scans
 GET http://localhost:3000/scans
 
@@ -21,3 +24,6 @@ Content-Type: application/json
   "type": "food",
   "ingredients": ["E-200", "E-100"]
 }
+
+### Get user scans by userId
+GET http://localhost:3000/users/admin2/scans

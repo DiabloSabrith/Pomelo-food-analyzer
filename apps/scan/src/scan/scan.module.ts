@@ -5,10 +5,12 @@ import {ScanService} from './scan.service';
 import {S3Module} from "@app/s3";
 
 @Module({
-  imports: [
-      S3Module,
-  ],
-  controllers: [ScanController],
-  providers: [ScanService, ScanRepository],
+    imports: [
+        S3Module,
+    ],
+    controllers: [ScanController],
+    providers: [ScanService, ScanRepository],
+    exports: [ScanService],
 })
-export class ScanModule {}
+export class ScanModule {
+}

@@ -44,11 +44,6 @@ export class ScanController implements OnModuleInit {
         return this.scanService.getOne(id);
     }
 
-    @Get("/user/:userId")
-    getScansByUserId(@Param('userId') userId: string) {
-        return this.scanService.getScansByUserId(userId);
-    }
-
     // @Post()
     // async create(@Body() body: ScanCreate.Request) {
     //     return this.scanService.create(body);

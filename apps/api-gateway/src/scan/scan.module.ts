@@ -5,5 +5,6 @@ import {ScanService} from "@api-gateway/scan/scan.service";
 @Module({
   controllers: [ScanController],
   providers: [ScanService],
+  exports: [ScanService]
 })
 export class ScanModule {}

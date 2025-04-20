@@ -2,10 +2,10 @@ import {microserviceUrls} from "@app/config";
 import {IScan} from "@app/interfaces";
 
 export namespace ScanGetScansByUserId {
-    export const url = microserviceUrls.scan + "/scans/user";
+    export const url = microserviceUrls.scan + "/users";
 
     export function getUrl(userId: string): string {
-        return `${url}/${userId}`;
+        return `${url}/${userId}/scans`;
     }
 
     export class Request {

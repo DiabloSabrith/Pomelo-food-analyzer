@@ -39,13 +39,6 @@ export class ScanController {
         };
     }
 
-    @Get('user/:userId')
-    async getScansByUserId(@Param('userId') userId: string): Promise<ScanGetScansByUserId.Response> {
-        return {
-            scans: await this.scanService.findAllByUserId(userId)
-        }
-    }
-
     @Post()
     @UseInterceptors(FileInterceptor('photo'))
     async create(
