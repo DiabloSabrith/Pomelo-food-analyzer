@@ -19,13 +19,19 @@ export class FoodAnalyzerStrategy implements IAnalyzerStrategy {
         const fuse = new Fuse(Object.values(additives), {
             keys: ['code', 'name', 'synonyms'],
             isCaseSensitive: false,
-            threshold: 0.9
+            ignoreLocation: true,
+            threshold: 0.3, // 0.3 - GOOD
+            shouldSort: true,
+            includeScore: true,
+            includeMatches: false,
         });
 
         data.ingredients.forEach((ingredient) => {
-            const additive = fuse.search(ingredient)[0];
-            if(!additive) return;
-            console.log("Search for " + ingredient, "Result - " + additive.item.code, "Score: " + additive.score);
+            // TODO: cache recognized text <=> additive
+            const additiveMatches = fuse.search(ingredient);
+            const additive = additiveMatches[0];
+            if (!additive) return;
+            console.log("Search for " + ingredient, "Result - " + additive.item.code, "Score: ", additive.score?.toString());
         })
 
 
