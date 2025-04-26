@@ -6,6 +6,7 @@ import {AdditiveRepository} from "@product-analyzer/additive/additive.repository
 @Module({
     controllers: [AdditiveController],
     providers: [AdditiveService, AdditiveRepository],
+    exports: [AdditiveRepository],
 })
 export class AdditiveModule {
 }

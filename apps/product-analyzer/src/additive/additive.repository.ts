@@ -26,8 +26,6 @@ export class AdditiveRepository implements OnModuleInit {
         return await this.cacheManager.wrap<AdditivesType>(
             "additives",
             async () => {
-                console.log('not cache');
-
                 // Group the additives by code
                 return (await this.prismaService.additive.findMany()).reduce<AdditivesType>(
                     (acc, additive) => {

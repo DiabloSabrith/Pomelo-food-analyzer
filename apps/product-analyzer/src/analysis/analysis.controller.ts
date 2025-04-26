@@ -4,6 +4,7 @@ import {Controller, Get, Inject} from '@nestjs/common';
 import {EventPattern} from "@nestjs/microservices";
 import {Cache} from "cache-manager";
 import {AnalysisService} from './analysis.service';
+import {ScanType} from "@app/interfaces";
 
 @Controller("analysis")
 export class AnalysisController {
@@ -23,6 +24,29 @@ export class AnalysisController {
             },
             {ttl: 10000,}
         )
+    }
+
+    @Get('/test')
+    async handleIngredientsChangedTest() {
+        await this.analysisService.analyzeIngredients({
+            type: ScanType.FOOD,
+            scanId: "test",
+            ingredients: [
+                "Сахар",
+                "E-100",
+                "Куркумин",
+                "Куркума",
+                "E100",
+                "Е-101",
+                "Е101",
+                "e-1o2",
+                "e1o2",
+                "витамин В2",
+                "В2 витамины",
+                "Витамины В2",
+                "3итамипы В2",
+            ]
+        });
     }
 
     @EventPattern(ScanIngredientsChanged.topic)

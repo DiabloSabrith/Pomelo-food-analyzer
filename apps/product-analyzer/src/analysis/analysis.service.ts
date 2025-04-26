@@ -13,8 +13,8 @@ export class AnalysisService {
     private strategies: Map<ScanType, IAnalyzerStrategy>;
 
     constructor(
-        @Inject(FoodAnalyzerStrategy) foodStrategy: FoodAnalyzerStrategy,
-        @Inject(CosmeticAnalyzerStrategy) cosmeticStrategy: CosmeticAnalyzerStrategy,
+        @Inject(FoodAnalyzerStrategy) private readonly foodStrategy: FoodAnalyzerStrategy,
+        @Inject(CosmeticAnalyzerStrategy) private readonly cosmeticStrategy: CosmeticAnalyzerStrategy,
         @Inject('KAFKA_SERVICE') private readonly kafkaService: ClientKafka,
     ) {
         this.strategies = new Map([

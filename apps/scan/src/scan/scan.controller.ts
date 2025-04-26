@@ -75,7 +75,12 @@ export class ScanController {
 
     @EventPattern(ProductAnalyzerAnalyzed.topic)
     async handleAnalyzed(data: ProductAnalyzerAnalyzed.Payload) {
-        await this.scanService.handleAnalyzed(data);
+        try {
+            await this.scanService.handleAnalyzed(data);
+        } catch (error) {
+            // TODO 5 retries
+            console.warn("Error during analysis:", error);
+        }
     }
 
 
