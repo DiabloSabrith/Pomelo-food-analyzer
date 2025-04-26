@@ -1,39 +1,22 @@
 import {ScanIngredientsChanged} from "@app/contracts/scan/scan.ingredients-changed";
 import {IAnalysis} from "@app/interfaces";
-import {Inject, Injectable} from "@nestjs/common";
-import {IAnalyzerStrategy} from "@product-analyzer/analysis/strategies/analyzer-strategy.interface";
+import {Injectable} from "@nestjs/common";
 import {AdditiveRepository} from "@product-analyzer/additive/additive.repository";
-import Fuse from 'fuse.js';
+import {AbstractAnalyzerStrategy} from "@product-analyzer/analysis/strategies/abstract-analyzer.strategy";
 
 @Injectable()
-export class FoodAnalyzerStrategy implements IAnalyzerStrategy {
+export class FoodAnalyzerStrategy extends AbstractAnalyzerStrategy{
     constructor(
-        private readonly additiveRepository: AdditiveRepository,
+        protected readonly additiveRepository: AdditiveRepository,
     ) {
+        super(additiveRepository);
     }
 
     async analyze(data: ScanIngredientsChanged.Payload): Promise<IAnalysis> {
-        const additives = await this.additiveRepository.getAll();
-        console.log(additives['e440'], 'Additive by code');
-        console.log(data, 'Process food');
-        const fuse = new Fuse(Object.values(additives), {
-            keys: ['code', 'name', 'synonyms'],
-            isCaseSensitive: false,
-            ignoreLocation: true,
-            threshold: 0.3, // 0.3 - GOOD
-            shouldSort: true,
-            includeScore: true,
-            includeMatches: false,
-        });
+        const additivesList = await this.additiveRepository.getAll();
 
-        data.ingredients.forEach((ingredient) => {
-            // TODO: cache recognized text <=> additive
-            const additiveMatches = fuse.search(ingredient);
-            const additive = additiveMatches[0];
-            if (!additive) return;
-            console.log("Search for " + ingredient, "Result - " + additive.item.code, "Score: ", additive.score?.toString());
-        })
-
+        const additives = this.identifyAdditives(data.ingredients, additivesList);
+        // console.log(additives);
 
         // Simulate some analysis logic
         return {
