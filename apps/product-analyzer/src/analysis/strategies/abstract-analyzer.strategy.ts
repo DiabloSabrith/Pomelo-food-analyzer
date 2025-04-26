@@ -43,7 +43,7 @@ export abstract class AbstractAnalyzerStrategy implements IAnalyzerStrategy {
 
             // Try to extract the code from the ingredient
             let targetAdditive = ingredient
-                .match(/(E|e|Е|е)(?:\s|-)?\d{1,4}(?:\([a-z]{0,5}\)|[a-z]{0,4})?/)?.[0] ??
+                .match(/([EeЕе])(?:\s|-)?\d{1,4}(?:\([a-z]{0,5}\)|[a-z]{0,4})?/)?.[0] ??
                 ingredient;
 
             // Fuzzy search
