@@ -20,7 +20,7 @@ export class AdditiveEntity implements IAdditive {
         if (additive.id) this.id = additive.id;
         this.code = additive.code || '???';
         this.name = additive.name || 'Нет данных';
-        this.danger = additive.danger || 0;
+        this.danger = additive.danger || -1;
         this.origins = additive.origins || 'Нет данных';
         this.categories = additive.categories || 'Нет данных';
         this.synonyms = additive.synonyms || [];

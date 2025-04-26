@@ -22,7 +22,7 @@ export abstract class AbstractAnalyzerStrategy implements IAnalyzerStrategy {
      * @param allAdditives - additives list to search against.
      * @returns - array of AdditiveEntity objects.
      */
-    async identifyAdditives(
+    identifyAdditives(
         ingredients: string[],
         allAdditives: AdditivesType
     ) {
@@ -41,8 +41,13 @@ export abstract class AbstractAnalyzerStrategy implements IAnalyzerStrategy {
         ingredients.forEach((ingredient) => {
             let additiveEntity: AdditiveEntity;
 
-            // TODO: cache recognized text <=> additive
-            const matchedAdditives = fuse.search(ingredient);
+            // Try to extract the code from the ingredient
+            let targetAdditive = ingredient
+                .match(/(E|e|Е|е)(?:\s|-)?\d{1,4}(?:\([a-z]{0,5}\)|[a-z]{0,4})?/)?.[0] ??
+                ingredient;
+
+            // Fuzzy search
+            const matchedAdditives = fuse.search(targetAdditive);
             const bestMatchedAdditive = matchedAdditives[0];
 
             if (!bestMatchedAdditive) {
@@ -56,7 +61,7 @@ export abstract class AbstractAnalyzerStrategy implements IAnalyzerStrategy {
                 additiveEntity = new AdditiveEntity(bestMatchedAdditive.item)
             }
 
-            console.log("Search for " + ingredient, `Result - ${additiveEntity.name} (${additiveEntity.code})`, "Score: ", bestMatchedAdditive.score);
+            console.log("Search for " + ingredient, `Result - ${additiveEntity.name} (${additiveEntity.code})`, "Score: ", bestMatchedAdditive?.score);
 
             additiveEntities.push(additiveEntity);
         });

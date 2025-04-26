@@ -14,9 +14,10 @@ export class FoodAnalyzerStrategy extends AbstractAnalyzerStrategy{
 
     async analyze(data: ScanIngredientsChanged.Payload): Promise<IAnalysis> {
         const additivesList = await this.additiveRepository.getAll();
-
         const additives = this.identifyAdditives(data.ingredients, additivesList);
-        // console.log(additives);
+
+        // console.log(additives[0]);
+        // console.log(additives[2]);
 
         // Simulate some analysis logic
         return {
