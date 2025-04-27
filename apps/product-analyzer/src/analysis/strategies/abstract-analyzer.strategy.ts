@@ -29,6 +29,7 @@ export abstract class AbstractAnalyzerStrategy implements IAnalyzerStrategy {
         const fuse = new Fuse(Object.values(allAdditives), {
             keys: ['code', 'name', 'synonyms'],
             isCaseSensitive: false,
+            ignoreDiacritics: true,
             ignoreLocation: true,
             threshold: 0.3, // 0.3 - GOOD
             shouldSort: true,
