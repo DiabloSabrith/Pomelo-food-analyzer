@@ -15,18 +15,19 @@ export class FoodAnalyzerStrategy extends AbstractAnalyzerStrategy{
     async analyze(data: ScanIngredientsChanged.Payload): Promise<IAnalysis> {
         const additivesList = await this.additiveRepository.getAll();
         const additives = this.identifyAdditives(data.ingredients, additivesList);
-        console.log("Additive dangers: ", additives.map(additive => additive.danger));
+        console.log("Origin composition: ", data.ingredients);
+        console.log("Founded ingredients: ", additives.map(additive => `${additive.name} (${additive.code}) ${additive.danger}/5`));
 
 
         const additivesDangerIndex = this.calculateAdditivesDangerIndex(additives);
         const healthIndex = 100 - additivesDangerIndex;
 
-        console.log("Danger index: " + additivesDangerIndex);
+        console.log("Additives danger index: " + additivesDangerIndex);
 
-        const hasSugar = this.hasIngredient(data.ingredients, ["сахар", "sugar"]);
+        const hasSugar = this.hasSugar(data.ingredients);
         const allergens = this.getAllergens(data.ingredients);
         console.log(hasSugar ? "Has sugar" : "No sugar");
-        console.log(allergens);
+        console.log("Allergens: ", allergens);
 
 
         return {
@@ -64,6 +65,16 @@ export class FoodAnalyzerStrategy extends AbstractAnalyzerStrategy{
         return Math.round(Math.min((rms / 5) * 100, 100));
     }
 
+    hasSugar(ingredients: string[]) {
+        return this.hasIngredient(ingredients, [
+            "сахар",
+            "сахарный песок",
+            "сахар белый",
+            "сахар белый кристаллический",
+            "sugar"
+        ])
+    }
+
     /**
      * Returns an array of allergens found in the product composition.
      * @param ingredients
@@ -71,16 +82,17 @@ export class FoodAnalyzerStrategy extends AbstractAnalyzerStrategy{
      */
     getAllergens(ingredients: string[]): string[] {
         const knownAllergens: string[] = [
-            'орехи',
-            'молоко',
-            'глютен',
-            'соя',
-            'яйца',
-            'арахис',
-            'рыба',
-            'моллюски',
-            'пшеница',
-            'лактоза'
+            'молоко', 'сгущенное молоко', 'сливки', 'сухое молоко', 'сливочное масло','топленое масло','маргарин',
+            'яйца', 'куриные яйца', 'яйцо', 'яицо', 'желток яичный', 'яичный желток',
+            'рыба', 'лосось', 'треска','окунь','камбала','сом','хек','тунец','скумбрия',
+            'пшеница', 'глютен', 'пшеничная мука',
+            'орехи', 'арахис', 'кунжут', 'кешью','миндаль','фундук','грецкий','пекан','фисташки','макадамия',
+            'соя','соевая мука','соевое молоко',
+            'моллюски', 'мидии','улитки','кальмары','устрицы',
+            'лактоза',
+            'горчица',
+            'сельдерей',
+            'люпин',
         ];
 
         return this.findMatchingIngredients(ingredients, knownAllergens);

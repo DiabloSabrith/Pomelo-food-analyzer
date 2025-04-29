@@ -1,10 +1,10 @@
 import {ScanIngredientsChanged} from "@app/contracts/scan/scan.ingredients-changed";
-import {AdditivesType, IAdditive, IAnalysis} from "@app/interfaces";
-import {Inject, Injectable} from "@nestjs/common";
-import {IAnalyzerStrategy} from "@product-analyzer/analysis/strategies/analyzer-strategy.interface";
-import {AdditiveRepository} from "@product-analyzer/additive/additive.repository";
-import Fuse from 'fuse.js';
+import {AdditivesType, IAnalysis} from "@app/interfaces";
+import {Injectable} from "@nestjs/common";
 import {AdditiveEntity} from "@product-analyzer/additive/additive.entity";
+import {AdditiveRepository} from "@product-analyzer/additive/additive.repository";
+import {IAnalyzerStrategy} from "@product-analyzer/analysis/strategies/analyzer-strategy.interface";
+import Fuse from 'fuse.js';
 
 @Injectable()
 export abstract class AbstractAnalyzerStrategy implements IAnalyzerStrategy {
@@ -62,7 +62,7 @@ export abstract class AbstractAnalyzerStrategy implements IAnalyzerStrategy {
                 additiveEntity = new AdditiveEntity(bestMatchedAdditive.item)
             }
 
-            console.log("Search for " + ingredient, `Result - ${additiveEntity.name} (${additiveEntity.code})`, "Score: ", bestMatchedAdditive?.score);
+            // console.log("Search for " + ingredient, `Result - ${additiveEntity.name} (${additiveEntity.code})`, "Score: ", bestMatchedAdditive?.score);
 
             additiveEntities.push(additiveEntity);
         });
@@ -74,13 +74,14 @@ export abstract class AbstractAnalyzerStrategy implements IAnalyzerStrategy {
      * Return `true` if there's any targetIngredient from `targetIngredient` in the `ingredients` list.
      * @param ingredients
      * @param targetIngredients
+     * @param threshold
      */
-    hasIngredient(ingredients: string[], targetIngredients: string[]) {
+    hasIngredient(ingredients: string[], targetIngredients: string[], threshold = 0.4) {
         const fuse = new Fuse(ingredients, {
             isCaseSensitive: false,
             ignoreDiacritics: true,
             ignoreLocation: true,
-            threshold: 0.4,
+            threshold: threshold,
             shouldSort: true,
             includeScore: true,
             includeMatches: false,
@@ -108,7 +109,7 @@ export abstract class AbstractAnalyzerStrategy implements IAnalyzerStrategy {
         const foundIngredients: string[] = [];
 
         for (const ingredient of targetIngredients) {
-            if (this.hasIngredient(ingredients, [ingredient])) {
+            if (this.hasIngredient(ingredients, [ingredient], 0.3)) {
                 foundIngredients.push(ingredient);
             }
         }
