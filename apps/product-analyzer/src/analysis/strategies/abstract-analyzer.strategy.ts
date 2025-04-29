@@ -70,5 +70,51 @@ export abstract class AbstractAnalyzerStrategy implements IAnalyzerStrategy {
         return additiveEntities;
     }
 
+    /**
+     * Return `true` if there's any targetIngredient from `targetIngredient` in the `ingredients` list.
+     * @param ingredients
+     * @param targetIngredients
+     */
+    hasIngredient(ingredients: string[], targetIngredients: string[]) {
+        const fuse = new Fuse(ingredients, {
+            isCaseSensitive: false,
+            ignoreDiacritics: true,
+            ignoreLocation: true,
+            threshold: 0.4,
+            shouldSort: true,
+            includeScore: true,
+            includeMatches: false,
+        });
+
+        let result = false;
+
+        for (let targetIngredient of targetIngredients) {
+            if (fuse.search(targetIngredient).length > 0) {
+                result = true;
+                break;
+            }
+        }
+
+        return result;
+    }
+
+    /**
+     * Searches for targetIngredients within the ingredients list and returns an array of found ingredients.
+     * @param ingredients - Array of ingredient names.
+     * @param targetIngredients - array of target ingredient names to search for.
+     * @returns string[] - Array of found ingredients.
+     */
+    findMatchingIngredients(ingredients: string[], targetIngredients: string[]): string[] {
+        const foundIngredients: string[] = [];
+
+        for (const ingredient of targetIngredients) {
+            if (this.hasIngredient(ingredients, [ingredient])) {
+                foundIngredients.push(ingredient);
+            }
+        }
+
+        return foundIngredients;
+    }
+
     abstract analyze(data: ScanIngredientsChanged.Payload): Promise<IAnalysis>
 }

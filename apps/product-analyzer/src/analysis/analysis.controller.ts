@@ -98,6 +98,14 @@ export class AnalysisController {
             type: ScanType.FOOD,
             scanId: "test",
             ingredients: [
+                // Test for hasSugar
+                "С4х4рный леС0к",
+                // "Sugar",
+
+                "4р4хис",
+                "Ры6а",
+                "Лшеничная мука",
+
                 "E102",
                 "е-102",
                 "E 1o2",
@@ -105,7 +113,7 @@ export class AnalysisController {
                 "E100(ii)",
                 "E100ii",
                 "E100(ii",
-                "Соевый пецнтнн",
+                // "Соевый пецнтнн",
                 "Гуаровая камедъ",
                 "сорбат капия",
                 "6Ен3онат натрия",
