@@ -5,7 +5,7 @@ import {AdditiveRepository} from "@product-analyzer/additive/additive.repository
 import {AbstractAnalyzerStrategy} from "@product-analyzer/analysis/strategies/abstract-analyzer.strategy";
 
 @Injectable()
-export class FoodAnalyzerStrategy extends AbstractAnalyzerStrategy{
+export class FoodAnalyzerStrategy extends AbstractAnalyzerStrategy {
     constructor(
         protected readonly additiveRepository: AdditiveRepository,
     ) {
@@ -45,20 +45,22 @@ export class FoodAnalyzerStrategy extends AbstractAnalyzerStrategy{
      * @param additives
      */
     calculateAdditivesDangerIndex(additives: IAdditive[]) {
+        // Skip unknown danger (-1)
+        additives = additives.filter(additive => additive.danger >= 0);
         if (!additives.length) return 0;
 
         const weights = {
-            0: 1.0,
-            1: 1.0,
-            2: 1.0,
-            3: 1.0,
-            4: 1.2,
-            5: 4.0
+            0: 0.09,
+            1: 0.2,
+            2: 0.32,
+            3: 0.8,
+            4: 1.5,
+            5: 3.0
         };
 
         const sumOfWeightedSquares = additives.reduce((sum, additive) => {
-            const weight = weights[additive.danger] || 1.0;
-            return sum + weight * Math.pow(additive.danger || 0, 2);
+            const weight = weights[additive.danger];
+            return sum + weight * Math.pow(additive.danger, 2);
         }, 0);
 
         const rms = Math.sqrt(sumOfWeightedSquares / additives.length);
@@ -82,13 +84,13 @@ export class FoodAnalyzerStrategy extends AbstractAnalyzerStrategy{
      */
     getAllergens(ingredients: string[]): string[] {
         const knownAllergens: string[] = [
-            'молоко', 'сгущенное молоко', 'сливки', 'сухое молоко', 'сливочное масло','топленое масло','маргарин',
+            'молоко', 'сгущенное молоко', 'сливки', 'сухое молоко', 'сливочное масло', 'топленое масло', 'маргарин',
             'яйца', 'куриные яйца', 'яйцо', 'яицо', 'желток яичный', 'яичный желток',
-            'рыба', 'лосось', 'треска','окунь','камбала','сом','хек','тунец','скумбрия',
+            'рыба', 'лосось', 'треска', 'окунь', 'камбала', 'сом', 'хек', 'тунец', 'скумбрия',
             'пшеница', 'глютен', 'пшеничная мука',
-            'орехи', 'арахис', 'кунжут', 'кешью','миндаль','фундук','грецкий','пекан','фисташки','макадамия',
-            'соя','соевая мука','соевое молоко',
-            'моллюски', 'мидии','улитки','кальмары','устрицы',
+            'орехи', 'арахис', 'кунжут', 'кешью', 'миндаль', 'фундук', 'грецкий', 'пекан', 'фисташки', 'макадамия',
+            'соя', 'соевая мука', 'соевое молоко',
+            'моллюски', 'мидии', 'улитки', 'кальмары', 'устрицы',
             'лактоза',
             'горчица',
             'сельдерей',

@@ -40,12 +40,14 @@ export abstract class AbstractAnalyzerStrategy implements IAnalyzerStrategy {
         const additiveEntities: AdditiveEntity[] = [];
 
         ingredients.forEach((ingredient) => {
+            if (!ingredient) return;
             let additiveEntity: AdditiveEntity;
 
-            // Try to extract the code from the ingredient
-            let targetAdditive = ingredient
-                .match(/([EeЕе])(?:\s|-)?\d{1,4}(?:\([a-z]{0,5}\)|[a-z]{0,4})?/)?.[0] ??
-                ingredient;
+            let targetAdditive =
+                // Try to extract the code from the ingredient
+                ingredient.match(/([EeЕе])(?:\s|-)?\d{1,4}(?:\([a-z]{0,5}\)|[a-z]{0,4})?/)?.[0] ??
+                // Remove additive category prefix
+                ingredient.replace(/кр.с.тел.|к.нсервант.?|.мульгат.р.?|ант..ксидант.?|ант..к.сл.тел.|ста..л.затор.?|регулятор.?\sк.сл.тн.сти|.агуст.тел.|фиксатор.?\s.краски|п.дсл.ст.тел./ig, '');
 
             // Fuzzy search
             const matchedAdditives = fuse.search(targetAdditive);
@@ -91,6 +93,7 @@ export abstract class AbstractAnalyzerStrategy implements IAnalyzerStrategy {
 
         for (let targetIngredient of targetIngredients) {
             if (fuse.search(targetIngredient).length > 0) {
+                console.log(targetIngredient, fuse.search(targetIngredient)[0], threshold);
                 result = true;
                 break;
             }
