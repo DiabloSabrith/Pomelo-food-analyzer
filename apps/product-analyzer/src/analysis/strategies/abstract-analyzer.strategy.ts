@@ -47,11 +47,12 @@ export abstract class AbstractAnalyzerStrategy implements IAnalyzerStrategy {
                 // Try to extract the code from the ingredient
                 ingredient.match(/([EeЕе])(?:\s|-)?\d{1,4}(?:\([a-z]{0,5}\)|[a-z]{0,4})?/)?.[0] ??
                 // Remove additive category prefix
-                ingredient.replace(/кр.с.тел.|к.нсервант.?|.мульгат.р.?|ант..ксидант.?|ант..к.сл.тел.|ста..л.затор.?|регулятор.?\sк.сл.тн.сти|.агуст.тел.|фиксатор.?\s.краски|п.дсл.ст.тел./ig, '');
+                ingredient.replace(/кр.с.тел.|к.нсервант.?|.мульгат.р.?|ант..ксидант.?|ант..к.сл.тел.|ста..л.затор.?|регулятор.?\sк.сл.тн.сти|.агуст.тел.|фиксатор.?\s.краски|п.дсл.ст.тел.|влаг.удер..вающи.\s.гент|ра.рыхл.тел./ig, '');
 
             // Fuzzy search
             const matchedAdditives = fuse.search(targetAdditive);
             const bestMatchedAdditive = matchedAdditives[0];
+
 
             if (!bestMatchedAdditive) {
                 // No matches, save additive as it appears in the ingredients
@@ -73,12 +74,12 @@ export abstract class AbstractAnalyzerStrategy implements IAnalyzerStrategy {
     }
 
     /**
-     * Return `true` if there's any targetIngredient from `targetIngredient` in the `ingredients` list.
+     * Return matching ingredient raw name if there's any of targetIngredient from `targetIngredients` in the `ingredients` list.
      * @param ingredients
      * @param targetIngredients
      * @param threshold
      */
-    hasIngredient(ingredients: string[], targetIngredients: string[], threshold = 0.4) {
+    findIngredient(ingredients: string[], targetIngredients: string[], threshold = 0.4) {
         const fuse = new Fuse(ingredients, {
             isCaseSensitive: false,
             ignoreDiacritics: true,
@@ -89,17 +90,25 @@ export abstract class AbstractAnalyzerStrategy implements IAnalyzerStrategy {
             includeMatches: false,
         });
 
-        let result = false;
-
         for (let targetIngredient of targetIngredients) {
-            if (fuse.search(targetIngredient).length > 0) {
-                console.log(targetIngredient, fuse.search(targetIngredient)[0], threshold);
-                result = true;
-                break;
+            const result = fuse.search(targetIngredient);
+            if (result.length > 0) {
+                // console.log(targetIngredient, fuse.search(targetIngredient)[0], threshold);
+                return result[0].item;
             }
         }
 
-        return result;
+        return "";
+    }
+
+    /**
+     * Return `true` if there's any targetIngredient from `targetIngredients` in the `ingredients` list.
+     * @param ingredients
+     * @param targetIngredients
+     * @param threshold
+     */
+    hasIngredient(ingredients: string[], targetIngredients: string[], threshold = 0.4) {
+        return !!this.findIngredient(ingredients, targetIngredients, threshold);
     }
 
     /**
@@ -112,8 +121,9 @@ export abstract class AbstractAnalyzerStrategy implements IAnalyzerStrategy {
         const foundIngredients: string[] = [];
 
         for (const ingredient of targetIngredients) {
-            if (this.hasIngredient(ingredients, [ingredient], 0.3)) {
-                foundIngredients.push(ingredient);
+            const matchingIngredient = this.findIngredient(ingredients, [ingredient], 0.25);
+            if (matchingIngredient) {
+                foundIngredients.push(matchingIngredient);
             }
         }
 

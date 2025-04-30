@@ -18,7 +18,6 @@ export class FoodAnalyzerStrategy extends AbstractAnalyzerStrategy {
         console.log("Origin composition: ", data.ingredients);
         console.log("Founded ingredients: ", additives.map(additive => `${additive.name} (${additive.code}) ${additive.danger}/5`));
 
-
         const additivesDangerIndex = this.calculateAdditivesDangerIndex(additives);
         const healthIndex = 100 - additivesDangerIndex;
 
@@ -42,6 +41,7 @@ export class FoodAnalyzerStrategy extends AbstractAnalyzerStrategy {
 
     /**
      * Calculate the danger index of all additives.
+     * Additives danger index - ADI
      * @param additives
      */
     calculateAdditivesDangerIndex(additives: IAdditive[]) {
@@ -63,8 +63,11 @@ export class FoodAnalyzerStrategy extends AbstractAnalyzerStrategy {
             return sum + weight * Math.pow(additive.danger, 2);
         }, 0);
 
-        const rms = Math.sqrt(sumOfWeightedSquares / additives.length);
-        return Math.round(Math.min((rms / 5) * 100, 100));
+        const adi = Math.sqrt(sumOfWeightedSquares / additives.length);
+
+        // TODO penalty for additives count
+
+        return Math.round(Math.min((adi / 5) * 100, 100));
     }
 
     hasSugar(ingredients: string[]) {
@@ -84,19 +87,22 @@ export class FoodAnalyzerStrategy extends AbstractAnalyzerStrategy {
      */
     getAllergens(ingredients: string[]): string[] {
         const knownAllergens: string[] = [
-            'молоко', 'сгущенное молоко', 'сливки', 'сухое молоко', 'сливочное масло', 'топленое масло', 'маргарин',
-            'яйца', 'куриные яйца', 'яйцо', 'яицо', 'желток яичный', 'яичный желток',
-            'рыба', 'лосось', 'треска', 'окунь', 'камбала', 'сом', 'хек', 'тунец', 'скумбрия',
-            'пшеница', 'глютен', 'пшеничная мука',
-            'орехи', 'арахис', 'кунжут', 'кешью', 'миндаль', 'фундук', 'грецкий', 'пекан', 'фисташки', 'макадамия',
-            'соя', 'соевая мука', 'соевое молоко',
-            'моллюски', 'мидии', 'улитки', 'кальмары', 'устрицы',
+            'молоко', 'сгущенное молоко', 'сливки', 'сухое молоко', 'сливочное масло', 'топленое масло',
             'лактоза',
-            'горчица',
+            'маргарин',
+            'яйца', 'яица', 'яйцо', 'яицо', 'желток', 'яичный', 'яичные', 'яичная', 'яичное',
+            // 'рыба',
+            'лосось', 'треска', 'окунь', 'камбала', 'сом', 'хек', 'тунец', 'скумбрия',
+            'пшеница', 'глютен', 'пшеничная мука', 'пшеничная', 'пшеничное', 'пшеничный',
+            'орехи', 'арахис', 'кунжут', 'кешью', 'миндаль', 'фундук', 'грецкий', 'пекан', 'фисташки', 'макадамия',
+            'соя', 'соевая мука', 'соевое молоко', 'соевый', 'соевая', 'соевое',
+            // 'краб',
+            'моллюски', 'мидии', 'улитки', 'кальмары', 'устрицы',
+            'горчица', 'горчичный', 'горчичная', 'горчичное',
             'сельдерей',
             'люпин',
         ];
 
-        return this.findMatchingIngredients(ingredients, knownAllergens);
+        return [...new Set(this.findMatchingIngredients(ingredients, knownAllergens))];
     }
 }
