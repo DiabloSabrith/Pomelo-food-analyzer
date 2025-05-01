@@ -1,5 +1,5 @@
 import {ScanIngredientsChanged} from "@app/contracts/scan/scan.ingredients-changed";
-import {AdditivesType, IAnalysis} from "@app/interfaces";
+import {AdditivesType, IAdditive, IAnalysis} from "@app/interfaces";
 import {Injectable} from "@nestjs/common";
 import {AdditiveEntity} from "@product-analyzer/additive/additive.entity";
 import {AdditiveRepository} from "@product-analyzer/additive/additive.repository";
@@ -8,25 +8,15 @@ import Fuse from 'fuse.js';
 
 @Injectable()
 export abstract class AbstractAnalyzerStrategy implements IAnalyzerStrategy {
-    constructor(
-        protected readonly additiveRepository: AdditiveRepository,
-    ) {
-    }
+
+    private fuseAdditivesInstance: Fuse<IAdditive>;
 
     /**
-     * Identify matching AdditiveEntity objects
-     * by applying fuzzy search to OCR-recognized `ingredients`
-     * against a list of possible additives.
-     *
-     * @param ingredients - array of ingredient strings that was recognized by OCR.
-     * @param allAdditives - additives list to search against.
-     * @returns - array of AdditiveEntity objects.
+     * Initialize the fuzzy search instance for provided list of additives.
+     * @param additives
      */
-    identifyAdditives(
-        ingredients: string[],
-        allAdditives: AdditivesType
-    ) {
-        const fuse = new Fuse(Object.values(allAdditives), {
+    initializeAdditivesFuse(additives: IAdditive[]) {
+        this.fuseAdditivesInstance = new Fuse(additives, {
             keys: ['code', 'name', 'synonyms'],
             isCaseSensitive: false,
             ignoreDiacritics: true,
@@ -36,7 +26,23 @@ export abstract class AbstractAnalyzerStrategy implements IAnalyzerStrategy {
             includeScore: true,
             includeMatches: false,
         });
+    }
 
+    // constructor(
+    //     protected readonly additiveRepository: AdditiveRepository,
+    // ) {}
+
+    /**
+     * Identify matching AdditiveEntity objects
+     * by applying fuzzy search to OCR-recognized `ingredients`
+     * against a list of possible additives passed to initializeAdditivesFuse.
+     *
+     * @param ingredients - array of ingredient strings that was recognized by OCR.
+     * @returns - array of AdditiveEntity objects.
+     */
+    identifyAdditives(
+        ingredients: string[]
+    ) {
         const additiveEntities: AdditiveEntity[] = [];
 
         ingredients.forEach((ingredient) => {
@@ -50,9 +56,8 @@ export abstract class AbstractAnalyzerStrategy implements IAnalyzerStrategy {
                 ingredient.replace(/кр.с.тел.|к.нсервант.?|.мульгат.р.?|ант..ксидант.?|ант..к.сл.тел.|ста..л.затор.?|регулятор.?\sк.сл.тн.сти|.агуст.тел.|фиксатор.?\s.краски|п.дсл.ст.тел.|влаг.удер..вающи.\s.гент|ра.рыхл.тел./ig, '');
 
             // Fuzzy search
-            const matchedAdditives = fuse.search(targetAdditive);
+            const matchedAdditives = this.fuseAdditivesInstance.search(targetAdditive);
             const bestMatchedAdditive = matchedAdditives[0];
-
 
             if (!bestMatchedAdditive) {
                 // No matches, save additive as it appears in the ingredients
@@ -88,11 +93,12 @@ export abstract class AbstractAnalyzerStrategy implements IAnalyzerStrategy {
             shouldSort: true,
             includeScore: true,
             includeMatches: false,
+            minMatchCharLength: 2,
         });
 
         for (let targetIngredient of targetIngredients) {
             const result = fuse.search(targetIngredient);
-            if (result.length > 0) {
+            if (result.length > 0 && (result[0].score || 0) <= threshold) {
                 // console.log(targetIngredient, fuse.search(targetIngredient)[0], threshold);
                 return result[0].item;
             }
@@ -121,7 +127,7 @@ export abstract class AbstractAnalyzerStrategy implements IAnalyzerStrategy {
         const foundIngredients: string[] = [];
 
         for (const ingredient of targetIngredients) {
-            const matchingIngredient = this.findIngredient(ingredients, [ingredient], 0.25);
+            const matchingIngredient = this.findIngredient(ingredients, [ingredient], 0.3);
             if (matchingIngredient) {
                 foundIngredients.push(matchingIngredient);
             }

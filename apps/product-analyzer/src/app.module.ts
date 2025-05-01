@@ -8,10 +8,12 @@ import {DatabaseModule} from "@product-analyzer/database/database.module";
 import {AnalysisModule} from './analysis/analysis.module';
 import {AppController} from './app.controller';
 import {AppService} from './app.service';
+import {EventEmitterModule} from "@nestjs/event-emitter";
 
 @Module({
     imports: [
         KafkaModule.register('product-analyzer'),
+        EventEmitterModule.forRoot(),
         ConfigModule,
         DatabaseModule,
         CacheModule,

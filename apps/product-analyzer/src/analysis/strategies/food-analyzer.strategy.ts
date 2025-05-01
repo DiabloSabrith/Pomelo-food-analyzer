@@ -1,22 +1,37 @@
 import {ScanIngredientsChanged} from "@app/contracts/scan/scan.ingredients-changed";
 import {IAdditive, IAnalysis} from "@app/interfaces";
-import {Injectable} from "@nestjs/common";
+import {Injectable, OnModuleInit} from "@nestjs/common";
 import {AdditiveRepository} from "@product-analyzer/additive/additive.repository";
 import {AbstractAnalyzerStrategy} from "@product-analyzer/analysis/strategies/abstract-analyzer.strategy";
+import {OnEvent} from "@nestjs/event-emitter";
 
 @Injectable()
-export class FoodAnalyzerStrategy extends AbstractAnalyzerStrategy {
+export class FoodAnalyzerStrategy extends AbstractAnalyzerStrategy implements OnModuleInit {
     constructor(
         protected readonly additiveRepository: AdditiveRepository,
     ) {
-        super(additiveRepository);
+        super();
+    }
+
+    onModuleInit(){
+        this.refreshAdditivesFuse();
+    }
+
+    // Listen for cache update events
+    @OnEvent("additives.updated")
+    async refreshAdditivesFuse() {
+        const additives = await this.additiveRepository.getAll();
+        this.initializeAdditivesFuse(Object.values(additives));
     }
 
     async analyze(data: ScanIngredientsChanged.Payload): Promise<IAnalysis> {
-        const additivesList = await this.additiveRepository.getAll();
-        const additives = this.identifyAdditives(data.ingredients, additivesList);
-        console.log("Origin composition: ", data.ingredients);
-        console.log("Founded ingredients: ", additives.map(additive => `${additive.name} (${additive.code}) ${additive.danger}/5`));
+        console.time('identifyAdditives');
+        // await  this.refreshFuse();
+        const additives = this.identifyAdditives(data.ingredients);
+        console.timeEnd('identifyAdditives');
+
+        // console.log("Origin composition: ", data.ingredients);
+        // console.log("Founded ingredients: ", additives.map(additive => `${additive.name} (${additive.code}) ${additive.danger}/5`));
 
         const additivesDangerIndex = this.calculateAdditivesDangerIndex(additives);
         const healthIndex = 100 - additivesDangerIndex;
