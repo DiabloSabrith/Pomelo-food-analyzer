@@ -46,7 +46,7 @@ export class FoodAnalyzerStrategy extends AbstractAnalyzerStrategy implements On
             scanId: data.scanId,
             additivesDangerIndex: additivesDangerIndex,
             healthIndex: healthIndex,
-            additives: ingredients,
+            ingredients: ingredients,
             hasSugar: hasSugar,
             allergens: allergens,
         }
@@ -104,13 +104,16 @@ export class FoodAnalyzerStrategy extends AbstractAnalyzerStrategy implements On
      */
     getAllergens(ingredients: string[]): string[] {
         const knownAllergens: string[] = [
-            'молоко', 'сгущенное молоко', 'сливки', 'сухое молоко', 'сливочное масло', 'топленое масло',
+            'молоко', 'молочное', 'молочная','молочный','сгущенное молоко', 'сливки', 'сухое молоко', 'порошок молочной сыворотки',
+            'сливочное масло', 'топленое масло',
             'лактоза',
             'маргарин',
             'яйца', 'яица', 'яйцо', 'яицо', 'желток', 'яичный', 'яичные', 'яичная', 'яичное',
             // 'рыба',
             'лосось', 'треска', 'окунь', 'камбала', 'сом', 'хек', 'тунец', 'скумбрия',
             'пшеница', 'глютен', 'пшеничная мука', 'пшеничная', 'пшеничное', 'пшеничный',
+            'овёс', 'овсяные', 'овсяное', 'овсяная',
+            'крупа манная',
             'орехи', 'арахис', 'кунжут', 'кешью', 'миндаль', 'фундук', 'грецкий', 'пекан', 'фисташки', 'макадамия',
             'соя', 'соевая мука', 'соевое молоко', 'соевый', 'соевая', 'соевое',
             // 'краб',

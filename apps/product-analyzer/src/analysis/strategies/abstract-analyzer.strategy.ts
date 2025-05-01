@@ -25,6 +25,7 @@ export abstract class AbstractAnalyzerStrategy implements IAnalyzerStrategy {
             shouldSort: true,
             includeScore: true,
             includeMatches: false,
+            minMatchCharLength: 3
         });
     }
 
@@ -59,7 +60,12 @@ export abstract class AbstractAnalyzerStrategy implements IAnalyzerStrategy {
             const matchedIngredients = this.fuseIngredientsInstance.search(targetIngredient);
             const bestMatchedIngredient = matchedIngredients[0];
 
-            if (!bestMatchedIngredient) {
+            // Handle exception for fuzzy search.
+            // If it's true, we don't want to match it with any ingredient.
+            let hasExceptionIngredient =
+                !!ingredient.match(/(?<=\s|^)аромат.?(?=\s|$)/i);
+
+            if (!bestMatchedIngredient || hasExceptionIngredient) {
                 // No matches, save ingredient as it appears in the origin ingredients
                 // without any additional information.
                 ingredientEntity = new IngredientEntity({

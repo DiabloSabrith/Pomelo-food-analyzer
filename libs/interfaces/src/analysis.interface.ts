@@ -1,10 +1,10 @@
-import {IAdditive} from "@app/interfaces/additive.interface";
+import {IIngredient} from "@app/interfaces/ingredient.interface";
 
 export interface IAnalysis {
     scanId: string;
     additivesDangerIndex: number;
     healthIndex: number;
-    additives: IAdditive[];
+    ingredients: IIngredient[];
     hasSugar: boolean;
     allergens: string[];
 }
