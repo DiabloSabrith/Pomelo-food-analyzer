@@ -19,13 +19,16 @@ export class AdditiveRepository implements OnModuleInit {
         // Save the ENTIRE additives table to the in memory cache
         await this.getAll();
 
-        await this.cacheManager.del("additives");
+        // Uncomment this line to check speed without cache
+        // await this.cacheManager.del("additives");
     }
 
     async getAll() {
         return await this.cacheManager.wrap<AdditivesType>(
             "additives",
             async () => {
+                console.error("Additives cache miss");
+
                 // Get additives from db
                 const additives = await this.prismaService.additive.findMany();
 

@@ -43,6 +43,17 @@ export abstract class AbstractAnalyzerStrategy implements IAnalyzerStrategy {
     identifyAdditives(
         ingredients: string[]
     ) {
+        // this.fuseAdditivesInstance = new Fuse(a, {
+        //     keys: ['code', 'name', 'synonyms'],
+        //     isCaseSensitive: false,
+        //     ignoreDiacritics: true,
+        //     ignoreLocation: true,
+        //     threshold: 0.3, // 0.3 - GOOD
+        //     shouldSort: true,
+        //     includeScore: true,
+        //     includeMatches: false,
+        // });
+
         const additiveEntities: AdditiveEntity[] = [];
 
         ingredients.forEach((ingredient) => {

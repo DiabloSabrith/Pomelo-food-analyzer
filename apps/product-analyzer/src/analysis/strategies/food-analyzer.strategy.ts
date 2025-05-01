@@ -17,21 +17,20 @@ export class FoodAnalyzerStrategy extends AbstractAnalyzerStrategy implements On
         this.refreshAdditivesFuse();
     }
 
-    // Listen for cache update events
+    /**
+     * Initialize the fuzzy search instance for provided list of additives.
+     */
     @OnEvent("additives.updated")
     async refreshAdditivesFuse() {
         const additives = await this.additiveRepository.getAll();
-        this.initializeAdditivesFuse(Object.values(additives));
+        await this.initializeAdditivesFuse(Object.values(additives));
     }
 
     async analyze(data: ScanIngredientsChanged.Payload): Promise<IAnalysis> {
-        console.time('identifyAdditives');
-        // await  this.refreshFuse();
         const additives = this.identifyAdditives(data.ingredients);
-        console.timeEnd('identifyAdditives');
 
-        // console.log("Origin composition: ", data.ingredients);
-        // console.log("Founded ingredients: ", additives.map(additive => `${additive.name} (${additive.code}) ${additive.danger}/5`));
+        console.log("Origin composition: ", data.ingredients);
+        console.log("Founded ingredients: ", additives.map(additive => `${additive.name} (${additive.code}) ${additive.danger}/5`));
 
         const additivesDangerIndex = this.calculateAdditivesDangerIndex(additives);
         const healthIndex = 100 - additivesDangerIndex;
