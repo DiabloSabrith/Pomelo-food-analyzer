@@ -1,38 +1,38 @@
-import {ScanIngredientsChanged} from "@app/contracts/scan/scan.ingredients-changed";
-import {IAdditive, IAnalysis} from "@app/interfaces";
+import {ScanCompositionChanged} from "@app/contracts/scan/scan-composition.changed";
+import {IAnalysis, IIngredient} from "@app/interfaces";
 import {Injectable, OnModuleInit} from "@nestjs/common";
-import {AdditiveRepository} from "@product-analyzer/additive/additive.repository";
 import {AbstractAnalyzerStrategy} from "@product-analyzer/analysis/strategies/abstract-analyzer.strategy";
 import {OnEvent} from "@nestjs/event-emitter";
+import {IngredientRepository} from "@product-analyzer/ingredient/ingredient.repository";
 
 @Injectable()
 export class FoodAnalyzerStrategy extends AbstractAnalyzerStrategy implements OnModuleInit {
     constructor(
-        protected readonly additiveRepository: AdditiveRepository,
+        protected readonly ingredientRepository: IngredientRepository,
     ) {
         super();
     }
 
     onModuleInit(){
-        this.refreshAdditivesFuse();
+        this.refreshIngredientsFuse();
     }
 
     /**
-     * Initialize the fuzzy search instance for provided list of additives.
+     * Initialize the fuzzy search instance for provided list of ingredients.
      */
-    @OnEvent("additives.updated")
-    async refreshAdditivesFuse() {
-        const additives = await this.additiveRepository.getAll();
-        await this.initializeAdditivesFuse(Object.values(additives));
+    @OnEvent("ingredients.updated")
+    async refreshIngredientsFuse() {
+        const ingredients = await this.ingredientRepository.getAll();
+        await this.initializeIngredientsFuse(Object.values(ingredients));
     }
 
-    async analyze(data: ScanIngredientsChanged.Payload): Promise<IAnalysis> {
-        const additives = this.identifyAdditives(data.ingredients);
+    async analyze(data: ScanCompositionChanged.Payload): Promise<IAnalysis> {
+        const ingredients = this.identifyIngredients(data.ingredients);
 
         console.log("Origin composition: ", data.ingredients);
-        console.log("Founded ingredients: ", additives.map(additive => `${additive.name} (${additive.code}) ${additive.danger}/5`));
+        console.log("Founded ingredients: ", ingredients.map(ingredient => `${ingredient.name} (${ingredient.code}) ${ingredient.danger}/5`));
 
-        const additivesDangerIndex = this.calculateAdditivesDangerIndex(additives);
+        const additivesDangerIndex = this.calculateAdditivesDangerIndex(ingredients);
         const healthIndex = 100 - additivesDangerIndex;
 
         console.log("Additives danger index: " + additivesDangerIndex);
@@ -42,12 +42,11 @@ export class FoodAnalyzerStrategy extends AbstractAnalyzerStrategy implements On
         console.log(hasSugar ? "Has sugar" : "No sugar");
         console.log("Allergens: ", allergens);
 
-
         return {
             scanId: data.scanId,
             additivesDangerIndex: additivesDangerIndex,
             healthIndex: healthIndex,
-            additives: additives,
+            additives: ingredients,
             hasSugar: hasSugar,
             allergens: allergens,
         }
@@ -56,12 +55,12 @@ export class FoodAnalyzerStrategy extends AbstractAnalyzerStrategy implements On
     /**
      * Calculate the danger index of all additives.
      * Additives danger index - ADI
-     * @param additives
+     * @param ingredients
      */
-    calculateAdditivesDangerIndex(additives: IAdditive[]) {
+    calculateAdditivesDangerIndex(ingredients: IIngredient[]) {
         // Skip unknown danger (-1)
-        additives = additives.filter(additive => additive.danger >= 0);
-        if (!additives.length) return 0;
+        ingredients = ingredients.filter(ingredient => ingredient.danger >= 0);
+        if (!ingredients.length) return 0;
 
         const weights = {
             0: 0.09,
@@ -72,18 +71,22 @@ export class FoodAnalyzerStrategy extends AbstractAnalyzerStrategy implements On
             5: 3.0
         };
 
-        const sumOfWeightedSquares = additives.reduce((sum, additive) => {
-            const weight = weights[additive.danger];
-            return sum + weight * Math.pow(additive.danger, 2);
+        const sumOfWeightedSquares = ingredients.reduce((sum, ingredient) => {
+            const weight = weights[ingredient.danger];
+            return sum + weight * Math.pow(ingredient.danger, 2);
         }, 0);
 
-        const adi = Math.sqrt(sumOfWeightedSquares / additives.length);
+        const adi = Math.sqrt(sumOfWeightedSquares / ingredients.length);
 
-        // TODO penalty for additives count
+        // TODO penalty for ingredients and additives count
 
         return Math.round(Math.min((adi / 5) * 100, 100));
     }
 
+    /**
+     * Check if the product contains sugar.
+     * @param ingredients - Array of ingredients where search for.
+     */
     hasSugar(ingredients: string[]) {
         return this.hasIngredient(ingredients, [
             "сахар",

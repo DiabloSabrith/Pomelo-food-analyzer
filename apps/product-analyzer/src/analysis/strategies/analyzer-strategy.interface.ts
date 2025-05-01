@@ -1,6 +1,7 @@
-import {ScanIngredientsChanged} from "@app/contracts/scan/scan.ingredients-changed";
+import {ScanCompositionChanged} from "@app/contracts/scan/scan-composition.changed";
+import {IIngredient} from "@app/interfaces/ingredient.interface";
 import {IAnalysis} from "@app/interfaces";
 
 export interface IAnalyzerStrategy {
-    analyze(data: ScanIngredientsChanged.Payload): Promise<IAnalysis>;
+    analyze(data: ScanCompositionChanged.Payload): Promise<IAnalysis>;
 }

@@ -1,4 +1,4 @@
-import {ScanCreate, ScanGetScansByUserId, ScanIngredientsChanged, ScanPhotoSubmitted, ScanUpdate} from "@app/contracts";
+import {ScanCreate, ScanGetScansByUserId, ScanCompositionChanged, ScanPhotoSubmitted, ScanUpdate} from "@app/contracts";
 import {ScanGetScan} from "@app/contracts/scan/scan.get-scan";
 import {ScanGetScans} from "@app/contracts/scan/scan.get-scans";
 import {ScanStatusChanged} from "@app/contracts/scan/scan.status-changed";

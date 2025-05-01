@@ -1,22 +1,22 @@
-import {ScanIngredientsChanged} from "@app/contracts/scan/scan.ingredients-changed";
-import {AdditivesType, IAdditive, IAnalysis} from "@app/interfaces";
+import {ScanCompositionChanged} from "@app/contracts/scan/scan-composition.changed";
 import {Injectable} from "@nestjs/common";
-import {AdditiveEntity} from "@product-analyzer/additive/additive.entity";
-import {AdditiveRepository} from "@product-analyzer/additive/additive.repository";
 import {IAnalyzerStrategy} from "@product-analyzer/analysis/strategies/analyzer-strategy.interface";
 import Fuse from 'fuse.js';
+import {IIngredient} from "@app/interfaces/ingredient.interface";
+import {IngredientEntity} from "@product-analyzer/ingredient/ingredient.entity";
+import {IAnalysis} from "@app/interfaces";
 
 @Injectable()
 export abstract class AbstractAnalyzerStrategy implements IAnalyzerStrategy {
 
-    private fuseAdditivesInstance: Fuse<IAdditive>;
+    private fuseIngredientsInstance: Fuse<IIngredient>;
 
     /**
-     * Initialize the fuzzy search instance for provided list of additives.
-     * @param additives
+     * Initialize the fuzzy search instance for provided list of ingredients.
+     * @param ingredients
      */
-    initializeAdditivesFuse(additives: IAdditive[]) {
-        this.fuseAdditivesInstance = new Fuse(additives, {
+    initializeIngredientsFuse(ingredients: IIngredient[]) {
+        this.fuseIngredientsInstance = new Fuse(ingredients, {
             keys: ['code', 'name', 'synonyms'],
             isCaseSensitive: false,
             ignoreDiacritics: true,
@@ -33,67 +33,58 @@ export abstract class AbstractAnalyzerStrategy implements IAnalyzerStrategy {
     // ) {}
 
     /**
-     * Identify matching AdditiveEntity objects
+     * Identify matching IngredientEntity objects
      * by applying fuzzy search to OCR-recognized `ingredients`
-     * against a list of possible additives passed to initializeAdditivesFuse.
+     * against a list of possible ingredients passed to initializeIngredientsFuse.
      *
      * @param ingredients - array of ingredient strings that was recognized by OCR.
-     * @returns - array of AdditiveEntity objects.
+     * @returns ingredientEntities - array of IngredientEntity objects.
      */
-    identifyAdditives(
+    identifyIngredients(
         ingredients: string[]
     ) {
-        // this.fuseAdditivesInstance = new Fuse(a, {
-        //     keys: ['code', 'name', 'synonyms'],
-        //     isCaseSensitive: false,
-        //     ignoreDiacritics: true,
-        //     ignoreLocation: true,
-        //     threshold: 0.3, // 0.3 - GOOD
-        //     shouldSort: true,
-        //     includeScore: true,
-        //     includeMatches: false,
-        // });
-
-        const additiveEntities: AdditiveEntity[] = [];
+        const ingredientEntities: IngredientEntity[] = [];
 
         ingredients.forEach((ingredient) => {
             if (!ingredient) return;
-            let additiveEntity: AdditiveEntity;
+            let ingredientEntity: IngredientEntity;
 
-            let targetAdditive =
-                // Try to extract the code from the ingredient
+            let targetIngredient =
+                // Try to extract the code from the additive
                 ingredient.match(/([EeЕе])(?:\s|-)?\d{1,4}(?:\([a-z]{0,5}\)|[a-z]{0,4})?/)?.[0] ??
                 // Remove additive category prefix
                 ingredient.replace(/кр.с.тел.|к.нсервант.?|.мульгат.р.?|ант..ксидант.?|ант..к.сл.тел.|ста..л.затор.?|регулятор.?\sк.сл.тн.сти|.агуст.тел.|фиксатор.?\s.краски|п.дсл.ст.тел.|влаг.удер..вающи.\s.гент|ра.рыхл.тел./ig, '');
 
             // Fuzzy search
-            const matchedAdditives = this.fuseAdditivesInstance.search(targetAdditive);
-            const bestMatchedAdditive = matchedAdditives[0];
+            const matchedIngredients = this.fuseIngredientsInstance.search(targetIngredient);
+            const bestMatchedIngredient = matchedIngredients[0];
 
-            if (!bestMatchedAdditive) {
-                // No matches, save additive as it appears in the ingredients
+            if (!bestMatchedIngredient) {
+                // No matches, save ingredient as it appears in the origin ingredients
                 // without any additional information.
-                additiveEntity = new AdditiveEntity({
+                ingredientEntity = new IngredientEntity({
                     name: ingredient,
                 });
             } else {
-                // Match found, create an AdditiveEntity object
-                additiveEntity = new AdditiveEntity(bestMatchedAdditive.item)
+                // Match found, create an IngredientEntity object
+                ingredientEntity = new IngredientEntity(bestMatchedIngredient.item)
             }
 
-            // console.log("Search for " + ingredient, `Result - ${additiveEntity.name} (${additiveEntity.code})`, "Score: ", bestMatchedAdditive?.score);
+            // console.log("Search for " + ingredient, `Result - ${ingredientEntity.name} (${ingredientEntity.code})`, "Score: ", bestMatchedIngredient?.score);
 
-            additiveEntities.push(additiveEntity);
+            ingredientEntities.push(ingredientEntity);
         });
 
-        return additiveEntities;
+        return ingredientEntities;
     }
 
     /**
-     * Return matching ingredient raw name if there's any of targetIngredient from `targetIngredients` in the `ingredients` list.
-     * @param ingredients
-     * @param targetIngredients
-     * @param threshold
+     * Return matching ingredient raw name
+     * if there's any of targetIngredient from `targetIngredients` in the `ingredients` list.
+     *
+     * @param ingredients - Array of ingredients where to search.
+     * @param targetIngredients - array of target ingredient names to search for.
+     * @param threshold - fuzzy search threshold.
      */
     findIngredient(ingredients: string[], targetIngredients: string[], threshold = 0.4) {
         const fuse = new Fuse(ingredients, {
@@ -120,9 +111,10 @@ export abstract class AbstractAnalyzerStrategy implements IAnalyzerStrategy {
 
     /**
      * Return `true` if there's any targetIngredient from `targetIngredients` in the `ingredients` list.
-     * @param ingredients
-     * @param targetIngredients
-     * @param threshold
+     *
+     * @param ingredients - Array of ingredients where to search.
+     * @param targetIngredients - array of target ingredient names to search for.
+     * @param threshold - fuzzy search threshold.
      */
     hasIngredient(ingredients: string[], targetIngredients: string[], threshold = 0.4) {
         return !!this.findIngredient(ingredients, targetIngredients, threshold);
@@ -130,6 +122,7 @@ export abstract class AbstractAnalyzerStrategy implements IAnalyzerStrategy {
 
     /**
      * Searches for targetIngredients within the ingredients list and returns an array of found ingredients.
+     *
      * @param ingredients - Array of ingredient names.
      * @param targetIngredients - array of target ingredient names to search for.
      * @returns string[] - Array of found ingredients.
@@ -147,5 +140,5 @@ export abstract class AbstractAnalyzerStrategy implements IAnalyzerStrategy {
         return foundIngredients;
     }
 
-    abstract analyze(data: ScanIngredientsChanged.Payload): Promise<IAnalysis>
+    abstract analyze(data: ScanCompositionChanged.Payload): Promise<IAnalysis>
 }

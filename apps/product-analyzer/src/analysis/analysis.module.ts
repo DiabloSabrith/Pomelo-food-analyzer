@@ -3,10 +3,10 @@ import {AnalysisService} from './analysis.service';
 import {AnalysisController} from './analysis.controller';
 import {FoodAnalyzerStrategy} from "@product-analyzer/analysis/strategies/food-analyzer.strategy";
 import {CosmeticAnalyzerStrategy} from "@product-analyzer/analysis/strategies/cosmetic-analyzer.strategy";
-import {AdditiveModule} from "@product-analyzer/additive/additive.module";
+import {IngredientModule} from "@product-analyzer/ingredient/ingredient.module";
 
 @Module({
-    imports: [AdditiveModule],
+    imports: [IngredientModule],
     controllers: [AnalysisController],
     providers: [
         AnalysisService,

@@ -1,13 +1,13 @@
-import {AdditivesType} from "@app/interfaces";
 import {slug} from "@app/utils";
 import {CACHE_MANAGER} from "@nestjs/cache-manager";
 import {Inject, Injectable, OnModuleInit} from '@nestjs/common';
 import {Cache} from "cache-manager";
 import {PrismaService} from "../database/prisma.service";
 import {EventEmitter2} from "@nestjs/event-emitter";
+import {IngredientType} from "@app/interfaces/ingredient.interface";
 
 @Injectable()
-export class AdditiveRepository implements OnModuleInit {
+export class IngredientRepository implements OnModuleInit {
     constructor(
         @Inject(CACHE_MANAGER) private cacheManager: Cache,
         private readonly prismaService: PrismaService,
@@ -16,32 +16,30 @@ export class AdditiveRepository implements OnModuleInit {
     }
 
     async onModuleInit() {
-        // Save the ENTIRE additives table to the in memory cache
+        // Save the ENTIRE ingredients table to the in memory cache
         await this.getAll();
 
         // Uncomment this line to check speed without cache
-        // await this.cacheManager.del("additives");
+        // await this.cacheManager.del("ingredients");
     }
 
     async getAll() {
-        return await this.cacheManager.wrap<AdditivesType>(
-            "additives",
+        return await this.cacheManager.wrap<IngredientType>(
+            "ingredients",
             async () => {
-                console.error("Additives cache miss");
-
-                // Get additives from db
-                const additives = await this.prismaService.additive.findMany();
+                // Get ingredients from db
+                const ingredients = await this.prismaService.ingredient.findMany();
 
                 // Group the additives by code
-                const additivesMap = additives.reduce<AdditivesType>(
-                    (acc, additive) => {
-                        acc[slug(additive.code)] = additive;
+                const additivesMap = ingredients.reduce<IngredientType>(
+                    (acc, ingredient) => {
+                        acc[slug(ingredient.code)] = ingredient;
                         return acc;
                     }, {}
                 );
 
                 // Emit event to notify of cache update
-                this.eventEmitter.emit("additives.updated");
+                this.eventEmitter.emit("ingredients.updated");
 
                 return additivesMap;
             }
@@ -49,8 +47,8 @@ export class AdditiveRepository implements OnModuleInit {
     }
 
     async getOneByCode(code: string) {
-        // Get one additive by code from CACHE or DB for the first time
-        const additives = await this.getAll();
-        return additives[code] || null;
+        // Get one ingredient by code from CACHE or DB for the first time
+        const ingredient = await this.getAll();
+        return ingredient[code] || null;
     }
 }

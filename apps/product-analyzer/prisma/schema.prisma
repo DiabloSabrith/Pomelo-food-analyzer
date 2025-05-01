@@ -14,7 +14,7 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-model Additive {
+model Ingredient {
   id            Int      @id @default(autoincrement())
   code          String   @unique
   name          String

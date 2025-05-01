@@ -1,7 +1,7 @@
 import {ScanType} from "@app/interfaces";
 
-export namespace ScanIngredientsChanged {
-    export const topic = "scan.ingredients-changed.event";
+export namespace ScanCompositionChanged {
+    export const topic = "scan.composition-changed.event";
 
     export class Payload {
         scanId: string;

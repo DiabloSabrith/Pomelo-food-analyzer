@@ -1,12 +1,12 @@
 import {CACHE_MANAGER} from "@nestjs/cache-manager";
 import {Controller, Get, Inject, Param} from '@nestjs/common';
 import {Cache} from "cache-manager";
-import {AdditiveService} from './additive.service';
+import {IngredientService} from './ingredient.service';
 
 @Controller("additives")
-export class AdditiveController {
+export class IngredientController {
     constructor(
-        private readonly additiveService: AdditiveService,
+        private readonly additiveService: IngredientService,
         @Inject(CACHE_MANAGER) private cacheManager: Cache
     ) {
     }

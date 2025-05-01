@@ -1,4 +1,4 @@
-import {ScanIngredientsChanged} from "@app/contracts/scan/scan.ingredients-changed";
+import {ScanCompositionChanged} from "@app/contracts/scan/scan-composition.changed";
 import {ScanType} from "@app/interfaces";
 import {CACHE_MANAGER} from "@nestjs/cache-manager";
 import {Controller, Get, Inject} from '@nestjs/common';
@@ -12,18 +12,6 @@ export class AnalysisController {
         private readonly analysisService: AnalysisService,
         @Inject(CACHE_MANAGER) private cacheManager: Cache
     ) {
-    }
-
-    @Get('cache')
-    async getCache() {
-        return this.cacheManager.wrap(
-            "test",
-            async () => {
-                console.log("This is not cached value")
-                return "test";
-            },
-            {ttl: 10000,}
-        )
     }
 
     @Get('/test')
@@ -144,10 +132,11 @@ export class AnalysisController {
         });
         console.timeEnd('Analyzing time');
     }
-
-    @EventPattern(ScanIngredientsChanged.topic)
-    async handleIngredientsChanged(
-        data: ScanIngredientsChanged.Payload,
+// TODO rename addititves
+// save composition
+    @EventPattern(ScanCompositionChanged.topic)
+    async handleCompositionChanged(
+        data: ScanCompositionChanged.Payload,
     ) {
         await this.analysisService.analyzeIngredients(data);
     }

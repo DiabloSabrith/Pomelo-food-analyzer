@@ -3,12 +3,12 @@ import {ConfigModule} from "@app/config";
 import {KafkaModule} from "@app/kafka";
 import {MetricsModule} from "@app/metrics";
 import {Module} from '@nestjs/common';
-import {AdditiveModule} from "@product-analyzer/additive/additive.module";
 import {DatabaseModule} from "@product-analyzer/database/database.module";
 import {AnalysisModule} from './analysis/analysis.module';
 import {AppController} from './app.controller';
 import {AppService} from './app.service';
 import {EventEmitterModule} from "@nestjs/event-emitter";
+import {IngredientModule} from "@product-analyzer/ingredient/ingredient.module";
 
 @Module({
     imports: [
@@ -20,7 +20,7 @@ import {EventEmitterModule} from "@nestjs/event-emitter";
         MetricsModule,
 
         AnalysisModule,
-        AdditiveModule
+        IngredientModule,
     ],
     controllers: [AppController],
     providers: [AppService],

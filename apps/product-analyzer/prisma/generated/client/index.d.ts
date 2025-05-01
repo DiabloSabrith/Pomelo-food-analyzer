@@ -14,10 +14,10 @@ export type PrismaPromise<T> = $Public.PrismaPromise<T>
 
 
 /**
- * Model Additive
+ * Model Ingredient
  * 
  */
-export type Additive = $Result.DefaultSelection<Prisma.$AdditivePayload>
+export type Ingredient = $Result.DefaultSelection<Prisma.$IngredientPayload>
 
 /**
  * ##  Prisma Client ʲˢ
@@ -26,8 +26,8 @@ export type Additive = $Result.DefaultSelection<Prisma.$AdditivePayload>
  * @example
  * ```
  * const prisma = new PrismaClient()
- * // Fetch zero or more Additives
- * const additives = await prisma.additive.findMany()
+ * // Fetch zero or more Ingredients
+ * const ingredients = await prisma.ingredient.findMany()
  * ```
  *
  *
@@ -47,8 +47,8 @@ export class PrismaClient<
    * @example
    * ```
    * const prisma = new PrismaClient()
-   * // Fetch zero or more Additives
-   * const additives = await prisma.additive.findMany()
+   * // Fetch zero or more Ingredients
+   * const ingredients = await prisma.ingredient.findMany()
    * ```
    *
    *
@@ -145,14 +145,14 @@ export class PrismaClient<
   }>>
 
       /**
-   * `prisma.additive`: Exposes CRUD operations for the **Additive** model.
+   * `prisma.ingredient`: Exposes CRUD operations for the **Ingredient** model.
     * Example usage:
     * ```ts
-    * // Fetch zero or more Additives
-    * const additives = await prisma.additive.findMany()
+    * // Fetch zero or more Ingredients
+    * const ingredients = await prisma.ingredient.findMany()
     * ```
     */
-  get additive(): Prisma.AdditiveDelegate<ExtArgs, ClientOptions>;
+  get ingredient(): Prisma.IngredientDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -593,7 +593,7 @@ export namespace Prisma {
 
 
   export const ModelName: {
-    Additive: 'Additive'
+    Ingredient: 'Ingredient'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -612,81 +612,81 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "additive"
+      modelProps: "ingredient"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
-      Additive: {
-        payload: Prisma.$AdditivePayload<ExtArgs>
-        fields: Prisma.AdditiveFieldRefs
+      Ingredient: {
+        payload: Prisma.$IngredientPayload<ExtArgs>
+        fields: Prisma.IngredientFieldRefs
         operations: {
           findUnique: {
-            args: Prisma.AdditiveFindUniqueArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$AdditivePayload> | null
+            args: Prisma.IngredientFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IngredientPayload> | null
           }
           findUniqueOrThrow: {
-            args: Prisma.AdditiveFindUniqueOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$AdditivePayload>
+            args: Prisma.IngredientFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IngredientPayload>
           }
           findFirst: {
-            args: Prisma.AdditiveFindFirstArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$AdditivePayload> | null
+            args: Prisma.IngredientFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IngredientPayload> | null
           }
           findFirstOrThrow: {
-            args: Prisma.AdditiveFindFirstOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$AdditivePayload>
+            args: Prisma.IngredientFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IngredientPayload>
           }
           findMany: {
-            args: Prisma.AdditiveFindManyArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$AdditivePayload>[]
+            args: Prisma.IngredientFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IngredientPayload>[]
           }
           create: {
-            args: Prisma.AdditiveCreateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$AdditivePayload>
+            args: Prisma.IngredientCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IngredientPayload>
           }
           createMany: {
-            args: Prisma.AdditiveCreateManyArgs<ExtArgs>
+            args: Prisma.IngredientCreateManyArgs<ExtArgs>
             result: BatchPayload
           }
           createManyAndReturn: {
-            args: Prisma.AdditiveCreateManyAndReturnArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$AdditivePayload>[]
+            args: Prisma.IngredientCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IngredientPayload>[]
           }
           delete: {
-            args: Prisma.AdditiveDeleteArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$AdditivePayload>
+            args: Prisma.IngredientDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IngredientPayload>
           }
           update: {
-            args: Prisma.AdditiveUpdateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$AdditivePayload>
+            args: Prisma.IngredientUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IngredientPayload>
           }
           deleteMany: {
-            args: Prisma.AdditiveDeleteManyArgs<ExtArgs>
+            args: Prisma.IngredientDeleteManyArgs<ExtArgs>
             result: BatchPayload
           }
           updateMany: {
-            args: Prisma.AdditiveUpdateManyArgs<ExtArgs>
+            args: Prisma.IngredientUpdateManyArgs<ExtArgs>
             result: BatchPayload
           }
           updateManyAndReturn: {
-            args: Prisma.AdditiveUpdateManyAndReturnArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$AdditivePayload>[]
+            args: Prisma.IngredientUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IngredientPayload>[]
           }
           upsert: {
-            args: Prisma.AdditiveUpsertArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$AdditivePayload>
+            args: Prisma.IngredientUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IngredientPayload>
           }
           aggregate: {
-            args: Prisma.AdditiveAggregateArgs<ExtArgs>
-            result: $Utils.Optional<AggregateAdditive>
+            args: Prisma.IngredientAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateIngredient>
           }
           groupBy: {
-            args: Prisma.AdditiveGroupByArgs<ExtArgs>
-            result: $Utils.Optional<AdditiveGroupByOutputType>[]
+            args: Prisma.IngredientGroupByArgs<ExtArgs>
+            result: $Utils.Optional<IngredientGroupByOutputType>[]
           }
           count: {
-            args: Prisma.AdditiveCountArgs<ExtArgs>
-            result: $Utils.Optional<AdditiveCountAggregateOutputType> | number
+            args: Prisma.IngredientCountArgs<ExtArgs>
+            result: $Utils.Optional<IngredientCountAggregateOutputType> | number
           }
         }
       }
@@ -774,7 +774,7 @@ export namespace Prisma {
     omit?: Prisma.GlobalOmitConfig
   }
   export type GlobalOmitConfig = {
-    additive?: AdditiveOmit
+    ingredient?: IngredientOmit
   }
 
   /* Types for Logging */
@@ -870,41 +870,28 @@ export namespace Prisma {
    */
 
   /**
-   * Model Additive
+   * Model Ingredient
    */
 
-  export type AggregateAdditive = {
-    _count: AdditiveCountAggregateOutputType | null
-    _avg: AdditiveAvgAggregateOutputType | null
-    _sum: AdditiveSumAggregateOutputType | null
-    _min: AdditiveMinAggregateOutputType | null
-    _max: AdditiveMaxAggregateOutputType | null
+  export type AggregateIngredient = {
+    _count: IngredientCountAggregateOutputType | null
+    _avg: IngredientAvgAggregateOutputType | null
+    _sum: IngredientSumAggregateOutputType | null
+    _min: IngredientMinAggregateOutputType | null
+    _max: IngredientMaxAggregateOutputType | null
   }
 
-  export type AdditiveAvgAggregateOutputType = {
+  export type IngredientAvgAggregateOutputType = {
     id: number | null
     danger: number | null
   }
 
-  export type AdditiveSumAggregateOutputType = {
+  export type IngredientSumAggregateOutputType = {
     id: number | null
     danger: number | null
   }
 
-  export type AdditiveMinAggregateOutputType = {
-    id: number | null
-    code: string | null
-    name: string | null
-    danger: number | null
-    description: string | null
-    healthHarm: string | null
-    healthBenefit: string | null
-    usage: string | null
-    legislation: string | null
-    referenceUrl: string | null
-  }
-
-  export type AdditiveMaxAggregateOutputType = {
+  export type IngredientMinAggregateOutputType = {
     id: number | null
     code: string | null
     name: string | null
@@ -917,7 +904,20 @@ export namespace Prisma {
     referenceUrl: string | null
   }
 
-  export type AdditiveCountAggregateOutputType = {
+  export type IngredientMaxAggregateOutputType = {
+    id: number | null
+    code: string | null
+    name: string | null
+    danger: number | null
+    description: string | null
+    healthHarm: string | null
+    healthBenefit: string | null
+    usage: string | null
+    legislation: string | null
+    referenceUrl: string | null
+  }
+
+  export type IngredientCountAggregateOutputType = {
     id: number
     code: number
     name: number
@@ -935,30 +935,17 @@ export namespace Prisma {
   }
 
 
-  export type AdditiveAvgAggregateInputType = {
+  export type IngredientAvgAggregateInputType = {
     id?: true
     danger?: true
   }
 
-  export type AdditiveSumAggregateInputType = {
+  export type IngredientSumAggregateInputType = {
     id?: true
     danger?: true
   }
 
-  export type AdditiveMinAggregateInputType = {
-    id?: true
-    code?: true
-    name?: true
-    danger?: true
-    description?: true
-    healthHarm?: true
-    healthBenefit?: true
-    usage?: true
-    legislation?: true
-    referenceUrl?: true
-  }
-
-  export type AdditiveMaxAggregateInputType = {
+  export type IngredientMinAggregateInputType = {
     id?: true
     code?: true
     name?: true
@@ -971,7 +958,20 @@ export namespace Prisma {
     referenceUrl?: true
   }
 
-  export type AdditiveCountAggregateInputType = {
+  export type IngredientMaxAggregateInputType = {
+    id?: true
+    code?: true
+    name?: true
+    danger?: true
+    description?: true
+    healthHarm?: true
+    healthBenefit?: true
+    usage?: true
+    legislation?: true
+    referenceUrl?: true
+  }
+
+  export type IngredientCountAggregateInputType = {
     id?: true
     code?: true
     name?: true
@@ -988,93 +988,93 @@ export namespace Prisma {
     _all?: true
   }
 
-  export type AdditiveAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type IngredientAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Filter which Additive to aggregate.
+     * Filter which Ingredient to aggregate.
      */
-    where?: AdditiveWhereInput
+    where?: IngredientWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      * 
-     * Determine the order of Additives to fetch.
+     * Determine the order of Ingredients to fetch.
      */
-    orderBy?: AdditiveOrderByWithRelationInput | AdditiveOrderByWithRelationInput[]
+    orderBy?: IngredientOrderByWithRelationInput | IngredientOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      * 
      * Sets the start position
      */
-    cursor?: AdditiveWhereUniqueInput
+    cursor?: IngredientWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Take `±n` Additives from the position of the cursor.
+     * Take `±n` Ingredients from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Skip the first `n` Additives.
+     * Skip the first `n` Ingredients.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
-     * Count returned Additives
+     * Count returned Ingredients
     **/
-    _count?: true | AdditiveCountAggregateInputType
+    _count?: true | IngredientCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
      * Select which fields to average
     **/
-    _avg?: AdditiveAvgAggregateInputType
+    _avg?: IngredientAvgAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
      * Select which fields to sum
     **/
-    _sum?: AdditiveSumAggregateInputType
+    _sum?: IngredientSumAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
      * Select which fields to find the minimum value
     **/
-    _min?: AdditiveMinAggregateInputType
+    _min?: IngredientMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
      * Select which fields to find the maximum value
     **/
-    _max?: AdditiveMaxAggregateInputType
+    _max?: IngredientMaxAggregateInputType
   }
 
-  export type GetAdditiveAggregateType<T extends AdditiveAggregateArgs> = {
-        [P in keyof T & keyof AggregateAdditive]: P extends '_count' | 'count'
+  export type GetIngredientAggregateType<T extends IngredientAggregateArgs> = {
+        [P in keyof T & keyof AggregateIngredient]: P extends '_count' | 'count'
       ? T[P] extends true
         ? number
-        : GetScalarType<T[P], AggregateAdditive[P]>
-      : GetScalarType<T[P], AggregateAdditive[P]>
+        : GetScalarType<T[P], AggregateIngredient[P]>
+      : GetScalarType<T[P], AggregateIngredient[P]>
   }
 
 
 
 
-  export type AdditiveGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: AdditiveWhereInput
-    orderBy?: AdditiveOrderByWithAggregationInput | AdditiveOrderByWithAggregationInput[]
-    by: AdditiveScalarFieldEnum[] | AdditiveScalarFieldEnum
-    having?: AdditiveScalarWhereWithAggregatesInput
+  export type IngredientGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: IngredientWhereInput
+    orderBy?: IngredientOrderByWithAggregationInput | IngredientOrderByWithAggregationInput[]
+    by: IngredientScalarFieldEnum[] | IngredientScalarFieldEnum
+    having?: IngredientScalarWhereWithAggregatesInput
     take?: number
     skip?: number
-    _count?: AdditiveCountAggregateInputType | true
-    _avg?: AdditiveAvgAggregateInputType
-    _sum?: AdditiveSumAggregateInputType
-    _min?: AdditiveMinAggregateInputType
-    _max?: AdditiveMaxAggregateInputType
+    _count?: IngredientCountAggregateInputType | true
+    _avg?: IngredientAvgAggregateInputType
+    _sum?: IngredientSumAggregateInputType
+    _min?: IngredientMinAggregateInputType
+    _max?: IngredientMaxAggregateInputType
   }
 
-  export type AdditiveGroupByOutputType = {
+  export type IngredientGroupByOutputType = {
     id: number
     code: string
     name: string
@@ -1088,28 +1088,28 @@ export namespace Prisma {
     usage: string
     legislation: string | null
     referenceUrl: string
-    _count: AdditiveCountAggregateOutputType | null
-    _avg: AdditiveAvgAggregateOutputType | null
-    _sum: AdditiveSumAggregateOutputType | null
-    _min: AdditiveMinAggregateOutputType | null
-    _max: AdditiveMaxAggregateOutputType | null
+    _count: IngredientCountAggregateOutputType | null
+    _avg: IngredientAvgAggregateOutputType | null
+    _sum: IngredientSumAggregateOutputType | null
+    _min: IngredientMinAggregateOutputType | null
+    _max: IngredientMaxAggregateOutputType | null
   }
 
-  type GetAdditiveGroupByPayload<T extends AdditiveGroupByArgs> = Prisma.PrismaPromise<
+  type GetIngredientGroupByPayload<T extends IngredientGroupByArgs> = Prisma.PrismaPromise<
     Array<
-      PickEnumerable<AdditiveGroupByOutputType, T['by']> &
+      PickEnumerable<IngredientGroupByOutputType, T['by']> &
         {
-          [P in ((keyof T) & (keyof AdditiveGroupByOutputType))]: P extends '_count'
+          [P in ((keyof T) & (keyof IngredientGroupByOutputType))]: P extends '_count'
             ? T[P] extends boolean
               ? number
-              : GetScalarType<T[P], AdditiveGroupByOutputType[P]>
-            : GetScalarType<T[P], AdditiveGroupByOutputType[P]>
+              : GetScalarType<T[P], IngredientGroupByOutputType[P]>
+            : GetScalarType<T[P], IngredientGroupByOutputType[P]>
         }
       >
     >
 
 
-  export type AdditiveSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+  export type IngredientSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     code?: boolean
     name?: boolean
@@ -1123,9 +1123,9 @@ export namespace Prisma {
     usage?: boolean
     legislation?: boolean
     referenceUrl?: boolean
-  }, ExtArgs["result"]["additive"]>
+  }, ExtArgs["result"]["ingredient"]>
 
-  export type AdditiveSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+  export type IngredientSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     code?: boolean
     name?: boolean
@@ -1139,9 +1139,9 @@ export namespace Prisma {
     usage?: boolean
     legislation?: boolean
     referenceUrl?: boolean
-  }, ExtArgs["result"]["additive"]>
+  }, ExtArgs["result"]["ingredient"]>
 
-  export type AdditiveSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+  export type IngredientSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     code?: boolean
     name?: boolean
@@ -1155,9 +1155,9 @@ export namespace Prisma {
     usage?: boolean
     legislation?: boolean
     referenceUrl?: boolean
-  }, ExtArgs["result"]["additive"]>
+  }, ExtArgs["result"]["ingredient"]>
 
-  export type AdditiveSelectScalar = {
+  export type IngredientSelectScalar = {
     id?: boolean
     code?: boolean
     name?: boolean
@@ -1173,10 +1173,10 @@ export namespace Prisma {
     referenceUrl?: boolean
   }
 
-  export type AdditiveOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "code" | "name" | "synonyms" | "danger" | "origins" | "categories" | "description" | "healthHarm" | "healthBenefit" | "usage" | "legislation" | "referenceUrl", ExtArgs["result"]["additive"]>
+  export type IngredientOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "code" | "name" | "synonyms" | "danger" | "origins" | "categories" | "description" | "healthHarm" | "healthBenefit" | "usage" | "legislation" | "referenceUrl", ExtArgs["result"]["ingredient"]>
 
-  export type $AdditivePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    name: "Additive"
+  export type $IngredientPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Ingredient"
     objects: {}
     scalars: $Extensions.GetPayloadResult<{
       id: number
@@ -1192,136 +1192,136 @@ export namespace Prisma {
       usage: string
       legislation: string | null
       referenceUrl: string
-    }, ExtArgs["result"]["additive"]>
+    }, ExtArgs["result"]["ingredient"]>
     composites: {}
   }
 
-  type AdditiveGetPayload<S extends boolean | null | undefined | AdditiveDefaultArgs> = $Result.GetResult<Prisma.$AdditivePayload, S>
+  type IngredientGetPayload<S extends boolean | null | undefined | IngredientDefaultArgs> = $Result.GetResult<Prisma.$IngredientPayload, S>
 
-  type AdditiveCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
-    Omit<AdditiveFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
-      select?: AdditiveCountAggregateInputType | true
+  type IngredientCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<IngredientFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: IngredientCountAggregateInputType | true
     }
 
-  export interface AdditiveDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
-    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Additive'], meta: { name: 'Additive' } }
+  export interface IngredientDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Ingredient'], meta: { name: 'Ingredient' } }
     /**
-     * Find zero or one Additive that matches the filter.
-     * @param {AdditiveFindUniqueArgs} args - Arguments to find a Additive
+     * Find zero or one Ingredient that matches the filter.
+     * @param {IngredientFindUniqueArgs} args - Arguments to find a Ingredient
      * @example
-     * // Get one Additive
-     * const additive = await prisma.additive.findUnique({
+     * // Get one Ingredient
+     * const ingredient = await prisma.ingredient.findUnique({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findUnique<T extends AdditiveFindUniqueArgs>(args: SelectSubset<T, AdditiveFindUniqueArgs<ExtArgs>>): Prisma__AdditiveClient<$Result.GetResult<Prisma.$AdditivePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    findUnique<T extends IngredientFindUniqueArgs>(args: SelectSubset<T, IngredientFindUniqueArgs<ExtArgs>>): Prisma__IngredientClient<$Result.GetResult<Prisma.$IngredientPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find one Additive that matches the filter or throw an error with `error.code='P2025'`
+     * Find one Ingredient that matches the filter or throw an error with `error.code='P2025'`
      * if no matches were found.
-     * @param {AdditiveFindUniqueOrThrowArgs} args - Arguments to find a Additive
+     * @param {IngredientFindUniqueOrThrowArgs} args - Arguments to find a Ingredient
      * @example
-     * // Get one Additive
-     * const additive = await prisma.additive.findUniqueOrThrow({
+     * // Get one Ingredient
+     * const ingredient = await prisma.ingredient.findUniqueOrThrow({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findUniqueOrThrow<T extends AdditiveFindUniqueOrThrowArgs>(args: SelectSubset<T, AdditiveFindUniqueOrThrowArgs<ExtArgs>>): Prisma__AdditiveClient<$Result.GetResult<Prisma.$AdditivePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    findUniqueOrThrow<T extends IngredientFindUniqueOrThrowArgs>(args: SelectSubset<T, IngredientFindUniqueOrThrowArgs<ExtArgs>>): Prisma__IngredientClient<$Result.GetResult<Prisma.$IngredientPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find the first Additive that matches the filter.
+     * Find the first Ingredient that matches the filter.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {AdditiveFindFirstArgs} args - Arguments to find a Additive
+     * @param {IngredientFindFirstArgs} args - Arguments to find a Ingredient
      * @example
-     * // Get one Additive
-     * const additive = await prisma.additive.findFirst({
+     * // Get one Ingredient
+     * const ingredient = await prisma.ingredient.findFirst({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findFirst<T extends AdditiveFindFirstArgs>(args?: SelectSubset<T, AdditiveFindFirstArgs<ExtArgs>>): Prisma__AdditiveClient<$Result.GetResult<Prisma.$AdditivePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    findFirst<T extends IngredientFindFirstArgs>(args?: SelectSubset<T, IngredientFindFirstArgs<ExtArgs>>): Prisma__IngredientClient<$Result.GetResult<Prisma.$IngredientPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find the first Additive that matches the filter or
+     * Find the first Ingredient that matches the filter or
      * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {AdditiveFindFirstOrThrowArgs} args - Arguments to find a Additive
+     * @param {IngredientFindFirstOrThrowArgs} args - Arguments to find a Ingredient
      * @example
-     * // Get one Additive
-     * const additive = await prisma.additive.findFirstOrThrow({
+     * // Get one Ingredient
+     * const ingredient = await prisma.ingredient.findFirstOrThrow({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findFirstOrThrow<T extends AdditiveFindFirstOrThrowArgs>(args?: SelectSubset<T, AdditiveFindFirstOrThrowArgs<ExtArgs>>): Prisma__AdditiveClient<$Result.GetResult<Prisma.$AdditivePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    findFirstOrThrow<T extends IngredientFindFirstOrThrowArgs>(args?: SelectSubset<T, IngredientFindFirstOrThrowArgs<ExtArgs>>): Prisma__IngredientClient<$Result.GetResult<Prisma.$IngredientPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find zero or more Additives that matches the filter.
+     * Find zero or more Ingredients that matches the filter.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {AdditiveFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @param {IngredientFindManyArgs} args - Arguments to filter and select certain fields only.
      * @example
-     * // Get all Additives
-     * const additives = await prisma.additive.findMany()
+     * // Get all Ingredients
+     * const ingredients = await prisma.ingredient.findMany()
      * 
-     * // Get first 10 Additives
-     * const additives = await prisma.additive.findMany({ take: 10 })
+     * // Get first 10 Ingredients
+     * const ingredients = await prisma.ingredient.findMany({ take: 10 })
      * 
      * // Only select the `id`
-     * const additiveWithIdOnly = await prisma.additive.findMany({ select: { id: true } })
+     * const ingredientWithIdOnly = await prisma.ingredient.findMany({ select: { id: true } })
      * 
      */
-    findMany<T extends AdditiveFindManyArgs>(args?: SelectSubset<T, AdditiveFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AdditivePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+    findMany<T extends IngredientFindManyArgs>(args?: SelectSubset<T, IngredientFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$IngredientPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
     /**
-     * Create a Additive.
-     * @param {AdditiveCreateArgs} args - Arguments to create a Additive.
+     * Create a Ingredient.
+     * @param {IngredientCreateArgs} args - Arguments to create a Ingredient.
      * @example
-     * // Create one Additive
-     * const Additive = await prisma.additive.create({
+     * // Create one Ingredient
+     * const Ingredient = await prisma.ingredient.create({
      *   data: {
-     *     // ... data to create a Additive
+     *     // ... data to create a Ingredient
      *   }
      * })
      * 
      */
-    create<T extends AdditiveCreateArgs>(args: SelectSubset<T, AdditiveCreateArgs<ExtArgs>>): Prisma__AdditiveClient<$Result.GetResult<Prisma.$AdditivePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    create<T extends IngredientCreateArgs>(args: SelectSubset<T, IngredientCreateArgs<ExtArgs>>): Prisma__IngredientClient<$Result.GetResult<Prisma.$IngredientPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Create many Additives.
-     * @param {AdditiveCreateManyArgs} args - Arguments to create many Additives.
+     * Create many Ingredients.
+     * @param {IngredientCreateManyArgs} args - Arguments to create many Ingredients.
      * @example
-     * // Create many Additives
-     * const additive = await prisma.additive.createMany({
+     * // Create many Ingredients
+     * const ingredient = await prisma.ingredient.createMany({
      *   data: [
      *     // ... provide data here
      *   ]
      * })
      *     
      */
-    createMany<T extends AdditiveCreateManyArgs>(args?: SelectSubset<T, AdditiveCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+    createMany<T extends IngredientCreateManyArgs>(args?: SelectSubset<T, IngredientCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
     /**
-     * Create many Additives and returns the data saved in the database.
-     * @param {AdditiveCreateManyAndReturnArgs} args - Arguments to create many Additives.
+     * Create many Ingredients and returns the data saved in the database.
+     * @param {IngredientCreateManyAndReturnArgs} args - Arguments to create many Ingredients.
      * @example
-     * // Create many Additives
-     * const additive = await prisma.additive.createManyAndReturn({
+     * // Create many Ingredients
+     * const ingredient = await prisma.ingredient.createManyAndReturn({
      *   data: [
      *     // ... provide data here
      *   ]
      * })
      * 
-     * // Create many Additives and only return the `id`
-     * const additiveWithIdOnly = await prisma.additive.createManyAndReturn({
+     * // Create many Ingredients and only return the `id`
+     * const ingredientWithIdOnly = await prisma.ingredient.createManyAndReturn({
      *   select: { id: true },
      *   data: [
      *     // ... provide data here
@@ -1331,28 +1331,28 @@ export namespace Prisma {
      * Read more here: https://pris.ly/d/null-undefined
      * 
      */
-    createManyAndReturn<T extends AdditiveCreateManyAndReturnArgs>(args?: SelectSubset<T, AdditiveCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AdditivePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+    createManyAndReturn<T extends IngredientCreateManyAndReturnArgs>(args?: SelectSubset<T, IngredientCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$IngredientPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
     /**
-     * Delete a Additive.
-     * @param {AdditiveDeleteArgs} args - Arguments to delete one Additive.
+     * Delete a Ingredient.
+     * @param {IngredientDeleteArgs} args - Arguments to delete one Ingredient.
      * @example
-     * // Delete one Additive
-     * const Additive = await prisma.additive.delete({
+     * // Delete one Ingredient
+     * const Ingredient = await prisma.ingredient.delete({
      *   where: {
-     *     // ... filter to delete one Additive
+     *     // ... filter to delete one Ingredient
      *   }
      * })
      * 
      */
-    delete<T extends AdditiveDeleteArgs>(args: SelectSubset<T, AdditiveDeleteArgs<ExtArgs>>): Prisma__AdditiveClient<$Result.GetResult<Prisma.$AdditivePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    delete<T extends IngredientDeleteArgs>(args: SelectSubset<T, IngredientDeleteArgs<ExtArgs>>): Prisma__IngredientClient<$Result.GetResult<Prisma.$IngredientPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Update one Additive.
-     * @param {AdditiveUpdateArgs} args - Arguments to update one Additive.
+     * Update one Ingredient.
+     * @param {IngredientUpdateArgs} args - Arguments to update one Ingredient.
      * @example
-     * // Update one Additive
-     * const additive = await prisma.additive.update({
+     * // Update one Ingredient
+     * const ingredient = await prisma.ingredient.update({
      *   where: {
      *     // ... provide filter here
      *   },
@@ -1362,30 +1362,30 @@ export namespace Prisma {
      * })
      * 
      */
-    update<T extends AdditiveUpdateArgs>(args: SelectSubset<T, AdditiveUpdateArgs<ExtArgs>>): Prisma__AdditiveClient<$Result.GetResult<Prisma.$AdditivePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    update<T extends IngredientUpdateArgs>(args: SelectSubset<T, IngredientUpdateArgs<ExtArgs>>): Prisma__IngredientClient<$Result.GetResult<Prisma.$IngredientPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Delete zero or more Additives.
-     * @param {AdditiveDeleteManyArgs} args - Arguments to filter Additives to delete.
+     * Delete zero or more Ingredients.
+     * @param {IngredientDeleteManyArgs} args - Arguments to filter Ingredients to delete.
      * @example
-     * // Delete a few Additives
-     * const { count } = await prisma.additive.deleteMany({
+     * // Delete a few Ingredients
+     * const { count } = await prisma.ingredient.deleteMany({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      * 
      */
-    deleteMany<T extends AdditiveDeleteManyArgs>(args?: SelectSubset<T, AdditiveDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+    deleteMany<T extends IngredientDeleteManyArgs>(args?: SelectSubset<T, IngredientDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
     /**
-     * Update zero or more Additives.
+     * Update zero or more Ingredients.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {AdditiveUpdateManyArgs} args - Arguments to update one or more rows.
+     * @param {IngredientUpdateManyArgs} args - Arguments to update one or more rows.
      * @example
-     * // Update many Additives
-     * const additive = await prisma.additive.updateMany({
+     * // Update many Ingredients
+     * const ingredient = await prisma.ingredient.updateMany({
      *   where: {
      *     // ... provide filter here
      *   },
@@ -1395,14 +1395,14 @@ export namespace Prisma {
      * })
      * 
      */
-    updateMany<T extends AdditiveUpdateManyArgs>(args: SelectSubset<T, AdditiveUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+    updateMany<T extends IngredientUpdateManyArgs>(args: SelectSubset<T, IngredientUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
     /**
-     * Update zero or more Additives and returns the data updated in the database.
-     * @param {AdditiveUpdateManyAndReturnArgs} args - Arguments to update many Additives.
+     * Update zero or more Ingredients and returns the data updated in the database.
+     * @param {IngredientUpdateManyAndReturnArgs} args - Arguments to update many Ingredients.
      * @example
-     * // Update many Additives
-     * const additive = await prisma.additive.updateManyAndReturn({
+     * // Update many Ingredients
+     * const ingredient = await prisma.ingredient.updateManyAndReturn({
      *   where: {
      *     // ... provide filter here
      *   },
@@ -1411,8 +1411,8 @@ export namespace Prisma {
      *   ]
      * })
      * 
-     * // Update zero or more Additives and only return the `id`
-     * const additiveWithIdOnly = await prisma.additive.updateManyAndReturn({
+     * // Update zero or more Ingredients and only return the `id`
+     * const ingredientWithIdOnly = await prisma.ingredient.updateManyAndReturn({
      *   select: { id: true },
      *   where: {
      *     // ... provide filter here
@@ -1425,56 +1425,56 @@ export namespace Prisma {
      * Read more here: https://pris.ly/d/null-undefined
      * 
      */
-    updateManyAndReturn<T extends AdditiveUpdateManyAndReturnArgs>(args: SelectSubset<T, AdditiveUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AdditivePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+    updateManyAndReturn<T extends IngredientUpdateManyAndReturnArgs>(args: SelectSubset<T, IngredientUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$IngredientPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
     /**
-     * Create or update one Additive.
-     * @param {AdditiveUpsertArgs} args - Arguments to update or create a Additive.
+     * Create or update one Ingredient.
+     * @param {IngredientUpsertArgs} args - Arguments to update or create a Ingredient.
      * @example
-     * // Update or create a Additive
-     * const additive = await prisma.additive.upsert({
+     * // Update or create a Ingredient
+     * const ingredient = await prisma.ingredient.upsert({
      *   create: {
-     *     // ... data to create a Additive
+     *     // ... data to create a Ingredient
      *   },
      *   update: {
      *     // ... in case it already exists, update
      *   },
      *   where: {
-     *     // ... the filter for the Additive we want to update
+     *     // ... the filter for the Ingredient we want to update
      *   }
      * })
      */
-    upsert<T extends AdditiveUpsertArgs>(args: SelectSubset<T, AdditiveUpsertArgs<ExtArgs>>): Prisma__AdditiveClient<$Result.GetResult<Prisma.$AdditivePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    upsert<T extends IngredientUpsertArgs>(args: SelectSubset<T, IngredientUpsertArgs<ExtArgs>>): Prisma__IngredientClient<$Result.GetResult<Prisma.$IngredientPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
 
     /**
-     * Count the number of Additives.
+     * Count the number of Ingredients.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {AdditiveCountArgs} args - Arguments to filter Additives to count.
+     * @param {IngredientCountArgs} args - Arguments to filter Ingredients to count.
      * @example
-     * // Count the number of Additives
-     * const count = await prisma.additive.count({
+     * // Count the number of Ingredients
+     * const count = await prisma.ingredient.count({
      *   where: {
-     *     // ... the filter for the Additives we want to count
+     *     // ... the filter for the Ingredients we want to count
      *   }
      * })
     **/
-    count<T extends AdditiveCountArgs>(
-      args?: Subset<T, AdditiveCountArgs>,
+    count<T extends IngredientCountArgs>(
+      args?: Subset<T, IngredientCountArgs>,
     ): Prisma.PrismaPromise<
       T extends $Utils.Record<'select', any>
         ? T['select'] extends true
           ? number
-          : GetScalarType<T['select'], AdditiveCountAggregateOutputType>
+          : GetScalarType<T['select'], IngredientCountAggregateOutputType>
         : number
     >
 
     /**
-     * Allows you to perform aggregations operations on a Additive.
+     * Allows you to perform aggregations operations on a Ingredient.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {AdditiveAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @param {IngredientAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
      * @example
      * // Ordered by age ascending
      * // Where email contains prisma.io
@@ -1494,13 +1494,13 @@ export namespace Prisma {
      *   take: 10,
      * })
     **/
-    aggregate<T extends AdditiveAggregateArgs>(args: Subset<T, AdditiveAggregateArgs>): Prisma.PrismaPromise<GetAdditiveAggregateType<T>>
+    aggregate<T extends IngredientAggregateArgs>(args: Subset<T, IngredientAggregateArgs>): Prisma.PrismaPromise<GetIngredientAggregateType<T>>
 
     /**
-     * Group by Additive.
+     * Group by Ingredient.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {AdditiveGroupByArgs} args - Group by arguments.
+     * @param {IngredientGroupByArgs} args - Group by arguments.
      * @example
      * // Group by city, order by createdAt, get count
      * const result = await prisma.user.groupBy({
@@ -1515,14 +1515,14 @@ export namespace Prisma {
      * 
     **/
     groupBy<
-      T extends AdditiveGroupByArgs,
+      T extends IngredientGroupByArgs,
       HasSelectOrTake extends Or<
         Extends<'skip', Keys<T>>,
         Extends<'take', Keys<T>>
       >,
       OrderByArg extends True extends HasSelectOrTake
-        ? { orderBy: AdditiveGroupByArgs['orderBy'] }
-        : { orderBy?: AdditiveGroupByArgs['orderBy'] },
+        ? { orderBy: IngredientGroupByArgs['orderBy'] }
+        : { orderBy?: IngredientGroupByArgs['orderBy'] },
       OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
       ByFields extends MaybeTupleToUnion<T['by']>,
       ByValid extends Has<ByFields, OrderFields>,
@@ -1571,20 +1571,20 @@ export namespace Prisma {
             ? never
             : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
         }[OrderFields]
-    >(args: SubsetIntersection<T, AdditiveGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetAdditiveGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+    >(args: SubsetIntersection<T, IngredientGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetIngredientGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
   /**
-   * Fields of the Additive model
+   * Fields of the Ingredient model
    */
-  readonly fields: AdditiveFieldRefs;
+  readonly fields: IngredientFieldRefs;
   }
 
   /**
-   * The delegate class that acts as a "Promise-like" for Additive.
+   * The delegate class that acts as a "Promise-like" for Ingredient.
    * Why is this prefixed with `Prisma__`?
    * Because we want to prevent naming conflicts as mentioned in
    * https://github.com/prisma/prisma-client-js/issues/707
    */
-  export interface Prisma__AdditiveClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+  export interface Prisma__IngredientClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -1612,385 +1612,385 @@ export namespace Prisma {
 
 
   /**
-   * Fields of the Additive model
+   * Fields of the Ingredient model
    */ 
-  interface AdditiveFieldRefs {
-    readonly id: FieldRef<"Additive", 'Int'>
-    readonly code: FieldRef<"Additive", 'String'>
-    readonly name: FieldRef<"Additive", 'String'>
-    readonly synonyms: FieldRef<"Additive", 'String[]'>
-    readonly danger: FieldRef<"Additive", 'Int'>
-    readonly origins: FieldRef<"Additive", 'String[]'>
-    readonly categories: FieldRef<"Additive", 'String[]'>
-    readonly description: FieldRef<"Additive", 'String'>
-    readonly healthHarm: FieldRef<"Additive", 'String'>
-    readonly healthBenefit: FieldRef<"Additive", 'String'>
-    readonly usage: FieldRef<"Additive", 'String'>
-    readonly legislation: FieldRef<"Additive", 'String'>
-    readonly referenceUrl: FieldRef<"Additive", 'String'>
+  interface IngredientFieldRefs {
+    readonly id: FieldRef<"Ingredient", 'Int'>
+    readonly code: FieldRef<"Ingredient", 'String'>
+    readonly name: FieldRef<"Ingredient", 'String'>
+    readonly synonyms: FieldRef<"Ingredient", 'String[]'>
+    readonly danger: FieldRef<"Ingredient", 'Int'>
+    readonly origins: FieldRef<"Ingredient", 'String[]'>
+    readonly categories: FieldRef<"Ingredient", 'String[]'>
+    readonly description: FieldRef<"Ingredient", 'String'>
+    readonly healthHarm: FieldRef<"Ingredient", 'String'>
+    readonly healthBenefit: FieldRef<"Ingredient", 'String'>
+    readonly usage: FieldRef<"Ingredient", 'String'>
+    readonly legislation: FieldRef<"Ingredient", 'String'>
+    readonly referenceUrl: FieldRef<"Ingredient", 'String'>
   }
     
 
   // Custom InputTypes
   /**
-   * Additive findUnique
+   * Ingredient findUnique
    */
-  export type AdditiveFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type IngredientFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the Additive
+     * Select specific fields to fetch from the Ingredient
      */
-    select?: AdditiveSelect<ExtArgs> | null
+    select?: IngredientSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the Additive
+     * Omit specific fields from the Ingredient
      */
-    omit?: AdditiveOmit<ExtArgs> | null
+    omit?: IngredientOmit<ExtArgs> | null
     /**
-     * Filter, which Additive to fetch.
+     * Filter, which Ingredient to fetch.
      */
-    where: AdditiveWhereUniqueInput
+    where: IngredientWhereUniqueInput
   }
 
   /**
-   * Additive findUniqueOrThrow
+   * Ingredient findUniqueOrThrow
    */
-  export type AdditiveFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type IngredientFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the Additive
+     * Select specific fields to fetch from the Ingredient
      */
-    select?: AdditiveSelect<ExtArgs> | null
+    select?: IngredientSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the Additive
+     * Omit specific fields from the Ingredient
      */
-    omit?: AdditiveOmit<ExtArgs> | null
+    omit?: IngredientOmit<ExtArgs> | null
     /**
-     * Filter, which Additive to fetch.
+     * Filter, which Ingredient to fetch.
      */
-    where: AdditiveWhereUniqueInput
+    where: IngredientWhereUniqueInput
   }
 
   /**
-   * Additive findFirst
+   * Ingredient findFirst
    */
-  export type AdditiveFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type IngredientFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the Additive
+     * Select specific fields to fetch from the Ingredient
      */
-    select?: AdditiveSelect<ExtArgs> | null
+    select?: IngredientSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the Additive
+     * Omit specific fields from the Ingredient
      */
-    omit?: AdditiveOmit<ExtArgs> | null
+    omit?: IngredientOmit<ExtArgs> | null
     /**
-     * Filter, which Additive to fetch.
+     * Filter, which Ingredient to fetch.
      */
-    where?: AdditiveWhereInput
+    where?: IngredientWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      * 
-     * Determine the order of Additives to fetch.
+     * Determine the order of Ingredients to fetch.
      */
-    orderBy?: AdditiveOrderByWithRelationInput | AdditiveOrderByWithRelationInput[]
+    orderBy?: IngredientOrderByWithRelationInput | IngredientOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      * 
-     * Sets the position for searching for Additives.
+     * Sets the position for searching for Ingredients.
      */
-    cursor?: AdditiveWhereUniqueInput
+    cursor?: IngredientWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Take `±n` Additives from the position of the cursor.
+     * Take `±n` Ingredients from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Skip the first `n` Additives.
+     * Skip the first `n` Ingredients.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
      * 
-     * Filter by unique combinations of Additives.
+     * Filter by unique combinations of Ingredients.
      */
-    distinct?: AdditiveScalarFieldEnum | AdditiveScalarFieldEnum[]
+    distinct?: IngredientScalarFieldEnum | IngredientScalarFieldEnum[]
   }
 
   /**
-   * Additive findFirstOrThrow
+   * Ingredient findFirstOrThrow
    */
-  export type AdditiveFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type IngredientFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the Additive
+     * Select specific fields to fetch from the Ingredient
      */
-    select?: AdditiveSelect<ExtArgs> | null
+    select?: IngredientSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the Additive
+     * Omit specific fields from the Ingredient
      */
-    omit?: AdditiveOmit<ExtArgs> | null
+    omit?: IngredientOmit<ExtArgs> | null
     /**
-     * Filter, which Additive to fetch.
+     * Filter, which Ingredient to fetch.
      */
-    where?: AdditiveWhereInput
+    where?: IngredientWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      * 
-     * Determine the order of Additives to fetch.
+     * Determine the order of Ingredients to fetch.
      */
-    orderBy?: AdditiveOrderByWithRelationInput | AdditiveOrderByWithRelationInput[]
+    orderBy?: IngredientOrderByWithRelationInput | IngredientOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      * 
-     * Sets the position for searching for Additives.
+     * Sets the position for searching for Ingredients.
      */
-    cursor?: AdditiveWhereUniqueInput
+    cursor?: IngredientWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Take `±n` Additives from the position of the cursor.
+     * Take `±n` Ingredients from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Skip the first `n` Additives.
+     * Skip the first `n` Ingredients.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
      * 
-     * Filter by unique combinations of Additives.
+     * Filter by unique combinations of Ingredients.
      */
-    distinct?: AdditiveScalarFieldEnum | AdditiveScalarFieldEnum[]
+    distinct?: IngredientScalarFieldEnum | IngredientScalarFieldEnum[]
   }
 
   /**
-   * Additive findMany
+   * Ingredient findMany
    */
-  export type AdditiveFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type IngredientFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the Additive
+     * Select specific fields to fetch from the Ingredient
      */
-    select?: AdditiveSelect<ExtArgs> | null
+    select?: IngredientSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the Additive
+     * Omit specific fields from the Ingredient
      */
-    omit?: AdditiveOmit<ExtArgs> | null
+    omit?: IngredientOmit<ExtArgs> | null
     /**
-     * Filter, which Additives to fetch.
+     * Filter, which Ingredients to fetch.
      */
-    where?: AdditiveWhereInput
+    where?: IngredientWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      * 
-     * Determine the order of Additives to fetch.
+     * Determine the order of Ingredients to fetch.
      */
-    orderBy?: AdditiveOrderByWithRelationInput | AdditiveOrderByWithRelationInput[]
+    orderBy?: IngredientOrderByWithRelationInput | IngredientOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      * 
-     * Sets the position for listing Additives.
+     * Sets the position for listing Ingredients.
      */
-    cursor?: AdditiveWhereUniqueInput
+    cursor?: IngredientWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Take `±n` Additives from the position of the cursor.
+     * Take `±n` Ingredients from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Skip the first `n` Additives.
+     * Skip the first `n` Ingredients.
      */
     skip?: number
-    distinct?: AdditiveScalarFieldEnum | AdditiveScalarFieldEnum[]
+    distinct?: IngredientScalarFieldEnum | IngredientScalarFieldEnum[]
   }
 
   /**
-   * Additive create
+   * Ingredient create
    */
-  export type AdditiveCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type IngredientCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the Additive
+     * Select specific fields to fetch from the Ingredient
      */
-    select?: AdditiveSelect<ExtArgs> | null
+    select?: IngredientSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the Additive
+     * Omit specific fields from the Ingredient
      */
-    omit?: AdditiveOmit<ExtArgs> | null
+    omit?: IngredientOmit<ExtArgs> | null
     /**
-     * The data needed to create a Additive.
+     * The data needed to create a Ingredient.
      */
-    data: XOR<AdditiveCreateInput, AdditiveUncheckedCreateInput>
+    data: XOR<IngredientCreateInput, IngredientUncheckedCreateInput>
   }
 
   /**
-   * Additive createMany
+   * Ingredient createMany
    */
-  export type AdditiveCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type IngredientCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * The data used to create many Additives.
+     * The data used to create many Ingredients.
      */
-    data: AdditiveCreateManyInput | AdditiveCreateManyInput[]
+    data: IngredientCreateManyInput | IngredientCreateManyInput[]
     skipDuplicates?: boolean
   }
 
   /**
-   * Additive createManyAndReturn
+   * Ingredient createManyAndReturn
    */
-  export type AdditiveCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type IngredientCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the Additive
+     * Select specific fields to fetch from the Ingredient
      */
-    select?: AdditiveSelectCreateManyAndReturn<ExtArgs> | null
+    select?: IngredientSelectCreateManyAndReturn<ExtArgs> | null
     /**
-     * Omit specific fields from the Additive
+     * Omit specific fields from the Ingredient
      */
-    omit?: AdditiveOmit<ExtArgs> | null
+    omit?: IngredientOmit<ExtArgs> | null
     /**
-     * The data used to create many Additives.
+     * The data used to create many Ingredients.
      */
-    data: AdditiveCreateManyInput | AdditiveCreateManyInput[]
+    data: IngredientCreateManyInput | IngredientCreateManyInput[]
     skipDuplicates?: boolean
   }
 
   /**
-   * Additive update
+   * Ingredient update
    */
-  export type AdditiveUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type IngredientUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the Additive
+     * Select specific fields to fetch from the Ingredient
      */
-    select?: AdditiveSelect<ExtArgs> | null
+    select?: IngredientSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the Additive
+     * Omit specific fields from the Ingredient
      */
-    omit?: AdditiveOmit<ExtArgs> | null
+    omit?: IngredientOmit<ExtArgs> | null
     /**
-     * The data needed to update a Additive.
+     * The data needed to update a Ingredient.
      */
-    data: XOR<AdditiveUpdateInput, AdditiveUncheckedUpdateInput>
+    data: XOR<IngredientUpdateInput, IngredientUncheckedUpdateInput>
     /**
-     * Choose, which Additive to update.
+     * Choose, which Ingredient to update.
      */
-    where: AdditiveWhereUniqueInput
+    where: IngredientWhereUniqueInput
   }
 
   /**
-   * Additive updateMany
+   * Ingredient updateMany
    */
-  export type AdditiveUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type IngredientUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * The data used to update Additives.
+     * The data used to update Ingredients.
      */
-    data: XOR<AdditiveUpdateManyMutationInput, AdditiveUncheckedUpdateManyInput>
+    data: XOR<IngredientUpdateManyMutationInput, IngredientUncheckedUpdateManyInput>
     /**
-     * Filter which Additives to update
+     * Filter which Ingredients to update
      */
-    where?: AdditiveWhereInput
+    where?: IngredientWhereInput
     /**
-     * Limit how many Additives to update.
+     * Limit how many Ingredients to update.
      */
     limit?: number
   }
 
   /**
-   * Additive updateManyAndReturn
+   * Ingredient updateManyAndReturn
    */
-  export type AdditiveUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type IngredientUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the Additive
+     * Select specific fields to fetch from the Ingredient
      */
-    select?: AdditiveSelectUpdateManyAndReturn<ExtArgs> | null
+    select?: IngredientSelectUpdateManyAndReturn<ExtArgs> | null
     /**
-     * Omit specific fields from the Additive
+     * Omit specific fields from the Ingredient
      */
-    omit?: AdditiveOmit<ExtArgs> | null
+    omit?: IngredientOmit<ExtArgs> | null
     /**
-     * The data used to update Additives.
+     * The data used to update Ingredients.
      */
-    data: XOR<AdditiveUpdateManyMutationInput, AdditiveUncheckedUpdateManyInput>
+    data: XOR<IngredientUpdateManyMutationInput, IngredientUncheckedUpdateManyInput>
     /**
-     * Filter which Additives to update
+     * Filter which Ingredients to update
      */
-    where?: AdditiveWhereInput
+    where?: IngredientWhereInput
     /**
-     * Limit how many Additives to update.
+     * Limit how many Ingredients to update.
      */
     limit?: number
   }
 
   /**
-   * Additive upsert
+   * Ingredient upsert
    */
-  export type AdditiveUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type IngredientUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the Additive
+     * Select specific fields to fetch from the Ingredient
      */
-    select?: AdditiveSelect<ExtArgs> | null
+    select?: IngredientSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the Additive
+     * Omit specific fields from the Ingredient
      */
-    omit?: AdditiveOmit<ExtArgs> | null
+    omit?: IngredientOmit<ExtArgs> | null
     /**
-     * The filter to search for the Additive to update in case it exists.
+     * The filter to search for the Ingredient to update in case it exists.
      */
-    where: AdditiveWhereUniqueInput
+    where: IngredientWhereUniqueInput
     /**
-     * In case the Additive found by the `where` argument doesn't exist, create a new Additive with this data.
+     * In case the Ingredient found by the `where` argument doesn't exist, create a new Ingredient with this data.
      */
-    create: XOR<AdditiveCreateInput, AdditiveUncheckedCreateInput>
+    create: XOR<IngredientCreateInput, IngredientUncheckedCreateInput>
     /**
-     * In case the Additive was found with the provided `where` argument, update it with this data.
+     * In case the Ingredient was found with the provided `where` argument, update it with this data.
      */
-    update: XOR<AdditiveUpdateInput, AdditiveUncheckedUpdateInput>
+    update: XOR<IngredientUpdateInput, IngredientUncheckedUpdateInput>
   }
 
   /**
-   * Additive delete
+   * Ingredient delete
    */
-  export type AdditiveDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type IngredientDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the Additive
+     * Select specific fields to fetch from the Ingredient
      */
-    select?: AdditiveSelect<ExtArgs> | null
+    select?: IngredientSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the Additive
+     * Omit specific fields from the Ingredient
      */
-    omit?: AdditiveOmit<ExtArgs> | null
+    omit?: IngredientOmit<ExtArgs> | null
     /**
-     * Filter which Additive to delete.
+     * Filter which Ingredient to delete.
      */
-    where: AdditiveWhereUniqueInput
+    where: IngredientWhereUniqueInput
   }
 
   /**
-   * Additive deleteMany
+   * Ingredient deleteMany
    */
-  export type AdditiveDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type IngredientDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Filter which Additives to delete
+     * Filter which Ingredients to delete
      */
-    where?: AdditiveWhereInput
+    where?: IngredientWhereInput
     /**
-     * Limit how many Additives to delete.
+     * Limit how many Ingredients to delete.
      */
     limit?: number
   }
 
   /**
-   * Additive without action
+   * Ingredient without action
    */
-  export type AdditiveDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type IngredientDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the Additive
+     * Select specific fields to fetch from the Ingredient
      */
-    select?: AdditiveSelect<ExtArgs> | null
+    select?: IngredientSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the Additive
+     * Omit specific fields from the Ingredient
      */
-    omit?: AdditiveOmit<ExtArgs> | null
+    omit?: IngredientOmit<ExtArgs> | null
   }
 
 
@@ -2008,7 +2008,7 @@ export namespace Prisma {
   export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof typeof TransactionIsolationLevel]
 
 
-  export const AdditiveScalarFieldEnum: {
+  export const IngredientScalarFieldEnum: {
     id: 'id',
     code: 'code',
     name: 'name',
@@ -2024,7 +2024,7 @@ export namespace Prisma {
     referenceUrl: 'referenceUrl'
   };
 
-  export type AdditiveScalarFieldEnum = (typeof AdditiveScalarFieldEnum)[keyof typeof AdditiveScalarFieldEnum]
+  export type IngredientScalarFieldEnum = (typeof IngredientScalarFieldEnum)[keyof typeof IngredientScalarFieldEnum]
 
 
   export const SortOrder: {
@@ -2101,26 +2101,26 @@ export namespace Prisma {
    */
 
 
-  export type AdditiveWhereInput = {
-    AND?: AdditiveWhereInput | AdditiveWhereInput[]
-    OR?: AdditiveWhereInput[]
-    NOT?: AdditiveWhereInput | AdditiveWhereInput[]
-    id?: IntFilter<"Additive"> | number
-    code?: StringFilter<"Additive"> | string
-    name?: StringFilter<"Additive"> | string
-    synonyms?: StringNullableListFilter<"Additive">
-    danger?: IntFilter<"Additive"> | number
-    origins?: StringNullableListFilter<"Additive">
-    categories?: StringNullableListFilter<"Additive">
-    description?: StringFilter<"Additive"> | string
-    healthHarm?: StringFilter<"Additive"> | string
-    healthBenefit?: StringFilter<"Additive"> | string
-    usage?: StringFilter<"Additive"> | string
-    legislation?: StringNullableFilter<"Additive"> | string | null
-    referenceUrl?: StringFilter<"Additive"> | string
+  export type IngredientWhereInput = {
+    AND?: IngredientWhereInput | IngredientWhereInput[]
+    OR?: IngredientWhereInput[]
+    NOT?: IngredientWhereInput | IngredientWhereInput[]
+    id?: IntFilter<"Ingredient"> | number
+    code?: StringFilter<"Ingredient"> | string
+    name?: StringFilter<"Ingredient"> | string
+    synonyms?: StringNullableListFilter<"Ingredient">
+    danger?: IntFilter<"Ingredient"> | number
+    origins?: StringNullableListFilter<"Ingredient">
+    categories?: StringNullableListFilter<"Ingredient">
+    description?: StringFilter<"Ingredient"> | string
+    healthHarm?: StringFilter<"Ingredient"> | string
+    healthBenefit?: StringFilter<"Ingredient"> | string
+    usage?: StringFilter<"Ingredient"> | string
+    legislation?: StringNullableFilter<"Ingredient"> | string | null
+    referenceUrl?: StringFilter<"Ingredient"> | string
   }
 
-  export type AdditiveOrderByWithRelationInput = {
+  export type IngredientOrderByWithRelationInput = {
     id?: SortOrder
     code?: SortOrder
     name?: SortOrder
@@ -2136,26 +2136,26 @@ export namespace Prisma {
     referenceUrl?: SortOrder
   }
 
-  export type AdditiveWhereUniqueInput = Prisma.AtLeast<{
+  export type IngredientWhereUniqueInput = Prisma.AtLeast<{
     id?: number
     code?: string
-    AND?: AdditiveWhereInput | AdditiveWhereInput[]
-    OR?: AdditiveWhereInput[]
-    NOT?: AdditiveWhereInput | AdditiveWhereInput[]
-    name?: StringFilter<"Additive"> | string
-    synonyms?: StringNullableListFilter<"Additive">
-    danger?: IntFilter<"Additive"> | number
-    origins?: StringNullableListFilter<"Additive">
-    categories?: StringNullableListFilter<"Additive">
-    description?: StringFilter<"Additive"> | string
-    healthHarm?: StringFilter<"Additive"> | string
-    healthBenefit?: StringFilter<"Additive"> | string
-    usage?: StringFilter<"Additive"> | string
-    legislation?: StringNullableFilter<"Additive"> | string | null
-    referenceUrl?: StringFilter<"Additive"> | string
+    AND?: IngredientWhereInput | IngredientWhereInput[]
+    OR?: IngredientWhereInput[]
+    NOT?: IngredientWhereInput | IngredientWhereInput[]
+    name?: StringFilter<"Ingredient"> | string
+    synonyms?: StringNullableListFilter<"Ingredient">
+    danger?: IntFilter<"Ingredient"> | number
+    origins?: StringNullableListFilter<"Ingredient">
+    categories?: StringNullableListFilter<"Ingredient">
+    description?: StringFilter<"Ingredient"> | string
+    healthHarm?: StringFilter<"Ingredient"> | string
+    healthBenefit?: StringFilter<"Ingredient"> | string
+    usage?: StringFilter<"Ingredient"> | string
+    legislation?: StringNullableFilter<"Ingredient"> | string | null
+    referenceUrl?: StringFilter<"Ingredient"> | string
   }, "id" | "code">
 
-  export type AdditiveOrderByWithAggregationInput = {
+  export type IngredientOrderByWithAggregationInput = {
     id?: SortOrder
     code?: SortOrder
     name?: SortOrder
@@ -2169,39 +2169,39 @@ export namespace Prisma {
     usage?: SortOrder
     legislation?: SortOrderInput | SortOrder
     referenceUrl?: SortOrder
-    _count?: AdditiveCountOrderByAggregateInput
-    _avg?: AdditiveAvgOrderByAggregateInput
-    _max?: AdditiveMaxOrderByAggregateInput
-    _min?: AdditiveMinOrderByAggregateInput
-    _sum?: AdditiveSumOrderByAggregateInput
+    _count?: IngredientCountOrderByAggregateInput
+    _avg?: IngredientAvgOrderByAggregateInput
+    _max?: IngredientMaxOrderByAggregateInput
+    _min?: IngredientMinOrderByAggregateInput
+    _sum?: IngredientSumOrderByAggregateInput
   }
 
-  export type AdditiveScalarWhereWithAggregatesInput = {
-    AND?: AdditiveScalarWhereWithAggregatesInput | AdditiveScalarWhereWithAggregatesInput[]
-    OR?: AdditiveScalarWhereWithAggregatesInput[]
-    NOT?: AdditiveScalarWhereWithAggregatesInput | AdditiveScalarWhereWithAggregatesInput[]
-    id?: IntWithAggregatesFilter<"Additive"> | number
-    code?: StringWithAggregatesFilter<"Additive"> | string
-    name?: StringWithAggregatesFilter<"Additive"> | string
-    synonyms?: StringNullableListFilter<"Additive">
-    danger?: IntWithAggregatesFilter<"Additive"> | number
-    origins?: StringNullableListFilter<"Additive">
-    categories?: StringNullableListFilter<"Additive">
-    description?: StringWithAggregatesFilter<"Additive"> | string
-    healthHarm?: StringWithAggregatesFilter<"Additive"> | string
-    healthBenefit?: StringWithAggregatesFilter<"Additive"> | string
-    usage?: StringWithAggregatesFilter<"Additive"> | string
-    legislation?: StringNullableWithAggregatesFilter<"Additive"> | string | null
-    referenceUrl?: StringWithAggregatesFilter<"Additive"> | string
+  export type IngredientScalarWhereWithAggregatesInput = {
+    AND?: IngredientScalarWhereWithAggregatesInput | IngredientScalarWhereWithAggregatesInput[]
+    OR?: IngredientScalarWhereWithAggregatesInput[]
+    NOT?: IngredientScalarWhereWithAggregatesInput | IngredientScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"Ingredient"> | number
+    code?: StringWithAggregatesFilter<"Ingredient"> | string
+    name?: StringWithAggregatesFilter<"Ingredient"> | string
+    synonyms?: StringNullableListFilter<"Ingredient">
+    danger?: IntWithAggregatesFilter<"Ingredient"> | number
+    origins?: StringNullableListFilter<"Ingredient">
+    categories?: StringNullableListFilter<"Ingredient">
+    description?: StringWithAggregatesFilter<"Ingredient"> | string
+    healthHarm?: StringWithAggregatesFilter<"Ingredient"> | string
+    healthBenefit?: StringWithAggregatesFilter<"Ingredient"> | string
+    usage?: StringWithAggregatesFilter<"Ingredient"> | string
+    legislation?: StringNullableWithAggregatesFilter<"Ingredient"> | string | null
+    referenceUrl?: StringWithAggregatesFilter<"Ingredient"> | string
   }
 
-  export type AdditiveCreateInput = {
+  export type IngredientCreateInput = {
     code: string
     name: string
-    synonyms?: AdditiveCreatesynonymsInput | string[]
+    synonyms?: IngredientCreatesynonymsInput | string[]
     danger: number
-    origins?: AdditiveCreateoriginsInput | string[]
-    categories?: AdditiveCreatecategoriesInput | string[]
+    origins?: IngredientCreateoriginsInput | string[]
+    categories?: IngredientCreatecategoriesInput | string[]
     description: string
     healthHarm: string
     healthBenefit: string
@@ -2210,14 +2210,14 @@ export namespace Prisma {
     referenceUrl: string
   }
 
-  export type AdditiveUncheckedCreateInput = {
+  export type IngredientUncheckedCreateInput = {
     id?: number
     code: string
     name: string
-    synonyms?: AdditiveCreatesynonymsInput | string[]
+    synonyms?: IngredientCreatesynonymsInput | string[]
     danger: number
-    origins?: AdditiveCreateoriginsInput | string[]
-    categories?: AdditiveCreatecategoriesInput | string[]
+    origins?: IngredientCreateoriginsInput | string[]
+    categories?: IngredientCreatecategoriesInput | string[]
     description: string
     healthHarm: string
     healthBenefit: string
@@ -2226,13 +2226,13 @@ export namespace Prisma {
     referenceUrl: string
   }
 
-  export type AdditiveUpdateInput = {
+  export type IngredientUpdateInput = {
     code?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
-    synonyms?: AdditiveUpdatesynonymsInput | string[]
+    synonyms?: IngredientUpdatesynonymsInput | string[]
     danger?: IntFieldUpdateOperationsInput | number
-    origins?: AdditiveUpdateoriginsInput | string[]
-    categories?: AdditiveUpdatecategoriesInput | string[]
+    origins?: IngredientUpdateoriginsInput | string[]
+    categories?: IngredientUpdatecategoriesInput | string[]
     description?: StringFieldUpdateOperationsInput | string
     healthHarm?: StringFieldUpdateOperationsInput | string
     healthBenefit?: StringFieldUpdateOperationsInput | string
@@ -2241,14 +2241,14 @@ export namespace Prisma {
     referenceUrl?: StringFieldUpdateOperationsInput | string
   }
 
-  export type AdditiveUncheckedUpdateInput = {
+  export type IngredientUncheckedUpdateInput = {
     id?: IntFieldUpdateOperationsInput | number
     code?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
-    synonyms?: AdditiveUpdatesynonymsInput | string[]
+    synonyms?: IngredientUpdatesynonymsInput | string[]
     danger?: IntFieldUpdateOperationsInput | number
-    origins?: AdditiveUpdateoriginsInput | string[]
-    categories?: AdditiveUpdatecategoriesInput | string[]
+    origins?: IngredientUpdateoriginsInput | string[]
+    categories?: IngredientUpdatecategoriesInput | string[]
     description?: StringFieldUpdateOperationsInput | string
     healthHarm?: StringFieldUpdateOperationsInput | string
     healthBenefit?: StringFieldUpdateOperationsInput | string
@@ -2257,14 +2257,14 @@ export namespace Prisma {
     referenceUrl?: StringFieldUpdateOperationsInput | string
   }
 
-  export type AdditiveCreateManyInput = {
+  export type IngredientCreateManyInput = {
     id?: number
     code: string
     name: string
-    synonyms?: AdditiveCreatesynonymsInput | string[]
+    synonyms?: IngredientCreatesynonymsInput | string[]
     danger: number
-    origins?: AdditiveCreateoriginsInput | string[]
-    categories?: AdditiveCreatecategoriesInput | string[]
+    origins?: IngredientCreateoriginsInput | string[]
+    categories?: IngredientCreatecategoriesInput | string[]
     description: string
     healthHarm: string
     healthBenefit: string
@@ -2273,13 +2273,13 @@ export namespace Prisma {
     referenceUrl: string
   }
 
-  export type AdditiveUpdateManyMutationInput = {
+  export type IngredientUpdateManyMutationInput = {
     code?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
-    synonyms?: AdditiveUpdatesynonymsInput | string[]
+    synonyms?: IngredientUpdatesynonymsInput | string[]
     danger?: IntFieldUpdateOperationsInput | number
-    origins?: AdditiveUpdateoriginsInput | string[]
-    categories?: AdditiveUpdatecategoriesInput | string[]
+    origins?: IngredientUpdateoriginsInput | string[]
+    categories?: IngredientUpdatecategoriesInput | string[]
     description?: StringFieldUpdateOperationsInput | string
     healthHarm?: StringFieldUpdateOperationsInput | string
     healthBenefit?: StringFieldUpdateOperationsInput | string
@@ -2288,14 +2288,14 @@ export namespace Prisma {
     referenceUrl?: StringFieldUpdateOperationsInput | string
   }
 
-  export type AdditiveUncheckedUpdateManyInput = {
+  export type IngredientUncheckedUpdateManyInput = {
     id?: IntFieldUpdateOperationsInput | number
     code?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
-    synonyms?: AdditiveUpdatesynonymsInput | string[]
+    synonyms?: IngredientUpdatesynonymsInput | string[]
     danger?: IntFieldUpdateOperationsInput | number
-    origins?: AdditiveUpdateoriginsInput | string[]
-    categories?: AdditiveUpdatecategoriesInput | string[]
+    origins?: IngredientUpdateoriginsInput | string[]
+    categories?: IngredientUpdatecategoriesInput | string[]
     description?: StringFieldUpdateOperationsInput | string
     healthHarm?: StringFieldUpdateOperationsInput | string
     healthBenefit?: StringFieldUpdateOperationsInput | string
@@ -2358,7 +2358,7 @@ export namespace Prisma {
     nulls?: NullsOrder
   }
 
-  export type AdditiveCountOrderByAggregateInput = {
+  export type IngredientCountOrderByAggregateInput = {
     id?: SortOrder
     code?: SortOrder
     name?: SortOrder
@@ -2374,25 +2374,12 @@ export namespace Prisma {
     referenceUrl?: SortOrder
   }
 
-  export type AdditiveAvgOrderByAggregateInput = {
+  export type IngredientAvgOrderByAggregateInput = {
     id?: SortOrder
     danger?: SortOrder
   }
 
-  export type AdditiveMaxOrderByAggregateInput = {
-    id?: SortOrder
-    code?: SortOrder
-    name?: SortOrder
-    danger?: SortOrder
-    description?: SortOrder
-    healthHarm?: SortOrder
-    healthBenefit?: SortOrder
-    usage?: SortOrder
-    legislation?: SortOrder
-    referenceUrl?: SortOrder
-  }
-
-  export type AdditiveMinOrderByAggregateInput = {
+  export type IngredientMaxOrderByAggregateInput = {
     id?: SortOrder
     code?: SortOrder
     name?: SortOrder
@@ -2405,7 +2392,20 @@ export namespace Prisma {
     referenceUrl?: SortOrder
   }
 
-  export type AdditiveSumOrderByAggregateInput = {
+  export type IngredientMinOrderByAggregateInput = {
+    id?: SortOrder
+    code?: SortOrder
+    name?: SortOrder
+    danger?: SortOrder
+    description?: SortOrder
+    healthHarm?: SortOrder
+    healthBenefit?: SortOrder
+    usage?: SortOrder
+    legislation?: SortOrder
+    referenceUrl?: SortOrder
+  }
+
+  export type IngredientSumOrderByAggregateInput = {
     id?: SortOrder
     danger?: SortOrder
   }
@@ -2462,15 +2462,15 @@ export namespace Prisma {
     _max?: NestedStringNullableFilter<$PrismaModel>
   }
 
-  export type AdditiveCreatesynonymsInput = {
+  export type IngredientCreatesynonymsInput = {
     set: string[]
   }
 
-  export type AdditiveCreateoriginsInput = {
+  export type IngredientCreateoriginsInput = {
     set: string[]
   }
 
-  export type AdditiveCreatecategoriesInput = {
+  export type IngredientCreatecategoriesInput = {
     set: string[]
   }
 
@@ -2478,7 +2478,7 @@ export namespace Prisma {
     set?: string
   }
 
-  export type AdditiveUpdatesynonymsInput = {
+  export type IngredientUpdatesynonymsInput = {
     set?: string[]
     push?: string | string[]
   }
@@ -2491,12 +2491,12 @@ export namespace Prisma {
     divide?: number
   }
 
-  export type AdditiveUpdateoriginsInput = {
+  export type IngredientUpdateoriginsInput = {
     set?: string[]
     push?: string | string[]
   }
 
-  export type AdditiveUpdatecategoriesInput = {
+  export type IngredientUpdatecategoriesInput = {
     set?: string[]
     push?: string | string[]
   }

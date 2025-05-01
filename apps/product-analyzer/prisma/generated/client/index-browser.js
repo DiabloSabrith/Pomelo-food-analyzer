@@ -117,7 +117,7 @@ exports.Prisma.TransactionIsolationLevel = makeStrictEnum({
   Serializable: 'Serializable'
 });
 
-exports.Prisma.AdditiveScalarFieldEnum = {
+exports.Prisma.IngredientScalarFieldEnum = {
   id: 'id',
   code: 'code',
   name: 'name',
@@ -150,7 +150,7 @@ exports.Prisma.NullsOrder = {
 
 
 exports.Prisma.ModelName = {
-  Additive: 'Additive'
+  Ingredient: 'Ingredient'
 };
 
 /**

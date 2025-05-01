@@ -1,5 +1,5 @@
 import {ProductAnalyzerAnalyzed} from "@app/contracts";
-import {ScanIngredientsChanged} from "@app/contracts/scan/scan.ingredients-changed";
+import {ScanCompositionChanged} from "@app/contracts/scan/scan-composition.changed";
 import {ScanStatusChanged} from "@app/contracts/scan/scan.status-changed";
 import {ScanType} from "@app/interfaces";
 import {Inject, Injectable} from '@nestjs/common';
@@ -30,7 +30,7 @@ export class AnalysisService {
         });
     }
 
-    async analyzeIngredients(data: ScanIngredientsChanged.Payload) {
+    async analyzeIngredients(data: ScanCompositionChanged.Payload) {
         try {
             // Emit the ANALYZING status
             this.emitStatus(data.scanId, ScanStatusChanged.StatusEnum.ANALYZING);

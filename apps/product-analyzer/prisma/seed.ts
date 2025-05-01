@@ -4,7 +4,7 @@ import * as parsedAdditives from './parsed_additives.json';
 const prisma = new PrismaClient();
 
 async function main() {
-    const result = await prisma.additive.createMany({
+    const result = await prisma.ingredient.createMany({
         skipDuplicates: true,
         data          : parsedAdditives.map((additiveItem) => {
             const additive = additiveItem.data;

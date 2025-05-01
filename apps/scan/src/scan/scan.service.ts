@@ -2,7 +2,7 @@ import {ProductAnalyzerAnalyzed, ScanCreate, ScanUpdate} from "@app/contracts";
 import {
     IngredientsRecognitionRecognized
 } from "@app/contracts/ingredients-recognition/ingredients-recognition.recognized";
-import {ScanIngredientsChanged} from "@app/contracts/scan/scan.ingredients-changed";
+import {ScanCompositionChanged} from "@app/contracts/scan/scan-composition.changed";
 import {ScanPhotoSubmitted} from "@app/contracts/scan/scan.photo-submitted";
 import {ScanStatusChanged} from "@app/contracts/scan/scan.status-changed";
 import {ScanStatus} from "@app/interfaces";
@@ -106,7 +106,7 @@ export class ScanService {
             status: ScanStatusChanged.StatusEnum.ANALYSIS_PENDING,
         });
 
-        this.kafkaService.emit<void, ScanIngredientsChanged.Payload>(ScanIngredientsChanged.topic, {
+        this.kafkaService.emit<void, ScanCompositionChanged.Payload>(ScanCompositionChanged.topic, {
             scanId: scan.id,
             type: scan.type,
             ingredients: scan.ingredients
@@ -152,7 +152,7 @@ export class ScanService {
             }));
 
             // Send data to product-analyzer microservice
-            await firstValueFrom(this.kafkaService.emit<void, ScanIngredientsChanged.Payload>(ScanIngredientsChanged.topic, {
+            await firstValueFrom(this.kafkaService.emit<void, ScanCompositionChanged.Payload>(ScanCompositionChanged.topic, {
                 scanId  : scanEntity.id,
                 type    : scanEntity.type,
                 ingredients: scanEntity.ingredients
