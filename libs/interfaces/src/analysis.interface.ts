@@ -5,7 +5,6 @@ export type IAnalysis = IFoodAnalysis | ICosmeticAnalysis;
 
 export interface IFoodAnalysis {
     type: ScanType.FOOD;
-    scanId: string;
 
     additivesDangerIndex: number;
     healthIndex: number;
@@ -19,5 +18,4 @@ export interface IFoodAnalysis {
 
 export interface ICosmeticAnalysis {
     type: ScanType.COSMETIC;
-    scanId: string;
 }

@@ -81,8 +81,8 @@ export class ScanService {
             }));
 
             this.kafkaService.emit<void, ScanPhotoSubmitted.Payload>(ScanPhotoSubmitted.topic, {
-                scanId  : scanEntity.id,
-                type    : scanEntity.type,
+                scanId: scanEntity.id,
+                type: scanEntity.type,
                 photoUrl: scanEntity.photoUrl,
             });
         }, 50);
@@ -90,14 +90,15 @@ export class ScanService {
         return result;
     }
 
-    async handleIngredientsRecognized(data: IngredientsRecognitionRecognized.Payload) {
+    async handleCompositionRecognized(data: IngredientsRecognitionRecognized.Payload) {
         const scan = await this.scanRepository.findOne(data.scanId);
         if (!scan) throw new NotFoundException(`Скан с id=${data.scanId} не найден`);
 
         const scanEntity = new ScanEntity(scan);
 
         scanEntity.setStatus(ScanStatus.RECOGNIZED);
-        scanEntity.setIngredients(data.ingredients);
+        scanEntity.setName(data.name);
+        scanEntity.setComposition(data.composition);
 
         await this.scanRepository.update(scanEntity);
 
@@ -107,9 +108,9 @@ export class ScanService {
         });
 
         this.kafkaService.emit<void, ScanCompositionChanged.Payload>(ScanCompositionChanged.topic, {
-            scanId: scan.id,
-            type: scan.type,
-            ingredients: scan.ingredients
+            scanId: scanEntity.id,
+            type: scanEntity.type,
+            composition: scanEntity.composition
         });
     }
 
@@ -119,8 +120,10 @@ export class ScanService {
 
         const scanEntity = new ScanEntity(scan);
 
+        console.log(data);
+
         scanEntity.setStatus(ScanStatus.COMPLETED);
-        // scanEntity.setAnalysisResult(data.ingredients);
+        scanEntity.setAnalysis(data.analysisResult);
 
         await this.scanRepository.update(scanEntity);
 
@@ -137,12 +140,12 @@ export class ScanService {
         const scanEntity = new ScanEntity(scan)
             .setName(updateScanDto.name)
             .setType(updateScanDto.type)
-            .setIngredients(updateScanDto.ingredients)
+            .setComposition(updateScanDto.composition)
         ;
 
-        // If ingredients changed,
+        // If composition changed,
         // then reanalyze them
-        if(updateScanDto.ingredients) {
+        if (updateScanDto.composition) {
             scanEntity.setStatus(ScanStatus.RECOGNIZED);
 
             // Change status
@@ -153,15 +156,15 @@ export class ScanService {
 
             // Send data to product-analyzer microservice
             await firstValueFrom(this.kafkaService.emit<void, ScanCompositionChanged.Payload>(ScanCompositionChanged.topic, {
-                scanId  : scanEntity.id,
-                type    : scanEntity.type,
-                ingredients: scanEntity.ingredients
+                scanId: scanEntity.id,
+                type: scanEntity.type,
+                composition: scanEntity.composition
             }));
         }
 
-        // If type is updated, but ingredients is not,
+        // If type is updated, but composition is not,
         // then we must rerun text recognition on image based on new scan.type
-        if(updateScanDto.type && !updateScanDto.ingredients) {
+        if (updateScanDto.type && !updateScanDto.composition) {
             scanEntity.setStatus(ScanStatus.CREATED);
 
             // Change status
@@ -172,8 +175,8 @@ export class ScanService {
 
             // Send data to OCR microservice
             await firstValueFrom(this.kafkaService.emit<void, ScanPhotoSubmitted.Payload>(ScanPhotoSubmitted.topic, {
-                scanId  : scanEntity.id,
-                type    : scanEntity.type,
+                scanId: scanEntity.id,
+                type: scanEntity.type,
                 photoUrl: scanEntity.photoUrl,
             }));
         }

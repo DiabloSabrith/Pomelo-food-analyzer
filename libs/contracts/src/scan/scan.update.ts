@@ -18,10 +18,9 @@ export namespace ScanUpdate {
         @IsOptional()
         name?: string;
 
-        // TODO: @IsArray of strings
         @IsOptional()
-        @IsArray()
-        ingredients?: string[];
+        @IsString()
+        composition?: string;
     }
 
     export class Response {

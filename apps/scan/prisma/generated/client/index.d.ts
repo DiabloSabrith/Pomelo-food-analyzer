@@ -885,6 +885,7 @@ export namespace Prisma {
     status: string | null
     name: string | null
     photoUrl: string | null
+    composition: string | null
     userId: string | null
     updatedAt: Date | null
     createdAt: Date | null
@@ -896,6 +897,7 @@ export namespace Prisma {
     status: string | null
     name: string | null
     photoUrl: string | null
+    composition: string | null
     userId: string | null
     updatedAt: Date | null
     createdAt: Date | null
@@ -907,7 +909,9 @@ export namespace Prisma {
     status: number
     name: number
     photoUrl: number
+    composition: number
     ingredients: number
+    analysis: number
     userId: number
     updatedAt: number
     createdAt: number
@@ -921,6 +925,7 @@ export namespace Prisma {
     status?: true
     name?: true
     photoUrl?: true
+    composition?: true
     userId?: true
     updatedAt?: true
     createdAt?: true
@@ -932,6 +937,7 @@ export namespace Prisma {
     status?: true
     name?: true
     photoUrl?: true
+    composition?: true
     userId?: true
     updatedAt?: true
     createdAt?: true
@@ -943,7 +949,9 @@ export namespace Prisma {
     status?: true
     name?: true
     photoUrl?: true
+    composition?: true
     ingredients?: true
+    analysis?: true
     userId?: true
     updatedAt?: true
     createdAt?: true
@@ -1028,7 +1036,9 @@ export namespace Prisma {
     status: string
     name: string | null
     photoUrl: string | null
+    composition: string | null
     ingredients: string[]
+    analysis: JsonValue | null
     userId: string
     updatedAt: Date
     createdAt: Date
@@ -1057,7 +1067,9 @@ export namespace Prisma {
     status?: boolean
     name?: boolean
     photoUrl?: boolean
+    composition?: boolean
     ingredients?: boolean
+    analysis?: boolean
     userId?: boolean
     updatedAt?: boolean
     createdAt?: boolean
@@ -1069,7 +1081,9 @@ export namespace Prisma {
     status?: boolean
     name?: boolean
     photoUrl?: boolean
+    composition?: boolean
     ingredients?: boolean
+    analysis?: boolean
     userId?: boolean
     updatedAt?: boolean
     createdAt?: boolean
@@ -1081,7 +1095,9 @@ export namespace Prisma {
     status?: boolean
     name?: boolean
     photoUrl?: boolean
+    composition?: boolean
     ingredients?: boolean
+    analysis?: boolean
     userId?: boolean
     updatedAt?: boolean
     createdAt?: boolean
@@ -1093,13 +1109,15 @@ export namespace Prisma {
     status?: boolean
     name?: boolean
     photoUrl?: boolean
+    composition?: boolean
     ingredients?: boolean
+    analysis?: boolean
     userId?: boolean
     updatedAt?: boolean
     createdAt?: boolean
   }
 
-  export type ScanOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "type" | "status" | "name" | "photoUrl" | "ingredients" | "userId" | "updatedAt" | "createdAt", ExtArgs["result"]["scan"]>
+  export type ScanOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "type" | "status" | "name" | "photoUrl" | "composition" | "ingredients" | "analysis" | "userId" | "updatedAt" | "createdAt", ExtArgs["result"]["scan"]>
 
   export type $ScanPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "Scan"
@@ -1110,7 +1128,9 @@ export namespace Prisma {
       status: string
       name: string | null
       photoUrl: string | null
+      composition: string | null
       ingredients: string[]
+      analysis: Prisma.JsonValue | null
       userId: string
       updatedAt: Date
       createdAt: Date
@@ -1542,7 +1562,9 @@ export namespace Prisma {
     readonly status: FieldRef<"Scan", 'String'>
     readonly name: FieldRef<"Scan", 'String'>
     readonly photoUrl: FieldRef<"Scan", 'String'>
+    readonly composition: FieldRef<"Scan", 'String'>
     readonly ingredients: FieldRef<"Scan", 'String[]'>
+    readonly analysis: FieldRef<"Scan", 'Json'>
     readonly userId: FieldRef<"Scan", 'String'>
     readonly updatedAt: FieldRef<"Scan", 'DateTime'>
     readonly createdAt: FieldRef<"Scan", 'DateTime'>
@@ -1932,7 +1954,9 @@ export namespace Prisma {
     status: 'status',
     name: 'name',
     photoUrl: 'photoUrl',
+    composition: 'composition',
     ingredients: 'ingredients',
+    analysis: 'analysis',
     userId: 'userId',
     updatedAt: 'updatedAt',
     createdAt: 'createdAt'
@@ -1949,12 +1973,29 @@ export namespace Prisma {
   export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
 
 
+  export const NullableJsonNullValueInput: {
+    DbNull: typeof DbNull,
+    JsonNull: typeof JsonNull
+  };
+
+  export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
+
+
   export const QueryMode: {
     default: 'default',
     insensitive: 'insensitive'
   };
 
   export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
+
+
+  export const JsonNullValueFilter: {
+    DbNull: typeof DbNull,
+    JsonNull: typeof JsonNull,
+    AnyNull: typeof AnyNull
+  };
+
+  export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
 
 
   export const NullsOrder: {
@@ -1981,6 +2022,20 @@ export namespace Prisma {
    * Reference to a field of type 'String[]'
    */
   export type ListStringFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'String[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'Json'
+   */
+  export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
+    
+
+
+  /**
+   * Reference to a field of type 'QueryMode'
+   */
+  export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
     
 
 
@@ -2024,7 +2079,9 @@ export namespace Prisma {
     status?: StringFilter<"Scan"> | string
     name?: StringNullableFilter<"Scan"> | string | null
     photoUrl?: StringNullableFilter<"Scan"> | string | null
+    composition?: StringNullableFilter<"Scan"> | string | null
     ingredients?: StringNullableListFilter<"Scan">
+    analysis?: JsonNullableFilter<"Scan">
     userId?: StringFilter<"Scan"> | string
     updatedAt?: DateTimeFilter<"Scan"> | Date | string
     createdAt?: DateTimeFilter<"Scan"> | Date | string
@@ -2036,7 +2093,9 @@ export namespace Prisma {
     status?: SortOrder
     name?: SortOrderInput | SortOrder
     photoUrl?: SortOrderInput | SortOrder
+    composition?: SortOrderInput | SortOrder
     ingredients?: SortOrder
+    analysis?: SortOrderInput | SortOrder
     userId?: SortOrder
     updatedAt?: SortOrder
     createdAt?: SortOrder
@@ -2051,7 +2110,9 @@ export namespace Prisma {
     status?: StringFilter<"Scan"> | string
     name?: StringNullableFilter<"Scan"> | string | null
     photoUrl?: StringNullableFilter<"Scan"> | string | null
+    composition?: StringNullableFilter<"Scan"> | string | null
     ingredients?: StringNullableListFilter<"Scan">
+    analysis?: JsonNullableFilter<"Scan">
     userId?: StringFilter<"Scan"> | string
     updatedAt?: DateTimeFilter<"Scan"> | Date | string
     createdAt?: DateTimeFilter<"Scan"> | Date | string
@@ -2063,7 +2124,9 @@ export namespace Prisma {
     status?: SortOrder
     name?: SortOrderInput | SortOrder
     photoUrl?: SortOrderInput | SortOrder
+    composition?: SortOrderInput | SortOrder
     ingredients?: SortOrder
+    analysis?: SortOrderInput | SortOrder
     userId?: SortOrder
     updatedAt?: SortOrder
     createdAt?: SortOrder
@@ -2081,7 +2144,9 @@ export namespace Prisma {
     status?: StringWithAggregatesFilter<"Scan"> | string
     name?: StringNullableWithAggregatesFilter<"Scan"> | string | null
     photoUrl?: StringNullableWithAggregatesFilter<"Scan"> | string | null
+    composition?: StringNullableWithAggregatesFilter<"Scan"> | string | null
     ingredients?: StringNullableListFilter<"Scan">
+    analysis?: JsonNullableWithAggregatesFilter<"Scan">
     userId?: StringWithAggregatesFilter<"Scan"> | string
     updatedAt?: DateTimeWithAggregatesFilter<"Scan"> | Date | string
     createdAt?: DateTimeWithAggregatesFilter<"Scan"> | Date | string
@@ -2093,7 +2158,9 @@ export namespace Prisma {
     status: string
     name?: string | null
     photoUrl?: string | null
+    composition?: string | null
     ingredients?: ScanCreateingredientsInput | string[]
+    analysis?: NullableJsonNullValueInput | InputJsonValue
     userId: string
     updatedAt?: Date | string
     createdAt?: Date | string
@@ -2105,7 +2172,9 @@ export namespace Prisma {
     status: string
     name?: string | null
     photoUrl?: string | null
+    composition?: string | null
     ingredients?: ScanCreateingredientsInput | string[]
+    analysis?: NullableJsonNullValueInput | InputJsonValue
     userId: string
     updatedAt?: Date | string
     createdAt?: Date | string
@@ -2117,7 +2186,9 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     name?: NullableStringFieldUpdateOperationsInput | string | null
     photoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    composition?: NullableStringFieldUpdateOperationsInput | string | null
     ingredients?: ScanUpdateingredientsInput | string[]
+    analysis?: NullableJsonNullValueInput | InputJsonValue
     userId?: StringFieldUpdateOperationsInput | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -2129,7 +2200,9 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     name?: NullableStringFieldUpdateOperationsInput | string | null
     photoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    composition?: NullableStringFieldUpdateOperationsInput | string | null
     ingredients?: ScanUpdateingredientsInput | string[]
+    analysis?: NullableJsonNullValueInput | InputJsonValue
     userId?: StringFieldUpdateOperationsInput | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -2141,7 +2214,9 @@ export namespace Prisma {
     status: string
     name?: string | null
     photoUrl?: string | null
+    composition?: string | null
     ingredients?: ScanCreateingredientsInput | string[]
+    analysis?: NullableJsonNullValueInput | InputJsonValue
     userId: string
     updatedAt?: Date | string
     createdAt?: Date | string
@@ -2153,7 +2228,9 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     name?: NullableStringFieldUpdateOperationsInput | string | null
     photoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    composition?: NullableStringFieldUpdateOperationsInput | string | null
     ingredients?: ScanUpdateingredientsInput | string[]
+    analysis?: NullableJsonNullValueInput | InputJsonValue
     userId?: StringFieldUpdateOperationsInput | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -2165,7 +2242,9 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     name?: NullableStringFieldUpdateOperationsInput | string | null
     photoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    composition?: NullableStringFieldUpdateOperationsInput | string | null
     ingredients?: ScanUpdateingredientsInput | string[]
+    analysis?: NullableJsonNullValueInput | InputJsonValue
     userId?: StringFieldUpdateOperationsInput | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -2208,6 +2287,29 @@ export namespace Prisma {
     hasSome?: string[] | ListStringFieldRefInput<$PrismaModel>
     isEmpty?: boolean
   }
+  export type JsonNullableFilter<$PrismaModel = never> = 
+    | PatchUndefined<
+        Either<Required<JsonNullableFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonNullableFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonNullableFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonNullableFilterBase<$PrismaModel>>, 'path'>>
+
+  export type JsonNullableFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+  }
 
   export type DateTimeFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
@@ -2231,7 +2333,9 @@ export namespace Prisma {
     status?: SortOrder
     name?: SortOrder
     photoUrl?: SortOrder
+    composition?: SortOrder
     ingredients?: SortOrder
+    analysis?: SortOrder
     userId?: SortOrder
     updatedAt?: SortOrder
     createdAt?: SortOrder
@@ -2243,6 +2347,7 @@ export namespace Prisma {
     status?: SortOrder
     name?: SortOrder
     photoUrl?: SortOrder
+    composition?: SortOrder
     userId?: SortOrder
     updatedAt?: SortOrder
     createdAt?: SortOrder
@@ -2254,6 +2359,7 @@ export namespace Prisma {
     status?: SortOrder
     name?: SortOrder
     photoUrl?: SortOrder
+    composition?: SortOrder
     userId?: SortOrder
     updatedAt?: SortOrder
     createdAt?: SortOrder
@@ -2293,6 +2399,32 @@ export namespace Prisma {
     _count?: NestedIntNullableFilter<$PrismaModel>
     _min?: NestedStringNullableFilter<$PrismaModel>
     _max?: NestedStringNullableFilter<$PrismaModel>
+  }
+  export type JsonNullableWithAggregatesFilter<$PrismaModel = never> = 
+    | PatchUndefined<
+        Either<Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, 'path'>>
+
+  export type JsonNullableWithAggregatesFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedJsonNullableFilter<$PrismaModel>
+    _max?: NestedJsonNullableFilter<$PrismaModel>
   }
 
   export type DateTimeWithAggregatesFilter<$PrismaModel = never> = {
@@ -2423,6 +2555,29 @@ export namespace Prisma {
     gt?: number | IntFieldRefInput<$PrismaModel>
     gte?: number | IntFieldRefInput<$PrismaModel>
     not?: NestedIntNullableFilter<$PrismaModel> | number | null
+  }
+  export type NestedJsonNullableFilter<$PrismaModel = never> = 
+    | PatchUndefined<
+        Either<Required<NestedJsonNullableFilterBase<$PrismaModel>>, Exclude<keyof Required<NestedJsonNullableFilterBase<$PrismaModel>>, 'path'>>,
+        Required<NestedJsonNullableFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<NestedJsonNullableFilterBase<$PrismaModel>>, 'path'>>
+
+  export type NestedJsonNullableFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
   }
 
   export type NestedDateTimeWithAggregatesFilter<$PrismaModel = never> = {

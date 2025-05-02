@@ -1,4 +1,4 @@
-import {IAnalysis} from "@app/interfaces/analysis.interface";
+import {IAnalysis} from "@app/interfaces";
 
 export namespace ProductAnalyzerAnalyzed {
     export const topic = "product-analyzer.analyzed.event";

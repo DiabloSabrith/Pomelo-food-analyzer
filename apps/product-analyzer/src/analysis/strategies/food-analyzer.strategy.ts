@@ -1,9 +1,9 @@
-import {ScanCompositionChanged} from "@app/contracts/scan/scan-composition.changed";
 import {IAnalysis, IIngredient, ScanType} from "@app/interfaces";
 import {Injectable, OnModuleInit} from "@nestjs/common";
 import {AbstractAnalyzerStrategy} from "@product-analyzer/analysis/strategies/abstract-analyzer.strategy";
 import {OnEvent} from "@nestjs/event-emitter";
 import {IngredientRepository} from "@product-analyzer/ingredient/ingredient.repository";
+import {IAnalyzerData} from "@product-analyzer/analysis/strategies/analyzer-strategy.interface";
 
 @Injectable()
 export class FoodAnalyzerStrategy extends AbstractAnalyzerStrategy implements OnModuleInit {
@@ -26,7 +26,7 @@ export class FoodAnalyzerStrategy extends AbstractAnalyzerStrategy implements On
         await this.initializeIngredientsFuse(Object.values(ingredients));
     }
 
-    async analyze(data: ScanCompositionChanged.Payload): Promise<IAnalysis> {
+    async analyze(data: IAnalyzerData): Promise<IAnalysis> {
         const ingredients = this.identifyIngredients(data.ingredients);
 
         console.log("Origin composition: ", data.ingredients);
@@ -53,7 +53,6 @@ export class FoodAnalyzerStrategy extends AbstractAnalyzerStrategy implements On
 
         return {
             type: ScanType.FOOD,
-            scanId: data.scanId,
 
             additivesDangerIndex: additivesDangerIndex,
             healthIndex: healthIndex,
@@ -61,6 +60,7 @@ export class FoodAnalyzerStrategy extends AbstractAnalyzerStrategy implements On
             hasSugar: hasSugar,
             hasFlavors: hasFlavors,
             hasColoring: hasColoring,
+            // TODO: hasPreservatives
             hasPreservatives: false,
             allergens: allergens,
         }

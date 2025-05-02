@@ -30,7 +30,7 @@ export class AnalysisService {
         });
     }
 
-    async analyzeIngredients(data: ScanCompositionChanged.Payload) {
+    async analyzeComposition(data: ScanCompositionChanged.Payload) {
         try {
             // Emit the ANALYZING status
             this.emitStatus(data.scanId, ScanStatusChanged.StatusEnum.ANALYZING);
@@ -42,21 +42,42 @@ export class AnalysisService {
             );
 
             // Analyze the data
-            const result = await strategy.analyze(data);
+            const result = await strategy.analyze({
+                ingredients: this.getIngredients(data.composition),
+            });
 
             // Emit the analysis result
-            this.kafkaService.emit<void, ProductAnalyzerAnalyzed.Payload>(ProductAnalyzerAnalyzed.topic, {
-                scanId: data.scanId,
-                analysisResult: result
-            });
+            this.kafkaService.emit<void, ProductAnalyzerAnalyzed.Payload>(
+                ProductAnalyzerAnalyzed.topic,
+                {
+                    scanId: data.scanId,
+                    analysisResult: result
+                }
+            );
         } catch (error) {
             // Handle the error and emit a failure status
             setTimeout(() => {
                 this.emitStatus(data.scanId, ScanStatusChanged.StatusEnum.ANALYSIS_FAILED);
             }, 50);
 
-            console.warn("Error during analysis:", error, "Retry to analyze");
+            console.warn("Error during analysis:", error);
             throw new Error(error);
         }
+    }
+
+    /**
+     * Get ingredients array from composition string
+     * @param composition
+     * @private
+     */
+    private getIngredients(composition: string) {
+        // ingredients = composition.split(/[,;:\.]+|\sи\s/)
+        //     .map((i) => i.trim());
+
+        return composition
+            .split(
+                /[,;:\[\]\.]+|\sи\s|\sили\s|(?<![EeЕе](?:\s|-)?\d{1,4})\(|\)(?![a-z]{0,5}\))|[()]/
+            )
+            .map((i) => i.trim());
     }
 }

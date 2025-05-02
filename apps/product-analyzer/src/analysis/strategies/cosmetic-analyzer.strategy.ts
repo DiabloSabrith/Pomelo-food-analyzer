@@ -5,7 +5,7 @@ import {IAnalyzerStrategy} from "@product-analyzer/analysis/strategies/analyzer-
 
 @Injectable()
 export class CosmeticAnalyzerStrategy implements IAnalyzerStrategy {
-    async analyze(data: ScanCompositionChanged.Payload): Promise<IAnalysis> {
+    async analyze(data: IAnalyzerData): Promise<IAnalysis> {
         // Logic for FOOD
         console.log(data, 'Process cosmetic');
 

@@ -3,6 +3,7 @@ export namespace IngredientsRecognitionRecognized {
 
     export class Payload {
         scanId: string;
-        ingredients: string[];
+        name: string;
+        composition: string;
     }
 }

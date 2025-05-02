@@ -147,5 +147,5 @@ export abstract class AbstractAnalyzerStrategy implements IAnalyzerStrategy {
         return foundIngredients;
     }
 
-    abstract analyze(data: ScanCompositionChanged.Payload): Promise<IAnalysis>
+    abstract analyze(data: IAnalyzerData): Promise<IAnalysis>
 }

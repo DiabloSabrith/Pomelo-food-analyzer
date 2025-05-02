@@ -6,6 +6,6 @@ export namespace ScanCompositionChanged {
     export class Payload {
         scanId: string;
         type: ScanType;
-        ingredients: string[];
+        composition: string;
     }
 }

@@ -1,14 +1,17 @@
-import {IScan, ScanStatus, ScanType} from "@app/interfaces";
+import {IAnalysis, IScan, ScanStatus, ScanType} from "@app/interfaces";
 
 export class ScanEntity implements IScan {
     id: string;
+    userId: string;
+
     type: ScanType;
     status: ScanStatus;
 
     name: string;
     photoUrl: string;
+    composition: string;
     ingredients: string[];
-    userId: string;
+    analysis: IAnalysis | null;
 
     createdAt?: Date;
     updatedAt?: Date;
@@ -18,9 +21,13 @@ export class ScanEntity implements IScan {
         this.type = scan.type || ScanType.FOOD;
         this.status = scan.status || ScanStatus.CREATED;
         this.userId = scan.userId || '';
+
         this.name = scan.name || '';
         this.photoUrl = scan.photoUrl || '';
+        this.composition = scan.composition || '';
         this.ingredients = scan.ingredients || [];
+        this.analysis = scan.analysis || null;
+
         this.createdAt = scan.createdAt || undefined
         this.updatedAt = scan.updatedAt || undefined;
     }
@@ -49,9 +56,21 @@ export class ScanEntity implements IScan {
         return this;
     }
 
+    public setComposition(composition?: string) {
+        if(!composition) return this;
+        this.composition = composition;
+        return this;
+    }
+
     public setIngredients(ingredients?: string[]) {
         if(!ingredients) return this;
         this.ingredients = ingredients;
+        return this;
+    }
+
+    public setAnalysis(analysisResult?: IAnalysis) {
+        if(!analysisResult) return this;
+        this.analysis = analysisResult;
         return this;
     }
 }

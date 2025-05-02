@@ -131,19 +131,13 @@ export class AnalysisController {
         // Bita дюшес
         composition = "вода природная минеральная столовая питьевая; регулятор кислотности - лимонная кислота; комплексная пищевая добавка Смесь подсластителей (цикламат натрия, аспартам, сахаринат натрия, ацесульфам калия); ароматизатор натуральный Дюшес, консервант - бензоат натрия; комплексная пищевая добавка Раствор красителя Цвет шоколада (краситель: сахарный колер IV, E150d, консерванты: сорбат калия E202, бензоат натрия E211); ароматизатор Сахарный.";
 
-        // Split to ingredients array
-        ingredients = composition.split(
-            /[,;:\[\]\.]+|\sи\s|\sили\s|(?<![EeЕе](?:\s|-)?\d{1,4})\(|\)(?![a-z]{0,5}\))|[()]/
-        ).map((i) => i.trim());
 
-        // ingredients = composition.split(/[,;:\.]+|\sи\s/)
-        //     .map((i) => i.trim());
 
         console.time('Analyzing time');
-        await this.analysisService.analyzeIngredients({
+        await this.analysisService.analyzeComposition({
             type: ScanType.FOOD,
             scanId: "test",
-            ingredients: ingredients
+            composition: composition
         });
         console.timeEnd('Analyzing time');
     }
@@ -152,6 +146,6 @@ export class AnalysisController {
     async handleCompositionChanged(
         data: ScanCompositionChanged.Payload,
     ) {
-        await this.analysisService.analyzeIngredients(data);
+        await this.analysisService.analyzeComposition(data);
     }
 }

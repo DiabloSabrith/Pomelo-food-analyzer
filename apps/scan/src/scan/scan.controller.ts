@@ -69,8 +69,8 @@ export class ScanController {
     }
 
     @EventPattern(IngredientsRecognitionRecognized.topic)
-    async handleIngredientsRecognized(data: IngredientsRecognitionRecognized.Payload) {
-        await this.scanService.handleIngredientsRecognized(data);
+    async handleCompositionRecognized(data: IngredientsRecognitionRecognized.Payload) {
+        await this.scanService.handleCompositionRecognized(data);
     }
 
     @EventPattern(ProductAnalyzerAnalyzed.topic)
