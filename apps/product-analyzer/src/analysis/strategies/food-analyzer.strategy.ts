@@ -1,5 +1,5 @@
 import {ScanCompositionChanged} from "@app/contracts/scan/scan-composition.changed";
-import {IAnalysis, IIngredient} from "@app/interfaces";
+import {IAnalysis, IIngredient, ScanType} from "@app/interfaces";
 import {Injectable, OnModuleInit} from "@nestjs/common";
 import {AbstractAnalyzerStrategy} from "@product-analyzer/analysis/strategies/abstract-analyzer.strategy";
 import {OnEvent} from "@nestjs/event-emitter";
@@ -52,11 +52,16 @@ export class FoodAnalyzerStrategy extends AbstractAnalyzerStrategy implements On
         console.log("Additives danger index: " + additivesDangerIndex);
 
         return {
+            type: ScanType.FOOD,
             scanId: data.scanId,
+
             additivesDangerIndex: additivesDangerIndex,
             healthIndex: healthIndex,
             ingredients: ingredients,
             hasSugar: hasSugar,
+            hasFlavors: hasFlavors,
+            hasColoring: hasColoring,
+            hasPreservatives: false,
             allergens: allergens,
         }
     }
