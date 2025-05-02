@@ -38,8 +38,12 @@ export class FoodAnalyzerStrategy extends AbstractAnalyzerStrategy implements On
         console.log("Additives danger index: " + additivesDangerIndex);
 
         const hasSugar = this.hasSugar(data.ingredients);
+        const hasColoring = this.hasColoring(data.ingredients);
+        const hasFlavors = this.hasFlavors(data.ingredients);
         const allergens = this.getAllergens(data.ingredients);
         console.log(hasSugar ? "Has sugar" : "No sugar");
+        console.log(hasColoring ? "Has coloring" : "No coloring");
+        console.log(hasFlavors ? "Has flavors" : "No flavors");
         console.log("Allergens: ", allergens);
 
         return {
@@ -93,8 +97,39 @@ export class FoodAnalyzerStrategy extends AbstractAnalyzerStrategy implements On
             "сахарный песок",
             "сахар белый",
             "сахар белый кристаллический",
+            "тростниковый сахар",
+            "инвертный сахар",
+            "сахароза",
+            "глюкоза",
+            "фруктоза",
+            "лактоза",
+            "мальтоза",
+            "декстроза",
+            "сироп",
+            "глюкозный сироп",
+            "сахарный сироп",
+            "глюкозно-фруктозный сироп",
+            "мёд",
+            "мед",
+            "агава",
             "sugar"
         ])
+    }
+
+    /**
+     * Check if the product contains flavors.
+     * @param ingredients - Array of ingredients where search for.
+     */
+    hasFlavors(ingredients: string[]) {
+        return !!ingredients.join(", ").match(/ар.мат.?\s|ар.мат.зат.р.?|ар.мати.иру.щ.?.?\sве.еств./i);
+    }
+
+    /**
+     * Check if the product contains food coloring.
+     * @param ingredients - Array of ingredients where search for.
+     */
+    hasColoring(ingredients: string[]) {
+        return !!ingredients.join(", ").match(/кр.с.тел.?|.и.ев..\sкрас.те..?|.ветово.\sагент/i);
     }
 
     /**
@@ -111,7 +146,7 @@ export class FoodAnalyzerStrategy extends AbstractAnalyzerStrategy implements On
             'яйца', 'яица', 'яйцо', 'яицо', 'желток', 'яичный', 'яичные', 'яичная', 'яичное',
             // 'рыба',
             'лосось', 'треска', 'окунь', 'камбала', 'сом', 'хек', 'тунец', 'скумбрия',
-            'пшеница', 'глютен', 'пшеничная мука', 'пшеничная', 'пшеничное', 'пшеничный',
+            'пшеница', 'пшеницы', 'глютен', 'пшеничная мука', 'пшеничная', 'пшеничное', 'пшеничный',
             'овёс', 'овсяные', 'овсяное', 'овсяная',
             'крупа манная',
             'орехи', 'арахис', 'кунжут', 'кешью', 'миндаль', 'фундук', 'грецкий', 'пекан', 'фисташки', 'макадамия',

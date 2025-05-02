@@ -63,7 +63,8 @@ export abstract class AbstractAnalyzerStrategy implements IAnalyzerStrategy {
             // Handle exception for fuzzy search.
             // If it's true, we don't want to match it with any ingredient.
             let hasExceptionIngredient =
-                !!ingredient.match(/(?<=\s|^)аромат.?(?=\s|$)/i);
+                !!ingredient.match(/(?<=\s|^)аромат.?(?=\s|$)/i) // prevent "аромата" => "каротиновая кислота"
+            ;
 
             if (!bestMatchedIngredient || hasExceptionIngredient) {
                 // No matches, save ingredient as it appears in the origin ingredients
