@@ -47,7 +47,7 @@ export abstract class AbstractAnalyzerStrategy implements IAnalyzerStrategy {
         const ingredientEntities: IngredientEntity[] = [];
 
         ingredients.forEach((ingredient) => {
-            if (!ingredient) return;
+            if (!ingredient || ingredient.length < 3) return;
             let ingredientEntity: IngredientEntity;
 
             let targetIngredient =

@@ -32,11 +32,6 @@ export class FoodAnalyzerStrategy extends AbstractAnalyzerStrategy implements On
         console.log("Origin composition: ", data.ingredients);
         console.log("Founded ingredients: ", ingredients.map(ingredient => `${ingredient.name} (${ingredient.code}) ${ingredient.danger}/5`));
 
-        const additivesDangerIndex = this.calculateAdditivesDangerIndex(ingredients);
-        const healthIndex = 100 - additivesDangerIndex;
-
-        console.log("Additives danger index: " + additivesDangerIndex);
-
         const hasSugar = this.hasSugar(data.ingredients);
         const hasColoring = this.hasColoring(data.ingredients);
         const hasFlavors = this.hasFlavors(data.ingredients);
@@ -45,6 +40,16 @@ export class FoodAnalyzerStrategy extends AbstractAnalyzerStrategy implements On
         console.log(hasColoring ? "Has coloring" : "No coloring");
         console.log(hasFlavors ? "Has flavors" : "No flavors");
         console.log("Allergens: ", allergens);
+
+        const additivesDangerIndex = this.calculateAdditivesDangerIndex(
+            ingredients, {
+                hasFlavors,
+                hasColoring,
+            }
+        );
+        const healthIndex = 100 - additivesDangerIndex;
+
+        console.log("Additives danger index: " + additivesDangerIndex);
 
         return {
             scanId: data.scanId,
@@ -60,11 +65,21 @@ export class FoodAnalyzerStrategy extends AbstractAnalyzerStrategy implements On
      * Calculate the danger index of all additives.
      * Additives danger index - ADI
      * @param ingredients
+     * @param options
      */
-    calculateAdditivesDangerIndex(ingredients: IIngredient[]) {
-        // Skip unknown danger (-1)
-        ingredients = ingredients.filter(ingredient => ingredient.danger >= 0);
+    calculateAdditivesDangerIndex(
+        ingredients: IIngredient[],
+        options: {
+            hasSugar?: boolean,
+            hasFlavors?: boolean,
+            hasColoring?: boolean
+        }
+    ) {
         if (!ingredients.length) return 0;
+
+        // Skip unknown danger (-1) or not dangerous (0) ingredients
+        let dangerousIngredients = ingredients.filter(ingredient => ingredient.danger > 0);
+        let safeIngredients = ingredients.filter(ingredient => ingredient.danger <= 0);
 
         const weights = {
             0: 0.09,
@@ -75,16 +90,34 @@ export class FoodAnalyzerStrategy extends AbstractAnalyzerStrategy implements On
             5: 3.0
         };
 
-        const sumOfWeightedSquares = ingredients.reduce((sum, ingredient) => {
+        const sumOfWeightedSquares = dangerousIngredients.reduce((sum, ingredient) => {
             const weight = weights[ingredient.danger];
             return sum + weight * Math.pow(ingredient.danger, 2);
         }, 0);
 
-        const adi = Math.sqrt(sumOfWeightedSquares / ingredients.length);
+        let adi = Math.sqrt(sumOfWeightedSquares / (dangerousIngredients.length || 1));
 
-        // TODO penalty for ingredients and additives count
+        // Normalize the result to a range of 0-100
+        adi = (adi / 5) * 100;
 
-        return Math.round(Math.min((adi / 5) * 100, 100));
+        console.log("Base adi="+Math.round(adi));
+        console.log("Safe ingredients penalty: ", Math.min(20, Math.max(safeIngredients.length - 6, 0) * 0.5));
+        console.log("Dangerous ingredients penalty: ", Math.min(20, Math.floor(dangerousIngredients.length / 3) * 5));
+
+        let penalty =
+            // Ingredients count penalty (0.5 for each safe ingredient over 6)
+            Math.min(20, Math.max(safeIngredients.length - 6, 0) * 0.5) +
+            // Additives count penalty (5 for every 3 dangerous additives)
+            Math.min(20, Math.floor(dangerousIngredients.length / 3) * 5) +
+            // Flavors penalty
+            (options.hasFlavors ? 5 : 0) +
+            // Coloring penalty
+            (options.hasColoring ? 5 : 0)
+        ;
+
+        adi += penalty;
+
+        return Math.round(Math.min(adi, 100));
     }
 
     /**
