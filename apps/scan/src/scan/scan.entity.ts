@@ -1,6 +1,8 @@
-import {IAnalysis, IScan, ScanStatus, ScanType} from "@app/interfaces";
+import {Analysis, FoodAnalysis, Scan, ScanStatus, ScanType} from "@app/interfaces";
+import {Prisma} from "../../prisma/generated/client";
+import JsonNull = Prisma.NullTypes.JsonNull;
 
-export class ScanEntity implements IScan {
+export class ScanEntity implements Scan {
     id: string;
     userId: string;
 
@@ -11,12 +13,12 @@ export class ScanEntity implements IScan {
     photoUrl: string;
     composition: string;
     ingredients: string[];
-    analysis: IAnalysis | null;
+    analysis: Analysis | null;
 
     createdAt?: Date;
     updatedAt?: Date;
 
-    constructor(scan: Partial<IScan>) {
+    constructor(scan: Partial<Scan>) {
         if (scan.id) this.id = scan.id;
         this.type = scan.type || ScanType.FOOD;
         this.status = scan.status || ScanStatus.CREATED;
@@ -68,7 +70,7 @@ export class ScanEntity implements IScan {
         return this;
     }
 
-    public setAnalysis(analysisResult?: IAnalysis) {
+    public setAnalysis(analysisResult?: Analysis) {
         if(!analysisResult) return this;
         this.analysis = analysisResult;
         return this;

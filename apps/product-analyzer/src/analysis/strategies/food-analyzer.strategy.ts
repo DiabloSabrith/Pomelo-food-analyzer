@@ -1,4 +1,4 @@
-import {IAnalysis, IIngredient, ScanType} from "@app/interfaces";
+import {Analysis, Ingredient, ScanType} from "@app/interfaces";
 import {Injectable, OnModuleInit} from "@nestjs/common";
 import {AbstractAnalyzerStrategy} from "@product-analyzer/analysis/strategies/abstract-analyzer.strategy";
 import {OnEvent} from "@nestjs/event-emitter";
@@ -26,7 +26,7 @@ export class FoodAnalyzerStrategy extends AbstractAnalyzerStrategy implements On
         await this.initializeIngredientsFuse(Object.values(ingredients));
     }
 
-    async analyze(data: IAnalyzerData): Promise<IAnalysis> {
+    async analyze(data: IAnalyzerData): Promise<Analysis> {
         const ingredients = this.identifyIngredients(data.ingredients);
 
         console.log("Origin composition: ", data.ingredients);
@@ -73,7 +73,7 @@ export class FoodAnalyzerStrategy extends AbstractAnalyzerStrategy implements On
      * @param options
      */
     calculateAdditivesDangerIndex(
-        ingredients: IIngredient[],
+        ingredients: Ingredient[],
         options: {
             hasSugar?: boolean,
             hasFlavors?: boolean,

@@ -1,14 +1,14 @@
-import {IIngredient} from "@app/interfaces/ingredient.interface";
+import {Ingredient} from "@app/interfaces/ingredient.interface";
 import {ScanType} from "@app/interfaces/scan.interface";
 
-export type IAnalysis = IFoodAnalysis | ICosmeticAnalysis;
+export type Analysis = FoodAnalysis | CosmeticAnalysis;
 
-export interface IFoodAnalysis {
+export type FoodAnalysis = {
     type: ScanType.FOOD;
 
     additivesDangerIndex: number;
     healthIndex: number;
-    ingredients: IIngredient[];
+    ingredients: Ingredient[];
     hasSugar: boolean;
     hasColoring: boolean;
     hasFlavors: boolean;
@@ -16,6 +16,6 @@ export interface IFoodAnalysis {
     allergens: string[];
 }
 
-export interface ICosmeticAnalysis {
+export interface CosmeticAnalysis {
     type: ScanType.COSMETIC;
 }

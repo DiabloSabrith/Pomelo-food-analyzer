@@ -4,7 +4,7 @@ import {Inject, Injectable, OnModuleInit} from '@nestjs/common';
 import {Cache} from "cache-manager";
 import {PrismaService} from "../database/prisma.service";
 import {EventEmitter2} from "@nestjs/event-emitter";
-import {IngredientType} from "@app/interfaces/ingredient.interface";
+import {IngredientsByCode} from "@app/interfaces/ingredient.interface";
 
 @Injectable()
 export class IngredientRepository implements OnModuleInit {
@@ -24,14 +24,14 @@ export class IngredientRepository implements OnModuleInit {
     }
 
     async getAll() {
-        return await this.cacheManager.wrap<IngredientType>(
+        return await this.cacheManager.wrap<IngredientsByCode>(
             "ingredients",
             async () => {
                 // Get ingredients from db
                 const ingredients = await this.prismaService.ingredient.findMany();
 
                 // Group the additives by code
-                const additivesMap = ingredients.reduce<IngredientType>(
+                const additivesMap = ingredients.reduce<IngredientsByCode>(
                     (acc, ingredient) => {
                         acc[slug(ingredient.code)] = ingredient;
                         return acc;

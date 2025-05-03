@@ -1,7 +1,9 @@
-import {IScan} from "@app/interfaces";
+import {Analysis, CosmeticAnalysis, FoodAnalysis, Ingredient, Scan, ScanType} from "@app/interfaces";
 import {Injectable} from '@nestjs/common';
 import {PrismaService} from "@scan/database/prisma.service";
 import {ScanEntity} from "@scan/scan/scan.entity";
+import {Prisma} from "../../prisma/generated/client";
+import JsonNull = Prisma.JsonNull;
 
 @Injectable()
 export class ScanRepository {
@@ -9,7 +11,7 @@ export class ScanRepository {
     }
 
     async getAll() {
-        return this.prismaService.scan.findMany() as Promise<IScan[]>;
+        return this.prismaService.scan.findMany() as Promise<Scan[]>;
     }
 
     async findOne(id: string) {
@@ -17,7 +19,7 @@ export class ScanRepository {
             where: {
                 id
             }
-        }) as Promise<IScan>;
+        }) as Promise<Scan>;
     }
 
     async findAllByUserId(userId: string) {
@@ -25,20 +27,20 @@ export class ScanRepository {
             where: {
                 userId: userId
             }
-        }) as Promise<IScan[]>;
+        }) as Promise<Scan[]>;
     }
 
     async create(data: ScanEntity) {
         return this.prismaService.scan.create({
-            data
-        }) as Promise<IScan>;
+            data: data as ScanEntity & {analysis: object}
+        }) as Promise<Scan>;
     }
 
     async update(data: ScanEntity) {
         return this.prismaService.scan.update({
             where: {id: data.id},
-            data
-        }) as Promise<IScan>;
+            data: data as ScanEntity & {analysis: object}
+        }) as Promise<Scan>;
     }
 
     async delete(data: ScanEntity) {

@@ -1,5 +1,5 @@
 import {microserviceUrls} from "@app/config";
-import {IScan, ScanType} from "@app/interfaces";
+import {Scan, ScanType} from "@app/interfaces";
 import {IsArray, IsEnum, IsOptional, IsString} from 'class-validator';
 
 export namespace ScanUpdate {
@@ -24,6 +24,6 @@ export namespace ScanUpdate {
     }
 
     export class Response {
-        scan: IScan;
+        scan: Scan;
     }
 }

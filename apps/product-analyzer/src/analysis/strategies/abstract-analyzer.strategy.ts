@@ -2,20 +2,20 @@ import {ScanCompositionChanged} from "@app/contracts/scan/scan-composition.chang
 import {Injectable} from "@nestjs/common";
 import {IAnalyzerStrategy} from "@product-analyzer/analysis/strategies/analyzer-strategy.interface";
 import Fuse from 'fuse.js';
-import {IIngredient} from "@app/interfaces/ingredient.interface";
+import {Ingredient} from "@app/interfaces/ingredient.interface";
 import {IngredientEntity} from "@product-analyzer/ingredient/ingredient.entity";
-import {IAnalysis} from "@app/interfaces";
+import {Analysis} from "@app/interfaces";
 
 @Injectable()
 export abstract class AbstractAnalyzerStrategy implements IAnalyzerStrategy {
 
-    private fuseIngredientsInstance: Fuse<IIngredient>;
+    private fuseIngredientsInstance: Fuse<Ingredient>;
 
     /**
      * Initialize the fuzzy search instance for provided list of ingredients.
      * @param ingredients
      */
-    initializeIngredientsFuse(ingredients: IIngredient[]) {
+    initializeIngredientsFuse(ingredients: Ingredient[]) {
         this.fuseIngredientsInstance = new Fuse(ingredients, {
             keys: ['code', 'name', 'synonyms'],
             isCaseSensitive: false,
@@ -147,5 +147,5 @@ export abstract class AbstractAnalyzerStrategy implements IAnalyzerStrategy {
         return foundIngredients;
     }
 
-    abstract analyze(data: IAnalyzerData): Promise<IAnalysis>
+    abstract analyze(data: IAnalyzerData): Promise<Analysis>
 }

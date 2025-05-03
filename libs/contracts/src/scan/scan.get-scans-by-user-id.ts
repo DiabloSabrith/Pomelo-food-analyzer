@@ -1,5 +1,5 @@
 import {microserviceUrls} from "@app/config";
-import {IScan} from "@app/interfaces";
+import {Scan} from "@app/interfaces";
 
 export namespace ScanGetScansByUserId {
     export const url = microserviceUrls.scan + "/users";
@@ -13,6 +13,6 @@ export namespace ScanGetScansByUserId {
     }
 
     export class Response {
-        scans: IScan[];
+        scans: Scan[];
     }
 }

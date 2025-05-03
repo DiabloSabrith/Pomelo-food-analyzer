@@ -1,4 +1,4 @@
-export interface IIngredient {
+export type Ingredient = {
     id: number;
     code: string;
     name: string | null;
@@ -14,4 +14,4 @@ export interface IIngredient {
     referenceUrl: string | null;
 }
 
-export type IngredientType = Record<string, IIngredient>;
+export type IngredientsByCode = Record<string, Ingredient>;

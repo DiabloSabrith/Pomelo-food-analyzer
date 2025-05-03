@@ -1,7 +1,7 @@
 'use client';
 
 import {ScanStatusChanged} from "@app/contracts/scan/scan.status-changed";
-import {IScan} from "@app/interfaces";
+import {Scan} from "@app/interfaces";
 import React, {ChangeEvent, FC, useEffect, useState} from 'react';
 
 export const FileUploadTest: FC = () => {
@@ -67,7 +67,7 @@ export const FileUploadTest: FC = () => {
         return () => es.close();
     }, [scanId]);
 
-    const [scanResult, setScanResult] = useState<IScan>();
+    const [scanResult, setScanResult] = useState<Scan>();
     const getScanResult = async (scanId: string) => {
         const response = await fetch('http://localhost:3000/scans/' + scanId);
         const result = await response.json();
