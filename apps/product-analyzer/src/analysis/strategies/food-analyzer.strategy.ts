@@ -1,8 +1,10 @@
+import {ScanCompositionChanged} from "@app/contracts/scan/scan-composition.changed";
 import {Analysis, Ingredient, ScanType} from "@app/interfaces";
 import {Injectable, OnModuleInit} from "@nestjs/common";
 import {AbstractAnalyzerStrategy} from "@product-analyzer/analysis/strategies/abstract-analyzer.strategy";
 import {OnEvent} from "@nestjs/event-emitter";
 import {IngredientRepository} from "@product-analyzer/ingredient/ingredient.repository";
+import {IngredientEntity} from "@product-analyzer/ingredient/ingredient.entity";
 import {IAnalyzerData} from "@product-analyzer/analysis/strategies/analyzer-strategy.interface";
 
 @Injectable()
@@ -13,7 +15,7 @@ export class FoodAnalyzerStrategy extends AbstractAnalyzerStrategy implements On
         super();
     }
 
-    onModuleInit(){
+    onModuleInit() {
         this.refreshIngredientsFuse();
     }
 
@@ -29,17 +31,20 @@ export class FoodAnalyzerStrategy extends AbstractAnalyzerStrategy implements On
     async analyze(data: IAnalyzerData): Promise<Analysis> {
         const ingredients = this.identifyIngredients(data.ingredients);
 
-        console.log("Origin composition: ", data.ingredients);
-        console.log("Founded ingredients: ", ingredients.map(ingredient => `${ingredient.name} (${ingredient.code}) ${ingredient.danger}/5`));
+        this.debug("Origin composition: ", data.ingredients);
+        this.debug("Founded ingredients: ", ingredients.map(ingredient => `${ingredient.name} (${ingredient.code}) ${ingredient.danger}/5`));
 
         const hasSugar = this.hasSugar(data.ingredients);
         const hasColoring = this.hasColoring(data.ingredients);
         const hasFlavors = this.hasFlavors(data.ingredients);
+        const hasPreservatives = this.hasPreservatives(data.ingredients, ingredients);
         const allergens = this.getAllergens(data.ingredients);
-        console.log(hasSugar ? "Has sugar" : "No sugar");
-        console.log(hasColoring ? "Has coloring" : "No coloring");
-        console.log(hasFlavors ? "Has flavors" : "No flavors");
-        console.log("Allergens: ", allergens);
+
+        this.debug(hasSugar ? "Has sugar" : "No sugar");
+        this.debug(hasColoring ? "Has coloring" : "No coloring");
+        this.debug(hasFlavors ? "Has flavors" : "No flavors");
+        this.debug(hasPreservatives ? "Has preservatives" : "No preservatives");
+        this.debug("Allergens: ", allergens);
 
         const additivesDangerIndex = this.calculateAdditivesDangerIndex(
             ingredients, {
@@ -49,19 +54,17 @@ export class FoodAnalyzerStrategy extends AbstractAnalyzerStrategy implements On
         );
         const healthIndex = 100 - additivesDangerIndex;
 
-        console.log("Additives danger index: " + additivesDangerIndex);
+        this.debug("Additives danger index: " + additivesDangerIndex);
 
         return {
             type: ScanType.FOOD,
-
             additivesDangerIndex: additivesDangerIndex,
             healthIndex: healthIndex,
             ingredients: ingredients,
             hasSugar: hasSugar,
-            hasFlavors: hasFlavors,
             hasColoring: hasColoring,
-            // TODO: hasPreservatives
-            hasPreservatives: false,
+            hasFlavors: hasFlavors,
+            hasPreservatives: hasPreservatives,
             allergens: allergens,
         }
     }
@@ -105,9 +108,9 @@ export class FoodAnalyzerStrategy extends AbstractAnalyzerStrategy implements On
         // Normalize the result to a range of 0-100
         adi = (adi / 5) * 100;
 
-        console.log("Base adi="+Math.round(adi));
-        console.log("Safe ingredients penalty: ", Math.min(20, Math.max(safeIngredients.length - 6, 0) * 0.5));
-        console.log("Dangerous ingredients penalty: ", Math.min(20, Math.floor(dangerousIngredients.length / 3) * 5));
+        this.debug("Base adi=" + Math.round(adi));
+        this.debug("Safe ingredients penalty: ", Math.min(20, Math.max(safeIngredients.length - 6, 0) * 0.5));
+        this.debug("Dangerous ingredients penalty: ", Math.min(20, Math.floor(dangerousIngredients.length / 3) * 5));
 
         let penalty =
             // Ingredients count penalty (0.5 for each safe ingredient over 6)
@@ -171,13 +174,25 @@ export class FoodAnalyzerStrategy extends AbstractAnalyzerStrategy implements On
     }
 
     /**
+     * Check if the product contains food preservatives.
+     * @param ingredients - Array of ingredient names
+     * @param ingredientEntities - Array of ingredient entities
+     */
+    hasPreservatives(ingredients: string[], ingredientEntities: IngredientEntity[]) {
+        return (
+            !!ingredients.join(", ").match(/к.нс.рвант.?/i) ||
+            ingredientEntities.some(ingredient => ingredient.categories.includes("Консерванты"))
+        )
+    }
+
+    /**
      * Returns an array of allergens found in the product composition.
      * @param ingredients
      * @returns string[] - Array of detected allergens.
      */
     getAllergens(ingredients: string[]): string[] {
         const knownAllergens: string[] = [
-            'молоко', 'молочное', 'молочная','молочный','сгущенное молоко', 'сливки', 'сухое молоко', 'порошок молочной сыворотки',
+            'молоко', 'молочное', 'молочная', 'молочный', 'сгущенное молоко', 'сливки', 'сухое молоко', 'порошок молочной сыворотки',
             'сливочное масло', 'топленое масло',
             'лактоза',
             'маргарин',
@@ -197,5 +212,10 @@ export class FoodAnalyzerStrategy extends AbstractAnalyzerStrategy implements On
         ];
 
         return [...new Set(this.findMatchingIngredients(ingredients, knownAllergens))];
+    }
+
+    private debug(...args: any[]) {
+        if (false) return;
+        console.log(...args);
     }
 }

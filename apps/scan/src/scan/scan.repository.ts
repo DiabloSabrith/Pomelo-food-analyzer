@@ -1,9 +1,9 @@
-import {Analysis, CosmeticAnalysis, FoodAnalysis, Ingredient, Scan, ScanType} from "@app/interfaces";
+import {Scan, ScanType} from "@app/interfaces";
 import {Injectable} from '@nestjs/common';
 import {PrismaService} from "@scan/database/prisma.service";
 import {ScanEntity} from "@scan/scan/scan.entity";
-import {Prisma} from "../../prisma/generated/client";
-import JsonNull = Prisma.JsonNull;
+
+type SafeScanEntity = ScanEntity & {analysis: object};
 
 @Injectable()
 export class ScanRepository {
@@ -32,14 +32,14 @@ export class ScanRepository {
 
     async create(data: ScanEntity) {
         return this.prismaService.scan.create({
-            data: data as ScanEntity & {analysis: object}
+            data: data as SafeScanEntity
         }) as Promise<Scan>;
     }
 
     async update(data: ScanEntity) {
         return this.prismaService.scan.update({
             where: {id: data.id},
-            data: data as ScanEntity & {analysis: object}
+            data: data as SafeScanEntity
         }) as Promise<Scan>;
     }
 

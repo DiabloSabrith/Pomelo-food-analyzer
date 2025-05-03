@@ -1,7 +1,7 @@
 import {ScanCompositionChanged} from "@app/contracts/scan/scan-composition.changed";
 import {Analysis, ScanType} from "@app/interfaces";
 import {Injectable} from "@nestjs/common";
-import {IAnalyzerStrategy} from "@product-analyzer/analysis/strategies/analyzer-strategy.interface";
+import {IAnalyzerData, IAnalyzerStrategy} from "@product-analyzer/analysis/strategies/analyzer-strategy.interface";
 
 @Injectable()
 export class CosmeticAnalyzerStrategy implements IAnalyzerStrategy {
@@ -12,7 +12,6 @@ export class CosmeticAnalyzerStrategy implements IAnalyzerStrategy {
         // Simulate some analysis logic
         return {
             type: ScanType.COSMETIC,
-            scanId: data.scanId,
         }
     }
 }
