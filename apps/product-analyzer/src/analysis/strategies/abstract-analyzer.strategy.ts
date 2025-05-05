@@ -1,10 +1,9 @@
-import {ScanCompositionChanged} from "@app/contracts/scan/scan-composition.changed";
-import {Injectable} from "@nestjs/common";
-import {IAnalyzerStrategy} from "@product-analyzer/analysis/strategies/analyzer-strategy.interface";
-import Fuse from 'fuse.js';
-import {Ingredient} from "@app/interfaces/ingredient.interface";
-import {IngredientEntity} from "@product-analyzer/ingredient/ingredient.entity";
 import {Analysis} from "@app/interfaces";
+import {Ingredient} from "@app/interfaces/ingredient.interface";
+import {Injectable} from "@nestjs/common";
+import {IAnalyzerData, IAnalyzerStrategy} from "@product-analyzer/analysis/strategies/analyzer-strategy.interface";
+import {IngredientEntity} from "@product-analyzer/ingredient/ingredient.entity";
+import Fuse from 'fuse.js';
 
 @Injectable()
 export abstract class AbstractAnalyzerStrategy implements IAnalyzerStrategy {
