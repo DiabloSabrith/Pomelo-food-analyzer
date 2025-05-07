@@ -1,11 +1,10 @@
-import {ScanCompositionChanged} from "@app/contracts/scan/scan-composition.changed";
 import {Analysis, Ingredient, ScanType} from "@app/interfaces";
 import {Injectable, OnModuleInit} from "@nestjs/common";
-import {AbstractAnalyzerStrategy} from "@product-analyzer/analysis/strategies/abstract-analyzer.strategy";
 import {OnEvent} from "@nestjs/event-emitter";
-import {IngredientRepository} from "@product-analyzer/ingredient/ingredient.repository";
-import {IngredientEntity} from "@product-analyzer/ingredient/ingredient.entity";
+import {AbstractAnalyzerStrategy} from "@product-analyzer/analysis/strategies/abstract-analyzer.strategy";
 import {IAnalyzerData} from "@product-analyzer/analysis/strategies/analyzer-strategy.interface";
+import {IngredientEntity} from "@product-analyzer/ingredient/ingredient.entity";
+import {IngredientRepository} from "@product-analyzer/ingredient/ingredient.repository";
 
 @Injectable()
 export class FoodAnalyzerStrategy extends AbstractAnalyzerStrategy implements OnModuleInit {

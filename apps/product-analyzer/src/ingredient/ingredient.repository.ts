@@ -1,10 +1,10 @@
+import {IngredientsByCode} from "@app/interfaces/ingredient.interface";
 import {slug} from "@app/utils";
 import {CACHE_MANAGER} from "@nestjs/cache-manager";
 import {Inject, Injectable, OnModuleInit} from '@nestjs/common';
+import {EventEmitter2} from "@nestjs/event-emitter";
 import {Cache} from "cache-manager";
 import {PrismaService} from "../database/prisma.service";
-import {EventEmitter2} from "@nestjs/event-emitter";
-import {IngredientsByCode} from "@app/interfaces/ingredient.interface";
 
 @Injectable()
 export class IngredientRepository implements OnModuleInit {

@@ -1,4 +1,3 @@
-import {ProductAnalyzerAnalyzed} from "@app/contracts";
 import {ScanCompositionChanged} from "@app/contracts/scan/scan-composition.changed";
 import {ScanStatusChanged} from "@app/contracts/scan/scan.status-changed";
 import {ScanType} from "@app/interfaces";
@@ -47,13 +46,13 @@ export class AnalysisService {
             });
 
             // Emit the analysis result
-            this.kafkaService.emit<void, ProductAnalyzerAnalyzed.Payload>(
-                ProductAnalyzerAnalyzed.topic,
-                {
-                    scanId: data.scanId,
-                    analysisResult: result
-                }
-            );
+            // this.kafkaService.emit<void, ProductAnalyzerAnalyzed.Payload>(
+            //     ProductAnalyzerAnalyzed.topic,
+            //     {
+            //         scanId: data.scanId,
+            //         analysisResult: result
+            //     }
+            // );
         } catch (error) {
             // Handle the error and emit a failure status
             setTimeout(() => {

@@ -2,46 +2,6 @@
     {
         "reference_url": "https://dobavkam.net/additives/e100",
         "data": {
-            "code": "water",
-            "name": "Вода",
-            "danger": 0,
-            "origin": [
-                "Минеральное происхождение"
-            ],
-            "categories": [
-                "Основные компоненты"
-            ],
-            "synonyms": "вода питьевая, питьевая вода",
-            "description": "Безвкусная жидкость",
-            "health_benefit": "Нужно пить много воды",
-            "health_harm": "Передозировка может быть, если выпить очень много",
-            "usage": "Да везде",
-            "legislation": ""
-        }
-    },
-    {
-        "reference_url": "",
-        "data": {
-            "code": "sugar",
-            "name": "Сахар",
-            "danger": 1,
-            "origin": [
-                "Растительное происхождение"
-            ],
-            "categories": [
-                "Основные компоненты"
-            ],
-            "synonyms": "сахарный песок",
-            "description": "сахарок",
-            "health_benefit": "Повышает дофамин",
-            "health_harm": "Образуются тромбы",
-            "usage": "Да везде",
-            "legislation": ""
-        }
-    },
-    {
-        "reference_url": "https://dobavkam.net/additives/e100",
-        "data": {
             "code": "E100",
             "name": "Куркумины",
             "danger": 1,
