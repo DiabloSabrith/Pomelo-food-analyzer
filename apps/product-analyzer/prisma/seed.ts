@@ -1,4 +1,5 @@
 import {PrismaClient} from "./generated/client";
+import * as ingredients from './other_ingredients.json';
 import * as parsedAdditives from './parsed_additives.json';
 
 const prisma = new PrismaClient();
@@ -6,7 +7,10 @@ const prisma = new PrismaClient();
 async function main() {
     const result = await prisma.ingredient.createMany({
         skipDuplicates: true,
-        data          : parsedAdditives.map((additiveItem) => {
+        data          : [
+            ...parsedAdditives,
+            ...ingredients
+        ].map((additiveItem) => {
             const additive = additiveItem.data;
             return {
                 code         : additive.code,
