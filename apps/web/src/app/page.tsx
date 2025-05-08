@@ -1,4 +1,4 @@
-import CameraCapture from '@/modules/camera/Camera';
+import CameraCapture from "@/modules/camera/Camera";
 import {FileUploadTest} from "@/modules/fileUpload/FileUploadTest";
 import {SseTest} from "@/modules/sse/SSETest";
 
