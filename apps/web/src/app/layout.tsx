@@ -1,5 +1,5 @@
-import type {Metadata} from 'next';
-import './styles/globals.css';
+import type { Metadata } from 'next';
+import './_/styles/globals.css';
 
 // const geistMono = Geist_Mono({
 //   variable: "--font-geist-mono",

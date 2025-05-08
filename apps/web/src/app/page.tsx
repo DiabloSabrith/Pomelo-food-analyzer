@@ -1,6 +1,6 @@
-import CameraCapture from "@/modules/camera/Camera";
-import {FileUploadTest} from "@/modules/fileUpload/FileUploadTest";
-import {SseTest} from "@/modules/sse/SSETest";
+import CameraCapture from "@/feauters/camera/Camera";
+import {FileUploadTest} from "@/feauters/fileUpload/FileUploadTest";
+import {SseTest} from "@/feauters/sse/SSETest";
 
 export default function Home() {
     return (
