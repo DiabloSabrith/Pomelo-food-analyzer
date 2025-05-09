@@ -1,17 +1,17 @@
-import CameraCapture from "@/feauters/camera/Camera";
-import {FileUploadTest} from "@/feauters/fileUpload/FileUploadTest";
-import {SseTest} from "@/feauters/sse/SSETest";
+import { Camera } from "@/features/camera";
+import { FileUploadTest } from "@/features/fileUpload/FileUploadTest";
+import { SseTest } from "@/features/sse/SSETest";
 
 export default function Home() {
     return (
         <div>
             <h1>Pomelo - анализ состава продуктов</h1>
-            <CameraCapture />
-            <SseTest />
+            <Camera/>
+            <SseTest/>
 
             <hr/>
 
-            <FileUploadTest />
+            <FileUploadTest/>
 
         </div>
     );
