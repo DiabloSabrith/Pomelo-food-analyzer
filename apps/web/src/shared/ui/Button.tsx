@@ -1,15 +1,14 @@
-import React, { FC, memo } from 'react';
+import { Button as UIButton } from "@heroui/button";
+import React, { FC } from 'react';
 
 interface ButtonProps {
 
 }
 
-export const Button: FC<ButtonProps> = memo(({}) => {
+export const Button: FC<ButtonProps> = ({}) => {
     
     
     return (
-        <div className="">
-            Button
-        </div>
+        <UIButton>sadf</UIButton>
     );
-});
+};

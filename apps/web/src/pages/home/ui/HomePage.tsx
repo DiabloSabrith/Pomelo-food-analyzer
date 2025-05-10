@@ -1,6 +1,8 @@
+import { Button } from "@heroui/button";
+import { Input } from "@heroui/input";
 import { NextPage } from 'next';
 
-const HomePage: NextPage = ({}) => {
+export const HomePage: NextPage = ({}) => {
     
     return (
         <div className="flex justify-center items-center h-screen">
@@ -12,11 +14,9 @@ const HomePage: NextPage = ({}) => {
                 <p className="font-semibold mt-2 text-lime-400 max-w-xs text-center">
                     Приложение для анализа состава продуктов по их фотографии
                 </p>
-
-
+                <Input />
+                <Button>123</Button>
             </div>
         </div>
     );
 };
-
-export default HomePage;

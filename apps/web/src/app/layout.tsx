@@ -1,10 +1,12 @@
+import { AppProvider } from "@/app/_/providers/AppProvider";
 import type { Metadata } from 'next';
 import './_/styles/globals.css';
 import { Inter } from "next/font/google";
+import { ReactNode } from "react";
 
 const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin", "cyrillic"],
+    variable: "--font-inter",
+    subsets : ["latin", "cyrillic"],
 });
 
 export const metadata: Metadata = {
@@ -13,12 +15,14 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({
-                                       children,
-                                   }: Readonly<{ children: React.ReactNode; }>) {
+    children,
+}: { children: ReactNode }) {
     return (
         <html lang="ru" className={inter.variable}>
-        <body className={`antialiased`}>
+        <body className={`antialiased light`}>
+        <AppProvider>
             {children}
+        </AppProvider>
         </body>
         </html>
     );
