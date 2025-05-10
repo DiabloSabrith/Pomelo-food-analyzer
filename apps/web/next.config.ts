@@ -1,9 +1,10 @@
-import type {NextConfig} from "next";
+import type { NextConfig } from "next";
 // // import rootTSConfig from "../../tsconfig.json";
 //
 // console.log('rootTSConfig', rootTSConfig);
 
 const nextConfig: NextConfig = {
+    reactStrictMode: true,
     // webpack(config) {
     //     // Добавляем корень монорепозитория в пути разрешения модулей
     //     config.resolve.modules.push(path.resolve(__dirname, '../..'));
