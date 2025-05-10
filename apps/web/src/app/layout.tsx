@@ -1,10 +1,11 @@
 import type { Metadata } from 'next';
 import './_/styles/globals.css';
+import { Inter } from "next/font/google";
 
-// const geistMono = Geist_Mono({
-//   variable: "--font-geist-mono",
-//   subsets: ["latin"],
-// });
+const inter = Inter({
+  variable: "--font-inter",
+  subsets: ["latin", "cyrillic"],
+});
 
 export const metadata: Metadata = {
     title      : 'Pomelo - анализ состава продуктов',
@@ -15,8 +16,10 @@ export default function RootLayout({
                                        children,
                                    }: Readonly<{ children: React.ReactNode; }>) {
     return (
-        <html lang="ru">
-        <body className={`antialiased`}>{children}</body>
+        <html lang="ru" className={inter.variable}>
+        <body className={`antialiased`}>
+            {children}
+        </body>
         </html>
     );
 }
