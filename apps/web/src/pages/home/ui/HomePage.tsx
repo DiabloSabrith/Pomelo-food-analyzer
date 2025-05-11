@@ -1,7 +1,7 @@
 import { ROUTES } from "@/shared/constants";
-import { Button } from "@heroui/react";
+import { Button, Link } from "@heroui/react";
 import { NextPage } from 'next';
-import Link from "next/link";
+// import Link from "next/link";
 
 export const HomePage: NextPage = ({}) => {
 
@@ -19,11 +19,16 @@ export const HomePage: NextPage = ({}) => {
                     </p>
                 </div>
 
-                <Link href={ROUTES.NEW_SCAN}>
-                    <Button className="bg-[#7a9c46] shadow-[#7a9c46]" size="lg" variant="shadow" color="primary">
-                        Начать сканирование
-                    </Button>
-                </Link>
+                <Button
+                    as={Link}
+                    href={ROUTES.NEW_SCAN}
+                    className="bg-[#7a9c46] shadow-[#7a9c46]"
+                    size="lg"
+                    variant="shadow"
+                    color="primary"
+                >
+                    Начать сканирование
+                </Button>
             </div>
         </div>
     );

@@ -1,6 +1,8 @@
-import { Scan, ScanStatus, ScanType } from "@app/interfaces";
+import { ScanStatusChanged } from "@app/contracts/scan/scan.status-changed";
+import type { Scan } from "@app/interfaces";
+import { ScanStatus, ScanType } from "@app/interfaces";
 
-export type { Scan, ScanStatus, ScanType }
+export { ScanStatus, ScanType, Scan, ScanStatusChanged };
 
 export const scanApi = {
 

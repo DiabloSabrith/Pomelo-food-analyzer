@@ -1,17 +1,17 @@
-import {ProductAnalyzerAnalyzed, ScanCreate, ScanUpdate} from "@app/contracts";
+import { ProductAnalyzerAnalyzed, ScanCreate, ScanUpdate } from "@app/contracts";
 import {
     IngredientsRecognitionRecognized
 } from "@app/contracts/ingredients-recognition/ingredients-recognition.recognized";
-import {ScanCompositionChanged} from "@app/contracts/scan/scan-composition.changed";
-import {ScanPhotoSubmitted} from "@app/contracts/scan/scan.photo-submitted";
-import {ScanStatusChanged} from "@app/contracts/scan/scan.status-changed";
-import {ScanStatus} from "@app/interfaces";
-import {S3Service} from "@app/s3";
-import {Inject, Injectable, NotFoundException} from '@nestjs/common';
-import {ClientKafka} from "@nestjs/microservices";
-import {ScanEntity} from "@scan/scan/scan.entity";
-import {ScanRepository} from "@scan/scan/scan.repository";
-import {firstValueFrom} from "rxjs";
+import { ScanCompositionChanged } from "@app/contracts/scan/scan-composition.changed";
+import { ScanPhotoSubmitted } from "@app/contracts/scan/scan.photo-submitted";
+import { ScanStatusChanged } from "@app/contracts/scan/scan.status-changed";
+import { ScanStatus } from "@app/interfaces";
+import { S3Service } from "@app/s3";
+import { Inject, Injectable, NotFoundException } from '@nestjs/common';
+import { ClientKafka } from "@nestjs/microservices";
+import { ScanEntity } from "@scan/scan/scan.entity";
+import { ScanRepository } from "@scan/scan/scan.repository";
+import { firstValueFrom } from "rxjs";
 
 @Injectable()
 export class ScanService {
@@ -77,7 +77,7 @@ export class ScanService {
         setTimeout(async () => {
             await firstValueFrom(this.kafkaService.emit<void, ScanStatusChanged.Payload>(ScanStatusChanged.topic, {
                 scanId: scanEntity.id,
-                status: ScanStatusChanged.StatusEnum.RECOGNITION_PENDING,
+                status: ScanStatusChanged.Statuses.RECOGNITION_PENDING,
             }));
 
             this.kafkaService.emit<void, ScanPhotoSubmitted.Payload>(ScanPhotoSubmitted.topic, {
@@ -104,7 +104,7 @@ export class ScanService {
 
         this.kafkaService.emit<void, ScanStatusChanged.Payload>(ScanStatusChanged.topic, {
             scanId: scan.id,
-            status: ScanStatusChanged.StatusEnum.ANALYSIS_PENDING,
+            status: ScanStatusChanged.Statuses.ANALYSIS_PENDING,
         });
 
         this.kafkaService.emit<void, ScanCompositionChanged.Payload>(ScanCompositionChanged.topic, {
@@ -129,7 +129,7 @@ export class ScanService {
 
         this.kafkaService.emit<void, ScanStatusChanged.Payload>(ScanStatusChanged.topic, {
             scanId: scan.id,
-            status: ScanStatusChanged.StatusEnum.COMPLETED,
+            status: ScanStatusChanged.Statuses.COMPLETED,
         });
     }
 
@@ -151,7 +151,7 @@ export class ScanService {
             // Change status
             await firstValueFrom(this.kafkaService.emit<void, ScanStatusChanged.Payload>(ScanStatusChanged.topic, {
                 scanId: scanEntity.id,
-                status: ScanStatusChanged.StatusEnum.ANALYSIS_PENDING,
+                status: ScanStatusChanged.Statuses.ANALYSIS_PENDING,
             }));
 
             // Send data to product-analyzer microservice
@@ -170,7 +170,7 @@ export class ScanService {
             // Change status
             await firstValueFrom(this.kafkaService.emit<void, ScanStatusChanged.Payload>(ScanStatusChanged.topic, {
                 scanId: scanEntity.id,
-                status: ScanStatusChanged.StatusEnum.RECOGNITION_PENDING,
+                status: ScanStatusChanged.Statuses.RECOGNITION_PENDING,
             }));
 
             // Send data to OCR microservice

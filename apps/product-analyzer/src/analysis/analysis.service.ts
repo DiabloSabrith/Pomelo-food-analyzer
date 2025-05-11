@@ -1,11 +1,12 @@
-import {ScanCompositionChanged} from "@app/contracts/scan/scan-composition.changed";
-import {ScanStatusChanged} from "@app/contracts/scan/scan.status-changed";
-import {ScanType} from "@app/interfaces";
-import {Inject, Injectable} from '@nestjs/common';
-import {ClientKafka} from "@nestjs/microservices";
-import {IAnalyzerStrategy} from "@product-analyzer/analysis/strategies/analyzer-strategy.interface";
-import {CosmeticAnalyzerStrategy} from "@product-analyzer/analysis/strategies/cosmetic-analyzer.strategy";
-import {FoodAnalyzerStrategy} from "@product-analyzer/analysis/strategies/food-analyzer.strategy";
+import { ProductAnalyzerAnalyzed } from "@app/contracts";
+import { ScanCompositionChanged } from "@app/contracts/scan/scan-composition.changed";
+import { ScanStatusChanged } from "@app/contracts/scan/scan.status-changed";
+import { ScanType } from "@app/interfaces";
+import { Inject, Injectable } from '@nestjs/common';
+import { ClientKafka } from "@nestjs/microservices";
+import { IAnalyzerStrategy } from "@product-analyzer/analysis/strategies/analyzer-strategy.interface";
+import { CosmeticAnalyzerStrategy } from "@product-analyzer/analysis/strategies/cosmetic-analyzer.strategy";
+import { FoodAnalyzerStrategy } from "@product-analyzer/analysis/strategies/food-analyzer.strategy";
 
 @Injectable()
 export class AnalysisService {
@@ -22,7 +23,7 @@ export class AnalysisService {
         ]);
     }
 
-    private emitStatus(scanId: string, status: ScanStatusChanged.StatusEnum) {
+    private emitStatus(scanId: string, status: ScanStatusChanged.Statuses) {
         this.kafkaService.emit<void, ScanStatusChanged.Payload>(ScanStatusChanged.topic, {
             scanId,
             status,
@@ -32,7 +33,7 @@ export class AnalysisService {
     async analyzeComposition(data: ScanCompositionChanged.Payload) {
         try {
             // Emit the ANALYZING status
-            this.emitStatus(data.scanId, ScanStatusChanged.StatusEnum.ANALYZING);
+            this.emitStatus(data.scanId, ScanStatusChanged.Statuses.ANALYZING);
 
             // Get strategy for analyzing by scan type
             const strategy = this.strategies.get(data.type);
@@ -45,18 +46,21 @@ export class AnalysisService {
                 ingredients: this.getIngredients(data.composition),
             });
 
+            // Emit the ANALYZED status
+            this.emitStatus(data.scanId, ScanStatusChanged.Statuses.ANALYZED);
+
             // Emit the analysis result
-            // this.kafkaService.emit<void, ProductAnalyzerAnalyzed.Payload>(
-            //     ProductAnalyzerAnalyzed.topic,
-            //     {
-            //         scanId: data.scanId,
-            //         analysisResult: result
-            //     }
-            // );
+            this.kafkaService.emit<void, ProductAnalyzerAnalyzed.Payload>(
+                ProductAnalyzerAnalyzed.topic,
+                {
+                    scanId: data.scanId,
+                    analysisResult: result
+                }
+            );
         } catch (error) {
             // Handle the error and emit a failure status
             setTimeout(() => {
-                this.emitStatus(data.scanId, ScanStatusChanged.StatusEnum.ANALYSIS_FAILED);
+                this.emitStatus(data.scanId, ScanStatusChanged.Statuses.ANALYSIS_FAILED);
             }, 50);
 
             console.warn("Error during analysis:", error);

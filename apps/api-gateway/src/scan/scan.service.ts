@@ -1,12 +1,10 @@
-import {ScanCreate, ScanGetScansByUserId, ScanCompositionChanged, ScanPhotoSubmitted, ScanUpdate} from "@app/contracts";
-import {ScanGetScan} from "@app/contracts/scan/scan.get-scan";
-import {ScanGetScans} from "@app/contracts/scan/scan.get-scans";
-import {ScanStatusChanged} from "@app/contracts/scan/scan.status-changed";
-import {ScanStatus} from "@app/interfaces";
-import {HttpService} from "@nestjs/axios";
-import {Injectable, NotFoundException} from '@nestjs/common';
-import {finalize, firstValueFrom, Subject} from "rxjs";
-import {ScanEntity} from "@scan/scan/scan.entity";
+import { ScanCreate, ScanGetScansByUserId, ScanUpdate } from "@app/contracts";
+import { ScanGetScan } from "@app/contracts/scan/scan.get-scan";
+import { ScanGetScans } from "@app/contracts/scan/scan.get-scans";
+import { ScanStatusChanged } from "@app/contracts/scan/scan.status-changed";
+import { HttpService } from "@nestjs/axios";
+import { Injectable, NotFoundException } from '@nestjs/common';
+import { finalize, firstValueFrom, Subject } from "rxjs";
 
 // type ScanStatusChangedEvent =
 
@@ -39,7 +37,7 @@ export class ScanService {
             });
 
             // Close the connection if the scan is completed
-            if (status === ScanStatusChanged.StatusEnum.COMPLETED) {
+            if (status === ScanStatusChanged.Statuses.COMPLETED) {
                 clientSubject.complete();
             }
         }

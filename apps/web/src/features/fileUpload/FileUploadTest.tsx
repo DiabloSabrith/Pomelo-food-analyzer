@@ -1,8 +1,8 @@
 'use client';
 
-import {ScanStatusChanged} from "@app/contracts/scan/scan.status-changed";
-import {Scan} from "@app/interfaces";
-import React, {ChangeEvent, FC, useEffect, useState} from 'react';
+import { ScanStatusChanged } from "@app/contracts/scan/scan.status-changed";
+import { Scan } from "@app/interfaces";
+import React, { ChangeEvent, FC, useEffect, useState } from 'react';
 
 export const FileUploadTest: FC = () => {
     const [file, setFile] = useState<File | null>(null);
@@ -51,7 +51,7 @@ export const FileUploadTest: FC = () => {
     };
 
     useEffect(() => {
-        if (!scanId || scanStatus == ScanStatusChanged.StatusEnum.COMPLETED) return;
+        if (!scanId || scanStatus == ScanStatusChanged.Statuses.COMPLETED) return;
 
         const es = new EventSource(`http://localhost:3000/scans/${scanId}/status-updates`);
         es.onopen = () => console.log('>>> Connection opened!');
@@ -75,7 +75,7 @@ export const FileUploadTest: FC = () => {
         setScanResult(result.scan);
     }
     useEffect(() => {
-        if (!scanId || scanStatus != ScanStatusChanged.StatusEnum.COMPLETED) return;
+        if (!scanId || scanStatus != ScanStatusChanged.Statuses.COMPLETED) return;
         getScanResult(scanId)
     }, [scanId, scanStatus]);
 
