@@ -1,6 +1,6 @@
-import {microserviceUrls} from "@app/config";
-import {Scan, ScanType} from "@app/interfaces";
-import {IsEnum, IsOptional, IsString} from 'class-validator';
+import { microserviceUrls } from "@app/config";
+import { Scan, ScanType } from "@app/interfaces";
+import { IsEnum, IsOptional, IsString } from 'class-validator';
 
 export namespace ScanCreate {
     export const url = microserviceUrls.scan + "/scans";
@@ -15,7 +15,7 @@ export namespace ScanCreate {
         // Just for documentation
         // `photo` must be passed in FormData, but validation is in FileInterceptor
         @IsOptional()
-        photo?: Express.Multer.File;
+        photo?: File;
     }
 
     export class Response {

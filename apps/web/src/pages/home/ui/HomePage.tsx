@@ -1,43 +1,30 @@
-import { Button, Card, CardFooter, Image } from "@heroui/react";
+import { ROUTES } from "@/shared/constants";
+import { Button } from "@heroui/react";
 import { NextPage } from 'next';
+import Link from "next/link";
 
 export const HomePage: NextPage = ({}) => {
-    
+
     return (
         <div className="flex flex-col gap-10 justify-center items-center h-screen">
             <div className="flex flex-col items-center">
-                <h1 className="font-bold text-3xl text-orange-300">
+                <h1 className="font-bold text-6xl text-shadow-md text-shadow-orange-300  text-orange-300">
                     POMELO
                 </h1>
 
-                <p className="font-semibold mt-2 text-lime-400 max-w-xs text-center">
-                    Приложение для анализа состава продуктов по их фотографии
-                </p>
-                <Button variant="ghost" className="uppercase"  color="primary">Button</Button>
-                <Button >Начать сканирование</Button>
-            </div>
+                <div className="p-4 rounded-4xl bg-white shadow-lg text-center my-5">
+                    <h2 className="text-2xl font-semibold text-orange-300 mt-4">ЧТО ТАКОЕ ПОМЕЛО?!</h2>
+                    <p className="font-medium text-xl text-[#77825a] max-w-xs text-center">
+                        Это приложение для анализа состава продуктов по их фотографии
+                    </p>
+                </div>
 
-            <Card isFooterBlurred className="border-none" radius="lg">
-                <Image
-                    alt="Woman listing to music"
-                    className="object-cover"
-                    height={200}
-                    src="https://heroui.com/images/hero-card.jpeg"
-                    width={200}
-                />
-                <CardFooter className="justify-between before:bg-white/10 border-white/20 border-1 overflow-hidden py-1 absolute before:rounded-xl rounded-large bottom-1 w-[calc(100%_-_8px)] shadow-small ml-1 z-10">
-                    <p className="text-tiny text-white/80">Available soon.</p>
-                    <Button
-                        className="text-tiny text-white bg-black/20"
-                        color="default"
-                        radius="lg"
-                        size="sm"
-                        variant="flat"
-                    >
-                        Notify me
+                <Link href={ROUTES.NEW_SCAN}>
+                    <Button className="bg-[#7a9c46] shadow-[#7a9c46]" size="lg" variant="shadow" color="primary">
+                        Начать сканирование
                     </Button>
-                </CardFooter>
-            </Card>
+                </Link>
+            </div>
         </div>
     );
 };

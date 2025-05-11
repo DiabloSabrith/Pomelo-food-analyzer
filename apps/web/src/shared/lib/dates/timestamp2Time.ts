@@ -1,4 +1,4 @@
-export function timestampToTime(timestamp: number) {
+export function timestamp2Time(timestamp: number) {
     let seconds = timestamp % 60;
     timestamp = (timestamp - seconds) / 60;
     let minutes = timestamp % 60;

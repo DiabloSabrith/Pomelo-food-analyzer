@@ -15,4 +15,4 @@ export { formatDate, formatDateString } from './formatDate';
 
 export { dateDiff } from './dateDiff';
 
-export { timestampToTime } from './timestampToTime';
+export { timestamp2Time } from './timestamp2Time';

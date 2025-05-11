@@ -1,4 +1,4 @@
-import {Analysis} from "@app/interfaces/analysis.interface";
+import { Analysis } from "@app/interfaces/analysis.interface";
 
 export enum ScanType {
     FOOD = 'food',
@@ -19,7 +19,6 @@ export interface Scan {
 
     type: ScanType;
     status: ScanStatus
-
     name: string | null;
     photoUrl: string | null;
     composition: string | null;
