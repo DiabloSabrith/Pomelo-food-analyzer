@@ -1,5 +1,5 @@
 export const ROUTES = {
-    HOME: '/',
-    NEW_SCAN: '/scan',
+    HOME        : '/',
+    SCANNER     : '/scanner',
     SCAN_DETAILS: (scanId: string) => `/scans/${scanId}`,
 } as const;

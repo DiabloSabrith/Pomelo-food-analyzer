@@ -21,7 +21,7 @@ export const HomePage: NextPage = ({}) => {
 
                 <Button
                     as={Link}
-                    href={ROUTES.NEW_SCAN}
+                    href={ROUTES.SCANNER}
                     className="bg-[#7a9c46] shadow-[#7a9c46]"
                     size="lg"
                     variant="shadow"

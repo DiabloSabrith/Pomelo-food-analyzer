@@ -4,7 +4,7 @@ import { SseTest } from "@/features/sse/SSETest";
 import { NextPage } from "next";
 import React from 'react';
 
-export const ScanPage: NextPage = ({}) => {
+export const ScannerPage: NextPage = ({}) => {
     return (
         <div>
             <h1>Pomelo - анализ состава продуктов</h1>
