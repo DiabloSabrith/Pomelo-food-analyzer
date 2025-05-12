@@ -1,9 +1,9 @@
 'use client';
 
 import { ComposeChildren } from "@/shared/lib/react";
-import { HeroUIProvider } from "@heroui/system";
 import { useRouter } from "next/navigation";
 import { FC, ReactNode } from "react";
+import {HeroUIProvider} from "@heroui/system";
 
 export const AppProvider: FC<{ children?: ReactNode }> = ({
     children

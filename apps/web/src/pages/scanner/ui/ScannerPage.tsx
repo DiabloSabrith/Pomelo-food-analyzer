@@ -7,13 +7,6 @@ import React from 'react';
 export const ScannerPage: NextPage = ({}) => {
     return (
         <div>
-            <h1>Pomelo - анализ состава продуктов</h1>
-            <Camera/>
-            <SseTest/>
-
-            <hr/>
-
-            <FileUploadTest/>
 
         </div>
     );

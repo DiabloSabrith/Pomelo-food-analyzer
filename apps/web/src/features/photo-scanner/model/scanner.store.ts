@@ -5,7 +5,7 @@ import { makeAutoObservable, reaction } from "mobx";
 export const ProcessingStatuses = ScanStatusChanged.Statuses;
 export type ProcessingStatuses = typeof ProcessingStatuses[keyof typeof ProcessingStatuses];
 
-class ScanStore {
+class ScannerStore {
 
     scanId: string = "";
 
@@ -29,8 +29,6 @@ class ScanStore {
             }
         );
     }
-
-
 }
 
-export const scanStore = new ScanStore();
+export const scannerStore = new ScannerStore();
