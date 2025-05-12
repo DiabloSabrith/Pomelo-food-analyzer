@@ -4,6 +4,10 @@ import { ScanStatus, ScanType } from "@app/interfaces";
 
 export { ScanStatus, ScanType, Scan, ScanStatusChanged };
 
+// Just alias
+export const ScanningStatues = ScanStatusChanged.Statuses;
+export type ScanningStatues = typeof ScanningStatues[keyof typeof ScanningStatues];
+
 export const scanApi = {
 
 }
