@@ -1,4 +1,5 @@
 import { AppProvider } from "@/app/_/providers/AppProvider";
+import { Layout } from "@/widgets/layout";
 import type { Metadata } from 'next';
 import './_/styles/globals.css';
 import { Inter } from "next/font/google";
@@ -12,7 +13,7 @@ const inter = Inter({
 export const metadata: Metadata = {
     title      : 'Pomelo - анализ состава продуктов',
     description: 'Приложение для анализа состава продуктов! Сфотографируйте этикетку и получите подробный отчёт о составе и вредности продукта прямо в магазине.',
-    keywords: ['анализ состава продуктов', 'анализ состава', 'анализ состава еды', 'анализ состава продуктов питания', 'анализ состава еды онлайн', 'анализ состава еды приложение', 'анализ состава еды сайт', 'анализ состава еды бесплатно', 'анализ состава еды бесплатно онлайн', 'анализ добавок', 'Е добавки', ' Е добавки'],
+    keywords   : ['анализ состава продуктов', 'анализ состава', 'анализ состава еды', 'анализ состава продуктов питания', 'анализ состава еды онлайн', 'анализ состава еды приложение', 'анализ состава еды сайт', 'анализ состава еды бесплатно', 'анализ состава еды бесплатно онлайн', 'анализ добавок', 'Е добавки', ' Е добавки'],
 };
 
 export default function RootLayout({
@@ -22,7 +23,9 @@ export default function RootLayout({
         <html lang="ru" className={inter.variable}>
         <body className={`antialiased light`}>
         <AppProvider>
-            {children}
+            <Layout>
+                {children}
+            </Layout>
         </AppProvider>
         </body>
         </html>
