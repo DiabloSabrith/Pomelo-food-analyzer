@@ -1,1 +1,1 @@
-export {ManulScannerDepsContext} from './deps';
+export {ManualScannerDepsContext} from './deps';

@@ -1,2 +1,2 @@
-export {Scanner} from './ui/Scanner';
+export {PhotoScanner} from './ui/PhotoScanner';
 export {PhotoScannerDepsContext} from './deps';

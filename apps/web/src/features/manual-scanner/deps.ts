@@ -4,8 +4,8 @@ export type ManualScannerDeps = {
 
 };
 
-export const ManulScannerDepsContext = createStrictContext<ManualScannerDeps>();
+export const ManualScannerDepsContext = createStrictContext<ManualScannerDeps>();
 
-export const usePhotoScannerDeps = () => {
-    return useStrictContext(ManulScannerDepsContext);
+export const useManualScannerDeps = () => {
+    return useStrictContext(ManualScannerDepsContext);
 };
