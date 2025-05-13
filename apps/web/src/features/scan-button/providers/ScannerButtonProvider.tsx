@@ -1,6 +1,6 @@
 'use client';
 
-import { ScanButtonContext } from "@/features/scan-button/context/ScanButtonContext";
+import { ScannerButtonContext } from "@/features/scan-button/context/ScannerButtonContext";
 import React, { useRef } from 'react';
 
 /**
@@ -12,7 +12,7 @@ import React, { useRef } from 'react';
  * @param children
  * @constructor
  */
-export const ScanButtonProvider: React.FC<{ children?: React.ReactNode }> = ({ children }) => {
+export const ScannerButtonProvider: React.FC<{ children?: React.ReactNode }> = ({ children }) => {
     const onClickRef = useRef<() => void>(() => {});
 
     const registerClickHandler = (fn: () => void) => {
@@ -24,11 +24,11 @@ export const ScanButtonProvider: React.FC<{ children?: React.ReactNode }> = ({ c
     };
 
     return (
-        <ScanButtonContext.Provider value={{
+        <ScannerButtonContext.Provider value={{
             handleClick,
             registerClickHandler,
         }}>
             {children}
-        </ScanButtonContext.Provider>
+        </ScannerButtonContext.Provider>
     );
 };

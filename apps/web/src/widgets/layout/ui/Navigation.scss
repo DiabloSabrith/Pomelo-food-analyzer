@@ -21,7 +21,6 @@ nav.bottom-navigation {
             position: relative;
             overflow: hidden;
             background: #fff;
-            //transition: transform 0.3s ease-in-out, height 0.3s ease-in-out, width 0.3s ease-in-out;
 
             &:before {
                 content: '';
@@ -37,6 +36,8 @@ nav.bottom-navigation {
         #liquid-svg {
             width: 0;
             height: 0;
+            user-select: none;
+            pointer-events: none;
         }
     }
 }

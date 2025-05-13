@@ -1,6 +1,6 @@
 'use client';
 
-import { ScanButtonProvider } from "@/features/scan-button";
+import { ScannerButtonProvider } from "@/features/scan-button";
 import { ComposeChildren } from "@/shared/lib/react";
 import { HeroUIProvider } from "@heroui/system";
 import { useRouter } from "next/navigation";
@@ -14,7 +14,7 @@ export const AppProvider: FC<{ children?: ReactNode }> = ({
     return (
         <ComposeChildren>
             <HeroUIProvider navigate={router.push} children={<></>}/>
-            <ScanButtonProvider />
+            <ScannerButtonProvider />
             {children}
         </ComposeChildren>
     );
