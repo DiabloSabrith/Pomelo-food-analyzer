@@ -1,0 +1,33 @@
+.liquid-container {
+  position: relative;
+  //display: flex;
+  //justify-content: space-between;
+  filter: url('#liquid-svg');
+
+  .circle:hover {
+    transform: translateY(-70px);
+    width: 5rem;
+    height: 5rem;
+  }
+  
+  .liquid {
+    position: relative;
+    background: #fff;
+    transition: transform 0.3s ease-in-out, height 0.3s ease-in-out, width 0.3s ease-in-out;
+
+    &:before {
+      content: '';
+      position: absolute;
+      inset: -25px;
+      border-radius: 50%;
+      z-index: -1;
+      filter: blur(25px);
+      background: #fff;
+    }
+  }
+
+  #liquid-svg {
+    width: 0;
+    height: 0;
+  }
+}
