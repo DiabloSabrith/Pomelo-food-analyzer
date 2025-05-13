@@ -6,7 +6,7 @@ import { useCallback, useEffect, useRef } from "react";
 import Webcam from "react-webcam";
 
 export const Camera = observer(() => {
-    const {registerScannerButtonClickHandler} = usePhotoScannerDeps();
+    const { registerScannerButtonClickHandler } = usePhotoScannerDeps();
     const webcamRef = useRef<Webcam>(null);
 
     const capture = useCallback(() => {
@@ -16,7 +16,8 @@ export const Camera = observer(() => {
 
     useEffect(() => {
         registerScannerButtonClickHandler(capture);
-        return () => registerScannerButtonClickHandler(() => {});
+        return () => registerScannerButtonClickHandler(() => {
+        });
     }, []);
 
     return (
@@ -27,7 +28,7 @@ export const Camera = observer(() => {
                 screenshotFormat="image/jpeg"
                 width={1080}
                 videoConstraints={{
-
+                    facingMode: "environment",
                 }}
 
             />

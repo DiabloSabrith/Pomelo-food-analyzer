@@ -27,7 +27,7 @@ export const ScannerButton: FC<{isActive: boolean}> = ({
                 isActive
                     ? "size-24"
                     : "size-16",
-                'relative bg-red-500/0 rounded-full transition-all duration-300',
+                'relative bg-red-500/0 rounded-full transition-all duration-100',
                 'flex items-center justify-center',
                 'cursor-pointer active:scale-90 will-change-transform',
             )}

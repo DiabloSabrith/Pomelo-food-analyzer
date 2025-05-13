@@ -97,15 +97,16 @@ export function Navigation() {
                         <Link
                             prefetch={true}
                             href={item.link}
-                            // onNavigate={(e) => {
-                            //     if (pathname === item.link) {
-                            //         e.preventDefault(); // Предотвращаем действие, если уже на странице
-                            //     }
-                            // }}
+                            onNavigate={(e) => {
+                                if (pathname === item.link) {
+                                    e.preventDefault(); // Предотвращаем действие, если уже на странице
+                                }
+                            }}
                             className="flex flex-col justify-center items-center text-center pt-5 text-lime-600"
                         >
                             <span className={twJoin(
-                                "duration-500 will-change-transform select-none",
+                                "will-change-transform select-none",
+                                (i == centerIndex) ? "duration-500" : "duration-200",
                                 (active == i && active !== centerIndex) && "-translate-y-2 text-lime-500",
                                 (active == i && active === centerIndex) && "-translate-y-17 text-lime-500"
                             )}>
@@ -113,7 +114,7 @@ export function Navigation() {
                             </span>
 
                             <span className={twJoin(
-                                "will-change-transform select-none duration-700",
+                                "will-change-transform select-none duration-300",
                                 i === centerIndex ? "text-lg" : "text-xs",
                                 active == i
                                     ? (active !== centerIndex
