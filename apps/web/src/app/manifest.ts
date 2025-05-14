@@ -6,10 +6,12 @@ export default function manifest(): MetadataRoute.Manifest {
         short_name: 'Pomelo',
         description: 'Приложение для анализа состава продуктов! Сфотографируйте этикетку и получите подробный отчёт о составе и вредности продукта прямо в магазине.',
         start_url: '/scanner',
+
+        orientation: 'portrait',
         display: 'standalone',
         background_color: '#ffffff',
         theme_color: '#7a9b47',
-        "icons": [
+        icons: [
             {
                 "src": "icons/icon-48x48.png",
                 "sizes": "48x48",
