@@ -25,10 +25,8 @@ export const PhotoScanner: FC<ScannerProps> = observer(({}) => {
     // }, [registerScannerButtonClickHandler]);
 
     return (
-        <div className="">
-            Photo upload progress: {photoUploadProgress}
-
+        <>
             <Camera />
-        </div>
+        </>
     );
 });

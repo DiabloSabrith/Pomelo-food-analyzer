@@ -18,14 +18,14 @@ export const Scanner: FC = observer(() => {
                 registerScannerButtonClickHandler: registerClickHandler
             }} />
 
-            <>
-                <div className="flex flex-col gap-4">
-                    <h1 className="text-2xl font-bold">Scanner</h1>
-                    <p>Scanner page content goes here.</p>
-                </div>
+            <div className="h-screen w-screen relative">
+                {/*<div className="flex flex-col gap-4">*/}
+                {/*    <h1 className="text-2xl font-bold">Scanner</h1>*/}
+                {/*    <p>Scanner page content goes here.</p>*/}
+                {/*</div>*/}
 
                 <PhotoScanner />
-            </>
+            </div>
         </ComposeChildren>
     );
 });
