@@ -1,1 +1,1 @@
-export {arrayRand} from './arrayRand';
+export {arrayRand} from './array-rand';

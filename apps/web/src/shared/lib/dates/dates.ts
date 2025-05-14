@@ -1,5 +1,5 @@
 // Today date
-import { formatDate } from "@/shared/lib/dates/formatDate";
+import { formatDate } from "@/shared/lib/dates";
 
 const today = new Date();
 today.setHours(0, 0, 0, 0);

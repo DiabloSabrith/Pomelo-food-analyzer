@@ -11,8 +11,8 @@ export {
     addMonths
 } from './dates';
 
-export { formatDate, formatDateString } from './formatDate';
+export { formatDate, formatDateString } from './format-date';
 
-export { dateDiff } from './dateDiff';
+export { dateDiff } from './date-diff';
 
 export { timestamp2Time } from './timestamp2Time';
