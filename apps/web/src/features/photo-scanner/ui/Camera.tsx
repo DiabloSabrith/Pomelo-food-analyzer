@@ -2,7 +2,7 @@
 
 import {usePhotoScannerDeps} from "@/features/photo-scanner/deps";
 import {observer} from "mobx-react-lite";
-import {useCallback, useEffect, useRef, useState} from "react";
+import {useCallback, useEffect, useRef, useState, memo} from "react";
 import Webcam from "react-webcam";
 import {Torch} from "@/features/photo-scanner/ui/Torch";
 
@@ -10,48 +10,80 @@ export const Camera = observer(() => {
     const {registerScannerButtonClickHandler} = usePhotoScannerDeps();
     const webcamRef = useRef<Webcam>(null);
 
-    const [error, setError] = useState('');
-    const [imageSrc, setImageSrc] = useState('')
+    const [cameraError, setCameraError] = useState('');
+    const [imageSrc, setImageSrc] = useState<string | null>(null);
 
+    // Захват изображения
     const capture = useCallback(() => {
-        const imageSrc = webcamRef.current?.getScreenshot();
-        setImageSrc(imageSrc || '');
-    }, [webcamRef]);
+        if (!webcamRef.current) return false;
+
+        const image = webcamRef.current.getScreenshot(
+            // {
+            // height: 1280,
+            // width: 720
+            // height: 1920,
+            // width: 1080
+        // }
+        );
+
+        if (image) {
+            setImageSrc(image);
+
+            //
+        } else {
+            setCameraError("Не удалось сделать снимок");
+            console.warn("webcamRef.current.getScreenshot() return null or undefined");
+        }
+    }, [webcamRef, setImageSrc, setCameraError]);
+
+    const handleUserMediaError = useCallback((error: Error | string) => {
+        console.warn('Camera access error', error);
+        // Можно использовать имя ошибки для более конкретных сообщений
+        if (typeof error === 'string') {
+            setCameraError(error);
+        } else {
+            setCameraError(`Ошибка камеры: ${error.name} - ${error.message}`);
+        }
+    }, [setCameraError]);
 
     useEffect(() => {
         registerScannerButtonClickHandler(capture);
         return () => registerScannerButtonClickHandler(() => null);
-    }, []);
-
-    useEffect(() => {
-        console.log(error);
-    }, [error]);
+    }, [capture, registerScannerButtonClickHandler]);
 
     return (
-        <div className="absolute inset-0">
-            <Torch webcamRef={webcamRef} />
+        <div className="absolute inset-0 bg-black"> {/* Добавлен bg-black для фона, если камера не сразу загрузится */}
+            <Torch webcamRef={webcamRef}/>
 
             <Webcam
-                className="w-full h-full object-cover bg-black"
+                className="w-full h-full object-cove" // object-cover лучше, чем bg-black на самой камере
                 ref={webcamRef}
-                height={1280}
-                width={720}
+                // Video resolution
+                // height={1280}
+                // width={720}
+                // height={1920}
+                // width={1080}
                 screenshotFormat="image/jpeg"
-                screenshotQuality={1}
+                screenshotQuality={0.92}
                 forceScreenshotSourceSize={true}
-
                 audio={false}
-                onUserMediaError={() => {
-                    console.log('no access to camera')
-                }}
+                onUserMediaError={handleUserMediaError}
                 videoConstraints={{
+                    // width: {ideal: 720},
+                    // height: {ideal: 1280},
+                    aspectRatio: 9/16,
+                    frameRate: {ideal: 30, max: 30},
                     facingMode: "environment",
-                    aspectRatio: {ideal: 1.777},
-                    frameRate: 60
-                    // noiseSuppression: false
                 }}
-
             />
+
+            {cameraError && (
+                <div
+                    className="absolute top-4 left-1/2 -translate-x-1/2 bg-red-500 text-white p-2 rounded shadow-md z-10">
+                    {cameraError}
+                    <button onClick={() => setCameraError('')} className="ml-2 text-sm underline">Закрыть</button>
+                </div>
+            )}
 
             {imageSrc && <img src={imageSrc} alt="" className="mt-10"/>}
 

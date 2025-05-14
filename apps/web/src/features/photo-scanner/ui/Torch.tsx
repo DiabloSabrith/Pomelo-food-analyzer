@@ -1,4 +1,5 @@
-import React, {memo, FC, Ref, useState, useCallback, RefObject} from 'react';
+'use client';
+import React, {memo, FC, Ref, useState, useCallback, RefObject, useEffect} from 'react';
 import Webcam from "react-webcam";
 import {FaBolt} from "react-icons/fa6";
 import {Button} from "@heroui/react";
@@ -8,12 +9,31 @@ interface TorchProps {
     webcamRef: RefObject<Webcam|null>;
 }
 
-export const Torch: FC<TorchProps> = ({
+export const Torch: FC<TorchProps> = memo(({
     webcamRef
 }) => {
     const [isFlashEnabled, setIsFlashEnabled] = useState(false);
 
-    const toggleFlash = useCallback(async () => {
+    const [hasTorch, setHasTorch] = useState(false);
+    useEffect(() => {
+        console.log(webcamRef)
+        if(!webcamRef.current) return;
+        const stream = webcamRef.current.stream;
+        if (!stream) return;
+
+        try {
+            const videoTrack = stream.getVideoTracks()[0];
+            const capabilities = videoTrack.getCapabilities();
+            setHasTorch(('torch' in capabilities));
+        } catch (error) {
+            console.log("No torch", error);
+            setHasTorch(false);
+        }
+    }, [webcamRef]);
+
+    console.log(hasTorch)
+
+    const toggleTorch = useCallback(async () => {
         if (!webcamRef.current) return;
 
         const stream = webcamRef.current.stream;
@@ -45,9 +65,10 @@ export const Torch: FC<TorchProps> = ({
                     ? "text-lime-500"
                     : "text-slate-800"
             )}
-            onPress={toggleFlash}
+            onPress={toggleTorch}
+            disabled={!hasTorch}
         >
             <FaBolt className="size-8" />
         </Button>
     );
-}
+});
