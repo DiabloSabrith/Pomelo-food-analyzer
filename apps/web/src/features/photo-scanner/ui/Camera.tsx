@@ -10,10 +10,23 @@ export const Camera = observer(() => {
     const {registerScannerButtonClickHandler} = usePhotoScannerDeps();
     const webcamRef = useRef<Webcam>(null);
 
+    const [isReady, setIsReady] = useState(false);
     const [cameraError, setCameraError] = useState('');
     const [imageSrc, setImageSrc] = useState<string | null>(null);
 
-    // Захват изображения
+    const handleUserMedia = () => {
+        setIsReady(true);
+        setCameraError('');
+    }
+
+    const handleUserMediaError = useCallback((error: Error | string) => {
+        if (typeof error === 'string') {
+            setCameraError(error);
+        } else {
+            setCameraError(`Ошибка камеры: ${error.name} - ${error.message}`);
+        }
+    }, [setCameraError]);
+
     const capture = useCallback(() => {
         if (!webcamRef.current) return false;
 
@@ -23,28 +36,13 @@ export const Camera = observer(() => {
             // width: 720
             // height: 1920,
             // width: 1080
-        // }
+            // }
         );
 
-        if (image) {
-            setImageSrc(image);
+        if (!image) return setCameraError("Не удалось сделать снимок");
 
-            //
-        } else {
-            setCameraError("Не удалось сделать снимок");
-            console.warn("webcamRef.current.getScreenshot() return null or undefined");
-        }
+        setImageSrc(image);
     }, [webcamRef, setImageSrc, setCameraError]);
-
-    const handleUserMediaError = useCallback((error: Error | string) => {
-        console.warn('Camera access error', error);
-        // Можно использовать имя ошибки для более конкретных сообщений
-        if (typeof error === 'string') {
-            setCameraError(error);
-        } else {
-            setCameraError(`Ошибка камеры: ${error.name} - ${error.message}`);
-        }
-    }, [setCameraError]);
 
     useEffect(() => {
         registerScannerButtonClickHandler(capture);
@@ -53,7 +51,7 @@ export const Camera = observer(() => {
 
     return (
         <div className="absolute inset-0 bg-black"> {/* Добавлен bg-black для фона, если камера не сразу загрузится */}
-            <Torch webcamRef={webcamRef}/>
+            <Torch webcamRef={webcamRef} isCameraReady={isReady}/>
 
             <Webcam
                 className="w-full h-full object-cover" // object-cover лучше, чем bg-black на самой камере
@@ -64,28 +62,39 @@ export const Camera = observer(() => {
                 forceScreenshotSourceSize={true}
 
                 // Video resolution
-                // height={1280}
-                // width={720}
                 // height={1920}
                 // width={1080}
 
                 onUserMediaError={handleUserMediaError}
+                onUserMedia={handleUserMedia}
+
                 videoConstraints={{
                     facingMode: "environment",
                     // width: {ideal: 720},
                     // height: {ideal: 1280},
                     // aspectRatio: 9/16,
                     frameRate: {ideal: 30, max: 60},
+                    // width: {
+                    //     min: 640,
+                    //     max: 2560,
+                    //     ideal: 2560
+                    // },
+                    // height: {
+                    //     min: 360,
+                    //     max: 1440,
+                    //     ideal: 1440
+                    // },
+
                     width: {
                         min: 640,
                         max: 2560,
-                        ideal: 2560
+                        ideal: 1920
 
                     },
                     height: {
                         min: 360,
                         max: 1440,
-                        ideal: 1440
+                        ideal: 1080
                     },
                 }}
             />
