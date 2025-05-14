@@ -1,4 +1,5 @@
 import { ROUTES } from "@/shared/constants";
+import { InstallPrompt } from "@/shared/ui/InstallPWSPrompt";
 import { Button, Link } from "@heroui/react";
 import { NextPage } from 'next';
 // import Link from "next/link";
@@ -29,6 +30,10 @@ export const HomePage: NextPage = ({}) => {
                 >
                     Начать сканирование
                 </Button>
+            </div>
+
+            <div className="mt-10">
+                <InstallPrompt />
             </div>
         </div>
     );

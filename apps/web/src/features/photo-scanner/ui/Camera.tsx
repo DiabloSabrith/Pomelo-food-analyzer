@@ -1,10 +1,10 @@
 'use client';
 
-import {usePhotoScannerDeps} from "@/features/photo-scanner/deps";
-import {observer} from "mobx-react-lite";
-import {useCallback, useEffect, useRef, useState, memo} from "react";
+import { usePhotoScannerDeps } from "@/features/photo-scanner/deps";
+import { Torch } from "@/features/photo-scanner/ui/Torch";
+import { observer } from "mobx-react-lite";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Webcam from "react-webcam";
-import {Torch} from "@/features/photo-scanner/ui/Torch";
 
 export const Camera = observer(() => {
     const {registerScannerButtonClickHandler} = usePhotoScannerDeps();
@@ -56,24 +56,37 @@ export const Camera = observer(() => {
             <Torch webcamRef={webcamRef}/>
 
             <Webcam
-                className="w-full h-full object-cove" // object-cover лучше, чем bg-black на самой камере
+                className="w-full h-full object-cover" // object-cover лучше, чем bg-black на самой камере
                 ref={webcamRef}
+                audio={false}
+                screenshotQuality={1}
+                screenshotFormat="image/jpeg"
+                forceScreenshotSourceSize={true}
+
                 // Video resolution
                 // height={1280}
                 // width={720}
                 // height={1920}
                 // width={1080}
-                screenshotFormat="image/jpeg"
-                screenshotQuality={0.92}
-                forceScreenshotSourceSize={true}
-                audio={false}
+
                 onUserMediaError={handleUserMediaError}
                 videoConstraints={{
+                    facingMode: "environment",
                     // width: {ideal: 720},
                     // height: {ideal: 1280},
-                    aspectRatio: 9/16,
-                    frameRate: {ideal: 30, max: 30},
-                    facingMode: "environment",
+                    // aspectRatio: 9/16,
+                    frameRate: {ideal: 30, max: 60},
+                    width: {
+                        min: 640,
+                        max: 2560,
+                        ideal: 2560
+
+                    },
+                    height: {
+                        min: 360,
+                        max: 1440,
+                        ideal: 1440
+                    },
                 }}
             />
 

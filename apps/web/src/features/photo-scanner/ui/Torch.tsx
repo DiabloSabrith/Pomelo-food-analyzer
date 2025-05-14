@@ -1,9 +1,9 @@
 'use client';
-import React, {memo, FC, Ref, useState, useCallback, RefObject, useEffect} from 'react';
+import { Button } from "@heroui/react";
+import React, { FC, memo, RefObject, useCallback, useEffect, useState } from 'react';
+import { FaBolt } from "react-icons/fa6";
 import Webcam from "react-webcam";
-import {FaBolt} from "react-icons/fa6";
-import {Button} from "@heroui/react";
-import {twJoin} from "tailwind-merge";
+import { twJoin } from "tailwind-merge";
 
 interface TorchProps {
     webcamRef: RefObject<Webcam|null>;
@@ -58,6 +58,7 @@ export const Torch: FC<TorchProps> = memo(({
         <Button
             radius="full"
             isIconOnly
+            isDisabled={true}
             aria-label="Toggle flash"
             className={twJoin(
                 "fixed top-7 right-7 size-12 bg-white shadow-xl z-10 ",
