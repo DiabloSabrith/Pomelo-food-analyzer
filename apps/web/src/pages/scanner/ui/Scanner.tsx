@@ -7,7 +7,7 @@ import {observer} from "mobx-react-lite";
 import React, {FC} from 'react';
 import {scannerStore} from '../model/scanner-store';
 import {ImagePicker} from "@/features/photo-scanner/ui/ImagePicker";
-import {FaImage, FaPenToSquare} from "react-icons/fa6";
+import {FaImage, FaPenToSquare, FaSquarePen} from "react-icons/fa6";
 import {Button} from "@heroui/react";
 import {twJoin} from "tailwind-merge";
 
@@ -37,7 +37,7 @@ export const Scanner: FC = observer(() => {
                         )}
                         type="button"
                     >
-                        <FaPenToSquare className="size-12" />
+                        <FaSquarePen className="size-12" />
                     </Button>
                 </div>
 
