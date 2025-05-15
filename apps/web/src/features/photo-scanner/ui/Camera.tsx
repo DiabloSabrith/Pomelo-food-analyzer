@@ -76,8 +76,6 @@ export const Camera = observer(() => {
         >
             <Torch webcamRef={webcamRef} isCameraReady={isReady}/>
 
-            <ImagePicker />
-
             <CameraError
                 rawError={cameraError}
                 retryCameraAccess={retryCameraAccess}

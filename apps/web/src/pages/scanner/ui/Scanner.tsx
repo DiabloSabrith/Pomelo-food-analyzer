@@ -4,8 +4,12 @@ import {PhotoScanner, PhotoScannerDepsContext} from "@/features/photo-scanner";
 import {useScannerButtonContext} from "@/features/scan-button/context/ScannerButtonContext";
 import {ComposeChildren} from "@/shared/lib/react";
 import {observer} from "mobx-react-lite";
-import {FC} from 'react';
+import React, {FC} from 'react';
 import {scannerStore} from '../model/scanner-store';
+import {ImagePicker} from "@/features/photo-scanner/ui/ImagePicker";
+import {FaImage, FaPenToSquare} from "react-icons/fa6";
+import {Button} from "@heroui/react";
+import {twJoin} from "tailwind-merge";
 
 export const Scanner: FC = observer(() => {
     const {registerClickHandler} = useScannerButtonContext();
@@ -19,6 +23,24 @@ export const Scanner: FC = observer(() => {
             }}/>
 
             <div className="h-screen w-screen relative">
+
+                <div className="fixed left-0 right-0 w-full bottom-28 flex justify-evenly z-10">
+                    <ImagePicker />
+
+                    <div className="size-20"></div>
+
+                    <Button
+                        isIconOnly
+                        aria-label="Toggle flash"
+                        className={twJoin(
+                            "size-20 bg-white shadow-xl text-lime-600 rounded-4xl",
+                        )}
+                        type="button"
+                    >
+                        <FaPenToSquare className="size-12" />
+                    </Button>
+                </div>
+
                 <PhotoScanner/>
             </div>
         </ComposeChildren>

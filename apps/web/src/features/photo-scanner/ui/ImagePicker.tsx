@@ -36,7 +36,7 @@ export const ImagePicker: FC<ImagePickerProps> = ({}) => {
     };
 
     return (
-        <div className="fixed left-1/4 -translate-x-1/2 bottom-32 z-10">
+        <div className="">
             <label>
                 <input
                     type="file"
@@ -47,11 +47,10 @@ export const ImagePicker: FC<ImagePickerProps> = ({}) => {
                 />
 
                 <Button
-                    radius="full"
                     isIconOnly
                     aria-label="Toggle flash"
                     className={twJoin(
-                        "size-18 bg-white shadow-xl text-lime-500",
+                        "size-20 bg-white shadow-xl text-lime-600 rounded-4xl",
                     )}
                     type="button"
                     onPress={handleClick}
