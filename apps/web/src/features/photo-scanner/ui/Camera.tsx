@@ -6,15 +6,20 @@ import { Torch } from "@/features/photo-scanner/ui/Torch";
 import { observer } from "mobx-react-lite";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Webcam from "react-webcam";
+import {ImagePicker} from "@/features/photo-scanner/ui/ImagePicker";
 
 export const Camera = observer(() => {
-    const { registerScannerButtonClickHandler } = usePhotoScannerDeps();
+    const {
+        registerScannerButtonClickHandler,
+        photo,
+        setPhoto
+    } = usePhotoScannerDeps();
+
     const webcamRef = useRef<Webcam>(null);
 
     const [showWebcam, setShowWebcam] = useState(true);
     const [isReady, setIsReady] = useState(false);
     const [cameraError, setCameraError] = useState<Error | string | undefined>();
-    const [imageSrc, setImageSrc] = useState<string | null>(null);
 
     const handleUserMedia = () => {
         setIsReady(true);
@@ -46,17 +51,17 @@ export const Camera = observer(() => {
 
         if (!image) return setCameraError("Не удалось сделать снимок");
 
-        setImageSrc(image);
-    }, [webcamRef, setImageSrc, setCameraError, showWebcam]);
+        setPhoto(image);
+    }, [webcamRef, setPhoto, setCameraError, showWebcam]);
 
     const handleScannerButtonClick = () => {
         // Take a photo
-        if (!imageSrc) {
+        if (!photo) {
             capture();
         }
 
-        if (imageSrc) {
-            setImageSrc(null);
+        if (photo) {
+            setPhoto(null);
         }
     }
 
@@ -71,12 +76,14 @@ export const Camera = observer(() => {
         >
             <Torch webcamRef={webcamRef} isCameraReady={isReady}/>
 
+            <ImagePicker />
+
             <CameraError
                 rawError={cameraError}
                 retryCameraAccess={retryCameraAccess}
             />
 
-            {(showWebcam && !imageSrc)
+            {(showWebcam && !photo)
                 ? <Webcam
                     className="size-full object-cover"
                     ref={webcamRef}
@@ -124,9 +131,9 @@ export const Camera = observer(() => {
                 : null
             }
 
-            {imageSrc &&
+            {photo &&
                 <img
-                    src={imageSrc}
+                    src={photo}
                     alt=""
                     className="size-full object-cover"
                 />

@@ -5,6 +5,7 @@ class ScannerStore {
 
     scanId: string = "";
 
+    photo: string | null = null;
     photoUploadProgress: number = 0;
     scanningStatus: ScanningStatues = ScanningStatues.INITIAL;
 
@@ -24,6 +25,10 @@ class ScannerStore {
                 }
             }
         );
+    }
+
+    setPhoto(photo: string | null) {
+        this.photo = photo;
     }
 }
 

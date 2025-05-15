@@ -1,9 +1,12 @@
-import { createStrictContext, useStrictContext } from "@/shared/lib/react";
+import {createStrictContext, useStrictContext} from "@/shared/lib/react";
 
 export type PhotoScannerDeps = {
     registerScannerButtonClickHandler: (fn: () => void) => void;
 
-    photoUploadProgress: number;
+    photo: string | null,
+    setPhoto: (photoBase64: string | null) => void,
+    // photoUploadProgress: number;
+
 };
 
 export const PhotoScannerDepsContext = createStrictContext<PhotoScannerDeps>();
