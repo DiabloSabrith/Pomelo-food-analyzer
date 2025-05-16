@@ -43,7 +43,7 @@ import * as Joi from 'joi';
                 REDIS_URL: Joi.string().uri().required(),
 
                 // OCR
-                OCR_API_URL: Joi.string().required(),
+                OCR_API_KEY: Joi.string().required(),
             }),
             validationOptions: {
                 abortEarly: false, // Show all validation errors

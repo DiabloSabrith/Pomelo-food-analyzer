@@ -6,10 +6,10 @@ from uuid import uuid4
 from llama_parse import LlamaParse
 from dotenv import load_dotenv
 
-load_dotenv()
+# load_dotenv()
 
 class OCRService:
-    def __init__(self, api_key):
+    def __init__(self):
         api_key = os.getenv("OCR_API_KEY")
         self.parser = LlamaParse(
             api_key=api_key,
@@ -29,8 +29,11 @@ class OCRService:
         print(f"Recognizing text on photo: {photo_url}")
 
         try:
+            photo_url = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSOStmHOLzeWwHmq0eQSyD8Z5J3obS_f8fN6w&s"
+            photo_url = "https://tornado.shop/images/detailed/83/P1803179.jpg"
             ocr_result = self.parser.load_data(photo_url)
             text = "\n".join([doc.text_resource.text for doc in ocr_result])
+            print(text)
 
             result = self.parse_product_info(text)
 
@@ -43,8 +46,6 @@ class OCRService:
             raise Exception(f"Error processing image: {str(e)}")
 
     def parse_product_info(self, text):
-        scan_id = str(uuid4())
-
         name_match = re.search(r'^#?\s*(.*?)\s*(?=(?:#?\s*Состав|$))', text, re.MULTILINE | re.DOTALL)
         name = name_match.group(1).strip() if name_match else ""
 
@@ -53,7 +54,7 @@ class OCRService:
         composition = composition_match.group(1).strip() if composition_match else ""
 
         energy_value = {
-            "weight": "100g",
+            "weight": "100г",
             "kcal": 0,
             "protein": 0.0,
             "fat": 0.0,
@@ -77,7 +78,6 @@ class OCRService:
             energy_value["kcal"] = int(kcal_match.group(1))
 
         return {
-            "scanId": scan_id,
             "name": name,
             "composition": composition,
             "energy_value": energy_value
