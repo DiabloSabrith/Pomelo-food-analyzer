@@ -26,23 +26,6 @@ export class ScanService {
         this.sseClients.set(scanId, subject);
     }
 
-    handleScanStatusChanged(data: ScanStatusChanged.Payload) {
-        const { scanId, status } = data;
-        const clientSubject = this.sseClients.get(scanId);
-
-        if (clientSubject) {
-            clientSubject.next({
-                event: ScanStatusChanged.topic,
-                data: data
-            });
-
-            // Close the connection if the scan is completed
-            if (status === ScanStatusChanged.Statuses.COMPLETED) {
-                clientSubject.complete();
-            }
-        }
-    }
-
     async streamScanStatus(scanId: string) {
         // Check if the scan exists
         const scan = await this.getOne(scanId);
@@ -65,6 +48,24 @@ export class ScanService {
                 clearTimeout(timeout);
             })
         );
+    }
+
+    handleScanStatusChanged(data: ScanStatusChanged.Payload) {
+        const { scanId, status } = data;
+        const clientSubject = this.sseClients.get(scanId);
+
+        if (!clientSubject) return;
+
+        // Send the event to the client
+        clientSubject.next({
+            event: ScanStatusChanged.topic,
+            data: data
+        });
+
+        // Close the connection if the scan is completed
+        if (status === ScanStatusChanged.Statuses.COMPLETED) {
+            clientSubject.complete();
+        }
     }
 
     async getAll() {
