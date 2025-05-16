@@ -8,7 +8,7 @@ import React, {FC} from 'react';
 import {scannerStore} from '../model/scanner-store';
 import {ImagePicker} from "@/features/photo-scanner/ui/ImagePicker";
 import {FaImage, FaPenToSquare, FaSquarePen} from "react-icons/fa6";
-import {Button} from "@heroui/react";
+import {Button} from "@heroui/button";
 import {twJoin} from "tailwind-merge";
 
 export const Scanner: FC = observer(() => {

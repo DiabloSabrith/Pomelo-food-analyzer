@@ -1,4 +1,4 @@
-import { Button } from "@heroui/react";
+import { Button } from "@heroui/button";
 import React, { FC, useEffect, useState } from 'react';
 import { FaCamera } from "react-icons/fa6";
 

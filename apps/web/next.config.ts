@@ -5,6 +5,9 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
     reactStrictMode: true,
+    experimental: {
+        optimizePackageImports: ['react-icons'],
+    },
     // webpack(config) {
     //     // Добавляем корень монорепозитория в пути разрешения модулей
     //     config.resolve.modules.push(path.resolve(__dirname, '../..'));
@@ -33,4 +36,9 @@ const nextConfig: NextConfig = {
     },
 };
 
-export default nextConfig;
+const withBundleAnalyzer = require('@next/bundle-analyzer')({
+    enabled: process.env.ANALYZE === 'true',
+    // enabled: true
+})
+
+module.exports = withBundleAnalyzer(nextConfig)

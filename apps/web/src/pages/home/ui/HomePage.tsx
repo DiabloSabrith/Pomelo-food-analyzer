@@ -1,6 +1,7 @@
 import { ROUTES } from "@/shared/constants";
 import { InstallPrompt } from "@/shared/ui/InstallPWSPrompt";
-import { Button, Link } from "@heroui/react";
+import { Button } from "@heroui/button";
+import { Link } from "@heroui/link";
 import { NextPage } from 'next';
 // import Link from "next/link";
 

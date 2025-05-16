@@ -41,9 +41,12 @@ import * as Joi from 'joi';
 
                 // Redis
                 REDIS_URL: Joi.string().uri().required(),
+
+                // OCR
+                OCR_API_URL: Joi.string().required(),
             }),
             validationOptions: {
-                abortEarly: false, // Показывать все ошибки валидации, а не первую
+                abortEarly: false, // Show all validation errors
             },
         })
     ],

@@ -1,7 +1,7 @@
 import React, {memo, FC, ChangeEvent, useRef} from 'react';
 import {twJoin} from "tailwind-merge";
 import {FaBolt, FaImage} from "react-icons/fa6";
-import {Button} from "@heroui/react";
+import {Button} from "@heroui/button";
 import {usePhotoScannerDeps} from "@/features/photo-scanner/deps";
 
 interface ImagePickerProps {
