@@ -11,8 +11,8 @@ import {FaSquarePen} from "react-icons/fa6";
 import {Button} from "@heroui/button";
 import {twJoin} from "tailwind-merge";
 import {RetakePhoto} from "@/features/photo-scanner/ui/RetakePhoto";
-import {AnalysisLoader} from "@/features/analysis-loader/ui/AnalysisLoader";
-import {AnalysisLoaderDepsContext} from "@/features/analysis-loader/deps";
+import {AnalysisLoader, AnalysisLoaderDepsContext} from "@/features/analysis-loader";
+// import {ScanResult} from "@/features/scan-result";
 
 export const Scanner: FC = observer(() => {
     const {registerClickHandler} = useScannerButtonContext();
@@ -61,6 +61,8 @@ export const Scanner: FC = observer(() => {
                 <PhotoScanner/>
 
                 <AnalysisLoader />
+
+                {/*<ScanResult />*/}
             </div>
         </ComposeChildren>
     );
