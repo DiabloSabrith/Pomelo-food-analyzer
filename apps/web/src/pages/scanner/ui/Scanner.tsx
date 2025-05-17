@@ -19,13 +19,13 @@ export const Scanner: FC = observer(() => {
             <PhotoScannerDepsContext.Provider value={{
                 registerScannerButtonClickHandler: registerClickHandler,
                 photo: scannerStore.photo,
-                setPhoto: (photo: string | null) => {scannerStore.setPhoto(photo)},
+                setPhoto: (photo: File | null) => {scannerStore.setPhoto(photo)},
                 createScan: () => scannerStore.createScan(),
             }}/>
 
             <div className="h-screen w-screen relative">
 
-                <div className="fixed left-0 right-0 w-full bottom-28 flex justify-evenly z-10">
+                <div className="fixed left-0 right-0 w-full bottom-28 flex justify-evenly z-10 pointer-events-none">
                     <ImagePicker />
 
                     <div className="size-20"></div>
@@ -34,7 +34,7 @@ export const Scanner: FC = observer(() => {
                         isIconOnly
                         aria-label="Toggle flash"
                         className={twJoin(
-                            "size-20 bg-white shadow-xl text-lime-600 rounded-4xl",
+                            "size-20 bg-white shadow-xl text-lime-600 rounded-4xl pointer-events-auto",
                         )}
                         type="button"
                     >

@@ -36,7 +36,7 @@ export const ImagePicker: FC<ImagePickerProps> = ({}) => {
     };
 
     return (
-        <div className="">
+        <div className="pointer-events-auto">
             <label>
                 <input
                     type="file"
