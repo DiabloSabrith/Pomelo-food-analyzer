@@ -5,6 +5,7 @@ import {dataUriToFile} from "@/shared/lib/dataUriToFile";
 class ScannerStore {
 
     scanId: string = "";
+    errors: string[] = [];
 
     photo: File | null = null;
     photoUploadProgress: number = 0;
@@ -32,29 +33,10 @@ class ScannerStore {
         this.photo = photo;
     }
 
-    async createScan(): Promise<string> {
-        if (!this.photo) return '';
-
-        // function base64FileToBlob(dataURI: string) {
-        //     const splitDataURI = dataURI.split(',')
-        //     const byteString = splitDataURI[0].indexOf('base64') >= 0 ? atob(splitDataURI[1]) : decodeURI(splitDataURI[1])
-        //     const mimeString = splitDataURI[0].split(':')[1].split(';')[0]
-        //
-        //     const ia = new Uint8Array(byteString.length)
-        //     for (let i = 0; i < byteString.length; i++)
-        //         ia[i] = byteString.charCodeAt(i)
-        //
-        //     return new Blob([ia], { type: mimeString })
-        // }
-
-
-
+    async createScan(): Promise<boolean> {
+        if (!this.photo) return false;
+        this.errors = [];
         console.log('send photo')
-
-        // const convertPhoto = await fetch(this.photo);
-        // const blob = await convertPhoto.blob();
-        // const photo = new File([blob], "scan");
-
 
         const formData = new FormData();
         formData.append('photo', this.photo);
@@ -69,10 +51,12 @@ class ScannerStore {
             const result = await response.json();
 
             console.log("scanId: ",result.scan.id);
-            return result.scan.id;
+            this.scanId = result.scan.id;
+            return true;
         } catch (error) {
             console.log(`Ошибка: ${(error as Error).message}`);
-            return '';
+            this.scanId = '';
+            return false;
         }
     }
 }

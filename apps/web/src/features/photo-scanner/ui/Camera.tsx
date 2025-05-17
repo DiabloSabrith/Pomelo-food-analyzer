@@ -64,7 +64,7 @@ export const Camera = observer(() => {
 
         if (photo) {
             await createScan();
-            // setPhoto(null);
+            setPhoto(null);
         }
     }
 

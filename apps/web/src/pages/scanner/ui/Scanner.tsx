@@ -10,6 +10,7 @@ import {ImagePicker} from "@/features/photo-scanner/ui/ImagePicker";
 import {FaImage, FaPenToSquare, FaSquarePen} from "react-icons/fa6";
 import {Button} from "@heroui/button";
 import {twJoin} from "tailwind-merge";
+import {RetakePhoto} from "@/features/photo-scanner/ui/RetakePhoto";
 
 export const Scanner: FC = observer(() => {
     const {registerClickHandler} = useScannerButtonContext();
@@ -19,27 +20,32 @@ export const Scanner: FC = observer(() => {
             <PhotoScannerDepsContext.Provider value={{
                 registerScannerButtonClickHandler: registerClickHandler,
                 photo: scannerStore.photo,
-                setPhoto: (photo: File | null) => {scannerStore.setPhoto(photo)},
+                setPhoto: (photo: File | null) => {
+                    scannerStore.setPhoto(photo)
+                },
                 createScan: () => scannerStore.createScan(),
             }}/>
 
             <div className="h-screen w-screen relative">
 
                 <div className="fixed left-0 right-0 w-full bottom-28 flex justify-evenly z-10 pointer-events-none">
-                    <ImagePicker />
+                    <ImagePicker/>
 
                     <div className="size-20"></div>
 
-                    <Button
-                        isIconOnly
-                        aria-label="Toggle flash"
-                        className={twJoin(
-                            "size-20 bg-white shadow-xl text-lime-600 rounded-4xl pointer-events-auto",
-                        )}
-                        type="button"
-                    >
-                        <FaSquarePen className="size-12" />
-                    </Button>
+                    {scannerStore.photo
+                        ? <RetakePhoto/>
+                        : <Button
+                            isIconOnly
+                            aria-label="Toggle flash"
+                            className={twJoin(
+                                "size-20 bg-white shadow-xl text-lime-600 rounded-4xl pointer-events-auto",
+                            )}
+                            type="button"
+                        >
+                            <FaSquarePen className="size-12"/>
+                        </Button>
+                    }
                 </div>
 
                 <PhotoScanner/>
