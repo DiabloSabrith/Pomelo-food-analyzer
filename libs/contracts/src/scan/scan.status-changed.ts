@@ -3,6 +3,7 @@ export namespace ScanStatusChanged {
 
     export const Statuses = {
         INITIAL: 'initial',
+        UPLOADING: 'uploading',
         CREATED: 'created',
         RECOGNITION_PENDING: 'recognition_pending',
         RECOGNIZING: 'recognizing',

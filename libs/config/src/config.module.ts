@@ -25,6 +25,8 @@ import * as Joi from 'joi';
                 // Ports and URLs of all microservices
                 WEB_HOST: Joi.string().uri().required(),
                 WEB_PORT: Joi.number().port().required(),
+                API_URL: Joi.string().uri().required(),
+                NEXT_PUBLIC_API_URL: Joi.string().uri().required(),
                 API_GATEWAY_HOST: Joi.string().uri().required(),
                 API_GATEWAY_PORT: Joi.number().port().required(),
                 ACCOUNT_HOST: Joi.string().uri().required(),

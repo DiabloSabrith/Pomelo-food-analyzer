@@ -8,6 +8,7 @@ import {microserviceUrls} from "@app/config";
 export class S3Service {
     private s3Client: S3Client;
     private bucketName: string;
+    private apiUrl: string;
 
     constructor(private configService: ConfigService) {
         this.s3Client = new S3Client({
@@ -20,6 +21,7 @@ export class S3Service {
             forcePathStyle: true, // Important for MinIO compatibility
         });
         this.bucketName = this.configService.get<string>('S3_BUCKET_NAME', '');
+        this.apiUrl = this.configService.get<string>('API_URL', '')
     }
 
     /**
@@ -45,7 +47,7 @@ export class S3Service {
         await this.s3Client.send(command);
 
         // const url = `${this.s3Client.config.bucketEndpoint}/${this.bucketName}/${filePath}`;
-        const url = `${microserviceUrls.apiGateway}/storage/${filePath}`;
+        const url = `${this.apiUrl}/storage/${filePath}`;
         return {filePath, url};
     }
 

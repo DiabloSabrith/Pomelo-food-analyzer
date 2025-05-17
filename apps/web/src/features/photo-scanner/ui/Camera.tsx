@@ -8,6 +8,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Webcam from "react-webcam";
 import {ImagePicker} from "@/features/photo-scanner/ui/ImagePicker";
 import {dataUriToFile} from "@/shared/lib/dataUriToFile";
+import {microserviceUrls} from "@app/config/microservice-urls";
 
 export const Camera = observer(() => {
     const {
@@ -63,8 +64,7 @@ export const Camera = observer(() => {
         }
 
         if (photo) {
-            await createScan();
-            setPhoto(null);
+            createScan();
         }
     }
 

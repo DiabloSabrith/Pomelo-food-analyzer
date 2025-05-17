@@ -4,16 +4,22 @@ import {PhotoScanner, PhotoScannerDepsContext} from "@/features/photo-scanner";
 import {useScannerButtonContext} from "@/features/scan-button/context/ScannerButtonContext";
 import {ComposeChildren} from "@/shared/lib/react";
 import {observer} from "mobx-react-lite";
-import React, {FC} from 'react';
+import React, {FC, useEffect} from 'react';
 import {scannerStore} from '../model/scanner-store';
 import {ImagePicker} from "@/features/photo-scanner/ui/ImagePicker";
-import {FaImage, FaPenToSquare, FaSquarePen} from "react-icons/fa6";
+import {FaSquarePen} from "react-icons/fa6";
 import {Button} from "@heroui/button";
 import {twJoin} from "tailwind-merge";
 import {RetakePhoto} from "@/features/photo-scanner/ui/RetakePhoto";
+import {AnalysisLoader} from "@/features/analysis-loader/ui/AnalysisLoader";
+import {AnalysisLoaderDepsContext} from "@/features/analysis-loader/deps";
 
 export const Scanner: FC = observer(() => {
     const {registerClickHandler} = useScannerButtonContext();
+
+    useEffect(() => {
+        return () => scannerStore.dispose();
+    }, []);
 
     return (
         <ComposeChildren>
@@ -24,6 +30,10 @@ export const Scanner: FC = observer(() => {
                     scannerStore.setPhoto(photo)
                 },
                 createScan: () => scannerStore.createScan(),
+            }}/>
+
+            <AnalysisLoaderDepsContext.Provider value={{
+                scanningStatus: scannerStore.scanningStatus
             }}/>
 
             <div className="h-screen w-screen relative">
@@ -49,6 +59,8 @@ export const Scanner: FC = observer(() => {
                 </div>
 
                 <PhotoScanner/>
+
+                <AnalysisLoader />
             </div>
         </ComposeChildren>
     );

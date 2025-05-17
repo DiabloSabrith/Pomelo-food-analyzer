@@ -29,8 +29,8 @@ class OCRService:
         print(f"Recognizing text on photo: {photo_url}")
 
         try:
-            photo_url = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSOStmHOLzeWwHmq0eQSyD8Z5J3obS_f8fN6w&s"
-            photo_url = "https://tornado.shop/images/detailed/83/P1803179.jpg"
+#             photo_url = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSOStmHOLzeWwHmq0eQSyD8Z5J3obS_f8fN6w&s"
+#             photo_url = "https://tornado.shop/images/detailed/83/P1803179.jpg"
             ocr_result = self.parser.load_data(photo_url)
             text = "\n".join([doc.text_resource.text for doc in ocr_result])
             print(text)

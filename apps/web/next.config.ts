@@ -26,14 +26,14 @@ const nextConfig: NextConfig = {
     //     return config;
     // },
     /* config options here */
-    async rewrites() {
-        return [
-            {
-                source     : '/api/:path*',
-                destination: 'http://localhost:3000/:path*',
-            },
-        ];
-    },
+    // async rewrites() {
+    //     return [
+    //         {
+    //             source: '/api/:path*',
+    //             destination: 'http://localhost:3000/:path*', // Matched parameters can be used in the destination
+    //         },
+    //     ]
+    // },
 };
 
 const withBundleAnalyzer = require('@next/bundle-analyzer')({
