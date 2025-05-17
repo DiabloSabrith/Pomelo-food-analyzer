@@ -28,7 +28,7 @@ COPY libs ./libs/
 
 WORKDIR /app/apps/web
 
-COPY apps/web/package*.json ./
+COPY apps/web/package.json ./
 COPY apps/web/tsconfig*.json ./
 
 # Install all dependencies (including devDependencies)

@@ -1,6 +1,5 @@
 import {Scan, ScanningStatues, ScanStatusChanged} from "@/shared/api/scan";
-import { makeAutoObservable, reaction } from "mobx";
-import {dataUriToFile} from "@/shared/lib/dataUriToFile";
+import { makeAutoObservable } from "mobx";
 import {apiUrl} from "@/shared/api/api-instanse";
 
 class ScannerStore {

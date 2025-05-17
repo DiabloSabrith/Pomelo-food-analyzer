@@ -6,7 +6,6 @@ export type PhotoScannerDeps = {
     photo: File | null,
     setPhoto: (photo: File | null) => void,
     createScan: () => Promise<boolean>;
-    // photoUploadProgress: number;
 
 };
 

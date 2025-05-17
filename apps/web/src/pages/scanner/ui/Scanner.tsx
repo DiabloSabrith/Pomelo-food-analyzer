@@ -12,7 +12,7 @@ import {Button} from "@heroui/button";
 import {twJoin} from "tailwind-merge";
 import {RetakePhoto} from "@/features/photo-scanner/ui/RetakePhoto";
 import {AnalysisLoader, AnalysisLoaderDepsContext} from "@/features/analysis-loader";
-// import {ScanResult} from "@/features/scan-result";
+import {ScanResult, ScanResultDepsContext} from "@/features/scan-result";
 
 export const Scanner: FC = observer(() => {
     const {registerClickHandler} = useScannerButtonContext();
@@ -34,6 +34,10 @@ export const Scanner: FC = observer(() => {
 
             <AnalysisLoaderDepsContext.Provider value={{
                 scanningStatus: scannerStore.scanningStatus
+            }}/>
+
+            <ScanResultDepsContext.Provider value={{
+                scanResult: scannerStore.scanResult,
             }}/>
 
             <div className="h-screen w-screen relative">
@@ -62,7 +66,7 @@ export const Scanner: FC = observer(() => {
 
                 <AnalysisLoader />
 
-                {/*<ScanResult />*/}
+                <ScanResult />
             </div>
         </ComposeChildren>
     );

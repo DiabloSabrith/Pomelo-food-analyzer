@@ -10,10 +10,9 @@ interface ScannerProps {
 }
 
 export const PhotoScanner: FC<ScannerProps> = observer(({}) => {
-    const {
-              photoUploadProgress,
-              registerScannerButtonClickHandler
-          } = usePhotoScannerDeps();
+    // const {
+    //           registerScannerButtonClickHandler
+    //       } = usePhotoScannerDeps();
 
     // // Register the ScannerButton click handler
     // useEffect(() => {

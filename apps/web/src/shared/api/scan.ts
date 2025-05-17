@@ -1,6 +1,6 @@
 import { ScanStatusChanged } from "@app/contracts/scan/scan.status-changed";
 import type { Scan } from "@app/interfaces";
-import { ScanStatus, ScanType } from "@app/interfaces";
+import { ScanStatus, ScanType } from "@app/interfaces/scan.interface";
 
 export { ScanStatus, ScanType, Scan, ScanStatusChanged };
 
