@@ -7,12 +7,14 @@ import { observer } from "mobx-react-lite";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Webcam from "react-webcam";
 import {ImagePicker} from "@/features/photo-scanner/ui/ImagePicker";
+import {dataUriToFile} from "@/shared/lib/dataUriToFile";
 
 export const Camera = observer(() => {
     const {
         registerScannerButtonClickHandler,
         photo,
-        setPhoto
+        setPhoto,
+        createScan
     } = usePhotoScannerDeps();
 
     const webcamRef = useRef<Webcam>(null);
@@ -40,7 +42,7 @@ export const Camera = observer(() => {
         if (!showWebcam) return setShowWebcam(true);
         if (!webcamRef.current) return false;
 
-        const image = webcamRef.current.getScreenshot(
+        const screenshot = webcamRef.current.getScreenshot(
             // {
             // height: 1280,
             // width: 720
@@ -49,19 +51,20 @@ export const Camera = observer(() => {
             // }
         );
 
-        if (!image) return setCameraError("Не удалось сделать снимок");
+        if (!screenshot) return setCameraError("Не удалось сделать снимок");
 
-        setPhoto(image);
+        setPhoto(dataUriToFile(screenshot, 'scan'));
     }, [webcamRef, setPhoto, setCameraError, showWebcam]);
 
-    const handleScannerButtonClick = () => {
+    const handleScannerButtonClick = async () => {
         // Take a photo
         if (!photo) {
             capture();
         }
 
         if (photo) {
-            setPhoto(null);
+            await createScan();
+            // setPhoto(null);
         }
     }
 
@@ -131,7 +134,7 @@ export const Camera = observer(() => {
 
             {photo &&
                 <img
-                    src={photo}
+                    src={URL.createObjectURL(photo)}
                     alt=""
                     className="size-full object-cover"
                 />

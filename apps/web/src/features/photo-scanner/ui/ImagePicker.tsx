@@ -23,13 +23,13 @@ export const ImagePicker: FC<ImagePickerProps> = ({}) => {
     const handleImageChange = (event: ChangeEvent<HTMLInputElement>) => {
         const file = event.target.files?.[0];
         if (file && ['image/png', 'image/jpeg', 'image/jpg'].includes(file.type)) {
-            const reader = new FileReader();
-            console.log('qwewqe')
-            reader.onload = () => {
-                const base64String = reader.result;
-                setPhoto(base64String as string);
-            };
-            reader.readAsDataURL(file);
+            // const reader = new FileReader();
+            // reader.onload = () => {
+            //     const base64String = reader.result;
+            //     setPhoto(base64String as string);
+            // };
+            // reader.readAsDataURL(file);
+            setPhoto(file);
         } else {
             alert('Выберите PNG, JPEG или JPG фотографию');
         }

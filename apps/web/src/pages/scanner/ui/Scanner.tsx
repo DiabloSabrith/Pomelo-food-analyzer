@@ -17,9 +17,10 @@ export const Scanner: FC = observer(() => {
     return (
         <ComposeChildren>
             <PhotoScannerDepsContext.Provider value={{
+                registerScannerButtonClickHandler: registerClickHandler,
                 photo: scannerStore.photo,
                 setPhoto: (photo: string | null) => {scannerStore.setPhoto(photo)},
-                registerScannerButtonClickHandler: registerClickHandler
+                createScan: () => scannerStore.createScan(),
             }}/>
 
             <div className="h-screen w-screen relative">
