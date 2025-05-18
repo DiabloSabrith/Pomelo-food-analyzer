@@ -1,11 +1,11 @@
-import React, {FC} from 'react';
-import {twJoin} from "tailwind-merge";
-import {FaXmark} from "react-icons/fa6";
-import {Button} from "@heroui/button";
-import {usePhotoScannerDeps} from "@/features/photo-scanner/deps";
+import { usePhotoScannerDeps } from "@/features/photo-scanner/deps";
+import { Button } from "@heroui/button";
+import React, { FC } from 'react';
+import { FaXmark } from "react-icons/fa6";
+import { twJoin } from "tailwind-merge";
 
 export const RetakePhoto: FC = () => {
-    const {setPhoto} = usePhotoScannerDeps();
+    const {retakePhoto} = usePhotoScannerDeps();
 
     return (
         <Button
@@ -15,7 +15,7 @@ export const RetakePhoto: FC = () => {
                 "size-20 bg-white shadow-xl text-lime-600 rounded-4xl pointer-events-auto",
             )}
             type="button"
-            onPress={() => setPhoto(null)}
+            onPress={retakePhoto}
         >
             <FaXmark className="size-12" />
         </Button>

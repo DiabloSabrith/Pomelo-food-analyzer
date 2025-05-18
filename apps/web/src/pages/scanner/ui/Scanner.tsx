@@ -53,6 +53,9 @@ export const Scanner: FC = observer(() => {
                 setPhoto: (photo: File | null) => {
                     scannerStore.setPhoto(photo)
                 },
+                retakePhoto: () => {
+                    scannerStore.reset();
+                }
             }}/>
 
             <AnalysisLoaderDepsContext.Provider value={{

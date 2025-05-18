@@ -11,7 +11,6 @@ export const ScanningStatues = ScanStatusChanged.Statuses;
 export type ScanningStatues = typeof ScanningStatues[keyof typeof ScanningStatues];
 
 export const scanApi = {
-
     getScanById: async (scanId: string) => {
         const result = await api.get<ScanGetScan.Response>('/scans/' + scanId);
         return result;
@@ -21,8 +20,8 @@ export const scanApi = {
         const formData = new FormData();
         formData.append('photo', photo);
         formData.append('userId', userId);
-        formData.append('type', 'photo');
+        formData.append('type', type);
 
-        return api.post<ScanCreate.Response>("/scan", formData);
+        return api.post<ScanCreate.Response>("/scans", formData);
     }
 }
