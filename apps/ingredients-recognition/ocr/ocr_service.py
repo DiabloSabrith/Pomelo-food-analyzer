@@ -28,6 +28,12 @@ class OCRService:
         """
         print(f"Recognizing text on photo: {photo_url}")
 
+        return {
+            "name": 'Лимонад BITA ДЮШЕС',
+            "composition": 'вода природная минеральная столовая питьевая; регулятор кислотности - лимонная кислота; комплексная пищевая добавка Смесь подсластителей (цикламат натрия, аспартам, сахаринат натрия, ацесульфам калия); ароматизатор натуральный Дюшес, консервант - бензоат натрия; комплексная пищевая добавка Раствор красителя Цвет шоколада (краситель: сахарный колер IV, E150d, консерванты: сорбат калия E202, бензоат натрия E211); ароматизатор Сахарный.',
+            "energy_value": {"weight": "100г", "kcal": 0, "protein": 0.0, "fat": 0.0, "carbohydrates": 0.0}
+        }
+
         try:
 #             photo_url = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSOStmHOLzeWwHmq0eQSyD8Z5J3obS_f8fN6w&s"
 #             photo_url = "https://tornado.shop/images/detailed/83/P1803179.jpg"
@@ -46,12 +52,6 @@ class OCRService:
             raise Exception(f"Error processing image: {str(e)}")
 
     def parse_product_info(self, text):
-        return {
-            "name": 'Лимонад BITA ДЮШЕС',
-            "composition": 'вода природная минеральная столовая питьевая; регулятор кислотности - лимонная кислота; комплексная пищевая добавка Смесь подсластителей (цикламат натрия, аспартам, сахаринат натрия, ацесульфам калия); ароматизатор натуральный Дюшес, консервант - бензоат натрия; комплексная пищевая добавка Раствор красителя Цвет шоколада (краситель: сахарный колер IV, E150d, консерванты: сорбат калия E202, бензоат натрия E211); ароматизатор Сахарный.',
-            "energy_value": {"weight": "100г", "kcal": 0, "protein": 0.0, "fat": 0.0, "carbohydrates": 0.0}
-        }
-
         name_match = re.search(r'^#?\s*(.*?)\s*(?=(?:#?\s*Состав|$))', text, re.MULTILINE | re.DOTALL)
         name = name_match.group(1).strip() if name_match else ""
 

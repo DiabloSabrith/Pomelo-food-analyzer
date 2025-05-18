@@ -85,7 +85,7 @@ export class ScanService {
                 type: scanEntity.type,
                 photoUrl: scanEntity.photoUrl,
             });
-        }, 50);
+        }, 250);
 
         return result;
     }
