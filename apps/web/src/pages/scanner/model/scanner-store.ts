@@ -1,6 +1,6 @@
-import {Scan, ScanningStatues, ScanStatusChanged} from "@/shared/api/scan";
+import { Scan, ScanningStatues, ScanStatusChanged } from "@/entities/scan";
+import { API_BASE_URL } from "@/shared/api/api-instanse";
 import { makeAutoObservable } from "mobx";
-import {apiUrl} from "@/shared/api/api-instanse";
 
 class ScannerStore {
 
@@ -45,7 +45,7 @@ class ScannerStore {
         formData.append('type', 'food');
 
         try {
-            const response = await fetch(apiUrl + '/scans', {
+            const response = await fetch(API_BASE_URL + '/scans', {
                 method: 'POST',
                 body  : formData,
             });
@@ -71,7 +71,7 @@ class ScannerStore {
         if (!this.scanId || this.eventSource)
             this.unsubscribeScanStatusUpdates();
 
-        this.eventSource = new EventSource(apiUrl + `/scans/${this.scanId}/status-updates`);
+        this.eventSource = new EventSource(API_BASE_URL + `/scans/${this.scanId}/status-updates`);
 
         this.eventSource.onopen = () => console.log('>>> SSE connection opened');
 
@@ -100,7 +100,7 @@ class ScannerStore {
     }
 
     private getScanResult = async () => {
-        const response = await fetch(apiUrl + '/scans/' + this.scanId);
+        const response = await fetch(API_BASE_URL + '/scans/' + this.scanId);
         const result: Scan = await response.json();
         this.scanResult = result;
         console.log(this.scanResult)

@@ -1,5 +1,5 @@
+import { ScanningStatues } from "@/entities/scan";
 import { createStrictContext, useStrictContext } from "@/shared/lib/react";
-import {ScanningStatues} from "@/shared/api/scan";
 
 export type AnalysisLoaderDeps = {
     scanningStatus: ScanningStatues;

@@ -15,7 +15,7 @@ export namespace ScanCreate {
         // Just for documentation
         // `photo` must be passed in FormData, but validation is in FileInterceptor
         @IsOptional()
-        photo?: File;
+        photo: File;
     }
 
     export class Response {

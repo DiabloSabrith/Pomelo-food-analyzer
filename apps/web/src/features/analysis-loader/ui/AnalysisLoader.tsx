@@ -1,7 +1,7 @@
-import React, {FC} from 'react';
-import {useAnalysisLoaderDeps} from "@/features/analysis-loader/deps";
-import { FaHourglass} from "react-icons/fa6";
-import {ScanningStatues} from "@/shared/api/scan";
+import { ScanningStatues } from "@/entities/scan";
+import { useAnalysisLoaderDeps } from "@/features/analysis-loader/deps";
+import React, { FC } from 'react';
+import { FaHourglass } from "react-icons/fa6";
 
 export const AnalysisLoader: FC = () => {
     const {

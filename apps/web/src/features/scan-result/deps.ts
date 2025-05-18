@@ -1,5 +1,5 @@
-import {createStrictContext, useStrictContext} from "@/shared/lib/react";
-import {Scan} from "@/shared/api/scan";
+import { Scan } from "@/entities/scan";
+import { createStrictContext, useStrictContext } from "@/shared/lib/react";
 
 export type ScanResultDeps = {
 
