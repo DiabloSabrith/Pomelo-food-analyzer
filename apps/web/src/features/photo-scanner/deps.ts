@@ -1,11 +1,11 @@
-import {createStrictContext, useStrictContext} from "@/shared/lib/react";
+import { createStrictContext, useStrictContext } from "@/shared/lib/react";
 
 export type PhotoScannerDeps = {
-    registerScannerButtonClickHandler: (fn: () => void) => void;
+    // registerScannerButtonClickHandler: (fn: () => void) => void;
+    // createScan: () => Promise<boolean>;
 
     photo: File | null,
     setPhoto: (photo: File | null) => void,
-    createScan: () => Promise<boolean>;
 
 };
 

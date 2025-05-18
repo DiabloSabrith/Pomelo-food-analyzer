@@ -1,18 +1,11 @@
-import React, {memo, FC, ChangeEvent, useRef} from 'react';
-import {twJoin} from "tailwind-merge";
-import {FaBolt, FaImage} from "react-icons/fa6";
-import {Button} from "@heroui/button";
-import {usePhotoScannerDeps} from "@/features/photo-scanner/deps";
+import { usePhotoScannerDeps } from "@/features/photo-scanner/deps";
+import { Button } from "@heroui/button";
+import React, { ChangeEvent, FC, useRef } from 'react';
+import { FaImage } from "react-icons/fa6";
+import { twJoin } from "tailwind-merge";
 
-interface ImagePickerProps {
-
-}
-
-export const ImagePicker: FC<ImagePickerProps> = ({}) => {
-
-    const {
-        setPhoto
-    } = usePhotoScannerDeps();
+export const SelectPhotoFromGallery: FC = () => {
+    const { setPhoto } = usePhotoScannerDeps();
 
     const fileInputRef = useRef<HTMLInputElement | null>(null);
 
@@ -20,15 +13,9 @@ export const ImagePicker: FC<ImagePickerProps> = ({}) => {
         fileInputRef.current?.click();
     };
 
-    const handleImageChange = (event: ChangeEvent<HTMLInputElement>) => {
+    const handlePhotoChange = (event: ChangeEvent<HTMLInputElement>) => {
         const file = event.target.files?.[0];
         if (file && ['image/png', 'image/jpeg', 'image/jpg'].includes(file.type)) {
-            // const reader = new FileReader();
-            // reader.onload = () => {
-            //     const base64String = reader.result;
-            //     setPhoto(base64String as string);
-            // };
-            // reader.readAsDataURL(file);
             setPhoto(file);
         } else {
             alert('Выберите PNG, JPEG или JPG фотографию');
@@ -41,7 +28,7 @@ export const ImagePicker: FC<ImagePickerProps> = ({}) => {
                 <input
                     type="file"
                     accept="image/png,image/jpeg,image/jpg"
-                    onChange={handleImageChange}
+                    onChange={handlePhotoChange}
                     ref={fileInputRef}
                     className="hidden"
                 />

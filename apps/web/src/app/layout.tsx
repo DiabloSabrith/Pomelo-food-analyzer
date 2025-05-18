@@ -1,9 +1,14 @@
 import { AppProvider } from "@/app/_/providers/AppProvider";
+import { initializeMobx } from "@/shared/lib/mobx";
 import { Layout } from "@/widgets/layout";
 import type { Metadata } from 'next';
 import './_/styles/globals.css';
 import { Inter } from "next/font/google";
 import { ReactNode } from "react";
+
+if (typeof window !== 'undefined') {
+    initializeMobx();
+}
 
 const inter = Inter({
     variable: "--font-inter",

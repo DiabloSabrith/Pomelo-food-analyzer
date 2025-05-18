@@ -1,9 +1,9 @@
 'use client';
 
-import {clsx} from 'clsx';
-import {FC, useState} from 'react';
-import {Drawer} from 'vaul';
-import {useScanResultDeps} from "@/features/scan-result/deps";
+import { useScanResultDeps } from "@/features/scan-result/deps";
+import { clsx } from 'clsx';
+import { FC, useState } from 'react';
+import { Drawer } from 'vaul';
 
 const snapPoints = ['500px', '800px', 1];
 
@@ -12,7 +12,7 @@ export const ScanResult: FC = () => {
 
     const [snap, setSnap] = useState<number | string | null>(snapPoints[0]);
 
-    if (!scanResult) return null;
+    // if (!scanResult) return null;
 
     return (
         <Drawer.Root snapPoints={snapPoints} activeSnapPoint={snap} setActiveSnapPoint={setSnap}>
