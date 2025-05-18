@@ -29,7 +29,7 @@ services:
     volumes:
       - ./apps/web:/app/apps/web
       - ./libs:/app/libs
-      - /app/apps/web/node_modules
+#      - /app/apps/web/node_modules
       - /app/apps/web/.next
     environment:
       - NODE_ENV=development

@@ -3,7 +3,6 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "author": "Color-Kat",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -28,14 +27,14 @@
     "sass": "^1.88.0",
     "tailwind-merge": "^3.2.0",
     "vaul": "^1.1.2",
-    "@next/bundle-analyzer": "^15.3.2"
+    "@next/bundle-analyzer": "^15.3.2",
+    "@tailwindcss/postcss": "^4.1.6",
+    "tailwindcss": "^4.1.6"
   },
   "devDependencies": {
-    "@tailwindcss/postcss": "^4.1.6",
     "@types/node": "20.17.28",
     "@types/react": "19.0.12",
     "@types/react-dom": "^19",
-    "tailwindcss": "^4.1.6",
     "typescript": "5.8.2"
   }
 }
