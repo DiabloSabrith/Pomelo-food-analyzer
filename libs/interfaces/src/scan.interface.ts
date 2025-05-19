@@ -25,6 +25,6 @@ export interface Scan {
     ingredients: string[];
     analysis: Analysis | null;
 
-    updatedAt?: Date;
-    createdAt?: Date;
+    updatedAt?: Date | string;
+    createdAt?: Date | string;
 }

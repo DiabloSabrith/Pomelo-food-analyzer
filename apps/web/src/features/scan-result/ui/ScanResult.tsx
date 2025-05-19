@@ -1,161 +1,168 @@
 'use client';
 
+import { Ingredient } from "@/entities/ingredient";
 import { useScanResultDeps } from "@/features/scan-result/deps";
-import { clsx } from 'clsx';
-import { FC, useState } from 'react';
+import { ScanType } from "@app/interfaces";
+import { FC, useEffect, useState } from 'react';
+import { FaX } from "react-icons/fa6";
 import { Drawer } from 'vaul';
 
 const snapPoints = ['500px', '800px', 1];
 
 export const ScanResult: FC = () => {
-    const {scanResult} = useScanResultDeps();
+    const { scanResult, close } = useScanResultDeps();
+    const [isOpen, setIsOpen] = useState(false);
+    useEffect(() => {
+        let timer: NodeJS.Timeout;
+        if (!!scanResult) setIsOpen(true);
+        else {
+            setIsOpen(false);
+            timer = setTimeout(close, 500);
+        }
+
+        return () => clearTimeout(timer);
+    }, [scanResult]);
 
     const [snap, setSnap] = useState<number | string | null>(snapPoints[0]);
 
-    // if (!scanResult) return null;
+    const scan = scanResult;
+    const analysis = scan?.analysis;
+    const onClose = close;
+
+
 
     return (
-        <Drawer.Root snapPoints={snapPoints} activeSnapPoint={snap} setActiveSnapPoint={setSnap}>
-            <Drawer.Trigger
-                className="relative flex h-10 flex-shrink-0 items-center justify-center gap-2 overflow-hidden rounded-full bg-white px-4 text-sm font-medium shadow-sm transition-all hover:bg-[#FAFAFA] dark:bg-[#161615] dark:hover:bg-[#1A1A19] dark:text-white">
-                Open Drawer
-            </Drawer.Trigger>
-            <Drawer.Overlay className="fixed inset-0 bg-black/40"/>
+        <Drawer.Root
+            open={isOpen}
+            onClose={() => onClose()}
+            snapPoints={[0.5, 1]}
+            activeSnapPoint={0.5}
+            // closeThreshold={0.3}
+        >
+            {scan && analysis?.type === ScanType.FOOD &&
             <Drawer.Portal>
+                <Drawer.Overlay className="fixed inset-0 bg-black/40"/>
                 <Drawer.Content
-                    data-testid="content"
-                    className="fixed flex flex-col bg-white border border-gray-200 border-b-none rounded-t-[10px] bottom-0 left-0 right-0 h-full max-h-[97%] mx-[-1px]"
-                >
-                    <div
-                        className={clsx('flex flex-col max-w-md mx-auto w-full p-4 pt-5', {
-                            'overflow-y-auto': snap === 1,
-                            'overflow-hidden': snap !== 1,
-                        })}
-                    >
-                        <div className="flex items-center">
-                            <svg
-                                className="text-yellow-400 h-5 w-5 flex-shrink-0"
-                                viewBox="0 0 20 20"
-                                fill="currentColor"
-                                aria-hidden="true"
-                            >
-                                <path
-                                    fillRule="evenodd"
-                                    d="M10.868 2.884c-.321-.772-1.415-.772-1.736 0l-1.83 4.401-4.753.381c-.833.067-1.171 1.107-.536 1.651l3.62 3.102-1.106 4.637c-.194.813.691 1.456 1.405 1.02L10 15.591l4.069 2.485c.713.436 1.598-.207 1.404-1.02l-1.106-4.637 3.62-3.102c.635-.544.297-1.584-.536-1.65l-4.752-.382-1.831-4.401z"
-                                    clipRule="evenodd"
-                                ></path>
-                            </svg>
-                            <svg
-                                className="text-yellow-400 h-5 w-5 flex-shrink-0"
-                                viewBox="0 0 20 20"
-                                fill="currentColor"
-                                aria-hidden="true"
-                            >
-                                <path
-                                    fillRule="evenodd"
-                                    d="M10.868 2.884c-.321-.772-1.415-.772-1.736 0l-1.83 4.401-4.753.381c-.833.067-1.171 1.107-.536 1.651l3.62 3.102-1.106 4.637c-.194.813.691 1.456 1.405 1.02L10 15.591l4.069 2.485c.713.436 1.598-.207 1.404-1.02l-1.106-4.637 3.62-3.102c.635-.544.297-1.584-.536-1.65l-4.752-.382-1.831-4.401z"
-                                    clipRule="evenodd"
-                                ></path>
-                            </svg>
-                            <svg
-                                className="text-yellow-400 h-5 w-5 flex-shrink-0"
-                                viewBox="0 0 20 20"
-                                fill="currentColor"
-                                aria-hidden="true"
-                            >
-                                <path
-                                    fillRule="evenodd"
-                                    d="M10.868 2.884c-.321-.772-1.415-.772-1.736 0l-1.83 4.401-4.753.381c-.833.067-1.171 1.107-.536 1.651l3.62 3.102-1.106 4.637c-.194.813.691 1.456 1.405 1.02L10 15.591l4.069 2.485c.713.436 1.598-.207 1.404-1.02l-1.106-4.637 3.62-3.102c.635-.544.297-1.584-.536-1.65l-4.752-.382-1.831-4.401z"
-                                    clipRule="evenodd"
-                                ></path>
-                            </svg>
-                            <svg
-                                className="text-yellow-400 h-5 w-5 flex-shrink-0"
-                                viewBox="0 0 20 20"
-                                fill="currentColor"
-                                aria-hidden="true"
-                            >
-                                <path
-                                    fillRule="evenodd"
-                                    d="M10.868 2.884c-.321-.772-1.415-.772-1.736 0l-1.83 4.401-4.753.381c-.833.067-1.171 1.107-.536 1.651l3.62 3.102-1.106 4.637c-.194.813.691 1.456 1.405 1.02L10 15.591l4.069 2.485c.713.436 1.598-.207 1.404-1.02l-1.106-4.637 3.62-3.102c.635-.544.297-1.584-.536-1.65l-4.752-.382-1.831-4.401z"
-                                    clipRule="evenodd"
-                                ></path>
-                            </svg>
-                            <svg
-                                className="text-yellow-400 h-5 w-5 flex-shrink-0"
-                                viewBox="0 0 20 20"
-                                fill="currentColor"
-                                aria-hidden="true"
-                            >
-                                <path
-                                    fillRule="evenodd"
-                                    d="M10.868 2.884c-.321-.772-1.415-.772-1.736 0l-1.83 4.401-4.753.381c-.833.067-1.171 1.107-.536 1.651l3.62 3.102-1.106 4.637c-.194.813.691 1.456 1.405 1.02L10 15.591l4.069 2.485c.713.436 1.598-.207 1.404-1.02l-1.106-4.637 3.62-3.102c.635-.544.297-1.584-.536-1.65l-4.752-.382-1.831-4.401z"
-                                    clipRule="evenodd"
-                                ></path>
-                            </svg>
-                        </div>
-                        <Drawer.Title className="text-2xl mt-2 font-medium text-gray-900">The Hidden
-                            Details</Drawer.Title>
-                        <p className="text-sm mt-1 text-gray-600 mb-6">40 videos, 20+ exercises</p>
-                        <p className="text-gray-600">
-                            The world of user interface design is an intricate landscape filled with hidden details and
-                            nuance. In
-                            this course, you will learn something cool. To the untrained eye, a beautifully designed UI.
-                        </p>
-                        <button className="bg-black text-gray-50 mt-8 rounded-md h-[48px] flex-shrink-0 font-medium">
-                            Buy for $199
+                    className="fixed bottom-0 left-0 right-0 flex flex-col bg-white rounded-t-[10px] max-h-[100vh]">
+                    <div className="p-4 flex flex-col gap-4 max-h-[100vh] overflow-auto">
+                        {/* Handle for dragging */}
+                        <div className="mx-auto w-12 h-1.5 bg-gray-400 rounded-full"/>
+
+                        {/* Close button */}
+                        <button
+                            onClick={onClose}
+                            className="absolute top-4 right-4 p-2 rounded-full hover:bg-gray-100"
+                            aria-label="Close drawer"
+                        >
+                            <FaX size={24}/>
                         </button>
-                        <div className="mt-12">
-                            <h2 className="text-xl font-medium text-gray-900">Module 01. The Details</h2>
-                            <div className="space-y-4 mt-4">
-                                <div>
-                                    <span className="block text-gray-900">Layers of UI</span>
-                                    <span className="text-gray-600">A basic introduction to Layers of Design.</span>
-                                </div>
-                                <div>
-                                    <span className="block text-gray-900">Typography</span>
-                                    <span className="text-gray-600">The fundamentals of type.</span>
-                                </div>
-                                <div>
-                                    <span className="block text-gray-900">UI Animations</span>
-                                    <span
-                                        className="text-gray-600">Going through the right easings and durations.</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div className="mt-12">
-                            <figure>
-                                <blockquote className="font-serif text-gray-900">
-                                    “I especially loved the hidden details video. That was so useful, learned a lot by
-                                    just reading it.
-                                    Can&rsquo;t wait for more course content!”
-                                </blockquote>
-                                <figcaption>
-                                    <span
-                                        className="text-sm text-gray-600 mt-2 block">Yvonne Ray, Frontend Developer</span>
-                                </figcaption>
-                            </figure>
-                        </div>
-                        <div className="mt-12">
-                            <h2 className="text-xl font-medium text-gray-900">Module 02. The Process</h2>
-                            <div className="space-y-4 mt-4">
-                                <div>
-                                    <span className="block text-gray-900">Build</span>
-                                    <span className="text-gray-600">Create cool components to practice.</span>
-                                </div>
-                                <div>
-                                    <span className="block text-gray-900">User Insight</span>
-                                    <span className="text-gray-600">Find out what users think and fine-tune.</span>
-                                </div>
-                                <div>
-                                    <span className="block text-gray-900">Putting it all together</span>
-                                    <span className="text-gray-600">Let&apos;s build an app together and apply everything.</span>
-                                </div>
-                            </div>
+
+                        {/* Scan Details */}
+                        <div className="px-4 pb-4">
+                            <h1 className="text-2xl font-bold mb-2">{scan?.name}</h1>
+
+                            {/* Composition */}
+                            {scan?.composition && (
+                                <section className="mb-4">
+                                    <h2 className="text-lg font-semibold mb-2">Composition</h2>
+                                    <p className="text-gray-700">{scan?.composition}</p>
+                                </section>
+                            )}
+
+                            {/* Analysis Summary */}
+                            {analysis && (
+                                <section className="mb-4">
+                                    <h2 className="text-lg font-semibold mb-2">Analysis</h2>
+                                    <div className="grid grid-cols-2 gap-2 text-sm">
+                                        <div>
+                                            <span className="font-medium">Health Index:</span> {analysis.healthIndex}
+                                        </div>
+                                        <div>
+                                            <span
+                                                className="font-medium">Additives Danger:</span> {analysis.additivesDangerIndex}
+                                        </div>
+                                        <div>
+                                            <span
+                                                className="font-medium">Contains Sugar:</span> {analysis.hasSugar ? 'Yes' : 'No'}
+                                        </div>
+                                        <div>
+                                            <span
+                                                className="font-medium">Contains Coloring:</span> {analysis.hasColoring ? 'Yes' : 'No'}
+                                        </div>
+                                        <div>
+                                            <span
+                                                className="font-medium">Contains Flavors:</span> {analysis.hasFlavors ? 'Yes' : 'No'}
+                                        </div>
+                                        <div>
+                                            <span
+                                                className="font-medium">Contains Preservatives:</span> {analysis.hasPreservatives ? 'Yes' : 'No'}
+                                        </div>
+                                        {analysis.allergens.length > 0 && (
+                                            <div className="col-span-2">
+                                                <span
+                                                    className="font-medium">Allergens:</span> {analysis.allergens.join(', ')}
+                                            </div>
+                                        )}
+                                    </div>
+                                </section>
+                            )}
+
+                            {/* Ingredients */}
+                            {analysis?.ingredients && analysis.ingredients.length > 0 && (
+                                <section>
+                                    <h2 className="text-lg font-semibold mb-2">Ingredients</h2>
+                                    <div className="space-y-4">
+                                        {analysis.ingredients.map((ingredient: Ingredient, i) => (
+                                            <div key={ingredient.code + ingredient.name + i} className="border-b pb-2">
+                                                <div className="flex justify-between items-center">
+                                                    <h3 className="font-medium">{ingredient.name}</h3>
+                                                    <span className={`text-sm px-2 py-1 rounded ${
+                                                        ingredient.danger === -1 ? 'bg-gray-200' :
+                                                            ingredient.danger <= 2 ? 'bg-Green-200' :
+                                                                ingredient.danger <= 3 ? 'bg-Yellow-200' :
+                                                                    'bg-Red-200'
+                                                    }`}>
+                            Danger: {ingredient.danger === -1 ? 'Unknown' : ingredient.danger}
+                          </span>
+                                                </div>
+                                                {ingredient.code && ingredient.code !== '???' && (
+                                                    <p className="text-sm text-gray-600">Code: {ingredient.code}</p>
+                                                )}
+                                                {ingredient.categories && Array.isArray(ingredient.categories) && (
+                                                    <p className="text-sm text-gray-600">
+                                                        Categories: {ingredient.categories.join(', ')}
+                                                    </p>
+                                                )}
+                                                {ingredient.healthHarm && ingredient.healthHarm !== 'Нет данных' && (
+                                                    <p className="text-sm text-red-600">
+                                                        Health Harm: {ingredient.healthHarm}
+                                                    </p>
+                                                )}
+                                                {ingredient.description && ingredient.description !== 'Нет данных' && (
+                                                    <p className="text-sm text-gray-700 mt-1">
+                                                        {ingredient.description}
+                                                    </p>
+                                                )}
+                                                {ingredient.referenceUrl && (
+                                                    <a
+                                                        href={ingredient.referenceUrl}
+                                                        target="_blank"
+                                                        rel="noopener noreferrer"
+                                                        className="text-sm text-blue-600 hover:underline"
+                                                    >
+                                                        More Info
+                                                    </a>
+                                                )}
+                                            </div>
+                                        ))}
+                                    </div>
+                                </section>
+                            )}
                         </div>
                     </div>
                 </Drawer.Content>
             </Drawer.Portal>
+            }
         </Drawer.Root>
     );
 }

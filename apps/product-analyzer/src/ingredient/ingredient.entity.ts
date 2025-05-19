@@ -1,4 +1,4 @@
-import {Ingredient} from "@app/interfaces/ingredient.interface";
+import { Ingredient } from "@app/interfaces/ingredient.interface";
 
 export class IngredientEntity implements Ingredient {
 
@@ -17,7 +17,7 @@ export class IngredientEntity implements Ingredient {
     referenceUrl: string;
 
     constructor(ingredient: Partial<Ingredient>) {
-        if (ingredient.id) this.id = ingredient.id;
+        if (ingredient.id) this.id = ingredient.id || 0;
         this.code = ingredient.code || '???';
         this.name = ingredient.name || 'Нет данных';
         this.danger = ingredient.danger ?? -1;
