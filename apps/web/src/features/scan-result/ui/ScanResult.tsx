@@ -43,11 +43,11 @@ export const ScanResult: FC<ScanResultProps> = ({
                         className="fixed flex flex-col bg-white rounded-t-4xl bottom-0 left-0 right-0 h-full max-h-[97%] mx-[-1px] z-30"
                     >
                         <div className={twJoin(
-                            "p-4 flex flex-col gap-4 max-h-[100vh]",
+                            "p-4 pt-9 flex flex-col gap-4 max-h-[100vh]",
                             snap === 1 ? "overflow-y-scroll" : "overflow-y-hidden"
                         )}>
                             {/* Handle for dragging */}
-                            <div className="mx-auto w-12 h-1.5 bg-gray-400 rounded-full"/>
+                            <div className="w-12 h-1.5 bg-gray-400 rounded-full absolute top-4 left-1/2 -translate-x-1/2"/>
 
                             {/* Close button */}
                             <button

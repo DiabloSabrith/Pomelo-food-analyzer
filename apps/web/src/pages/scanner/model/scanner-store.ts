@@ -103,11 +103,6 @@ class ScannerStore {
         );
     }
 
-    // Private method to close EventSource
-    public unsubscribeScanStatusUpdates() {
-        this.sseService.unsubscribe();
-    }
-
     private getScanResult = async () => {
         const result = await scanApi.getScanById(this.scanId);
         runInAction(() => {
