@@ -1,5 +1,5 @@
 import { api } from "@/shared/api/api-instanse";
-import { ScanCreate, ScanGetScan, ScanStatusChanged } from "@app/contracts";
+import { ScanCreate, ScanGetScan, ScanGetScansByUserId, ScanStatusChanged } from "@app/contracts";
 import type { Scan } from "@app/interfaces";
 import { ScanStatus, ScanType } from "@app/interfaces";
 
@@ -12,6 +12,11 @@ export type ScanningStatues = typeof ScanningStatues[keyof typeof ScanningStatue
 export const scanApi = {
     getScanById: async (scanId: string) => {
         const result = await api.get<ScanGetScan.Response>('/scans/' + scanId);
+        return result;
+    },
+
+    getScanByUserId: async (userId: string) => {
+        const result = await api.get<ScanGetScansByUserId.Response>(`/users/${userId}/scans`);
         return result;
     },
 
