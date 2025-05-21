@@ -5,6 +5,11 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
     reactStrictMode: true,
+    // transpilePackages: [
+    //     '@app/config',
+    //     '@app/contracts',
+    //     '@app/interfaces',
+    // ],
     experimental: {
         optimizePackageImports: ['react-icons'],
     },

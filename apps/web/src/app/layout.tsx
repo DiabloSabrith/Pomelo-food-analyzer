@@ -1,3 +1,4 @@
+import 'reflect-metadata'; // polifill
 import { AppProvider } from "@/app/_/providers/AppProvider";
 import { initializeMobx } from "@/shared/lib/mobx";
 import { Layout } from "@/widgets/layout";

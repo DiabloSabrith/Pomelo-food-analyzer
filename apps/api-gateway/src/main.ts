@@ -1,11 +1,11 @@
-import {microserviceUrls} from "@app/config";
-import {kafkaConsumers} from "@app/kafka";
-import {ValidationPipe} from "@nestjs/common";
-import {ConfigService} from "@nestjs/config";
-import {NestFactory} from "@nestjs/core";
-import {MicroserviceOptions} from "@nestjs/microservices";
-import {AxiosHttpExceptionFilter} from "../filters/axios-http-exception.filter";
-import {AppModule} from "./app.module";
+import { microserviceUrls } from "@app/config/microservice-urls";
+import { kafkaConsumers } from "@app/kafka";
+import { ValidationPipe } from "@nestjs/common";
+import { ConfigService } from "@nestjs/config";
+import { NestFactory } from "@nestjs/core";
+import { MicroserviceOptions } from "@nestjs/microservices";
+import { AxiosHttpExceptionFilter } from "../filters/axios-http-exception.filter";
+import { AppModule } from "./app.module";
 
 async function bootstrap() {
     const app = await NestFactory.create(AppModule);

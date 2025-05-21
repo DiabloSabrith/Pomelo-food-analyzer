@@ -1,5 +1,5 @@
-import { microserviceUrls } from "@app/config";
-import { Scan, ScanType } from "@app/interfaces";
+import { microserviceUrls } from "@app/config/microservice-urls";
+import { Scan, ScanType } from "@app/interfaces/scan.interface";
 import { IsEnum, IsOptional, IsString } from 'class-validator';
 
 export namespace ScanCreate {

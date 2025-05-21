@@ -4,6 +4,9 @@
     "target": "ES2017",
     "lib": ["dom", "dom.iterable", "esnext"],
     "allowJs": true,
+    "emitDecoratorMetadata": true,
+    "experimentalDecorators": true,
+    "allowSyntheticDefaultImports": true,
     "strictPropertyInitialization": false,
     "skipLibCheck": true,
     "strict": true,
@@ -25,9 +28,9 @@
       "@/*": ["./apps/web/src/*"],
       "@shared/*": ["./libs/*"],
       // Libs
-      "@app/config": [
-        "libs/config/src"
-      ],
+//      "@app/config": [
+//        "libs/config/src"
+//      ],
       "@app/config/*": [
         "libs/config/src/*"
       ],
@@ -51,6 +54,15 @@
       ]
     },
   },
-  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
+
+  "include": [
+    "next-env.d.ts",
+    "**/*.ts",
+    "**/*.tsx",
+    ".next/types/**/*.ts",
+    "../../libs/contracts/src/**/*.ts",
+    "../../libs/interfaces/src/**/*.ts",
+
+  ],
   "exclude": ["node_modules"]
 }

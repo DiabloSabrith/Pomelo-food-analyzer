@@ -1,8 +1,7 @@
 import { api } from "@/shared/api/api-instanse";
-import { ScanCreate, ScanGetScan } from "@app/contracts";
-import { ScanStatusChanged } from "@app/contracts/scan/scan.status-changed";
+import { ScanCreate, ScanGetScan, ScanStatusChanged } from "@app/contracts";
 import type { Scan } from "@app/interfaces";
-import { ScanStatus, ScanType } from "@app/interfaces/scan.interface";
+import { ScanStatus, ScanType } from "@app/interfaces";
 
 export { Scan as Scan, ScanStatus, ScanType, ScanStatusChanged };
 

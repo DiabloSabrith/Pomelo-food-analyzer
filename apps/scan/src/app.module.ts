@@ -1,11 +1,11 @@
-import {ConfigModule} from "@app/config";
-import {KafkaModule} from "@app/kafka";
-import {MetricsModule} from "@app/metrics";
-import {Module} from '@nestjs/common';
-import {DatabaseModule} from "@scan/database/database.module";
-import {AppController} from './app.controller';
-import {AppService} from './app.service';
-import {ScanModule} from './scan/scan.module';
+import { ConfigModule } from "@app/config/config.module";
+import { KafkaModule } from "@app/kafka";
+import { MetricsModule } from "@app/metrics";
+import { Module } from '@nestjs/common';
+import { DatabaseModule } from "@scan/database/database.module";
+import { AppController } from './app.controller';
+import { AppService } from './app.service';
+import { ScanModule } from './scan/scan.module';
 import { UserModule } from './user/user.module';
 
 @Module({

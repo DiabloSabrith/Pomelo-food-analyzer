@@ -1,8 +1,7 @@
-import {Injectable, NotFoundException, StreamableFile} from '@nestjs/common';
-import {ConfigService} from '@nestjs/config';
-import {S3Client, PutObjectCommand, GetObjectCommand, DeleteObjectCommand} from '@aws-sdk/client-s3';
-import {v4 as uuidv4} from 'uuid';
-import {microserviceUrls} from "@app/config";
+import { DeleteObjectCommand, GetObjectCommand, PutObjectCommand, S3Client } from '@aws-sdk/client-s3';
+import { Injectable, StreamableFile } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
+import { v4 as uuidv4 } from 'uuid';
 
 @Injectable()
 export class S3Service {

@@ -1,6 +1,6 @@
-import {microserviceUrls} from "@app/config";
-import {Scan, ScanType} from "@app/interfaces";
-import {IsArray, IsEnum, IsOptional, IsString} from 'class-validator';
+import { microserviceUrls } from "@app/config/microservice-urls";
+import { Scan, ScanType } from "@app/interfaces";
+import { IsEnum, IsOptional, IsString } from 'class-validator';
 
 export namespace ScanUpdate {
     export const url = microserviceUrls.scan + "/scans";

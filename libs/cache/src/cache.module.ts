@@ -1,9 +1,9 @@
-import {ConfigModule} from "@app/config";
-import {createKeyv} from "@keyv/redis";
-import {CacheModule as NestCacheModule} from "@nestjs/cache-manager";
-import {Global, Module} from "@nestjs/common";
-import {ConfigService} from "@nestjs/config";
-import {CacheableMemory} from 'cacheable';
+import { ConfigModule } from "@app/config/config.module";
+import { createKeyv } from "@keyv/redis";
+import { CacheModule as NestCacheModule } from "@nestjs/cache-manager";
+import { Global, Module } from "@nestjs/common";
+import { ConfigService } from "@nestjs/config";
+import { CacheableMemory } from 'cacheable';
 import Keyv from "keyv";
 
 @Global()
