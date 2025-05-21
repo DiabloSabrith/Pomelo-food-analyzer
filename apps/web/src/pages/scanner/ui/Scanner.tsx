@@ -23,6 +23,8 @@ export const Scanner: FC = observer(() => {
     const {registerClickHandler: registerScannerButtonClickHandler} = useScannerButtonContext();
     const {photo} = scannerStore;
 
+    console.log(scannerStore.scanningStatus, scannerStore.error)
+
     const cameraRef = useRef<CameraRefType>(null);
 
     const handleScannerButtonClick = async () => {
@@ -36,6 +38,7 @@ export const Scanner: FC = observer(() => {
             scannerStore.createScan();
         }
     }
+
 
     useEffect(() => {
         registerScannerButtonClickHandler(handleScannerButtonClick);
@@ -59,12 +62,13 @@ export const Scanner: FC = observer(() => {
             }}/>
 
             <AnalysisLoaderDepsContext.Provider value={{
-                scanningStatus: scannerStore.scanningStatus
+                scanningStatus: scannerStore.scanningStatus,
+                error: scannerStore.error
             }}/>
 
             <ScanResultDepsContext.Provider value={{
                 scanResult: scannerStore.scanResult,
-                showScanResult: scannerStore.isScanResultOpen,
+                isScanResultOpen: scannerStore.isScanResultOpen,
                 close: () => scannerStore.closeScanResult()
             }}/>
 

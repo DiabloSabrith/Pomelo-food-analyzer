@@ -1,12 +1,30 @@
 import { ScanningStatues } from "@/entities/scan";
 import { useAnalysisLoaderDeps } from "@/features/analysis-loader/deps";
 import React, { FC } from 'react';
-import { FaHourglass } from "react-icons/fa6";
+import { FaFaceFrownOpen, FaHourglass } from "react-icons/fa6";
 
 export const AnalysisLoader: FC = () => {
     const {
-        scanningStatus
+        scanningStatus,
+        error
     } = useAnalysisLoaderDeps();
+
+    if (error) return (
+        <div className="absolute inset-0 backdrop-blur-lg flex items-center justify-center">
+            <div
+                className="flex flex-col items-center p-6 bg-white/70 text-zinc-800 rounded-3xl shadow-xl w-xs z-10"
+            >
+                <FaFaceFrownOpen className="size-18 mb-3"/>
+                <h2 className="text-lg font-semibold text-gray-800 mb-2 text-center">
+                    Не удалось проанализировать состав
+                </h2>
+
+                <p className="text-red-400 font-semibold text-sm mb-4 text-center">
+                    {error}
+                </p>
+            </div>
+        </div>
+    );
 
     if (
         scanningStatus === ScanningStatues.INITIAL ||

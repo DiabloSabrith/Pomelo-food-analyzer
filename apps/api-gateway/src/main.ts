@@ -1,4 +1,3 @@
-import { microserviceUrls } from "@app/config/microservice-urls";
 import { kafkaConsumers } from "@app/kafka";
 import { ValidationPipe } from "@nestjs/common";
 import { ConfigService } from "@nestjs/config";
@@ -15,11 +14,7 @@ async function bootstrap() {
 
     app.useGlobalPipes(new ValidationPipe({ transform: true }));
     app.useGlobalFilters(new AxiosHttpExceptionFilter());
-    app.enableCors({
-        origin: [microserviceUrls.web, 'http://localhost:8000'],
-        methods: 'GET,HEAD,PUT,PATCH,POST,DELETE',
-        credentials: true,
-    });
+    app.enableCors();
 
     // Connect Kafka
     app.connectMicroservice<MicroserviceOptions>(

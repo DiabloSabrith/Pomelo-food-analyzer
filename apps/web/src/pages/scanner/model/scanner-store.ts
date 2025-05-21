@@ -1,5 +1,4 @@
 import { Scan, scanApi, ScanningStatues, ScanStatusChanged, ScanType } from "@/entities/scan";
-import { scanResult } from "@/pages/scanner/model/scan-result-mock";
 import { SSEService } from "@/shared/api/sse-service";
 import { action, makeAutoObservable, runInAction } from "mobx";
 
@@ -7,8 +6,9 @@ class ScannerStore {
 
     photo: File | null = null;
     scanningStatus: ScanningStatues = ScanningStatues.INITIAL;
-    scanResult: Scan | null = scanResult;
-    isScanResultOpen: boolean = true;
+    // scanResult: Scan | null = scanResult;
+    scanResult: Scan | null = null;
+    isScanResultOpen: boolean = false;
     scanId: string = "";
     error: string = "";
 
@@ -46,9 +46,12 @@ class ScannerStore {
 
     async createScan() {
         try {
-            if (!this.photo) throw new Error("Не выбрано фото для сканирования");
+            if (!this.photo) throw new Error('Не выбрано фото для сканирования');
 
-            runInAction(() => this.scanningStatus = ScanningStatues.UPLOADING);
+            runInAction(() => {
+                this.scanningStatus = ScanningStatues.UPLOADING;
+                this.error = '';
+            });
 
             const { data } = await scanApi.createScan({
                 photo : this.photo,
@@ -110,12 +113,10 @@ class ScannerStore {
         runInAction(() => {
             this.scanResult = result.data.scan;
             this.isScanResultOpen = true;
-            console.log(this.scanResult)
         });
     }
 
     public closeScanResult = () => {
-        console.log('close scan restult')
         runInAction(() => {
             this.isScanResultOpen = false;
             this.photo = null;
