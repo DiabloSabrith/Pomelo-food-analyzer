@@ -64,7 +64,8 @@ export const Scanner: FC = observer(() => {
 
             <ScanResultDepsContext.Provider value={{
                 scanResult: scannerStore.scanResult,
-                close: () => scannerStore.reset()
+                showScanResult: scannerStore.isScanResultOpen,
+                close: () => scannerStore.closeScanResult()
             }}/>
 
             <div className="h-screen w-screen relative">

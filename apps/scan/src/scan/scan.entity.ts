@@ -1,6 +1,5 @@
-import {Analysis, FoodAnalysis, Scan, ScanStatus, ScanType} from "@app/interfaces";
-import {Prisma} from "../../prisma/generated/client";
-import JsonNull = Prisma.NullTypes.JsonNull;
+import { Analysis, Scan, ScanStatus, ScanType } from "@app/interfaces";
+import { Prisma } from "../../prisma/generated/client";
 
 export class ScanEntity implements Scan {
     id: string;
@@ -15,8 +14,8 @@ export class ScanEntity implements Scan {
     ingredients: string[];
     analysis: Analysis | null;
 
-    createdAt?: Date;
-    updatedAt?: Date;
+    createdAt?: Date | string;
+    updatedAt?: Date | string;
 
     constructor(scan: Partial<Scan>) {
         if (scan.id) this.id = scan.id;

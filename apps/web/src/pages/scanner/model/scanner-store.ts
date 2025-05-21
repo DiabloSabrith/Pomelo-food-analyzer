@@ -8,6 +8,7 @@ class ScannerStore {
     photo: File | null = null;
     scanningStatus: ScanningStatues = ScanningStatues.INITIAL;
     scanResult: Scan | null = scanResult;
+    isScanResultOpen: boolean = true;
     scanId: string = "";
     error: string = "";
 
@@ -108,7 +109,18 @@ class ScannerStore {
         const result = await scanApi.getScanById(this.scanId);
         runInAction(() => {
             this.scanResult = result.data.scan;
+            this.isScanResultOpen = true;
             console.log(this.scanResult)
+        });
+    }
+
+    public closeScanResult = () => {
+        console.log('close scan restult')
+        runInAction(() => {
+            this.isScanResultOpen = false;
+            this.photo = null;
+            this.scanningStatus = ScanningStatues.INITIAL;
+            this.scanId = "";
         });
     }
 
