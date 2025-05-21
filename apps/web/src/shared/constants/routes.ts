@@ -1,7 +1,7 @@
 export const ROUTES = {
     HOME        : '/',
 
-    HISTORY     : '/scanner-test',
+    HISTORY     : '/history',
     SCANNER     : '/scanner',
     PROFILE     : '/profile',
 
