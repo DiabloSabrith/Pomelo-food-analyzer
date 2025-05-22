@@ -7,18 +7,20 @@ import { FaX } from "react-icons/fa6";
 import { twJoin } from "tailwind-merge";
 import { Drawer } from 'vaul';
 
-const snapPoints = [0.5, 1];
+const defaultSnapPoints = [0.5, 1];
 
 export type ScanResultProps = {
     scan: Scan | null;
     isScanResultOpen: boolean,
     close: () => void;
+    snapPoints?: (number | string)[];
 };
 
 export const ScanResult: FC<ScanResultProps> = ({
     scan,
     isScanResultOpen,
-    close
+    close,
+    snapPoints = defaultSnapPoints
 }) => {
     const [snap, setSnap] = useState<number | string | null>(snapPoints[0]);
     const analysis = scan?.analysis;
@@ -30,12 +32,13 @@ export const ScanResult: FC<ScanResultProps> = ({
             snapPoints={snapPoints}
             activeSnapPoint={snap}
             setActiveSnapPoint={setSnap}
+            fadeFromIndex={0}
         >
             {scan && analysis?.type === ScanType.FOOD &&
                 <Drawer.Portal>
-                    <Drawer.Overlay className="fixed inset-0 bg-black/40 z-30"/>
+                    <Drawer.Overlay  className="fixed inset-0 bg-black/40 z-30"/>
                     <Drawer.Content
-                        className="fixed flex flex-col bg-white border border-gray-200 border-b-none rounded-t-[10px] bottom-0 left-0 right-0 h-full max-h-[97%] mx-[-1px] z-30"
+                        className="fixed flex flex-col bg-white rounded-t-4xl bottom-0 left-0 right-0 h-full max-h-[97%] mx-[-1px] z-30"
                     >
                         <div className={twJoin(
                             "p-4 flex flex-col gap-4 max-h-[100vh]",

@@ -5,17 +5,22 @@ import React, { FC } from 'react';
 
 type ScanListProps = {
     scans: Scan[];
+    onScanSelect: (scan: Scan) => void;
 }
 
 export const ScanList: FC<ScanListProps> = ({
-    scans
+    scans,
+    onScanSelect
 }) => {
     return (
         <div className="white">
             <ul className="flex flex-col gap-y-3">
                 {scans.map((scan) => (
                     <li key={scan.id} className="">
-                        <ScanCard scan={scan} />
+                        <ScanCard
+                            scan={scan}
+                            onClick={onScanSelect}
+                        />
                     </li>
                 ))}
 

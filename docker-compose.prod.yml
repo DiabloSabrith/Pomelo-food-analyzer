@@ -24,10 +24,12 @@ services:
     build:
       context: .
       dockerfile: ./apps/web/Dockerfile.prod
+      args:
+        # Env variables for building process
+        - NODE_ENV=production
+        - NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL}
     ports:
       - ${WEB_PORT}:${WEB_PORT}
-    environment:
-      - NODE_ENV=production
     env_file:
       - .env
 

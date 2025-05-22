@@ -13,7 +13,6 @@ export const ScanCard: FC<ScanCardProps> = memo(({
     onClick
 }) => {
 
-
     return (
         <Card
             isPressable
@@ -25,7 +24,7 @@ export const ScanCard: FC<ScanCardProps> = memo(({
                 <div className="col-span-4">
                 <Image
                     alt={scan.name || 'Фото продукта'}
-                    className="object-cover aspect-square"
+                    className="object-cover aspect-square z-0"
                     radius="lg"
                     shadow="sm"
                     src={scan.photoUrl ?? ''}
