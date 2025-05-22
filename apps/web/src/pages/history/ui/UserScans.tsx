@@ -14,7 +14,7 @@ export const UserScans: FC = () => {
     });
 
     const [isScanResultOpen, setIsScanResultOpen] = useState(true);
-    const [selectedScan, setSelectedScan] = useState<Scan | null>(data.scans[0]);
+    const [selectedScan, setSelectedScan] = useState<Scan | null>(null);
     const onScanSelect = (scan: Scan) => {
         setSelectedScan(scan);
         setIsScanResultOpen(true);
@@ -27,14 +27,8 @@ export const UserScans: FC = () => {
                     Загрузка...
                 </h1>
             </div>
-        )
+        );
     }
-
-    const close = () => {
-        // setTimeout(() =>
-            setIsScanResultOpen(false)
-        // , 600); // Задержка в 300 мс
-    };
 
     return (
         <>
@@ -46,8 +40,8 @@ export const UserScans: FC = () => {
             <ScanResult
                 scan={selectedScan}
                 isScanResultOpen={isScanResultOpen}
-                close={close}
-                // snapPoints={[0.75, 1]}
+                close={() => setIsScanResultOpen(false)}
+                snapPoints={[0.75, 1]}
             />
         </>
     );

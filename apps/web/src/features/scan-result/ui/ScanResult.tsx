@@ -34,10 +34,11 @@ export const ScanResult: FC<ScanResultProps> = ({
             activeSnapPoint={snap}
             setActiveSnapPoint={setSnap}
             fadeFromIndex={0}
+            autoFocus
         >
             {scan && analysis?.type === ScanType.FOOD &&
                 <Drawer.Portal>
-                    <Drawer.Overlay  className="fixed inset-0 bg-black/40 z-30"/>
+                    <Drawer.Overlay className="fixed inset-0 bg-black/40 z-30"/>
                     <Drawer.Content
                         className="fixed flex flex-col bg-white rounded-t-4xl bottom-0 left-0 right-0 h-full max-h-[97%] mx-[-1px] z-30"
                     >
@@ -59,7 +60,9 @@ export const ScanResult: FC<ScanResultProps> = ({
 
                             {/* Scan Details */}
                             <div className="px-4 pb-4">
-                                <h1 className="text-2xl font-bold mb-2">{scan?.name}</h1>
+                                <Drawer.Title asChild>
+                                    <h1 className="text-2xl font-bold mb-2">{scan?.name}</h1>
+                                </Drawer.Title>
 
                                 {/* Composition */}
                                 {scan?.composition && (
@@ -71,41 +74,44 @@ export const ScanResult: FC<ScanResultProps> = ({
 
                                 {/* Analysis Summary */}
                                 {analysis && (
-                                    <section className="mb-4">
-                                        <h2 className="text-lg font-semibold mb-2">Analysis</h2>
-                                        <div className="grid grid-cols-2 gap-2 text-sm">
-                                            <div>
+                                    <Drawer.Description asChild>
+
+                                        <section className="mb-4">
+                                            <h2 className="text-lg font-semibold mb-2">Analysis</h2>
+                                            <div className="grid grid-cols-2 gap-2 text-sm">
+                                                <div>
                                                 <span
                                                     className="font-medium">Health Index:</span> {analysis.healthIndex}
-                                            </div>
-                                            <div>
+                                                </div>
+                                                <div>
                                                 <span
                                                     className="font-medium">Additives Danger:</span> {analysis.additivesDangerIndex}
-                                            </div>
-                                            <div>
+                                                </div>
+                                                <div>
                                                 <span
                                                     className="font-medium">Contains Sugar:</span> {analysis.hasSugar ? 'Yes' : 'No'}
-                                            </div>
-                                            <div>
+                                                </div>
+                                                <div>
                                                 <span
                                                     className="font-medium">Contains Coloring:</span> {analysis.hasColoring ? 'Yes' : 'No'}
-                                            </div>
-                                            <div>
+                                                </div>
+                                                <div>
                                                 <span
                                                     className="font-medium">Contains Flavors:</span> {analysis.hasFlavors ? 'Yes' : 'No'}
-                                            </div>
-                                            <div>
+                                                </div>
+                                                <div>
                                                 <span
                                                     className="font-medium">Contains Preservatives:</span> {analysis.hasPreservatives ? 'Yes' : 'No'}
-                                            </div>
-                                            {analysis.allergens.length > 0 && (
-                                                <div className="col-span-2">
+                                                </div>
+                                                {analysis.allergens.length > 0 && (
+                                                    <div className="col-span-2">
                                                     <span
                                                         className="font-medium">Allergens:</span> {analysis.allergens.join(', ')}
-                                                </div>
-                                            )}
-                                        </div>
-                                    </section>
+                                                    </div>
+                                                )}
+                                            </div>
+                                        </section>
+                                    </Drawer.Description>
                                 )}
 
                                 {/* Ingredients */}

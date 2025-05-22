@@ -53,7 +53,7 @@ export function Navigation() {
         <nav className={twJoin(
             "bottom-navigation",
             "fixed bottom-2 left-2 right-2 bg-white h-16",
-            "rounded-3xl shadows-3xl",
+            "rounded-3xl shadow-2xl drop-shadow-2xl",
             // "flex items-center justify-between",
         )}>
             {/* Liquid effect */}

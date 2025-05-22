@@ -45,14 +45,7 @@ export const CapturePhoto: FC<CapturePhotoProps> = observer(({cameraRef}) => {
         if (!showWebcam) return setShowWebcam(true);
         if (!webcamRef.current) return false;
 
-        const screenshot = webcamRef.current.getScreenshot(
-            // {
-            // height: 1280,
-            // width: 720
-            // height: 1920,
-            // width: 1080
-            // }
-        );
+        const screenshot = webcamRef.current.getScreenshot();
 
         if (!screenshot) return setCameraError("Не удалось сделать снимок");
 
