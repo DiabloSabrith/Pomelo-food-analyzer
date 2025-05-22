@@ -4,6 +4,7 @@
     "declaration": true,
     "removeComments": true,
     "experimentalDecorators": true, // For class-validator decorators
+    "emitDecoratorMetadata": true,
     "allowSyntheticDefaultImports": true,
     "resolveJsonModule": true,
     "target": "ES2023",
