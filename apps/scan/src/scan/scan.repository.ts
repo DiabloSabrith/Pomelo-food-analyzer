@@ -1,7 +1,7 @@
-import {Scan, ScanType} from "@app/interfaces";
-import {Injectable} from '@nestjs/common';
-import {PrismaService} from "@scan/database/prisma.service";
-import {ScanEntity} from "@scan/scan/scan.entity";
+import { Scan } from "@app/interfaces";
+import { Injectable } from '@nestjs/common';
+import { PrismaService } from "@scan/database/prisma.service";
+import { ScanEntity } from "@scan/scan/scan.entity";
 
 type SafeScanEntity = ScanEntity & {analysis: object};
 
@@ -26,6 +26,9 @@ export class ScanRepository {
         return this.prismaService.scan.findMany({
             where: {
                 userId: userId
+            },
+            orderBy: {
+                createdAt: 'desc'
             }
         }) as Promise<Scan[]>;
     }

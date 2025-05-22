@@ -1,14 +1,16 @@
 import { ScanningStatues } from "@/entities/scan";
-import { useAnalysisLoaderDeps } from "@/features/analysis-loader/deps";
-import React, { FC } from 'react';
+import React, { FC, memo } from 'react';
 import { FaFaceFrownOpen, FaHourglass } from "react-icons/fa6";
 
-export const AnalysisLoader: FC = () => {
-    const {
-        scanningStatus,
-        error
-    } = useAnalysisLoaderDeps();
+export type AnalysisLoaderProps = {
+    scanningStatus: ScanningStatues;
+    error: string;
+};
 
+export const AnalysisLoader: FC<AnalysisLoaderProps> = memo(({
+    scanningStatus,
+    error
+}) => {
     if (error) return (
         <div className="absolute inset-0 backdrop-blur-lg flex items-center justify-center">
             <div
@@ -47,4 +49,4 @@ export const AnalysisLoader: FC = () => {
             </div>
         </div>
     );
-}
+});

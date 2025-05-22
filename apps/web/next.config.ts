@@ -1,10 +1,10 @@
 import type { NextConfig } from "next";
-// // import rootTSConfig from "../../tsconfig.json";
-//
-// console.log('rootTSConfig', rootTSConfig);
 
 const nextConfig: NextConfig = {
     reactStrictMode: true,
+    devIndicators: {
+        position: 'top-right'
+    },
     // transpilePackages: [
     //     '@app/config',
     //     '@app/contracts',

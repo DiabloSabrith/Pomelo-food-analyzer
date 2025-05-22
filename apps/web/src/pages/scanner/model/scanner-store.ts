@@ -111,7 +111,7 @@ class ScannerStore {
     private getScanResult = async () => {
         const result = await scanApi.getScanById(this.scanId);
         runInAction(() => {
-            this.scanResult = result.data.scan;
+            this.scanResult = result.scan;
             this.isScanResultOpen = true;
         });
     }

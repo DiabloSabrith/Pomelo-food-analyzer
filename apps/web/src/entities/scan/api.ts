@@ -12,12 +12,12 @@ export type ScanningStatues = typeof ScanningStatues[keyof typeof ScanningStatue
 export const scanApi = {
     getScanById: async (scanId: string) => {
         const result = await api.get<ScanGetScan.Response>('/scans/' + scanId);
-        return result;
+        return result.data;
     },
 
     getScanByUserId: async (userId: string) => {
         const result = await api.get<ScanGetScansByUserId.Response>(`/users/${userId}/scans`);
-        return result;
+        return result.data;
     },
 
     createScan: async ({photo, type, userId}: ScanCreate.Request) => {

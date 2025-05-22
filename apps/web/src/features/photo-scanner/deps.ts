@@ -6,7 +6,6 @@ export type PhotoScannerDeps = {
 
     photo: File | null,
     setPhoto: (photo: File | null) => void,
-    retakePhoto: () => void
 };
 
 export const PhotoScannerDepsContext = createStrictContext<PhotoScannerDeps>();

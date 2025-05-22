@@ -1,6 +1,8 @@
 // import { boardsApi } from "@/shared/api/modules/board";
 // import { useQueryClient } from "@tanstack/react-query";
 //
+// // Если я захочу переиспользовать запросы в других местах, то можно вынести в отдельный файл
+// // По дефолту будем писать в model/use-....ts рядом с фичой.
 // const boardQueryKey = "board";
 //
 // export const boardsListQuery = () => ({
