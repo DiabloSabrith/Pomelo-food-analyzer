@@ -60,17 +60,27 @@ export const ScannerButton: FC<{ isActive: boolean }> = ({
                     "absolute inset-2 rounded-full",
                 )}></div>}
 
-                {buttonType === 'scan' && <ImSpinner2 className={twJoin(
-                    "size-10 z-30 animate-spin",
-                )}/>}
+                {buttonType === 'scan' && <div className={twJoin(
+                    "absolute inset-2 rounded-full",
+                    "bg-accent-coral flex-center",
+                )}>
+                    S
+                </div>}
 
-                {buttonType === 'loading' && <ImSpinner2 className={twJoin(
-                    "size-10 z-30 animate-spin",
-                )}/>}
+                {buttonType === 'loading' && <div className={twJoin(
+                    "absolute inset-2 rounded-full flex-center",
+                    "bg-zinc-700"
+                )}>
+                    <ImSpinner2 className={twJoin(
+                        "size-10 z-30 animate-spin text-white",
+                    )}/>
+                </div>}
 
-                {buttonType === 'cancel' && <FaX className={twJoin(
-                    "size-10 z-30 animate-spin",
-                )}/>}
+                {buttonType === 'cancel' && <div className={twJoin(
+                    "absolute inset-2 rounded-full flex-center",
+                )}>
+                    C
+                </div>}
             </div>
 
         </button>

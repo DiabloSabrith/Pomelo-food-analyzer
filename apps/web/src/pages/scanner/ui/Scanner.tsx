@@ -33,11 +33,13 @@ export const Scanner: FC = observer(() => {
         // Take a photo using camera
         if (!photo && cameraRef.current) {
             cameraRef.current.capture();
+            setScannerButtonType('scan');
         }
 
         // Create new scan
         if (photo) {
             scannerStore.createScan();
+            setScannerButtonType('loading');
         }
     }
 
@@ -47,7 +49,10 @@ export const Scanner: FC = observer(() => {
     }, [handleScannerButtonClick, registerScannerButtonClickHandler]);
 
     useEffect(() => {
-        return () => scannerStore.dispose();
+        setScannerButtonType('capture');
+        return () => {
+            scannerStore.dispose();
+        }
     }, []);
 
     return (
@@ -58,8 +63,10 @@ export const Scanner: FC = observer(() => {
                     scannerStore.setPhoto(photo)
                 },
                 retakePhoto: () => {
+                    setScannerButtonType('capture');
                     scannerStore.reset();
-                }
+                },
+                // onError
             }}/>
 
             <div className="h-screen w-screen relative">
