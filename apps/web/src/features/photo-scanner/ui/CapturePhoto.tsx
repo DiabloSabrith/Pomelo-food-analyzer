@@ -57,6 +57,7 @@ export const CapturePhoto: FC<CapturePhotoProps> = observer(({cameraRef}) => {
         if (!screenshot) return setCameraError("Не удалось сделать снимок");
 
         setPhoto(dataUriToFile(screenshot, 'scan'));
+        setIsReady(false);
     }, [webcamRef, setPhoto, setCameraError, showWebcam]);
 
     // Parent can call this function

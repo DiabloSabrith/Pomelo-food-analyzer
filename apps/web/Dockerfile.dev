@@ -40,4 +40,4 @@ COPY apps/web ./
 EXPOSE ${WEB_PORT}
 
 #CMD ["rm", "-rf", "node_modules"]
-CMD ["sh", "-c", "npm run dev -- --port ${WEB_PORT}"]
+CMD ["sh", "-c", "npm run dev -- --port ${WEB_PORT} --profile"]

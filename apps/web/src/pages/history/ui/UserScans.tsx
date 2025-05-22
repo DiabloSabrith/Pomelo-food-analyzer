@@ -2,19 +2,19 @@
 
 import { Scan, scanApi, ScanList } from "@/entities/scan";
 import { ScanResult } from "@/features/scan-result";
-import { useQuery } from "@tanstack/react-query";
+import { useSuspenseQuery } from "@tanstack/react-query";
 import React, { FC, useState } from 'react';
 
 export const UserScans: FC = () => {
     const userId = 'admin';
-    const {data, isPending} = useQuery({
+    const {data, isPending} = useSuspenseQuery({
         queryKey: ['scans', 'by-user-id', userId],
-        queryFn: async () => scanApi.getScanByUserId(userId),
+        queryFn: async () =>  scanApi.getScanByUserId(userId),
         refetchOnMount: true,
     });
 
-    const [isScanResultOpen, setIsScanResultOpen] = useState(false);
-    const [selectedScan, setSelectedScan] = useState<Scan | null>(null);
+    const [isScanResultOpen, setIsScanResultOpen] = useState(true);
+    const [selectedScan, setSelectedScan] = useState<Scan | null>(data.scans[0]);
     const onScanSelect = (scan: Scan) => {
         setSelectedScan(scan);
         setIsScanResultOpen(true);
@@ -30,6 +30,12 @@ export const UserScans: FC = () => {
         )
     }
 
+    const close = () => {
+        // setTimeout(() =>
+            setIsScanResultOpen(false)
+        // , 600); // Задержка в 300 мс
+    };
+
     return (
         <>
             <ScanList
@@ -40,8 +46,8 @@ export const UserScans: FC = () => {
             <ScanResult
                 scan={selectedScan}
                 isScanResultOpen={isScanResultOpen}
-                close={() => setIsScanResultOpen(false)}
-                // snapPoints={[0.5, 1]}
+                close={close}
+                // snapPoints={[0.75, 1]}
             />
         </>
     );

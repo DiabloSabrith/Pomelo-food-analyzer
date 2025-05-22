@@ -28,7 +28,8 @@ export const ScanResult: FC<ScanResultProps> = ({
     return (
         <Drawer.Root
             open={isScanResultOpen}
-            onOpenChange={(open) => !open && close()}
+            onClose={close}
+            // onOpenChange={(open) => !open && close()}
             snapPoints={snapPoints}
             activeSnapPoint={snap}
             setActiveSnapPoint={setSnap}

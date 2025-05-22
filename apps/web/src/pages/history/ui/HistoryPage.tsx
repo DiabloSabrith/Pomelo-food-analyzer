@@ -1,6 +1,6 @@
 import { UserScans } from "@/pages/history/ui/UserScans";
 import { NextPage } from "next";
-import React from 'react';
+import React, { Suspense } from 'react';
 
 export const HistoryPage: NextPage = ({}) => {
     return (
@@ -13,9 +13,9 @@ export const HistoryPage: NextPage = ({}) => {
 
             <div className="h-8"/>
 
-            {/*<Suspense fallback={<div>Загрузка...</div>}>*/}
+            <Suspense fallback={<div>Загрузка...</div>}>
                 <UserScans/>
-            {/*</Suspense>*/}
+            </Suspense>
         </div>
     );
 }
