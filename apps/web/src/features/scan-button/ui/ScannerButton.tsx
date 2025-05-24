@@ -1,17 +1,18 @@
 'use client';
 
-import { useScannerButtonContext } from "@/features/scan-button/context/ScannerButtonContext";
-import { ROUTES } from "@/shared/constants";
-import { usePathname } from "next/navigation";
-import { FC, MouseEvent } from 'react';
-import { FaCamera } from "react-icons/fa6";
-import { twJoin } from "tailwind-merge";
+import {useScannerButtonContext} from "@/features/scan-button/context/ScannerButtonContext";
+import {ROUTES} from "@/shared/constants";
+import {usePathname} from "next/navigation";
+import {FC, MouseEvent} from 'react';
+import {FaCamera, FaX} from "react-icons/fa6";
+import {twJoin} from "tailwind-merge";
+import {ImSpinner2} from "react-icons/im";
 
-export const ScannerButton: FC<{isActive: boolean}> = ({
+export const ScannerButton: FC<{ isActive: boolean }> = ({
     isActive
 }) => {
     const pathname = usePathname()
-    const { handleClick } = useScannerButtonContext();
+    const {handleClick, buttonType} = useScannerButtonContext();
 
     const onClickHandler = (e: MouseEvent<HTMLButtonElement>) => {
         // e.preventDefault();
@@ -25,7 +26,7 @@ export const ScannerButton: FC<{isActive: boolean}> = ({
         <button
             className={twJoin(
                 isActive
-                    ? "size-24"
+                    ? "size-[110px]"
                     : "size-16",
                 'relative bg-red-500/0 rounded-full transition-all duration-100',
                 'flex items-center justify-center',
@@ -41,20 +42,37 @@ export const ScannerButton: FC<{isActive: boolean}> = ({
             {/*    "absolute inset-3 animate-spin rounded-full"*/}
             {/*)}></div>*/}
 
-            <div className="div bg-white rounded-full absolute inset-0"></div>
-
-            <div className={twJoin(
-                isActive ? "opacity-100" : "opacity-0",
-                "transition-opacity duration-1000",
-                "border-5 border-white",
-                "bg-gradient-to-br from-green-200/20 via-green-400/20 to-purple-700/20",
-                "absolute inset-0 animate- rounded-full"
-            )}></div>
+            <div className="bg-white rounded-full absolute inset-0"></div>
 
             <FaCamera className={twJoin(
-                "size-10 z-50 transition-opacity duration-200",
+                "size-10 z-30 transition-opacity ease-in duration-200",
                 isActive ? "opacity-0" : "opacity-100"
             )}/>
+
+            <div className={twJoin(
+                "transition-opacity duration-1000",
+                isActive ? "opacity-100" : "opacity-0"
+            )}>
+
+                {buttonType === 'capture' && <div className={twJoin(
+                    // "bg-gradient-to-br from-green-200/20 via-green-400/20 to-purple-700/20",
+                    "bg-accent-green",
+                    "absolute inset-2 rounded-full",
+                )}></div>}
+
+                {buttonType === 'scan' && <ImSpinner2 className={twJoin(
+                    "size-10 z-30 animate-spin",
+                )}/>}
+
+                {buttonType === 'loading' && <ImSpinner2 className={twJoin(
+                    "size-10 z-30 animate-spin",
+                )}/>}
+
+                {buttonType === 'cancel' && <FaX className={twJoin(
+                    "size-10 z-30 animate-spin",
+                )}/>}
+            </div>
+
         </button>
     );
 }

@@ -1,7 +1,9 @@
 'use client';
 
 import { ScannerButtonContext } from "@/features/scan-button/context/ScannerButtonContext";
-import React, { useRef } from 'react';
+import React, {useRef, useState} from 'react';
+
+export type ScannerButtonType = 'capture' | 'scan' | 'cancel' | 'loading';
 
 /**
  * Provides handleClick and registerClickHandler functions.
@@ -13,6 +15,7 @@ import React, { useRef } from 'react';
  * @constructor
  */
 export const ScannerButtonProvider: React.FC<{ children?: React.ReactNode }> = ({ children }) => {
+    const [buttonType, setButtonType] = useState<ScannerButtonType>('capture');
     const onClickRef = useRef<() => void>(() => {});
 
     const registerClickHandler = (fn: () => void) => {
@@ -23,8 +26,11 @@ export const ScannerButtonProvider: React.FC<{ children?: React.ReactNode }> = (
         onClickRef.current?.();
     };
 
+
     return (
         <ScannerButtonContext.Provider value={{
+            buttonType,
+            setButtonType,
             handleClick,
             registerClickHandler,
         }}>

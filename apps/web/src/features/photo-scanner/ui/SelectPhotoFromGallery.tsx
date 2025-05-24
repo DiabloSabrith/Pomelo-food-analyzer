@@ -3,6 +3,7 @@ import { Button } from "@heroui/button";
 import React, { ChangeEvent, FC, useRef } from 'react';
 import { FaImage } from "react-icons/fa6";
 import { twJoin } from "tailwind-merge";
+import {SquareButton} from "@/shared/ui/buttons/SquareButton";
 
 export const SelectPhotoFromGallery: FC = () => {
     const { setPhoto } = usePhotoScannerDeps();
@@ -33,17 +34,12 @@ export const SelectPhotoFromGallery: FC = () => {
                     className="hidden"
                 />
 
-                <Button
-                    isIconOnly
-                    aria-label="Toggle flash"
-                    className={twJoin(
-                        "size-20 bg-white shadow-xl text-lime-600 rounded-4xl",
-                    )}
-                    type="button"
+                <SquareButton
+                    ariaLabel="Выбрать фото из галереи"
                     onPress={handleClick}
                 >
-                    <FaImage className="size-12" />
-                </Button>
+                    <FaImage className="size-8" />
+                </SquareButton>
             </label>
         </div>
     );

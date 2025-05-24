@@ -1,6 +1,10 @@
-import { createStrictContext, useStrictContext } from "@/shared/lib/react";
+import {createStrictContext, SetState, useStrictContext} from "@/shared/lib/react";
+import {ScannerButtonType} from "@/features/scan-button/providers/ScannerButtonProvider";
+
 
 export type ScannerButtonContextType = {
+    buttonType: ScannerButtonType,
+    setButtonType: SetState<ScannerButtonType>
     handleClick: () => void;
     registerClickHandler: (fn: () => void) => void;
 };

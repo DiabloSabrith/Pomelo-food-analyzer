@@ -27,6 +27,8 @@ export function createStrictContext<T>() {
     return createContext<T | null>(null);
 }
 
+export type SetState<T> =  React.Dispatch<React.SetStateAction<T>>
+
 export function ComposeChildren({ children }: { children: ReactNode }) {
     const array = Children.toArray(children);
     const last = array.pop();

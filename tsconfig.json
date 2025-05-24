@@ -3,7 +3,8 @@
     "module": "commonjs",
     "declaration": true,
     "removeComments": true,
-    "experimentalDecorators": true, // For class-validator decorators
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
     "emitDecoratorMetadata": true,
     "allowSyntheticDefaultImports": true,
     "resolveJsonModule": true,

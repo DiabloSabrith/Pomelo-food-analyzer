@@ -3,21 +3,17 @@ import { Button } from "@heroui/button";
 import React, { FC } from 'react';
 import { FaXmark } from "react-icons/fa6";
 import { twJoin } from "tailwind-merge";
+import {SquareButton} from "@/shared/ui/buttons/SquareButton";
 
 export const RetakePhoto: FC = () => {
     const {retakePhoto} = usePhotoScannerDeps();
 
     return (
-        <Button
-            isIconOnly
-            aria-label="Retake photo"
-            className={twJoin(
-                "size-20 bg-white shadow-xl text-lime-600 rounded-4xl pointer-events-auto",
-            )}
-            type="button"
+        <SquareButton
+            ariaLabel="Перефотографировать"
             onPress={retakePhoto}
         >
             <FaXmark className="size-12" />
-        </Button>
+        </SquareButton>
     );
 }

@@ -15,12 +15,16 @@ import { ComposeChildren } from "@/shared/lib/react";
 import { Button } from "@heroui/button";
 import { observer } from "mobx-react-lite";
 import React, { FC, useEffect, useRef } from 'react';
-import { FaSquarePen } from "react-icons/fa6";
+import {FaPen, FaSquarePen} from "react-icons/fa6";
 import { twJoin } from "tailwind-merge";
 import { scannerStore } from '../model/scanner-store';
+import {SquareButton} from "@/shared/ui/buttons/SquareButton";
 
 export const Scanner: FC = observer(() => {
-    const {registerClickHandler: registerScannerButtonClickHandler} = useScannerButtonContext();
+    const {
+        registerClickHandler: registerScannerButtonClickHandler,
+        setButtonType: setScannerButtonType
+    } = useScannerButtonContext();
     const {photo} = scannerStore;
 
     const cameraRef = useRef<CameraRefType>(null);
@@ -36,7 +40,6 @@ export const Scanner: FC = observer(() => {
             scannerStore.createScan();
         }
     }
-
 
     useEffect(() => {
         registerScannerButtonClickHandler(handleScannerButtonClick);
@@ -77,23 +80,18 @@ export const Scanner: FC = observer(() => {
                 />
 
                 {/* Buttons */}
-                <div className="fixed left-0 right-0 w-full bottom-28 flex justify-evenly z-10 pointer-events-none">
+                <div className="fixed left-4 right-4 bottom-25 flex justify-around z-10 pointer-events-none">
                     <SelectPhotoFromGallery/>
 
-                    <div className="size-20"></div>
+                    <div className="w-16"/>
 
                     {scannerStore.photo
                         ? <RetakePhoto />
-                        : <Button
-                            isIconOnly
-                            aria-label="Toggle flash"
-                            className={twJoin(
-                                "size-20 bg-white shadow-xl text-lime-600 rounded-4xl pointer-events-auto",
-                            )}
-                            type="button"
+                        : <SquareButton
+                            ariaLabel="Ручной ввод состава"
                         >
-                            <FaSquarePen className="size-12"/>
-                        </Button>
+                            <FaPen className="size-8"/>
+                        </SquareButton>
                     }
                 </div>
             </div>

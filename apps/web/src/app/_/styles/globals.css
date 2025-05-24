@@ -16,6 +16,14 @@
     --color-foreground: var(--foreground);
 }
 
+@theme {
+    --color-accent-green: #7ea54a;
+    --color-accenet-coral: #e85a3e;
+    --color-accenet-lightgreen: #8bc249;
+    --color-primary-white: #fff7eb;
+    --color-primary-dark: #282828;
+}
+
 body {
     background: var(--background);
     color: var(--foreground);
