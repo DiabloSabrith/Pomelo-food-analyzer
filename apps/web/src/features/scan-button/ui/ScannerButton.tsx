@@ -9,6 +9,8 @@ import {twJoin} from "tailwind-merge";
 import {ImSpinner2} from "react-icons/im";
 import {IoMdQrScanner} from "react-icons/io";
 
+import './gradient-animation.scss';
+
 export const ScannerButton: FC<{ isActive: boolean }> = ({
     isActive
 }) => {
@@ -57,13 +59,13 @@ export const ScannerButton: FC<{ isActive: boolean }> = ({
 
                 {buttonType === 'capture' && <div className={twJoin(
                     // "bg-gradient-to-br from-green-200/20 via-green-400/20 to-purple-700/20",
-                    "bg-accent-green",
+                    "bg-accent-gree bg-capture",
                     "absolute inset-2 rounded-full",
                 )}></div>}
 
                 {buttonType === 'scan' && <div className={twJoin(
                     "absolute inset-2 rounded-full",
-                    "bg-accent-coral flex-center",
+                    "bg-accent-coral bg-scan flex-center chase",
                 )}>
                     <IoMdQrScanner className={twJoin(
                         "size-12 drop-shadow-2xl drop-shadow-red-600 z-30 text-primary-white",
