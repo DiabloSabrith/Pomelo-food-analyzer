@@ -1,13 +1,13 @@
 'use client';
 
-import {useScannerButtonContext} from "@/features/scan-button/context/ScannerButtonContext";
-import {ROUTES} from "@/shared/constants";
-import {usePathname} from "next/navigation";
-import {FC, MouseEvent} from 'react';
-import {FaCamera, FaX} from "react-icons/fa6";
-import {twJoin} from "tailwind-merge";
-import {ImSpinner2} from "react-icons/im";
-import {IoMdQrScanner} from "react-icons/io";
+import { useScannerButtonContext } from "@/features/scan-button/context/ScannerButtonContext";
+import { ROUTES } from "@/shared/constants";
+import { usePathname } from "next/navigation";
+import { FC, MouseEvent } from 'react';
+import { FaCamera } from "react-icons/fa6";
+import { ImSpinner2 } from "react-icons/im";
+import { IoMdQrScanner } from "react-icons/io";
+import { twJoin } from "tailwind-merge";
 
 import './gradient-animation.scss';
 
@@ -54,13 +54,13 @@ export const ScannerButton: FC<{ isActive: boolean }> = ({
 
             <div className={twJoin(
                 "transition-opacity duration-1000",
-                isActive ? "opacity-100" : "opacity-0"
+                isActive ? "opacity-100" : "opacity-0" 
             )}>
 
                 {buttonType === 'capture' && <div className={twJoin(
                     // "bg-gradient-to-br from-green-200/20 via-green-400/20 to-purple-700/20",
-                    "bg-accent-gree bg-capture",
-                    "absolute inset-2 rounded-full",
+                    "bg-accent-green bg-capture",
+                    "absolute inset-2 rounded-full z-20",
                 )}></div>}
 
                 {buttonType === 'scan' && <div className={twJoin(

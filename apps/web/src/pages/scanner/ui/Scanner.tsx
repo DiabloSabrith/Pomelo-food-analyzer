@@ -1,5 +1,6 @@
 'use client';
 
+import { ScanningStatues } from "@/entities/scan";
 import { AnalysisLoader } from "@/features/analysis-loader";
 import {
     CameraRefType,
@@ -12,16 +13,14 @@ import { SelectPhotoFromGallery } from "@/features/photo-scanner/ui/SelectPhotoF
 import { useScannerButtonContext } from "@/features/scan-button/context/ScannerButtonContext";
 import { ScanResult } from "@/features/scan-result";
 import { ComposeChildren } from "@/shared/lib/react";
+import { BgBlur } from "@/shared/ui/BgBlur";
+import { SquareButton } from "@/shared/ui/buttons/SquareButton";
+import { ErrorCard } from "@/shared/ui/Error/ErrorCard";
 import { Button } from "@heroui/button";
 import { observer } from "mobx-react-lite";
 import React, { FC, useEffect, useRef } from 'react';
-import {FaPen, FaSquarePen} from "react-icons/fa6";
-import { twJoin } from "tailwind-merge";
+import { FaPen } from "react-icons/fa6";
 import { scannerStore } from '../model/scanner-store';
-import {SquareButton} from "@/shared/ui/buttons/SquareButton";
-import {ScanStatusChanged} from "@app/contracts";
-import Statuses = ScanStatusChanged.Statuses;
-import {ScanningStatues} from "@/entities/scan";
 
 export const Scanner: FC = observer(() => {
     const {
@@ -78,9 +77,27 @@ export const Scanner: FC = observer(() => {
 
                 <PhotoPreview />
 
+                {scannerStore.error && (
+                    <BgBlur className="flex-col">
+                        <ErrorCard
+                            title="Не удалось проанализировать состав"
+                            message={scannerStore.error}
+                        />
+
+                        <Button
+                            className="mt-8 rounded-2xl bg-accent-green text-white"
+                            onPress={() => {
+                                setScannerButtonType('capture');
+                                scannerStore.reset();
+                            }}
+                        >
+                            Назад
+                        </Button>
+                    </BgBlur>
+                )}
+
                 <AnalysisLoader
                     scanningStatus={scannerStore.scanningStatus}
-                    error={scannerStore.error}
                 />
 
                 <ScanResult

@@ -40,14 +40,14 @@ export const ScanResult: FC<ScanResultProps> = ({
                 <Drawer.Portal>
                     <Drawer.Overlay className="fixed inset-0 bg-black/40 z-30"/>
                     <Drawer.Content
-                        className="fixed flex flex-col bg-white rounded-t-4xl bottom-0 left-0 right-0 h-full max-h-[97%] mx-[-1px] z-30"
+                        className="fixed flex flex-col bg-white/80 backdrop-blur-xl rounded-t-4xl bottom-0 left-0 right-0 h-full max-h-[97%] mx-[-1px] z-30"
                     >
                         <div className={twJoin(
                             "p-4 pt-9 flex flex-col gap-4 max-h-[100vh]",
                             snap === 1 ? "overflow-y-scroll" : "overflow-y-hidden"
                         )}>
                             {/* Handle for dragging */}
-                            <div className="w-12 h-1.5 bg-gray-400 rounded-full absolute top-4 left-1/2 -translate-x-1/2"/>
+                            <div className="w-12 h-1.5 bg-gray-    400 rounded-full absolute top-4 left-1/2 -translate-x-1/2"/>
 
                             {/* Close button */}
                             <button
