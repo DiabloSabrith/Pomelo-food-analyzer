@@ -13,7 +13,7 @@ export const RetakePhoto: FC = () => {
             ariaLabel="Перефотографировать"
             onPress={retakePhoto}
         >
-            <FaXmark className="size-12" />
+            <FaXmark className="size-10" />
         </SquareButton>
     );
 }

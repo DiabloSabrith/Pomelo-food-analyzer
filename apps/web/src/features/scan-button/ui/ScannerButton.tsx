@@ -7,6 +7,7 @@ import {FC, MouseEvent} from 'react';
 import {FaCamera, FaX} from "react-icons/fa6";
 import {twJoin} from "tailwind-merge";
 import {ImSpinner2} from "react-icons/im";
+import {IoMdQrScanner} from "react-icons/io";
 
 export const ScannerButton: FC<{ isActive: boolean }> = ({
     isActive
@@ -27,10 +28,10 @@ export const ScannerButton: FC<{ isActive: boolean }> = ({
             className={twJoin(
                 isActive
                     ? "size-[110px]"
-                    : "size-16",
+                    : "size-12",
                 'relative bg-red-500/0 rounded-full transition-all duration-100',
                 'flex items-center justify-center',
-                'cursor-pointer active:scale-90 will-change-transform',
+                'cursor-pointer active:scale-95 will-change-transform',
             )}
             onClick={onClickHandler}
         >
@@ -64,7 +65,9 @@ export const ScannerButton: FC<{ isActive: boolean }> = ({
                     "absolute inset-2 rounded-full",
                     "bg-accent-coral flex-center",
                 )}>
-                    S
+                    <IoMdQrScanner className={twJoin(
+                        "size-12 drop-shadow-2xl drop-shadow-red-600 z-30 text-primary-white",
+                    )}/>
                 </div>}
 
                 {buttonType === 'loading' && <div className={twJoin(

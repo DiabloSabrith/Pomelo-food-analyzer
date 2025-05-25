@@ -16,8 +16,13 @@ export const scanApi = {
     },
 
     getScanByUserId: async (userId: string) => {
-        const result = await api.get<ScanGetScansByUserId.Response>(`/users/${userId}/scans`);
-        return result.data;
+        try{
+            const result = await api.get<ScanGetScansByUserId.Response>(`/users/${userId}/scans`);
+            return result.data;
+        } catch (error) {
+            console.log(error);
+            return {scans: []};
+        }
     },
 
     createScan: async ({photo, type, userId}: ScanCreate.Request) => {

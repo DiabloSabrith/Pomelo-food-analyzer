@@ -53,7 +53,7 @@ export function Navigation() {
         <nav className={twJoin(
             "bottom-navigation h-[70px]",
             "fixed bottom-3 left-4 right-4 bg-white h-16",
-            "rounded-3xl shadow-2xl drop-shadow-2xl",
+            "rounded-3xl shadow-2xl/100 drop-shadow-2xl",
             // "flex items-center justify-between",
         )}>
             {/* Liquid effect */}
@@ -61,7 +61,7 @@ export function Navigation() {
                 <div className="liquid-container">
                     <div className={twJoin(
                         "liquid liquid-1 relative",
-                        "mx-auto rounded-full",
+                        "mx-auto rounded-full shadow-xl",
                         "ease-in-out transition-all duration-400 shadow-3xl will-change-transform",
                         active == 1
                             ? "size-[109px] -translate-y-26"

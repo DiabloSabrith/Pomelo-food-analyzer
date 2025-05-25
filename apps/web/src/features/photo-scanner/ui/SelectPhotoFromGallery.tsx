@@ -38,7 +38,7 @@ export const SelectPhotoFromGallery: FC = () => {
                     ariaLabel="Выбрать фото из галереи"
                     onPress={handleClick}
                 >
-                    <FaImage className="size-8" />
+                    <FaImage className="size-7" />
                 </SquareButton>
             </label>
         </div>

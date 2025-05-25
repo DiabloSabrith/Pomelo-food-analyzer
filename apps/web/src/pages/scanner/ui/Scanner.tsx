@@ -19,6 +19,9 @@ import {FaPen, FaSquarePen} from "react-icons/fa6";
 import { twJoin } from "tailwind-merge";
 import { scannerStore } from '../model/scanner-store';
 import {SquareButton} from "@/shared/ui/buttons/SquareButton";
+import {ScanStatusChanged} from "@app/contracts";
+import Statuses = ScanStatusChanged.Statuses;
+import {ScanningStatues} from "@/entities/scan";
 
 export const Scanner: FC = observer(() => {
     const {
@@ -33,11 +36,10 @@ export const Scanner: FC = observer(() => {
         // Take a photo using camera
         if (!photo && cameraRef.current) {
             cameraRef.current.capture();
-            setScannerButtonType('scan');
         }
 
         // Create new scan
-        if (photo) {
+        if (photo && scannerStore.scanningStatus === ScanningStatues.INITIAL) {
             scannerStore.createScan();
             setScannerButtonType('loading');
         }
@@ -60,7 +62,8 @@ export const Scanner: FC = observer(() => {
             <PhotoScannerDepsContext.Provider value={{
                 photo: scannerStore.photo,
                 setPhoto: (photo: File | null) => {
-                    scannerStore.setPhoto(photo)
+                    scannerStore.setPhoto(photo);
+                    setScannerButtonType(photo ? 'scan' : 'capture');
                 },
                 retakePhoto: () => {
                     setScannerButtonType('capture');
@@ -83,7 +86,10 @@ export const Scanner: FC = observer(() => {
                 <ScanResult
                     scan={scannerStore.scanResult}
                     isScanResultOpen={scannerStore.isScanResultOpen}
-                    close={() => scannerStore.closeScanResult()}
+                    close={() => {
+                        scannerStore.closeScanResult();
+                        setScannerButtonType('capture');
+                    }}
                 />
 
                 {/* Buttons */}
@@ -97,7 +103,7 @@ export const Scanner: FC = observer(() => {
                         : <SquareButton
                             ariaLabel="Ручной ввод состава"
                         >
-                            <FaPen className="size-8"/>
+                            <FaPen className="size-7"/>
                         </SquareButton>
                     }
                 </div>
