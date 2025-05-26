@@ -1,92 +1,80 @@
-import json
-import asyncio
-import re
 import os
-from uuid import uuid4
-from llama_parse import LlamaParse
+import openai
+import json
 from dotenv import load_dotenv
 
 # load_dotenv()
 
 class OCRService:
     def __init__(self):
-        api_key = os.getenv("OCR_API_KEY")
-        self.parser = LlamaParse(
-            api_key=api_key,
-            language="ru",
-            result_type="markdown",
-            disable_ocr=False,
-            skip_diagonal_text=True
-        )
+        self.client = openai.AsyncOpenAI(api_key=os.getenv("OPENAI_API_KEY"))
 
-    async def extract_text(self, photo_url, type='food'):
+    async def extract_text(self, photo_url: str, type: str = 'food') -> dict:
         """
-        Extract text from the given image using OCR and parse product information.
-        :param photo_url: Path to the image file.
-        :param type: Type of content to extract (default: 'food').
-        :return: Parsed product information.
+        Обрабатывает изображение с упаковкой продукта и возвращает JSON с названием, составом и пищевой ценностью.
         """
-        print(f"Recognizing text on photo: {photo_url}")
-
-        return {
-            "name": 'Лимонад BITA ДЮШЕС',
-            "composition": 'вода природная минеральная столовая питьевая; регулятор кислотности - лимонная кислота; комплексная пищевая добавка Смесь подсластителей (цикламат натрия, аспартам, сахаринат натрия, ацесульфам калия); ароматизатор натуральный Дюшес, консервант - бензоат натрия; комплексная пищевая добавка Раствор красителя Цвет шоколада (краситель: сахарный колер IV, E150d, консерванты: сорбат калия E202, бензоат натрия E211); ароматизатор Сахарный.',
-            "energy_value": {"weight": "100г", "kcal": 0, "protein": 0.0, "fat": 0.0, "carbohydrates": 0.0}
-        }
-
         try:
-#             photo_url = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSOStmHOLzeWwHmq0eQSyD8Z5J3obS_f8fN6w&s"
-#             photo_url = "https://tornado.shop/images/detailed/83/P1803179.jpg"
-            ocr_result = self.parser.load_data(photo_url)
-            text = "\n".join([doc.text_resource.text for doc in ocr_result])
-            print(text)
+            response = await self.client.chat.completions.create(
+                model="gpt-4o-mini",
+                messages=[
+                    {
+                        "role": "system",
+                        "content": (
+                            "You are an OCR assistant specialized in extracting information from images of food product packaging. The text on the image is in Russian.\n\n"
+                            "Your task is to analyze the image provided and extract the following information:\n"
+                            "1. The name of the product.\n"
+                            "2. The composition of the product, which is the entire text that follows the word 'Состав' until the end of the relevant section (e.g., until a new section like nutritional information begins or the text ends).\n"
+                            "3. The energy value, which includes:\n"
+                            "   - The weight unit, typically '100г' for solids or '100мл' for liquids, as specified on the packaging.\n"
+                            "   - The number of calories (kcal) per the weight unit.\n"
+                            "   - The amount of protein per the weight unit.\n"
+                            "   - The amount of fat per the weight unit.\n"
+                            "   - The amount of carbohydrates per the weight unit.\n\n"
+                            "If any of this information is not present on the image, use 'null' for that field.\n\n"
+                            "Format the extracted information into the following JSON structure:\n"
+                            "{\n"
+                            "    \"name\": \"<product name>\",\n"
+                            "    \"composition\": \"<composition text>\",\n"
+                            "    \"energy_value\": {\n"
+                            "        \"weight\": \"<weight unit>\",\n"
+                            "        \"kcal\": <number or null>,\n"
+                            "        \"protein\": <number or null>,\n"
+                            "        \"fat\": <number or null>,\n"
+                            "        \"carbohydrates\": <number or null>\n"
+                            "    }\n"
+                            "}\n\n"
+                            "Replace <product name>, <composition text>, and <weight unit> with the actual text extracted from the image. For numerical values, use numbers if available, otherwise use null.\n"
+                            "Ensure that the composition is extracted in full, starting from 'Состав' and continuing until the end of the composition section, regardless of any periods within the text.\n"
+                            "Your response must contain only the JSON object, without any additional text, explanations, or formatting. Do not wrap the JSON in code blocks or add any markdown formatting."
+                        )
+                    },
+                    {
+                        "role": "user",
+                        "content": [
+                            {
+                                "type": "text",
+                                "text": "Please analyze the product packaging in the image and return the extracted information in JSON format:"
+                            },
+                            {
+                                "type": "image_url",
+                                "image_url": {
+                                    "url": photo_url,
+                                    "detail": "auto"
+                                }
+                            }
+                        ]
+                    }
+                ],
+                max_tokens=500
+            )
 
-            result = self.parse_product_info(text)
+            content = response.choices[0].message.content.strip()
+            print(content)
 
-            if not result["composition"]:
-                raise ValueError("Composition is empty")
+            if not content.startswith("{"):
+                raise ValueError("Ответ не в формате JSON:\n" + content)
 
-            return result
+            return json.loads(content)
 
         except Exception as e:
-            raise Exception(f"Error processing image: {str(e)}")
-
-    def parse_product_info(self, text):
-        name_match = re.search(r'^#?\s*(.*?)\s*(?=(?:#?\s*Состав|$))', text, re.MULTILINE | re.DOTALL)
-        name = name_match.group(1).strip() if name_match else ""
-
-        composition_match = re.search(r'Состав:\s*([^.]*?)(?:\.\s*(?:Продукт может|В состав входят|$))', text,
-                                      re.MULTILINE | re.DOTALL)
-        composition = composition_match.group(1).strip() if composition_match else ""
-
-        energy_value = {
-            "weight": "100г",
-            "kcal": 0,
-            "protein": 0.0,
-            "fat": 0.0,
-            "carbohydrates": 0.0
-        }
-
-        protein_match = re.search(r'Белки\s*\|?\s*(\d+,\d)\s*г', text)
-        if protein_match:
-            energy_value["protein"] = float(protein_match.group(1).replace(",", "."))
-
-        fat_match = re.search(r'Жиры\s*\|?\s*(\d+,\d)\s*г', text)
-        if fat_match:
-            energy_value["fat"] = float(fat_match.group(1).replace(",", "."))
-
-        carbs_match = re.search(r'Углеводы\s*\|?\s*(\d+,\d)\s*г', text)
-        if carbs_match:
-            energy_value["carbohydrates"] = float(carbs_match.group(1).replace(",", "."))
-
-        kcal_match = re.search(r'Энергетическая ценность.*?(\d+)\s*ккал', text)
-        if kcal_match:
-            energy_value["kcal"] = int(kcal_match.group(1))
-
-        return {
-            "name": name,
-            "composition": composition,
-            "energy_value": energy_value
-        }
-
-
+            raise Exception(f"Ошибка при распознавании изображения: {str(e)}")

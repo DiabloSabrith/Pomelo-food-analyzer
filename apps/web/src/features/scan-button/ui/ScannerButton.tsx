@@ -36,6 +36,9 @@ export const ScannerButton: FC<{ isActive: boolean }> = ({
                 'cursor-pointer active:scale-95 will-change-transform',
             )}
             onClick={onClickHandler}
+            disabled={
+                buttonType == 'loading'
+            }
         >
             {/*<div className={twJoin(*/}
             {/*    isActive ? "opacity-100" : "opacity-0",*/}
@@ -54,7 +57,7 @@ export const ScannerButton: FC<{ isActive: boolean }> = ({
 
             <div className={twJoin(
                 "transition-opacity duration-1000",
-                isActive ? "opacity-100" : "opacity-0" 
+                isActive ? "opacity-100" : "opacity-0"
             )}>
 
                 {buttonType === 'capture' && <div className={twJoin(
