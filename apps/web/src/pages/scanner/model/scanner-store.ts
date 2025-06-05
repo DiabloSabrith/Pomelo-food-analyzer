@@ -1,4 +1,5 @@
 import { Scan, scanApi, ScanningStatues, ScanStatusChanged, ScanType } from "@/entities/scan";
+import { scanResult } from "@/pages/scanner/model/scan-result-mock";
 import { SSEService } from "@/shared/api/sse-service";
 import { action, makeAutoObservable, runInAction } from "mobx";
 
@@ -6,9 +7,9 @@ class ScannerStore {
 
     photo: File | null = null;
     scanningStatus: ScanningStatues = ScanningStatues.INITIAL;
-    // scanResult: Scan | null = scanResult;
-    scanResult: Scan | null = null;
-    isScanResultOpen: boolean = false;
+    scanResult: Scan | null = scanResult;
+    // scanResult: Scan | null = null;
+    isScanResultOpen: boolean = true;
     scanId: string = "";
     error: string = "";
 

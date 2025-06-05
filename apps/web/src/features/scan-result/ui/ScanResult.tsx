@@ -2,8 +2,9 @@
 
 import { Ingredient } from "@/entities/ingredient";
 import { Scan, ScanType } from "@/entities/scan";
+import { ADI } from "@/features/scan-result/ui/ADI";
 import { FC, useState } from 'react';
-import { FaX } from "react-icons/fa6";
+import { FaX, FaXmark } from "react-icons/fa6";
 import { twJoin } from "tailwind-merge";
 import { Drawer } from 'vaul';
 
@@ -28,6 +29,95 @@ export const ScanResult: FC<ScanResultProps> = ({
     return (
         <Drawer.Root
             open={isScanResultOpen}
+            onClose={() => {
+                close();
+            }}
+            // onOpenChange={(open) => !open && setSnap(0)}
+            snapPoints={snapPoints}
+            activeSnapPoint={snap}
+            setActiveSnapPoint={setSnap}
+            fadeFromIndex={0}
+            autoFocus
+        >
+            {scan && analysis?.type === ScanType.FOOD &&
+                <Drawer.Portal>
+                    <Drawer.Overlay className="fixed inset-0 bg-black/40 z-30"/>
+                    <Drawer.Content
+                        className="fixed flex flex-col bg-white/70 backdrop-blur-xl rounded-t-4xl bottom-0 left-0 right-0 h-full max-h-[97%] mx-[-1px] z-30"
+                    >
+                        <div className={twJoin(
+                            "px-4 pt-9 flex flex-col gap-4 max-h-[100vh]",
+                            snap === 1 ? "overflow-y-scroll" : "overflow-y-hidden"
+                        )}>
+                            {/* Handle for dragging */}
+                            <div
+                                className="p-2 w-full absolute left-0 top-0 cursor-grab"
+                            >
+                                <div className="w-24 h-1 bg-[#767676] mx-auto rounded-full"/>
+                            </div>
+
+                            {/* Close button */}
+                            <button
+                                onClick={close}
+                                className={twJoin(
+                                    "absolute top-0 right-0 p-4 rounded-full hover:bg-gray-100 text-[#767676]",
+                                    "aspect-square",
+                                    "transition-opacity duration-200 z-10",
+                                    snap === 1 ? "opacity-100" : "opacity-0"
+                                )}
+                                aria-label="Закрыть анализ"
+                            >
+                                <FaXmark size={28}/>
+                            </button>
+
+                            {/* Scan Details */}
+                            <div className="pb-4">
+                                <Drawer.Title asChild>
+                                    <h1 className={twJoin(
+                                        "text-xl font-bold mb-2",
+                                        "leading-tight line-clamp-2"
+                                    )}>
+                                        {scan?.name || 'Без названия'}
+                                    </h1>
+                                </Drawer.Title>
+
+                                {/* Quick information */}
+                                <section className="my-4">
+
+                                    {/*  Additives Danger Index  */}
+                                    <ADI ADI={analysis.additivesDangerIndex}/>
+
+                                    {/*  Bages  */}
+                                </section>
+
+
+                                {/* Composition */}
+                                {scan?.composition && (
+                                    <section className="mb-4">
+                                        <h2 className="text-lg font-semibold mb-2">Composition</h2>
+                                        <p className="text-gray-700">{scan?.composition}</p>
+                                    </section>
+                                )}
+
+                                {/* Analysis Summary */}
+                                {analysis && (
+                                    <Drawer.Description asChild>
+
+
+                                    </Drawer.Description>
+                                )}
+
+                            </div>
+                        </div>
+                    </Drawer.Content>
+                </Drawer.Portal>
+            }
+        </Drawer.Root>
+    );
+
+    return (
+        <Drawer.Root
+            open={isScanResultOpen}
             onClose={close}
             // onOpenChange={(open) => !open && close()}
             snapPoints={snapPoints}
@@ -47,7 +137,8 @@ export const ScanResult: FC<ScanResultProps> = ({
                             snap === 1 ? "overflow-y-scroll" : "overflow-y-hidden"
                         )}>
                             {/* Handle for dragging */}
-                            <div className="w-12 h-1.5 bg-gray-    400 rounded-full absolute top-4 left-1/2 -translate-x-1/2"/>
+                            <div
+                                className="w-12 h-1.5 bg-gray-    400 rounded-full absolute top-4 left-1/2 -translate-x-1/2"/>
 
                             {/* Close button */}
                             <button
