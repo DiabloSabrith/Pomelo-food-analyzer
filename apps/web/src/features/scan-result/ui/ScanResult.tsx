@@ -5,6 +5,7 @@ import { Scan, ScanType } from "@/entities/scan";
 import { ADI } from "@/features/scan-result/ui/ADI";
 import { Allergens } from "@/features/scan-result/ui/Allergens";
 import { Composition } from "@/features/scan-result/ui/Composition";
+import { Ingredients } from "@/features/scan-result/ui/Ingredients";
 import { ProductTags } from "@/features/scan-result/ui/ProductTags";
 import { FC, useState } from 'react';
 import { FaX, FaXmark } from "react-icons/fa6";
@@ -42,12 +43,12 @@ export const ScanResult: FC<ScanResultProps> = ({
             fadeFromIndex={0}
             autoFocus
         >
-            {scan && analysis?.type === ScanType.FOOD &&
-                <Drawer.Portal>
-                    <Drawer.Overlay className="fixed inset-0 bg-black/40 z-30"/>
-                    <Drawer.Content
-                        className="fixed flex flex-col bg-white/80 backdrop-blur-xl rounded-t-4xl bottom-0 left-0 right-0 h-full max-h-[97%] mx-[-1px] z-30"
-                    >
+            <Drawer.Portal>
+                <Drawer.Overlay className="fixed inset-0 bg-black/40 z-30"/>
+                <Drawer.Content
+                    className="fixed flex flex-col bg-white/80 backdrop-blur-xl rounded-t-4xl bottom-0 left-0 right-0 h-full max-h-[97%] mx-[-1px] z-30"
+                >
+                    {scan && analysis?.type === ScanType.FOOD &&
                         <div className={twJoin(
                             "px-4 pt-9 flex flex-col max-h-[100vh] overflow-x-hidden",
                             snap === 1 ? "overflow-y-scroll" : "overflow-y-hidden"
@@ -103,6 +104,13 @@ export const ScanResult: FC<ScanResultProps> = ({
                                 <Allergens allergens={analysis.allergens}/>
                             </section>
 
+                            {/* List of ingredients with description */}
+                            <section className="mt-4">
+                                <Ingredients
+                                    ingredients={analysis.ingredients}
+                                />
+                            </section>
+
                             {/* Composition */}
                             <section className="mt-4">
                                 <Composition
@@ -110,17 +118,31 @@ export const ScanResult: FC<ScanResultProps> = ({
                                 />
                             </section>
 
-                            {/* Analysis Summary */}
-                            {analysis && (
-                                <Drawer.Description asChild>
+                            {/* Disclaimer */}
+                            <Drawer.Description asChild>
 
+                                <div className="mt-8 mb-8 text-sm text-gray-500 text-center">
+                                    Анализ основан на данных с сайта <a
+                                        href="https://proe.info/ru/additives"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="text-blue-600 hover:underline"
+                                    >
+                                        Добавкам.нет
+                                    </a> и не является индивидуальной медицинской рекомендацией.
+                                </div>
 
-                                </Drawer.Description>
-                            )}
+                            </Drawer.Description>
                         </div>
-                    </Drawer.Content>
-                </Drawer.Portal>
-            }
+                    }
+
+                    {!scan || analysis?.type !== ScanType.FOOD &&
+                        <div className="">
+                            Пока анализ этого продукта не поддерживается.
+                        </div>
+                    }
+                </Drawer.Content>
+            </Drawer.Portal>
         </Drawer.Root>
     );
 

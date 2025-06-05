@@ -9,33 +9,33 @@ type AllergensProps = {
 export const Allergens: FC<AllergensProps> = memo(({
     allergens
 }) => {
-
+    console.log('rerender')
 
     return (
         <div className="bg-[#8BC249]/12 rounded-3xl p-4 shadow-medium">
-            <h2 className="font-semibold text-lg">
-                {allergens.length ? 'Аллергены' : 'Аллергены не обнаружены'}
-            </h2>
-            <div className="flex flex-wrap gap-2.5 mt-2 overflow-x-auto -mx-4 px-4">
-                {allergens.map(allergen => (
-                    <Chip
-                        key={allergen}
-                        variant="shadow"
-                        color="warning"
-                        className={twJoin(
-                            ""
-                        )}
-                    >
-                        {allergen}
-                    </Chip>
-                ))}
+        <h2 className="font-semibold text-lg">
+            {allergens.length ? 'Аллергены' : 'Аллергены не обнаружены'}
+        </h2>
+        <div className="flex flex-wrap gap-2.5 mt-2 overflow-x-auto -mx-4 px-4">
+            {allergens.map(allergen => (
+                <Chip
+                    key={allergen}
+                    variant="shadow"
+                    color="warning"
+                    className={twJoin(
+                        ""
+                    )}
+                >
+                    {allergen}
+                </Chip>
+            ))}
 
-                {allergens.length === 0 && (
-                    <div className="text-base">
-                        Но мы могли ошибиться, проверьте состав продукта самостоятельно.
-                    </div>
-                )}
-            </div>
+            {allergens.length === 0 && (
+                <div className="text-base">
+                    Но мы могли ошибиться, проверьте состав продукта самостоятельно.
+                </div>
+            )}
         </div>
+    </div>
     );
 });

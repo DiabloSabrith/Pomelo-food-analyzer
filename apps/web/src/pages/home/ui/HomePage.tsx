@@ -32,10 +32,6 @@ export const HomePage: NextPage = ({}) => {
                     Начать сканирование
                 </Button>
             </div>
-
-            <div className="mt-10">
-                <InstallPrompt />
-            </div>
         </div>
     );
 };
