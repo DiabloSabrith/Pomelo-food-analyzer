@@ -19,7 +19,7 @@ export const ADI: FC<ADIProps> = memo(({
 
     return (
         <Card
-            className="w-36 h-36 border-none bg-gradient-to-br  from-[#8BC249]/12 to-lime-500/20 rounded-3xl"
+            className="w-36 h-36 shrink-0 bg-gradient-to-br from-[#8BC249]/12 to-lime-500/20 rounded-3xl"
         >
             <CardBody className="justify-center items-center p-0 text-slate-700">
                 <CircularProgress

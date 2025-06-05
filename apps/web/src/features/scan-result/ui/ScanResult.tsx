@@ -3,6 +3,7 @@
 import { Ingredient } from "@/entities/ingredient";
 import { Scan, ScanType } from "@/entities/scan";
 import { ADI } from "@/features/scan-result/ui/ADI";
+import { ProductTags } from "@/features/scan-result/ui/ProductTags";
 import { FC, useState } from 'react';
 import { FaX, FaXmark } from "react-icons/fa6";
 import { twJoin } from "tailwind-merge";
@@ -82,12 +83,18 @@ export const ScanResult: FC<ScanResultProps> = ({
                                 </Drawer.Title>
 
                                 {/* Quick information */}
-                                <section className="my-4">
+                                <section className="my-4 flex flex-row gap-4">
 
                                     {/*  Additives Danger Index  */}
                                     <ADI ADI={analysis.additivesDangerIndex}/>
 
-                                    {/*  Bages  */}
+                                    {/*  Chips with product tags (features)  */}
+                                    <ProductTags
+                                        hasSugar={analysis.hasSugar}
+                                        hasFlavors={analysis.hasFlavors}
+                                        hasPreservatives={analysis.hasPreservatives}
+                                        hasColoring={analysis.hasColoring}
+                                    />
                                 </section>
 
 
