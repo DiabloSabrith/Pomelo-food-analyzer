@@ -1,5 +1,6 @@
 import { Chip } from "@heroui/chip";
 import React, { FC, memo } from 'react';
+import { twJoin } from "tailwind-merge";
 
 type ProductTagsProps = {
     hasSugar: boolean;
@@ -21,18 +22,18 @@ export const ProductTags: FC<ProductTagsProps> = memo(({
             color: hasSugar ? "bg-accent-coral/40" : "bg-lime-500/50",
         },
         {
-            label: hasFlavors ? "Содержит ароматизаторы" : "Без ароматизаторов",
+            label: hasFlavors ? "Ароматизаторы" : "Без ароматизаторов",
             color: hasFlavors ? "bg-accent-coral/40" : "bg-lime-500/50",
+         },
+        {
+            label: hasColoring ? "Красители" : "Без красителей",
+            color: hasColoring ? "bg-amber-500/50" : "bg-lime-500/50",
         },
         {
             label: hasPreservatives ? "Содержит консерванты" : "Без консервантов",
             color: hasPreservatives ? "bg-accent-coral/40" : "bg-lime-500/50",
         },
-        {
-            label: hasColoring ? "Содержит красители" : "Без красителей",
-            color: hasColoring ? "bg-accent-coral/40" : "bg-lime-500/50",
-        },
-    ]
+    ];
 
     return (
         <div className="flex flex-wrap gap-2.5">
@@ -40,7 +41,10 @@ export const ProductTags: FC<ProductTagsProps> = memo(({
                 <Chip
                     key={tag.label}
                     variant="shadow"
-                    className={tag.color}
+                    className={twJoin(
+                        tag.color,
+                        ""
+                    )}
                 >
                     {tag.label}
                 </Chip>
