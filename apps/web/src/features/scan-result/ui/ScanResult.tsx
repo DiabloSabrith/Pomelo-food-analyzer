@@ -85,7 +85,7 @@ export const ScanResult: FC<ScanResultProps> = ({
                             </Drawer.Title>
 
                             {/* Quick information */}
-                            <section className="my-4 flex flex-row gap-4">
+                            <section className="mt-4 flex flex-row gap-4">
                                 {/*  Additives Danger Index  */}
                                 <ADI ADI={analysis.additivesDangerIndex}/>
 
@@ -99,12 +99,12 @@ export const ScanResult: FC<ScanResultProps> = ({
                             </section>
 
                             {/* Allergens list */}
-                            <section className="my-4">
+                            <section className="mt-4">
                                 <Allergens allergens={analysis.allergens}/>
                             </section>
 
                             {/* Composition */}
-                            <section className="my-4">
+                            <section className="mt-4">
                                 <Composition
                                     composition={scan.composition}
                                 />

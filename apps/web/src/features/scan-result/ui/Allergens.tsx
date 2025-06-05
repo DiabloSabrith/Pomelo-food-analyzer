@@ -1,5 +1,5 @@
 import { Chip } from "@heroui/chip";
-import React, {memo, FC} from 'react';
+import React, { FC, memo } from 'react';
 import { twJoin } from "tailwind-merge";
 
 type AllergensProps = {
@@ -12,11 +12,11 @@ export const Allergens: FC<AllergensProps> = memo(({
 
 
     return (
-        <div className="">
+        <div className="bg-[#8BC249]/12 rounded-3xl p-4 shadow-medium">
             <h2 className="font-semibold text-lg">
                 {allergens.length ? 'Аллергены' : 'Аллергены не обнаружены'}
             </h2>
-            <div className="flex flex-wrap gap-2.5 mt-2">
+            <div className="flex flex-wrap gap-2.5 mt-2 overflow-x-auto -mx-4 px-4">
                 {allergens.map(allergen => (
                     <Chip
                         key={allergen}

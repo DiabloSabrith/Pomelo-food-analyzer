@@ -1,7 +1,4 @@
-import { Card, CardBody, CardHeader } from "@heroui/card";
-import { Chip } from "@heroui/chip";
 import React, {memo, FC} from 'react';
-import { twJoin } from "tailwind-merge";
 
 type CompositionProps = {
     composition: string | null;
