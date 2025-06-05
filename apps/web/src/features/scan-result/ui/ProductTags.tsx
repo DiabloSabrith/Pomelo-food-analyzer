@@ -27,7 +27,7 @@ export const ProductTags: FC<ProductTagsProps> = memo(({
          },
         {
             label: hasColoring ? "Красители" : "Без красителей",
-            color: hasColoring ? "bg-amber-500/50" : "bg-lime-500/50",
+            color: hasColoring ? "bg-[#f5a524]" : "bg-lime-500/50",
         },
         {
             label: hasPreservatives ? "Содержит консерванты" : "Без консервантов",

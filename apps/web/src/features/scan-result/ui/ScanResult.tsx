@@ -3,6 +3,8 @@
 import { Ingredient } from "@/entities/ingredient";
 import { Scan, ScanType } from "@/entities/scan";
 import { ADI } from "@/features/scan-result/ui/ADI";
+import { Allergens } from "@/features/scan-result/ui/Allergens";
+import { Composition } from "@/features/scan-result/ui/Composition";
 import { ProductTags } from "@/features/scan-result/ui/ProductTags";
 import { FC, useState } from 'react';
 import { FaX, FaXmark } from "react-icons/fa6";
@@ -44,10 +46,10 @@ export const ScanResult: FC<ScanResultProps> = ({
                 <Drawer.Portal>
                     <Drawer.Overlay className="fixed inset-0 bg-black/40 z-30"/>
                     <Drawer.Content
-                        className="fixed flex flex-col bg-white/70 backdrop-blur-xl rounded-t-4xl bottom-0 left-0 right-0 h-full max-h-[97%] mx-[-1px] z-30"
+                        className="fixed flex flex-col bg-white/80 backdrop-blur-xl rounded-t-4xl bottom-0 left-0 right-0 h-full max-h-[97%] mx-[-1px] z-30"
                     >
                         <div className={twJoin(
-                            "px-4 pt-9 flex flex-col gap-4 max-h-[100vh] overflow-x-hidden",
+                            "px-4 pt-9 flex flex-col max-h-[100vh] overflow-x-hidden",
                             snap === 1 ? "overflow-y-scroll" : "overflow-y-hidden"
                         )}>
                             {/* Handle for dragging */}
@@ -72,49 +74,49 @@ export const ScanResult: FC<ScanResultProps> = ({
                             </button>
 
                             {/* Scan Details */}
-                            <div className="pb-4">
-                                <Drawer.Title asChild>
-                                    <h1 className={twJoin(
-                                        "text-xl font-bold mb-2",
-                                        "leading-tight line-clamp-2"
-                                    )}>
-                                        {scan?.name || 'Без названия'}
-                                    </h1>
-                                </Drawer.Title>
 
-                                {/* Quick information */}
-                                <section className="my-4 flex flex-row gap-4">
+                            <Drawer.Title asChild>
+                                <h1 className={twJoin(
+                                    "text-xl font-bold mb-2",
+                                    "leading-tight line-clamp-2"
+                                )}>
+                                    {scan?.name || 'Без названия'}
+                                </h1>
+                            </Drawer.Title>
 
-                                    {/*  Additives Danger Index  */}
-                                    <ADI ADI={analysis.additivesDangerIndex}/>
+                            {/* Quick information */}
+                            <section className="my-4 flex flex-row gap-4">
+                                {/*  Additives Danger Index  */}
+                                <ADI ADI={analysis.additivesDangerIndex}/>
 
-                                    {/*  Chips with product tags (features)  */}
-                                    <ProductTags
-                                        hasSugar={analysis.hasSugar}
-                                        hasFlavors={analysis.hasFlavors}
-                                        hasPreservatives={analysis.hasPreservatives}
-                                        hasColoring={analysis.hasColoring}
-                                    />
-                                </section>
+                                {/*  Chips with product tags (features)  */}
+                                <ProductTags
+                                    hasSugar={analysis.hasSugar}
+                                    hasFlavors={analysis.hasFlavors}
+                                    hasPreservatives={analysis.hasPreservatives}
+                                    hasColoring={analysis.hasColoring}
+                                />
+                            </section>
+
+                            {/* Allergens list */}
+                            <section className="my-4">
+                                <Allergens allergens={analysis.allergens}/>
+                            </section>
+
+                            {/* Composition */}
+                            <section className="my-4">
+                                <Composition
+                                    composition={scan.composition}
+                                />
+                            </section>
+
+                            {/* Analysis Summary */}
+                            {analysis && (
+                                <Drawer.Description asChild>
 
 
-                                {/* Composition */}
-                                {scan?.composition && (
-                                    <section className="mb-4">
-                                        <h2 className="text-lg font-semibold mb-2">Composition</h2>
-                                        <p className="text-gray-700">{scan?.composition}</p>
-                                    </section>
-                                )}
-
-                                {/* Analysis Summary */}
-                                {analysis && (
-                                    <Drawer.Description asChild>
-
-
-                                    </Drawer.Description>
-                                )}
-
-                            </div>
+                                </Drawer.Description>
+                            )}
                         </div>
                     </Drawer.Content>
                 </Drawer.Portal>

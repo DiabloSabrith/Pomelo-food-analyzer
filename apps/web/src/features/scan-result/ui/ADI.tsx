@@ -8,7 +8,7 @@ type ADIProps = {
 
 const getIndicatorColor = (value: number): string => {
     if (value < 30) return "stroke-[#8BC249]";
-    if (value < 70) return "stroke-amber-500";
+    if (value < 70) return "stroke-[#f5a524]";
     if (value >= 70) return "stroke-accent-coral";
     return "stroke-[#8BC249]";
 }
