@@ -3,8 +3,8 @@ export type Ingredient = {
     code: string;
     name: string | null;
     danger: number;
-    origins: string[] | string | null;
-    categories: string[] | string | null;
+    origins: string[] | null;
+    categories: string[] | null;
     synonyms: string[] | null;
     description: string | null;
     healthHarm: string | null;

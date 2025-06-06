@@ -36,16 +36,16 @@ export const IngredientItem: FC<{
     return (
         <li
             className={twJoin(
-                "min-h-11 my-1 overflow-hidden -mx-2 px-2",
+                "min-h-11 my-1 overflow-hidden",
                 "transition-all will-change-contents duration-300 ease-in-out",
                 isOpen
-                    ? "max-h-[9999px]"
+                    ? "max-h-[4999px]"
                     : "max-h-11",
             )}
         >
             <button
                 className={twJoin(
-                    "flex flex-row gap-2 min-h-11 w-full cursor-pointer",
+                    "flex flex-row gap-2 min-h-11 w-full cursor-pointer px-4",
                     isOpen ? "" : ""
                 )}
                 onClick={onClick}
@@ -72,21 +72,39 @@ export const IngredientItem: FC<{
 
             {shouldRenderContent &&
                 <div className={twJoin(
-                    "my-2 -mx-2 flex flex-col gap-4",
+                    "my-2 flex flex-col gap-2",
                     // activeIngredient === ingredient.code ? "h-32 p-4" : "h-0 p-0"
                 )}>
                     {ingredient.danger > -1 && <>
                         {/* Synonyms */}
                         {ingredient.synonyms &&
-                            <section className="w-full flex flex-row gap-2 overflow-x-auto rounded-full no-scrollbar -mx-2">
+                            <section className="w-full flex flex-row gap-2 overflow-x-auto no-scrollbar px-4">
                                 {ingredient.synonyms.map(synonym => (
-                                    <Chip color="default" >{synonym}</Chip>
+                                    <Chip color="default" variant="flat" >{synonym}</Chip>
+                                ))}
+                            </section>
+                        }
+
+                        {/* Categories */}
+                        {ingredient.categories &&
+                            <section className="w-full flex flex-row gap-2 overflow-x-auto no-scrollbar px-4">
+                                {ingredient.categories.map(category => (
+                                    <Chip color="primary" variant="dot" >{category}</Chip>
+                                ))}
+                            </section>
+                        }
+
+                        {/* Origins */}
+                        {ingredient.origins &&
+                            <section className="w-full flex flex-row gap-2 overflow-x-auto no-scrollbar px-4">
+                                {ingredient.origins.map(origin => (
+                                    <Chip color="warning" variant="dot" >{origin}</Chip>
                                 ))}
                             </section>
                         }
 
                         {/* Description */}
-                        <section className="rounded-2xl py-1 px-2 bg-gradient-to-br from-white to-black/5">
+                        <section className="rounded-2xl py-1 px-2 mx-2 bg-gradient-to-br from-black/2 to-black/5">
                             <h3 className="font-semibold text-base text-black">Описание</h3>
                             <p className="text-base text-justify">
                                 {ingredient.description}
@@ -94,7 +112,7 @@ export const IngredientItem: FC<{
                         </section>
 
                         {/* Health Benefit */}
-                        <section className="rounded-2xl py-1 px-2 bg-gradient-to-br from-white to-accent-lightgreen/10">
+                        <section className="rounded-2xl py-1 px-2 mx-2 bg-gradient-to-br from-white to-accent-lightgreen/10">
                             <h3 className="font-semibold text-base text-accent-green">Польза</h3>
                             <p className="text-base text-justify">
                                 {ingredient.healthBenefit}
@@ -102,7 +120,7 @@ export const IngredientItem: FC<{
                         </section>
 
                         {/* Health harm */}
-                        <section className="rounded-2xl py-1 px-2 bg-gradient-to-br from-white to-accent-coral/10">
+                        <section className="rounded-2xl py-1 px-2 mx-2 bg-gradient-to-br from-white to-accent-coral/10">
                             <h3 className="font-semibold text-base text-accent-coral">Вред</h3>
                             <p className="text-base text-justify">
                                 {ingredient.healthHarm}
@@ -113,7 +131,8 @@ export const IngredientItem: FC<{
                     {/* Unknown ingredient */}
                     {ingredient.danger === -1 && <>
                         <section
-                            className="rounded-2xl py-1 px-2 bg-gradient-to-br from-white to-blue-500/20 relative overflow-hidden">
+                            className="rounded-2xl py-1 px-2 mx-2 bg-gradient-to-br from-white to-blue-500/20 relative overflow-hidden"
+                        >
                             <RiPoliceBadgeFill className="absolute -bottom-4 -right-6 size-44 text-blue-500/12"/>
 
                             <h3 className="font-semibold text-base text-black">
@@ -142,16 +161,13 @@ export const Ingredients: FC<IngredientsProps> = memo(({
 
     return (
         // <div className="bg-[#8BC249]/12 rounded-3xl p-4 shadow-medium">
-        <div className="bg-white rounded-3xl p-4 shadow-medium">
-            <h2 className="font-semibold text-lg">
+        <div className="bg-white rounded-3xl py-4 shadow-medium">
+            <h2 className="font-semibold text-lg px-4">
                 {ingredients.length ? 'Добавки' : 'Добавки не обнаружены'}
             </h2>
 
             <ul className="flex flex-col mt-2 divide-y-1 divide-gray-700/20">
                 {ingredients
-                    .filter((obj1, i, arr) =>
-                        arr.findIndex(obj2 => (obj2.code === obj1.code)) === i
-                    )
                     .sort((a, b) => b.danger - a.danger)
                     .map(ingredient => (
                         <IngredientItem
@@ -163,7 +179,7 @@ export const Ingredients: FC<IngredientsProps> = memo(({
                 }
 
                 {ingredients.length === 0 && (
-                    <li className="text-base">
+                    <li className="text-base px-4">
                         Повторите попытку позже, или проверьте состав продукта самостоятельно.
                     </li>
                 )}

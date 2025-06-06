@@ -32,7 +32,7 @@ export const IngredientDanger: FC<IngredientDangerProps> = memo(({
 
     return (
         <div className="flex flex-col items-end gap-0.5">
-            <div className="uppercase text-xs font-semibold font-sans w-max">
+            <div className="uppercase text-xs font-semibold w-max">
                 Опасность
             </div>
 
@@ -40,7 +40,7 @@ export const IngredientDanger: FC<IngredientDangerProps> = memo(({
                 {[...Array(5)].map((_, index) => (
                     <div
                         key={index}
-                        className={`w-4 h-2 rounded-xs shadow-small ${getColorClass(index)}`}
+                        className={`w-4 h-2 rounded-xs ${getColorClass(index)}`}
                     ></div>
                 ))}
             </div>

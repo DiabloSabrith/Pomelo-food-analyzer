@@ -28,7 +28,7 @@ export const ScanResult: FC<ScanResultProps> = ({
 }) => {
     const [snap, setSnap] = useState<number | string | null>(snapPoints[0]);
     const analysis = scan?.analysis;
-
+    console.log(snap)
     return (
         <Drawer.Root
             open={isScanResultOpen}
@@ -60,7 +60,7 @@ export const ScanResult: FC<ScanResultProps> = ({
                         className={twJoin(
                             "absolute top-0 right-0 p-4 rounded-full hover:bg-gray-100 text-[#767676]",
                             "aspect-square",
-                            "transition-opacity duration-200 z-10",
+                            "transition-opacity duration-400 z-10",
                             snap === 1 ? "opacity-100" : "opacity-0"
                         )}
                         aria-label="Закрыть анализ"
@@ -68,19 +68,27 @@ export const ScanResult: FC<ScanResultProps> = ({
                         <FaXmark size={28}/>
                     </button>
 
+                    {/* Scan Details */}
                     {scan && analysis?.type === ScanType.FOOD &&
                         <div className={twJoin(
                             "px-3 pt-9 flex flex-col max-h-[100vh] overflow-x-hidden",
                             snap === 1 ? "overflow-y-scroll" : "overflow-y-hidden"
                         )}>
-                            {/* Scan Details */}
 
+                            {/* Title */}
                             <Drawer.Title asChild>
                                 <h1 className={twJoin(
-                                    "text-xl font-bold mb-2",
-                                    "leading-tight line-clamp-2"
+                                    "relative text-xl font-bold mb-2 text-balance",
+                                    "leading-tight shrink-0 transition-all duration-300 overflow-hidden",
+                                    snap === 1 ? "max-h-24" : "max-h-7"
                                 )}>
-                                    {scan?.name || 'Без названия'}
+                                    <span className={twJoin(
+                                        "absolute",
+                                        snap === 1 ? "line-clamp-4" : "line-clamp-1"
+                                    )}>
+                                        {scan?.name || 'Без названия'}
+                                    </span>
+                                    <span className="opacity-0 line-clamp-4">{scan?.name || 'Без названия'}</span>
                                 </h1>
                             </Drawer.Title>
 
@@ -111,7 +119,7 @@ export const ScanResult: FC<ScanResultProps> = ({
                             </section>
 
                             {/* Composition */}
-                            <section className="mt-4">
+                            <section className="mt-4 px-2">
                                 <Composition
                                     composition={scan.composition}
                                 />
@@ -133,6 +141,7 @@ export const ScanResult: FC<ScanResultProps> = ({
                         </div>
                     }
 
+                    {/* No data */}
                     {!scan || analysis?.type !== ScanType.FOOD &&
                         <div className="flex-center w-full h-full text-center">
                             Пока анализ этого продукта <br/> не поддерживается.

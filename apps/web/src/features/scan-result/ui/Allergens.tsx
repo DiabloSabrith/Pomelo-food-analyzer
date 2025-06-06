@@ -15,11 +15,11 @@ export const Allergens: FC<AllergensProps> = memo(({
             <h2 className="font-semibold text-lg">
                 {allergens.length ? 'Аллергены' : 'Аллергены не обнаружены'}
             </h2>
-            <div className="flex flex-wrap gap-2.5 mt-2 overflow-x-auto -mx-4 px-4">
+            <div className="flex flex-wrap gap-2 mt-2 overflow-x-auto -mx-4 px-4 no-scrollbar">
                 {allergens.map(allergen => (
                     <Chip
                         key={allergen}
-                        variant="shadow"
+                        variant="dot"
                         color="warning"
                         // className={twJoin(
                         //     "bg-[#f9cd17]"
