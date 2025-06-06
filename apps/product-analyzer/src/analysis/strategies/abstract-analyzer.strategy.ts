@@ -4,6 +4,7 @@ import {Injectable} from "@nestjs/common";
 import {IAnalyzerData, IAnalyzerStrategy} from "@product-analyzer/analysis/strategies/analyzer-strategy.interface";
 import {IngredientEntity} from "@product-analyzer/ingredient/ingredient.entity";
 import Fuse from 'fuse.js';
+import {v4 as uuid} from 'uuid';
 
 @Injectable()
 export abstract class AbstractAnalyzerStrategy implements IAnalyzerStrategy {
@@ -69,6 +70,7 @@ export abstract class AbstractAnalyzerStrategy implements IAnalyzerStrategy {
                 // No matches, save ingredient as it appears in the origin ingredients
                 // without any additional information.
                 ingredientEntity = new IngredientEntity({
+                    code: "Unknown-ingredient-" + uuid(),
                     name: ingredient,
                 });
             } else {
@@ -81,7 +83,7 @@ export abstract class AbstractAnalyzerStrategy implements IAnalyzerStrategy {
             ingredientEntities.push(ingredientEntity);
         });
 
-        return ingredientEntities;
+        return [...new Set(ingredientEntities)];
     }
 
     /**

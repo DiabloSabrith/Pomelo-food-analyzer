@@ -44,6 +44,7 @@ class OCRService:
                             "    }\n"
                             "}\n\n"
                             "Replace <product name>, <composition text>, and <weight or volume unit> with the actual text extracted from the image. For numerical values, use numbers if available, otherwise use null.\n"
+                            "Check twice that composition is fully extracted, including all ingredients, and that the energy values are accurate. People's lives depend on the accuracy of this information.\n\n"
                             "If triple quotes (''') appear in the text, escape them as \"\"\" in the JSON output. Ensure the response contains only a valid JSON object, without any additional text, explanations, or formatting. Do not wrap the JSON in code blocks or add any Markdown formatting."
                         )
                     },

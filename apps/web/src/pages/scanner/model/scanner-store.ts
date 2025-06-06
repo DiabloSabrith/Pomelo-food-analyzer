@@ -7,9 +7,9 @@ class ScannerStore {
 
     photo: File | null = null;
     scanningStatus: ScanningStatues = ScanningStatues.INITIAL;
-    scanResult: Scan | null = scanResult;
-    // scanResult: Scan | null = null;
-    isScanResultOpen: boolean = true;
+    // scanResult: Scan | null = scanResult;
+    scanResult: Scan | null = null;
+    isScanResultOpen: boolean = false;
     scanId: string = "";
     error: string = "";
 

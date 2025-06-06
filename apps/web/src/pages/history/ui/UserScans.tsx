@@ -13,7 +13,7 @@ export const UserScans: FC = () => {
         refetchOnMount: true,
     });
 
-    const [isScanResultOpen, setIsScanResultOpen] = useState(true);
+    const [isScanResultOpen, setIsScanResultOpen] = useState(false);
     const [selectedScan, setSelectedScan] = useState<Scan | null>(null);
     const onScanSelect = (scan: Scan) => {
         setSelectedScan(scan);
