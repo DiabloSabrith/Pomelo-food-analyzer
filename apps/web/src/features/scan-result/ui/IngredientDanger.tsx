@@ -10,7 +10,7 @@ export const IngredientDanger: FC<IngredientDangerProps> = memo(({
 
     // Define color classes based on danger level
     const getColorClass = (index: number) => {
-        if (danger === -1) return 'bg-white/40'; // Special color for -1
+        if (danger === -1) return 'bg-black/10'; // Special color for -1
         if (index >= danger) return 'bg-[#d9f5cf]'; // Unfilled rectangles
         switch (danger) {
             case 0:

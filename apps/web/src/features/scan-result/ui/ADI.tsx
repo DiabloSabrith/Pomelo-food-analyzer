@@ -24,7 +24,6 @@ const getIndicatorBgColor = (value: number): string => {
 export const ADI: FC<ADIProps> = memo(({
     ADI
 }) => {
-
     return (
         <Card
             // className="w-36 h-36 shrink-0 bg-gradient-to-br from-[#8BC249]/12 to-lime-100/20 rounded-3xl"

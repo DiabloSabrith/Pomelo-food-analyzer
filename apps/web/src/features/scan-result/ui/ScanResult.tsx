@@ -45,7 +45,7 @@ export const ScanResult: FC<ScanResultProps> = ({
             <Drawer.Portal>
                 <Drawer.Overlay className="fixed inset-0 bg-black/40 z-30"/>
                 <Drawer.Content
-                    className="fixed flex flex-col bg-white/80 backdrop-blur-xl rounded-t-4xl bottom-0 left-0 right-0 h-full max-h-[97%] mx-[-1px] z-30"
+                    className="fixed flex flex-col bg-white/80 backdrop-blur-xl rounded-t-4xl overflow-hidden bottom-0 left-0 right-0 h-full max-h-[97%] mx-[-1px] z-30"
                 >
                     {/* Handle for dragging */}
                     <div
@@ -70,7 +70,7 @@ export const ScanResult: FC<ScanResultProps> = ({
 
                     {scan && analysis?.type === ScanType.FOOD &&
                         <div className={twJoin(
-                            "px-4 pt-9 flex flex-col max-h-[100vh] overflow-x-hidden",
+                            "px-3 pt-9 flex flex-col max-h-[100vh] overflow-x-hidden",
                             snap === 1 ? "overflow-y-scroll" : "overflow-y-hidden"
                         )}>
                             {/* Scan Details */}
