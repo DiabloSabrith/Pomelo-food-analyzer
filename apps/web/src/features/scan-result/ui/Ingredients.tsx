@@ -1,5 +1,6 @@
 import { IngredientDanger } from "@/features/scan-result/ui/IngredientDanger";
 import { Ingredient } from "@app/interfaces";
+import { Chip } from "@heroui/chip";
 import { Link } from "@heroui/link";
 import React, { FC, memo, useLayoutEffect, useState } from 'react';
 import { FaAngleRight } from "react-icons/fa6";
@@ -75,21 +76,33 @@ export const IngredientItem: FC<{
                     // activeIngredient === ingredient.code ? "h-32 p-4" : "h-0 p-0"
                 )}>
                     {ingredient.danger > -1 && <>
-                        <section className="rounded-xl py-1 px-2 bg-gradient-to-br from-white to-black/5">
+                        {/* Synonyms */}
+                        {ingredient.synonyms &&
+                            <section className="w-full flex flex-row gap-2 overflow-x-auto rounded-full no-scrollbar -mx-2">
+                                {ingredient.synonyms.map(synonym => (
+                                    <Chip color="default" >{synonym}</Chip>
+                                ))}
+                            </section>
+                        }
+
+                        {/* Description */}
+                        <section className="rounded-2xl py-1 px-2 bg-gradient-to-br from-white to-black/5">
                             <h3 className="font-semibold text-base text-black">Описание</h3>
                             <p className="text-base text-justify">
                                 {ingredient.description}
                             </p>
                         </section>
 
-                        <section className="rounded-xl py-1 px-2 bg-gradient-to-br from-white to-accent-green/10">
+                        {/* Health Benefit */}
+                        <section className="rounded-2xl py-1 px-2 bg-gradient-to-br from-white to-accent-lightgreen/10">
                             <h3 className="font-semibold text-base text-accent-green">Польза</h3>
                             <p className="text-base text-justify">
                                 {ingredient.healthBenefit}
                             </p>
                         </section>
 
-                        <section className="rounded-xl py-1 px-2 bg-gradient-to-br from-white to-accent-coral/10">
+                        {/* Health harm */}
+                        <section className="rounded-2xl py-1 px-2 bg-gradient-to-br from-white to-accent-coral/10">
                             <h3 className="font-semibold text-base text-accent-coral">Вред</h3>
                             <p className="text-base text-justify">
                                 {ingredient.healthHarm}
@@ -97,9 +110,11 @@ export const IngredientItem: FC<{
                         </section>
                     </>}
 
+                    {/* Unknown ingredient */}
                     {ingredient.danger === -1 && <>
-                        <section className="rounded-xl py-1 px-2 bg-gradient-to-br from-white to-blue-500/20 relative overflow-hidden">
-                            <RiPoliceBadgeFill className="absolute -bottom-4 -right-6 size-44 text-blue-500/12" />
+                        <section
+                            className="rounded-2xl py-1 px-2 bg-gradient-to-br from-white to-blue-500/20 relative overflow-hidden">
+                            <RiPoliceBadgeFill className="absolute -bottom-4 -right-6 size-44 text-blue-500/12"/>
 
                             <h3 className="font-semibold text-base text-black">
                                 Розыскивается
@@ -109,7 +124,8 @@ export const IngredientItem: FC<{
                                 Мы ничего не знаем об этом ингредиенте, но он может быть опасен для здоровья.
                                 <br/>
                                 <br/>
-                                Если вам известна какая-либо информация об этом ингредиенте, <Link>сообщите её нам</Link>
+                                Если вам известна какая-либо информация об этом ингредиенте, <Link>сообщите её
+                                нам</Link>
                             </p>
                         </section>
                     </>}
