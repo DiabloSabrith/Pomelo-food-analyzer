@@ -57,18 +57,18 @@ class ScannerStore {
                 this.error = '';
             });
 
-            // const { data } = await scanApi.createScan({
-            //     photo : this.photo,
-            //     userId: 'admin',
-            //     type  : ScanType.FOOD
-            // });
-            //
-            // runInAction(() => {
-            //     this.scanId = data.scan.id;
-            //     this.scanningStatus = ScanningStatues.CREATED;
-            // });
-            //
-            // this.subscribeToScanStatusUpdates();
+            const { data } = await scanApi.createScan({
+                photo : this.photo,
+                userId: 'admin',
+                type  : ScanType.FOOD
+            });
+
+            runInAction(() => {
+                this.scanId = data.scan.id;
+                this.scanningStatus = ScanningStatues.CREATED;
+            });
+
+            this.subscribeToScanStatusUpdates();
         } catch (error) {
             console.log(`Ошибка: ${(error as Error).message}`);
             runInAction(() => {

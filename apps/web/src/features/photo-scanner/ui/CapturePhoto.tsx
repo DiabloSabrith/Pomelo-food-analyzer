@@ -105,13 +105,13 @@ export const CapturePhoto: FC<CapturePhotoProps> = observer(({cameraRef}) => {
 
                             width : {
                                 min  : 640,
-                                max  : 2560,
-                                ideal: 1920
+                                max  : 3840,
+                                ideal: 2560
                             },
                             height: {
                                 min  : 360,
-                                max  : 1440,
-                                ideal: 1080
+                                max  : 2160,
+                                ideal: 1440
                             },
                         }}
                     />

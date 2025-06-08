@@ -42,14 +42,13 @@ export const ProgressBar: FC<ProgressBarProps> = memo(({
     scanningStatus
 }) => {
 
-
     return (
         <Progress
             className="fixed bottom-52 left-6 right-6 w-auto"
             classNames={{
                 label: "text-sm font-light text-white mx-auto",
-                track: "bg-[#e4e4e4]/30 backdrop-blur-sm rounded-x h-6 shadow-medium",
-                indicator: "bg-accent-lightgreen rounded-x"
+                track: "bg-[#e4e4e4]/30 backdrop-blur-sm h-6 shadow-medium",
+                indicator: "bg-accent-lightgreen"
             }}
             radius="sm"
             label={labelByStatus[scanningStatus] || "Загрузка..."}
