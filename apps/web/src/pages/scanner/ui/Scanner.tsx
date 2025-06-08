@@ -17,6 +17,7 @@ import { BgBlur } from "@/shared/ui/BgBlur";
 import { SquareButton } from "@/shared/ui/buttons/SquareButton";
 import { ErrorCard } from "@/shared/ui/Error/ErrorCard";
 import { Button } from "@heroui/button";
+import { Tooltip } from "@heroui/react";
 import { observer } from "mobx-react-lite";
 import React, { FC, useEffect, useRef } from 'react';
 import { FaPen } from "react-icons/fa6";
@@ -24,10 +25,10 @@ import { scannerStore } from '../model/scanner-store';
 
 export const Scanner: FC = observer(() => {
     const {
-        registerClickHandler: registerScannerButtonClickHandler,
-        setButtonType: setScannerButtonType
-    } = useScannerButtonContext();
-    const {photo} = scannerStore;
+              registerClickHandler: registerScannerButtonClickHandler,
+              setButtonType       : setScannerButtonType
+          } = useScannerButtonContext();
+    const { photo } = scannerStore;
 
     const cameraRef = useRef<CameraRefType>(null);
 
@@ -59,8 +60,8 @@ export const Scanner: FC = observer(() => {
     return (
         <ComposeChildren>
             <PhotoScannerDepsContext.Provider value={{
-                photo: scannerStore.photo,
-                setPhoto: (photo: File | null) => {
+                photo      : scannerStore.photo,
+                setPhoto   : (photo: File | null) => {
                     scannerStore.setPhoto(photo);
                     setScannerButtonType(photo ? 'scan' : 'capture');
                 },
@@ -75,7 +76,7 @@ export const Scanner: FC = observer(() => {
 
                 <CapturePhoto cameraRef={cameraRef}/>
 
-                <PhotoPreview />
+                <PhotoPreview/>
 
                 {scannerStore.error && (
                     <BgBlur className="flex-col">
@@ -116,7 +117,7 @@ export const Scanner: FC = observer(() => {
                     <div className="w-16"/>
 
                     {scannerStore.photo
-                        ? <RetakePhoto />
+                        ? <RetakePhoto/>
                         : <SquareButton
                             ariaLabel="Ручной ввод состава"
                         >

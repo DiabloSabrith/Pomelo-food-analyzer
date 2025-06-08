@@ -3,7 +3,7 @@ import { AppProvider } from "@/app/_/providers/AppProvider";
 import { initializeMobx } from "@/shared/lib/mobx";
 import { Layout } from "@/widgets/layout";
 import type { Metadata } from 'next';
-import './_/styles/globals.css';
+import './_/styles/globals.scss';
 import { Inter } from "next/font/google";
 import { ReactNode } from "react";
 

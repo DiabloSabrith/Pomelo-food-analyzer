@@ -3,11 +3,12 @@
 import { useScannerButtonContext } from "@/features/scan-button/context/ScannerButtonContext";
 import { ROUTES } from "@/shared/constants";
 import { usePathname } from "next/navigation";
-import { FC, MouseEvent } from 'react';
+import React, { FC, MouseEvent } from 'react';
 import { FaCamera } from "react-icons/fa6";
 import { ImSpinner2 } from "react-icons/im";
 import { IoMdQrScanner } from "react-icons/io";
 import { twJoin } from "tailwind-merge";
+import { Tooltip } from "./Tooltip";
 
 import './gradient-animation.scss';
 
@@ -15,7 +16,7 @@ export const ScannerButton: FC<{ isActive: boolean }> = ({
     isActive
 }) => {
     const pathname = usePathname()
-    const {handleClick, buttonType} = useScannerButtonContext();
+    const { handleClick, buttonType } = useScannerButtonContext();
 
     const onClickHandler = (e: MouseEvent<HTMLButtonElement>) => {
         // e.preventDefault();
@@ -33,7 +34,7 @@ export const ScannerButton: FC<{ isActive: boolean }> = ({
                     : "size-12",
                 'relative bg-red-500/0 rounded-full transition-all duration-100',
                 'flex items-center justify-center',
-                'cursor-pointer active:scale-95 will-change-transform',
+                'cursor-pointer scale-100 active:scale-95 will-change-transform',
             )}
             onClick={onClickHandler}
             disabled={
@@ -60,34 +61,46 @@ export const ScannerButton: FC<{ isActive: boolean }> = ({
                 isActive ? "opacity-100" : "opacity-0"
             )}>
 
-                {buttonType === 'capture' && <div className={twJoin(
-                    // "bg-gradient-to-br from-green-200/20 via-green-400/20 to-purple-700/20",
-                    "bg-accent-green bg-capture",
-                    "absolute inset-2 rounded-full z-20",
-                )}></div>}
-
-                {buttonType === 'scan' && <div className={twJoin(
-                    "absolute inset-2 rounded-full",
-                    "bg-accent-coral bg-scan flex-center chase",
-                )}>
-                    <IoMdQrScanner className={twJoin(
-                        "size-12 drop-shadow-2xl drop-shadow-red-600 z-30 text-primary-white",
+                {/* ----- Capture ----- */}
+                {buttonType === 'capture' && isActive && <Tooltip
+                    content="Сделайте чёткое фото состава"
+                >
+                    <div className={twJoin(
+                        // "bg-gradient-to-br from-green-200/20 via-green-400/20 to-purple-700/20",
+                        "bg-accent-green bg-capture",
+                        "absolute inset-2 rounded-full z-20",
                     )}/>
-                </div>}
+                </Tooltip>}
 
+                {/* ----- Scan ----- */}
+                {buttonType === 'scan' && isActive && <Tooltip
+                    content="Если состав виден чётко, можно начать анализ"
+                >
+                    <div className={twJoin(
+                        "absolute inset-2 rounded-full",
+                        "bg-accent-coral bg-scan flex-center",
+                    )}>
+                        <IoMdQrScanner className={twJoin(
+                            "size-12 z-30 text-primary-white",
+                        )}/>
+                    </div>
+                </Tooltip>}
+
+                {/* ----- Loading ----- */}
                 {buttonType === 'loading' && <div className={twJoin(
                     "absolute inset-2 rounded-full flex-center",
-                    "bg-zinc-700"
+                    "bg-zinc-700 bg-loading"
                 )}>
                     <ImSpinner2 className={twJoin(
                         "size-10 z-30 animate-spin text-white",
                     )}/>
                 </div>}
 
+                {/* ----- Cancel ----- */}
                 {buttonType === 'cancel' && <div className={twJoin(
                     "absolute inset-2 rounded-full flex-center",
                 )}>
-                    C
+                    X
                 </div>}
             </div>
 

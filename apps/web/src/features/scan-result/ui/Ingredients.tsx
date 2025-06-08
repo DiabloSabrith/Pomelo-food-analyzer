@@ -43,7 +43,8 @@ export const IngredientItem: FC<{
                     : "max-h-11",
             )}
         >
-            <button
+            <div
+                role="button"
                 className={twJoin(
                     "flex flex-row gap-2 min-h-11 w-full cursor-pointer px-4",
                     isOpen ? "" : ""
@@ -52,7 +53,7 @@ export const IngredientItem: FC<{
             >
                 <button className="shrink-0 h-11 flex items-center">
                     <FaAngleRight className={twJoin(
-                        "transition-transform duration-500",
+                        "transition-transform duration-300",
                         isOpen ? "rotate-90" : "",
                         "text-gray-500",
                     )}/>
@@ -68,7 +69,7 @@ export const IngredientItem: FC<{
                 <div className="shrink-0 h-11 flex items-center ml-auto">
                     <IngredientDanger danger={ingredient.danger}/>
                 </div>
-            </button>
+            </div>
 
             {shouldRenderContent &&
                 <div className={twJoin(

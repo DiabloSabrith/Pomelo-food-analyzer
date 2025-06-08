@@ -6,8 +6,8 @@ export class IngredientEntity implements Ingredient {
     code: string;
     name: string;
     danger: number;
-    origins: string[] | string;
-    categories: string[] | string;
+    origins: string[];
+    categories: string[];
     synonyms: string[];
     description: string;
     healthHarm: string;
@@ -21,8 +21,8 @@ export class IngredientEntity implements Ingredient {
         this.code = ingredient.code || '???';
         this.name = ingredient.name || 'Нет данных';
         this.danger = ingredient.danger ?? -1;
-        this.origins = ingredient.origins || 'Нет данных';
-        this.categories = ingredient.categories || 'Нет данных';
+        this.origins = ingredient.origins || ['Нет данных'];
+        this.categories = ingredient.categories || ['Нет данных'];
         this.synonyms = ingredient.synonyms || [];
         this.description = ingredient.description || 'Нет данных';
         this.healthHarm = ingredient.healthHarm || 'Нет данных';

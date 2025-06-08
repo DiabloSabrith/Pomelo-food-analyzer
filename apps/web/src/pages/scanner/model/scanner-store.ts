@@ -8,6 +8,7 @@ class ScannerStore {
     photo: File | null = null;
     scanningStatus: ScanningStatues = ScanningStatues.INITIAL;
     // scanResult: Scan | null = scanResult;
+    // isScanResultOpen: boolean = true;
     scanResult: Scan | null = null;
     isScanResultOpen: boolean = false;
     scanId: string = "";
@@ -54,18 +55,18 @@ class ScannerStore {
                 this.error = '';
             });
 
-            const { data } = await scanApi.createScan({
-                photo : this.photo,
-                userId: 'admin',
-                type  : ScanType.FOOD
-            });
+            // const { data } = await scanApi.createScan({
+            //     photo : this.photo,
+            //     userId: 'admin',
+            //     type  : ScanType.FOOD
+            // });
+            //
+            // runInAction(() => {
+            //     this.scanId = data.scan.id;
+            //     this.scanningStatus = ScanningStatues.CREATED;
+            // });
 
-            runInAction(() => {
-                this.scanId = data.scan.id;
-                this.scanningStatus = ScanningStatues.CREATED;
-            });
-
-            this.subscribeToScanStatusUpdates();
+            // this.subscribeToScanStatusUpdates();
         } catch (error) {
             console.log(`Ошибка: ${(error as Error).message}`);
             runInAction(() => {

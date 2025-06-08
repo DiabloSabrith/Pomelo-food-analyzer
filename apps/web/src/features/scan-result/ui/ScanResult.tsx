@@ -6,7 +6,7 @@ import { Allergens } from "@/features/scan-result/ui/Allergens";
 import { Composition } from "@/features/scan-result/ui/Composition";
 import { Ingredients } from "@/features/scan-result/ui/Ingredients";
 import { ProductTags } from "@/features/scan-result/ui/ProductTags";
-import { FC, useState } from 'react';
+import { FC, memo, useState } from 'react';
 import { FaXmark } from "react-icons/fa6";
 import { twJoin } from "tailwind-merge";
 import { Drawer } from 'vaul';
@@ -28,7 +28,7 @@ export const ScanResult: FC<ScanResultProps> = ({
 }) => {
     const [snap, setSnap] = useState<number | string | null>(snapPoints[0]);
     const analysis = scan?.analysis;
-    console.log(snap)
+
     return (
         <Drawer.Root
             open={isScanResultOpen}

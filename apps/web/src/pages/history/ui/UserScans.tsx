@@ -2,8 +2,9 @@
 
 import { Scan, scanApi, ScanList } from "@/entities/scan";
 import { ScanResult } from "@/features/scan-result";
+import { scannerStore } from "@/pages/scanner/model/scanner-store";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import React, { FC, useState } from 'react';
+import React, { FC, useMemo, useState } from 'react';
 
 export const UserScans: FC = () => {
     const userId = 'admin';
@@ -41,7 +42,7 @@ export const UserScans: FC = () => {
                 scan={selectedScan}
                 isScanResultOpen={isScanResultOpen}
                 close={() => setIsScanResultOpen(false)}
-                snapPoints={[0.75, 1]}
+                snapPoints={useMemo(() => [0.75, 1], [])}
             />
         </>
     );
