@@ -42,8 +42,10 @@ class ScannerStore {
     }
 
     setPhoto(photo: File | null) {
-        this.photo = photo;
-        this.error = '';
+        runInAction(() => {
+            this.reset();
+            this.photo = photo;
+        });
     }
 
     async createScan() {
@@ -65,7 +67,7 @@ class ScannerStore {
             //     this.scanId = data.scan.id;
             //     this.scanningStatus = ScanningStatues.CREATED;
             // });
-
+            //
             // this.subscribeToScanStatusUpdates();
         } catch (error) {
             console.log(`Ошибка: ${(error as Error).message}`);
@@ -95,7 +97,7 @@ class ScannerStore {
                 ) {
                     this.error = "Не удалось проанализировать состав";
                     this.sseService.unsubscribe();
-                    this.getScanResult();
+                    // this.getScanResult();
                 }
             }),
             action((error) => {

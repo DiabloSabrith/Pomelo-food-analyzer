@@ -17,7 +17,6 @@ import { BgBlur } from "@/shared/ui/BgBlur";
 import { SquareButton } from "@/shared/ui/buttons/SquareButton";
 import { ErrorCard } from "@/shared/ui/Error/ErrorCard";
 import { Button } from "@heroui/button";
-import { Tooltip } from "@heroui/react";
 import { observer } from "mobx-react-lite";
 import React, { FC, useEffect, useRef } from 'react';
 import { FaPen } from "react-icons/fa6";
@@ -76,7 +75,7 @@ export const Scanner: FC = observer(() => {
 
                 <CapturePhoto cameraRef={cameraRef}/>
 
-                <PhotoPreview/>
+                <PhotoPreview />
 
                 {scannerStore.error && (
                     <BgBlur className="flex-col">
@@ -112,7 +111,7 @@ export const Scanner: FC = observer(() => {
 
                 {/* Buttons */}
                 <div className="fixed left-4 right-4 bottom-25 flex justify-around z-10 pointer-events-none">
-                    <SelectPhotoFromGallery/>
+                    <SelectPhotoFromGallery />
 
                     <div className="w-16"/>
 
@@ -120,6 +119,7 @@ export const Scanner: FC = observer(() => {
                         ? <RetakePhoto/>
                         : <SquareButton
                             ariaLabel="Ручной ввод состава"
+                            disabled
                         >
                             <FaPen className="size-7"/>
                         </SquareButton>

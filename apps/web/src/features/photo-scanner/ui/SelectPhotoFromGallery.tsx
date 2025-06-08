@@ -7,7 +7,6 @@ import {SquareButton} from "@/shared/ui/buttons/SquareButton";
 
 export const SelectPhotoFromGallery: FC = () => {
     const { setPhoto } = usePhotoScannerDeps();
-
     const fileInputRef = useRef<HTMLInputElement | null>(null);
 
     const handleClick = () => {

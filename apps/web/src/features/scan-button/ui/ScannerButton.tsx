@@ -4,9 +4,21 @@ import { useScannerButtonContext } from "@/features/scan-button/context/ScannerB
 import { ROUTES } from "@/shared/constants";
 import { usePathname } from "next/navigation";
 import React, { FC, MouseEvent } from 'react';
-import { FaCamera } from "react-icons/fa6";
+import { FaQuestionCircle } from "react-icons/fa";
+import {
+    FaAppleWhole,
+    FaArrowRight, FaBiohazard,
+    FaCamera, FaCirclePlay,
+    FaCircleUp,
+    FaEye, FaFlask,
+    FaPlay,
+    FaQuestion,
+    FaRegCircleUp
+} from "react-icons/fa6";
 import { ImSpinner2 } from "react-icons/im";
 import { IoMdQrScanner } from "react-icons/io";
+import { MdOutlineBiotech } from "react-icons/md";
+import { TbBiohazardFilled, TbLineScan } from "react-icons/tb";
 import { twJoin } from "tailwind-merge";
 import { Tooltip } from "./Tooltip";
 
@@ -80,7 +92,7 @@ export const ScannerButton: FC<{ isActive: boolean }> = ({
                         "absolute inset-2 rounded-full",
                         "bg-accent-coral bg-scan flex-center",
                     )}>
-                        <IoMdQrScanner className={twJoin(
+                        <FaEye className={twJoin(
                             "size-12 z-30 text-primary-white",
                         )}/>
                     </div>
