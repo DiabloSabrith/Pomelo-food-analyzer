@@ -1,3 +1,4 @@
+import { getIndicatorBgGradientColor, getIndicatorStrokeColor } from "@/entities/scan/model/ADI";
 import { Card, CardBody, CardFooter } from "@heroui/card";
 import { CircularProgress } from "@heroui/react";
 import React, {memo, FC} from 'react';
@@ -5,20 +6,6 @@ import { twJoin } from "tailwind-merge";
 
 type ADIProps = {
     ADI: number;
-}
-
-const getIndicatorColor = (value: number): string => {
-    if (value < 30) return "stroke-[#8BC249]";
-    if (value < 70) return "stroke-[#f5a524]";
-    if (value >= 70) return "stroke-accent-coral";
-    return "stroke-[#8BC249]";
-}
-
-const getIndicatorBgColor = (value: number): string => {
-    if (value < 30) return "to-[#8BC249]/50";
-    if (value < 70) return "to-[#f5a524]/30";
-    if (value >= 70) return "to-accent-coral/40";
-    return "to-[#8BC249]";
 }
 
 export const ADI: FC<ADIProps> = memo(({
@@ -29,7 +16,7 @@ export const ADI: FC<ADIProps> = memo(({
             // className="w-36 h-36 shrink-0 bg-gradient-to-br from-[#8BC249]/12 to-lime-100/20 rounded-3xl"
             className={twJoin(
                 "w-36 h-36 shrink-0 bg-gradient-to-tr from-white rounded-3xl",
-                getIndicatorBgColor(ADI)
+                getIndicatorBgGradientColor(ADI)
             )}
         >
             <CardBody className="justify-center items-center p-0 text-slate-700">
@@ -37,7 +24,7 @@ export const ADI: FC<ADIProps> = memo(({
                     classNames={{
                         svgWrapper: "overflow-hidden flex-center",
                         svg: "w-36 h-36 as drop-shadow-md rotate-[-135deg] origin-center",
-                        indicator: getIndicatorColor(ADI),
+                        indicator: getIndicatorStrokeColor(ADI),
                         track: "stroke-[#ededee]",
                         base: "overflow-hidden h-52",
                         value: "text-3xl font-bold",

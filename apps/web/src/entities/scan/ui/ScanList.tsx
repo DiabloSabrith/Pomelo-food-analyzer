@@ -13,7 +13,7 @@ export const ScanList: FC<ScanListProps> = ({
     onScanSelect
 }) => {
     return (
-        <div className="white">
+        <div className="white px-2">
 
             {scans.length === 0 && (
                 <div className="text-primary-dark">

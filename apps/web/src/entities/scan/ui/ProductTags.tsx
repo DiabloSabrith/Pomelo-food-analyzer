@@ -1,24 +1,26 @@
-import { Chip } from "@heroui/chip";
+import { Chip, ChipProps } from "@heroui/chip";
 import React, { FC, memo } from 'react';
-import { twJoin } from "tailwind-merge";
+import { twJoin, twMerge } from "tailwind-merge";
 
 type ProductTagsProps = {
     hasSugar: boolean;
     hasFlavors: boolean;
     hasPreservatives: boolean;
     hasColoring: boolean;
-}
+} & ChipProps
 
 export const ProductTags: FC<ProductTagsProps> = memo(({
     hasSugar,
     hasFlavors,
     hasPreservatives,
     hasColoring,
+
+    ...chipProps
 }) => {
 
     const tags = [
         {
-            label: hasSugar ? "Содержит сахар" : "Без сахара",
+            label: hasSugar ? "Сахар" : "Без сахара",
             color: hasSugar ? "bg-accent-coral/40" : "bg-lime-500/50",
         },
         {
@@ -30,20 +32,24 @@ export const ProductTags: FC<ProductTagsProps> = memo(({
             color: hasColoring ? "bg-[#f5a524]" : "bg-lime-500/50",
         },
         {
-            label: hasPreservatives ? "Содержит консерванты" : "Без консервантов",
+            label: hasPreservatives ? "Консерванты" : "Без консервантов",
             color: hasPreservatives ? "bg-accent-coral/40" : "bg-lime-500/50",
         },
     ];
 
     return (
-        <div className="flex flex-wrap gap-2.5">
+        <div className={twMerge(
+            "flex flex-wrap gap-2.5",
+            chipProps.className
+        )}>
             {tags.map(tag => (
                 <Chip
                     key={tag.label}
                     variant="shadow"
-                    className={twJoin(
+                    {...chipProps}
+
+                    className={twMerge(
                         tag.color,
-                        ""
                     )}
                 >
                     {tag.label}

@@ -5,7 +5,7 @@ import React, { Suspense } from 'react';
 
 export const HistoryPage: NextPage = ({}) => {
     return (
-        <div className="px-4 pt-8 pb-28">
+        <div className="pt-8 pb-28">
             <h1
                 className="text-lg font-bold text-primary-dark text-center md"
             >
@@ -13,8 +13,6 @@ export const HistoryPage: NextPage = ({}) => {
             </h1>
 
             <div className="h-8"/>
-
-
             <Suspense fallback={ <HistorySkeleton /> }>
                 <UserScans />
             </Suspense>

@@ -2,6 +2,7 @@
 
 import { Scan, scanApi, ScanList } from "@/entities/scan";
 import { ScanResult } from "@/features/scan-result";
+import { HistorySkeleton } from "@/pages/history/ui/HistorySkeleton";
 import { scannerStore } from "@/pages/scanner/model/scanner-store";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import React, { FC, useMemo, useState } from 'react';
@@ -22,13 +23,7 @@ export const UserScans: FC = () => {
     }
 
     if (isPending) {
-        return (
-            <div className="text-center">
-                <h1 className="text-2xl font-bold text-lime-500">
-                    Загрузка...
-                </h1>
-            </div>
-        );
+        return <HistorySkeleton />;
     }
 
     return (
