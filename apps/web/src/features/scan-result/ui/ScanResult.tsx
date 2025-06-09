@@ -1,12 +1,8 @@
 'use client';
 
-import { Scan, ScanType } from "@/entities/scan";
-import { ADI } from "@/entities/scan/ui/ADI";
-import { ProductTags } from "@/entities/scan/ui/ProductTags";
-import { Allergens } from "@/features/scan-result/ui/Allergens";
-import { Composition } from "@/features/scan-result/ui/Composition";
-import { Ingredients } from "@/features/scan-result/ui/Ingredients";
-import { FC, memo, useState } from 'react';
+import { ADI, Allergens, Composition, ProductTags, Scan, ScanType } from "@/entities/scan";
+import { Ingredients } from "@/entities/scan/ui/Ingredients";
+import { FC, useState } from 'react';
 import { FaXmark } from "react-icons/fa6";
 import { twJoin } from "tailwind-merge";
 import { Drawer } from 'vaul';

@@ -32,7 +32,7 @@ export const ScanCard: FC<ScanCardProps> = memo(({
 
                 {/* ADI progress bar */}
                 {scan.analysis?.type === ScanType.FOOD &&
-                    <div className="col-span-12 flex flex-row gap-2">
+                    <div className="col-span-12">
                         <Progress
                             value={adi}
                             label={`${adi} из 100`}

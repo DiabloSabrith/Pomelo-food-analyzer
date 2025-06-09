@@ -1,4 +1,4 @@
-import { IngredientDanger } from "@/features/scan-result/ui/IngredientDanger";
+import { IngredientDanger } from "@/entities/scan";
 import { Ingredient } from "@app/interfaces";
 import { Chip } from "@heroui/chip";
 import { Link } from "@heroui/link";

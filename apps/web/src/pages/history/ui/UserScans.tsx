@@ -28,6 +28,9 @@ export const UserScans: FC = () => {
 
     return (
         <>
+
+            {/*<HistorySkeleton />;*/}
+
             <ScanList
                 scans={data?.scans || []}
                 onScanSelect={onScanSelect}
