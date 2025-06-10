@@ -18,7 +18,7 @@ export const ErrorCard: FC<ErrorModalProps> = ({
     button
 }) => {
     return (
-        <Card className="mx-4 w-full py-3 px-2 max-w-sm rounded-3xl" >
+        <Card className="mx-4 w-full py-3 px-2 max-w-xs rounded-3xl">
             <CardBody className="flex items-center leading-6">
                 <Image
                     src={warningIcon}
@@ -27,11 +27,11 @@ export const ErrorCard: FC<ErrorModalProps> = ({
                     height={50}
                 />
 
-                <h4 className="text-accent-coral coral font-extrabold text-base mt-4">
+                <h4 className="text-accent-coral text-center font-extrabold text-base mt-4">
                     {title}
                 </h4>
 
-                <p className="text-[#27272A] mt-1">
+                <p className="text-[#27272A] mt-1 text-center leading-snug">
                     {message}
                 </p>
             </CardBody>

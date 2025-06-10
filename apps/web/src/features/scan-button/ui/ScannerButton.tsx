@@ -4,21 +4,11 @@ import { useScannerButtonContext } from "@/features/scan-button/context/ScannerB
 import { ROUTES } from "@/shared/constants";
 import { usePathname } from "next/navigation";
 import React, { FC, MouseEvent } from 'react';
-import { FaQuestionCircle } from "react-icons/fa";
 import {
-    FaAppleWhole,
-    FaArrowRight, FaBiohazard,
-    FaCamera, FaCirclePlay,
-    FaCircleUp,
-    FaEye, FaFlask,
-    FaPlay,
-    FaQuestion,
-    FaRegCircleUp
+    FaCamera,
+    FaEye,
 } from "react-icons/fa6";
 import { ImSpinner2 } from "react-icons/im";
-import { IoMdQrScanner } from "react-icons/io";
-import { MdOutlineBiotech } from "react-icons/md";
-import { TbBiohazardFilled, TbLineScan } from "react-icons/tb";
 import { twJoin } from "tailwind-merge";
 import { Tooltip } from "./Tooltip";
 
@@ -44,9 +34,9 @@ export const ScannerButton: FC<{ isActive: boolean }> = ({
                 isActive
                     ? "size-[110px]"
                     : "size-12",
-                'relative bg-red-500/0 rounded-full transition-all duration-100',
+                'relative rounded-full transition-all duration-100',
                 'flex items-center justify-center',
-                'cursor-pointer scale-100 active:scale-95 will-change-transform',
+                'cursor-pointer scale-100 active:scale-95',
             )}
             onClick={onClickHandler}
             disabled={

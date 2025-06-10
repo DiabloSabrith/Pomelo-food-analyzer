@@ -37,7 +37,7 @@ export const IngredientItem: FC<{
         <li
             className={twJoin(
                 "min-h-11 my-1 overflow-hidden",
-                "transition-all will-change-contents duration-300 ease-in-out",
+                "transition-all duration-300 ease-in-out",
                 isOpen
                     ? "max-h-[4999px]"
                     : "max-h-11",
@@ -81,7 +81,11 @@ export const IngredientItem: FC<{
                         {ingredient.synonyms &&
                             <section className="w-full flex flex-row gap-2 overflow-x-auto no-scrollbar px-4">
                                 {ingredient.synonyms.map(synonym => (
-                                    <Chip color="default" variant="flat" >{synonym}</Chip>
+                                    <Chip
+                                        key={synonym}
+                                        color="default"
+                                        variant="flat"
+                                    >{synonym}</Chip>
                                 ))}
                             </section>
                         }
@@ -90,7 +94,11 @@ export const IngredientItem: FC<{
                         {ingredient.categories &&
                             <section className="w-full flex flex-row gap-2 overflow-x-auto no-scrollbar px-4">
                                 {ingredient.categories.map(category => (
-                                    <Chip color="primary" variant="dot" >{category}</Chip>
+                                    <Chip
+                                        key={category}
+                                        color="primary"
+                                        variant="dot"
+                                    >{category}</Chip>
                                 ))}
                             </section>
                         }
@@ -99,7 +107,11 @@ export const IngredientItem: FC<{
                         {ingredient.origins &&
                             <section className="w-full flex flex-row gap-2 overflow-x-auto no-scrollbar px-4">
                                 {ingredient.origins.map(origin => (
-                                    <Chip color="warning" variant="dot" >{origin}</Chip>
+                                    <Chip
+                                        key={origin}
+                                        color="warning"
+                                        variant="dot"
+                                    >{origin}</Chip>
                                 ))}
                             </section>
                         }
@@ -174,6 +186,7 @@ export const Ingredients: FC<IngredientsProps> = memo(({
                         <IngredientItem
                             isOpen={activeIngredient === ingredient.code}
                             ingredient={ingredient}
+                            key={ingredient.code}
                             onClick={() => setActiveIngredient(prev => prev === ingredient.code ? '' : ingredient.code)}
                         />
                     ))

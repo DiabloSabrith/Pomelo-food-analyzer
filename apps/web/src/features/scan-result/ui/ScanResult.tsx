@@ -133,15 +133,24 @@ export const ScanResult: FC<ScanResultProps> = memo(({
                                     {' и не является индивидуальной медицинской рекомендацией.'}
                                 </div>
                             </Drawer.Description>
-
                         </div>
                     }
 
                     {/* No data */}
-                    {!scan || analysis?.type !== ScanType.FOOD &&
-                        <div className="flex-center w-full h-full text-center">
-                            Пока анализ этого продукта <br/> не поддерживается.
-                        </div>
+                    {!scan || !scan.analysis &&
+                        <Drawer.Title asChild>
+                            <div className="flex-center w-full h-full text-center px-4">
+                                Не удалось проанализировать <br/> состав продукта
+                            </div>
+                        </Drawer.Title>
+                    }
+
+                    {analysis && analysis?.type !== ScanType.FOOD &&
+                        <Drawer.Title asChild>
+                            <div className="flex-center w-full h-full text-center">
+                                Пока анализ этого продукта <br/> не поддерживается.
+                            </div>
+                        </Drawer.Title>
                     }
                 </Drawer.Content>
             </Drawer.Portal>

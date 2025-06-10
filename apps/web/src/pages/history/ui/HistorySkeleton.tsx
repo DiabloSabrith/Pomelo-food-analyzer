@@ -8,6 +8,7 @@ export const HistorySkeleton: FC = () => {
         <div className="flex flex-col gap-y-3 px-2">
             {Array(5).fill(0).map((_, i) => (
                 <Card
+                    key={i}
                     shadow="sm"
                     className="w-full rounded-3xl z-0"
                 >

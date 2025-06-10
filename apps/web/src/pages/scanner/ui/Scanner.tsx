@@ -80,18 +80,18 @@ export const Scanner: FC = observer(() => {
                 {scannerStore.error && (
                     <BgBlur className="flex-col">
                         <ErrorCard
-                            title="Не удалось проанализировать состав"
+                            title="Что-то пошло не так"
                             message={scannerStore.error}
                         />
 
                         <Button
-                            className="mt-8 rounded-2xl bg-accent-green text-white"
+                            className="mt-4 rounded-2xl bg-accent-green text-white shadow-sm"
                             onPress={() => {
                                 setScannerButtonType('capture');
                                 scannerStore.reset();
                             }}
                         >
-                            Назад
+                            Вернуться назад
                         </Button>
                     </BgBlur>
                 )}

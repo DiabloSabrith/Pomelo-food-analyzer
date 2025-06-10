@@ -1,4 +1,5 @@
 import { Scan, ScanType } from "@/entities/scan";
+import { HistorySkeleton } from "@/pages/history/ui/HistorySkeleton";
 import { getIndicatorBgColor, getTextColor } from "../model/colors";
 import { ProductTags } from "./widgets/ProductTags";
 import { Card, CardBody } from "@heroui/card";
@@ -53,16 +54,16 @@ export const ScanCard: FC<ScanCardProps> = memo(({
 
                 <div className="col-span-4 aspect-square">
                     <Image
-                        // as={NextImage}
+                        src={scan.photoUrl ?? ''}
+                        // fallbackSrc={noPhoto.src}
                         isBlurred
-                        fallbackSrc={noPhoto.src}
                         alt={scan.name || 'Фото продукта'}
                         className="aspect-square object-center object-cover z-0 rounded-2xl"
                         shadow="sm"
-                        src={scan.photoUrl ?? ''}
+                        loading="lazy"
                         width="100%"
                         classNames={{
-                            wrapper: "bg-cover bg-center h-full w-full",
+                            wrapper: "bg-cover bg-center h-full w-full bg-content3",
                             img    : "size-full",
                         }}
                     />
@@ -98,14 +99,10 @@ export const ScanCard: FC<ScanCardProps> = memo(({
 
                     {scan.analysis?.type !== ScanType.FOOD &&
                         <p className="text-zinc-500 text-sm font-medium mt-2">
-                            Пока анализ этого продукта недоступен
+                            Не удалось проанализировать состав продукта
                         </p>
                     }
-
                 </div>
-
-
-
             </CardBody>
 
             {/*<CardFooter className="text-small flex flex-col gap-2">*/}

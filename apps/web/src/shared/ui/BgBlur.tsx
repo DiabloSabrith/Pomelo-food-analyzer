@@ -14,7 +14,7 @@ export const BgBlur: FC<BgBlurProps> = ({
 
     return (
         <div className={twMerge(
-            "size-full flex-center backdrop-blur-md",
+            "absolute size-full flex-center backdrop-blur-md pb-[70px]",
             className
         )}>
             {children}

@@ -14,6 +14,9 @@ export const AnalysisLoader: FC<AnalysisLoaderProps> = memo(({
 }) => {
     if (
         scanningStatus === ScanningStatues.INITIAL ||
+        scanningStatus === ScanningStatues.FAILED ||
+        scanningStatus === ScanningStatues.ANALYSIS_FAILED ||
+        scanningStatus === ScanningStatues.RECOGNITION_FAILED ||
         scanningStatus === ScanningStatues.COMPLETED
     ) return null;
 

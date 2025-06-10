@@ -52,7 +52,7 @@ export function Navigation() {
     return (
         <nav className={twJoin(
             "bottom-navigation h-[70px]",
-            "fixed bottom-3 left-3 right-3 bg-white h-16",
+            "fixed bottom-3 left-3 right-3 bg-white",
             "rounded-3xl shadow-2xl/80 drop-shadow-2xl",
             // "flex items-center justify-between",
         )}>
@@ -62,7 +62,7 @@ export function Navigation() {
                     <div className={twJoin(
                         "liquid liquid-1 relative",
                         "mx-auto rounded-full shadow-xl",
-                        "ease-in-out transition-all duration-400 shadow-3xl will-change-transform",
+                        "ease-in-out transition-all duration-400 shadow-3xl",
                         active == 1
                             ? "size-[109px] -translate-y-26"
                             // ? "size-24 -translate-y-22"
@@ -106,7 +106,7 @@ export function Navigation() {
                             className="flex flex-col justify-center items-center text-center pt-5 text-accent-green"
                         >
                             <span className={twJoin(
-                                "will-change-transform select-none",
+                                "select-none",
                                 (i == centerIndex) ? "duration-500" : "duration-200",
                                 (active == i && active !== centerIndex) && "-translate-y-2 drop-shadow-2xl drop-shadow-primary-dark",
                                 (active == i && active === centerIndex) && "-translate-y-20"
@@ -115,7 +115,7 @@ export function Navigation() {
                             </span>
 
                             <span className={twJoin(
-                                "will-change-transform select-none duration-300 text-primary-dark",
+                                "select-none duration-300 text-primary-dark",
                                 i === centerIndex ? "text-lg" : "text-xs",
                                 active == i
                                     ? (active !== centerIndex

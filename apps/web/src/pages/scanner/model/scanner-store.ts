@@ -1,4 +1,5 @@
 import { Scan, scanApi, ScanningStatues, ScanStatusChanged, ScanType } from "@/entities/scan";
+import { errorMessageByStatus } from "@/pages/scanner/model/messges";
 import { scanResult } from "@/pages/scanner/model/scan-result-mock";
 import { SSEService } from "@/shared/api/sse-service";
 import { action, makeAutoObservable, runInAction } from "mobx";
@@ -11,8 +12,8 @@ class ScannerStore {
     // isScanResultOpen: boolean = true;
     scanResult: Scan | null = null;
     isScanResultOpen: boolean = false;
-    scanId: string = "";
-    error: string = "";
+    scanId: string = '';
+    error: string = '';
 
     // public photoUploadProgress: number = 0;
 
@@ -95,7 +96,7 @@ class ScannerStore {
                     this.scanningStatus == ScanningStatues.ANALYSIS_FAILED ||
                     this.scanningStatus == ScanningStatues.RECOGNITION_FAILED
                 ) {
-                    this.error = "Не удалось проанализировать состав";
+                    this.error = errorMessageByStatus[this.scanningStatus];
                     this.sseService.unsubscribe();
                     // this.getScanResult();
                 }
