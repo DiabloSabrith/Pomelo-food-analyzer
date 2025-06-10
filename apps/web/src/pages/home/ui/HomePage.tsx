@@ -8,7 +8,7 @@ export const HomePage: NextPage = ({}) => {
     return (
         <div className="flex flex-col gap-10 justify-center items-center h-screen">
             <div className="flex flex-col items-center">
-                <h1 className="font-bold text-6xl text-shadow-md text-shadow-orange-300  text-orange-300">
+                <h1 className="font-bold text-6xl text-shadow-md text-shadow-orange-300 text-orange-300">
                     POMELO
                 </h1>
 
@@ -22,7 +22,7 @@ export const HomePage: NextPage = ({}) => {
                 <Button
                     as={Link}
                     href={ROUTES.SCANNER}
-                    className="bg-[#7a9c46] shadow-[#7a9c46]"
+                    className="bg-accent-green shadow-accent-green"
                     size="lg"
                     variant="shadow"
                     color="primary"

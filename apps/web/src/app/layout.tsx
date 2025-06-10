@@ -4,8 +4,9 @@ import { initializeMobx } from "@/shared/lib/mobx";
 import { Layout } from "@/widgets/layout";
 import type { Metadata } from 'next';
 import './_/styles/globals.scss';
-import { Inter } from "next/font/google";
+import { Inter, Nunito } from "next/font/google";
 import { ReactNode } from "react";
+import { twJoin } from "tailwind-merge";
 
 if (typeof window !== 'undefined') {
     initializeMobx();
@@ -13,6 +14,11 @@ if (typeof window !== 'undefined') {
 
 const inter = Inter({
     variable: "--font-inter",
+    subsets : ["latin", "cyrillic"],
+});
+
+const nunito = Nunito({
+    variable: "--font-nunito",
     subsets : ["latin", "cyrillic"],
 });
 
@@ -26,7 +32,10 @@ export default function RootLayout({
     children,
 }: { children: ReactNode }) {
     return (
-        <html lang="ru" className={inter.variable}>
+        <html lang="ru" className={twJoin(
+            inter.variable,
+            nunito.variable
+        )}>
         <body className={`antialiased light`}>
         <AppProvider>
             <Layout>

@@ -1,8 +1,7 @@
 'use client';
 
-import { ADI, Allergens, Composition, ProductTags, Scan, ScanType } from "@/entities/scan";
-import { Ingredients } from "@/entities/scan/ui/Ingredients";
-import { FC, useState } from 'react';
+import { ADI, Allergens, Composition, Ingredients, ProductTags, Scan, ScanType } from "@/entities/scan";
+import { FC, memo, useState } from 'react';
 import { FaXmark } from "react-icons/fa6";
 import { twJoin } from "tailwind-merge";
 import { Drawer } from 'vaul';
@@ -16,7 +15,7 @@ export type ScanResultProps = {
     snapPoints?: (number | string)[];
 };
 
-export const ScanResult: FC<ScanResultProps> = ({
+export const ScanResult: FC<ScanResultProps> = memo(({
     scan,
     isScanResultOpen,
     close,
@@ -39,7 +38,7 @@ export const ScanResult: FC<ScanResultProps> = ({
             autoFocus
         >
             <Drawer.Portal>
-                <Drawer.Overlay className="fixed inset-0 bg-black/40 z-30"/>
+                <Drawer.Overlay className="fixed inset-0 bg-black/40 z-30 transition-all"/>
                 <Drawer.Content
                     className="fixed flex flex-col bg-white/80 backdrop-blur-xl rounded-t-4xl overflow-hidden bottom-0 left-0 right-0 h-full max-h-[97%] mx-[-1px] z-30"
                 >
@@ -99,6 +98,7 @@ export const ScanResult: FC<ScanResultProps> = ({
                                     hasFlavors={analysis.hasFlavors}
                                     hasPreservatives={analysis.hasPreservatives}
                                     hasColoring={analysis.hasColoring}
+                                    className="self-start"
                                 />
                             </section>
 
@@ -147,4 +147,4 @@ export const ScanResult: FC<ScanResultProps> = ({
             </Drawer.Portal>
         </Drawer.Root>
     );
-}
+});

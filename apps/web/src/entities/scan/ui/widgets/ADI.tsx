@@ -1,4 +1,4 @@
-import { getIndicatorBgGradientColor, getIndicatorStrokeColor } from "@/entities/scan/model/ADI";
+import { getIndicatorBgGradientColor, getIndicatorStrokeColor } from "@/entities/scan/model/colors";
 import { Card, CardBody, CardFooter } from "@heroui/card";
 import { CircularProgress } from "@heroui/react";
 import React, {memo, FC} from 'react';

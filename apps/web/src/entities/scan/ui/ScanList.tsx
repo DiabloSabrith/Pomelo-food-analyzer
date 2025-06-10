@@ -1,7 +1,13 @@
 'use client';
-import {Scan} from "@/entities/scan";
-import {ScanCard} from "@/entities/scan/ui/ScanCard";
-import React, {FC} from 'react';
+import { Scan } from "@/entities/scan";
+import { ScanCard } from "@/entities/scan/ui/ScanCard";
+import { ROUTES } from "@/shared/constants";
+import { Button } from "@heroui/button";
+import { Image } from "@heroui/image";
+import { Link } from "@heroui/link";
+import React, { FC } from 'react';
+
+import noScans from '../assets/no-scans.png';
 
 type ScanListProps = {
     scans: Scan[];
@@ -16,13 +22,34 @@ export const ScanList: FC<ScanListProps> = ({
         <div className="px-2">
 
             {scans.length === 0 && (
-                <div className="text-primary-dark">
-                    <p className="text-2xl font-bold text-center mt-4">
-                        Сканов пока нет
-                    </p>
-                    <p className="text-sm text-gray-600 text-center mt-2">
-                        Вы - то, что вы едите
-                    </p>
+                <div className="flex-center fixed inset-0">
+                    <div className="text-primary-dark flex-center flex-col max-w-xs">
+                        <Image
+                            alt=""
+                            className="w-full"
+                            src={noScans.src}
+                        />
+
+                        <h2 className="text-xl font-extrabold text-center font-nunito">
+                            Сканов пока нет
+                        </h2>
+
+                        <p className="mt-2 text-base text-zink-500 text-center">
+                            Фотографируй этикетки с составом <br/>
+                            и получай детальный анализ продуктов
+                        </p>
+
+                        <Button
+                            as={Link}
+                            href={ROUTES.SCANNER}
+                            className="mt-4 bg-accent-green shadow-accent-green"
+                            size="md"
+                            variant="shadow"
+                            color="primary"
+                        >
+                            Начать сканирование
+                        </Button>
+                    </div>
                 </div>
             )}
 

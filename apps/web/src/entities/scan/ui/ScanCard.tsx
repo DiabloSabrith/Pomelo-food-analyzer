@@ -1,6 +1,6 @@
 import { Scan, ScanType } from "@/entities/scan";
-import { getIndicatorBgColor, getTextColor } from "@/entities/scan/model/ADI";
-import { ProductTags } from "@/entities/scan/ui/ProductTags";
+import { getIndicatorBgColor, getTextColor } from "../model/colors";
+import { ProductTags } from "./widgets/ProductTags";
 import { Card, CardBody } from "@heroui/card";
 import { Image } from "@heroui/image";
 import { Progress, Spacer } from "@heroui/react";
