@@ -25,7 +25,6 @@ export class AppController {
 
     @Get()
     getHello(): string {
-        console.log(this.configService.get('KAFKA_BROKER'));
         return this.apiGatewayService.getHello();
     }
 

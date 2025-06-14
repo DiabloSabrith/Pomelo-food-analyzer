@@ -9,4 +9,7 @@ COPY . .
 
 EXPOSE 3040
 
+# Set env var to ensure logs are visible in real-time
+ENV PYTHONUNBUFFERED=1
+
 CMD ["python", "main.py"]
