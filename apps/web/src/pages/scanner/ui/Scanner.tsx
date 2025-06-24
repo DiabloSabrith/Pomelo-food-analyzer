@@ -25,7 +25,7 @@ export const Scanner: FC = observer(() => {
               setButtonType       : setScannerButtonType
           } = useScannerButtonContext();
 
-    const [scannerMode, setScannerMode] = useState<ScannerMode>('photo');
+    const [scannerMode, setScannerMode] = useState<ScannerMode>('manual');
 
     return (
         <ComposeChildren>

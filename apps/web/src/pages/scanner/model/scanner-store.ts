@@ -51,6 +51,10 @@ class ScannerStore {
         });
     }
 
+    setText(text: string) {
+        this.text = text;
+    }
+
     /**
      * Create new scan (from photo)
      */
