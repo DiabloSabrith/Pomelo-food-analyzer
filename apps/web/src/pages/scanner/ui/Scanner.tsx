@@ -1,9 +1,8 @@
 'use client';
 
-import { ScanningStatues } from "@/entities/scan";
 import { AnalysisLoader } from "@/features/analysis-loader";
+import { ManualScanner } from "@/features/manual-scanner";
 import {
-    CameraRefType,
     PhotoScanner,
     PhotoScannerDepsContext,
     RetakePhoto
@@ -14,11 +13,10 @@ import { ScanResult } from "@/features/scan-result";
 import { ScannerMode, ScannerModeSwitch } from "@/features/scanner-mode-switch";
 import { ComposeChildren } from "@/shared/lib/react";
 import { BgBlur } from "@/shared/ui/BgBlur";
-import { SquareButton } from "@/shared/ui/buttons/SquareButton";
 import { ErrorCard } from "@/shared/ui/Error/ErrorCard";
 import { Button } from "@heroui/button";
 import { observer } from "mobx-react-lite";
-import React, { FC, useEffect, useRef, useState } from 'react';
+import React, { FC, useState } from 'react';
 import { scannerStore } from '../model/scanner-store';
 
 export const Scanner: FC = observer(() => {
@@ -48,7 +46,7 @@ export const Scanner: FC = observer(() => {
             <div className="h-screen w-screen relative">
 
                 {scannerMode == 'photo' && <PhotoScanner />}
-                {scannerMode == 'manual' && <div>manual</div>}
+                {scannerMode == 'manual' && <ManualScanner />}
 
                 {scannerStore.error && (
                     <BgBlur className="flex-col">

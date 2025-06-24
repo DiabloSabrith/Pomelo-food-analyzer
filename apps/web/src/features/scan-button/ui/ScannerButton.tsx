@@ -88,6 +88,17 @@ export const ScannerButton: FC<{ isActive: boolean }> = ({
                     </div>
                 </Tooltip>}
 
+                {/* ----- Analyze-text ----- */}
+                {buttonType === 'analyze-text' && isActive && <Tooltip
+                    content="Введите состав продукта"
+                >
+                    <div className={twJoin(
+                        // "bg-gradient-to-br from-green-200/20 via-green-400/20 to-purple-700/20",
+                        "bg-accent-green bg-capture",
+                        "absolute inset-2 rounded-full z-20",
+                    )}/>
+                </Tooltip>}
+
                 {/* ----- Loading ----- */}
                 {buttonType === 'loading' && <div className={twJoin(
                     "absolute inset-2 rounded-full flex-center",

@@ -3,7 +3,7 @@
 import { ScannerButtonContext } from "@/features/scan-button/context/ScannerButtonContext";
 import React, {useRef, useState} from 'react';
 
-export type ScannerButtonType = 'capture' | 'scan' | 'cancel' | 'loading';
+export type ScannerButtonType = 'capture' | 'scan' | 'analyze-text' | 'loading' | 'cancel';
 
 /**
  * Provides handleClick and registerClickHandler functions.

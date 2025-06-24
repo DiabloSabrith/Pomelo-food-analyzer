@@ -7,6 +7,8 @@ import { action, makeAutoObservable, runInAction } from "mobx";
 class ScannerStore {
 
     photo: File | null = null;
+    text: string = '';
+
     scanningStatus: ScanningStatues = ScanningStatues.INITIAL;
     // scanResult: Scan | null = scanResult;
     // isScanResultOpen: boolean = true;
@@ -49,7 +51,43 @@ class ScannerStore {
         });
     }
 
-    async createScan() {
+    /**
+     * Create new scan (from photo)
+     */
+    async createPhotoScan() {
+        try {
+            if (!this.photo) throw new Error('Не выбрано фото для сканирования');
+
+            runInAction(() => {
+                this.scanningStatus = ScanningStatues.UPLOADING;
+                this.error = '';
+            });
+
+            const { data } = await scanApi.createScan({
+                photo : this.photo,
+                userId: 'admin',
+                type  : ScanType.FOOD
+            });
+
+            runInAction(() => {
+                this.scanId = data.scan.id;
+                this.scanningStatus = ScanningStatues.CREATED;
+            });
+
+            this.subscribeToScanStatusUpdates();
+        } catch (error) {
+            console.log(`Ошибка: ${(error as Error).message}`);
+            runInAction(() => {
+                this.error = (error as Error).message;
+                this.scanningStatus = ScanningStatues.INITIAL;
+            });
+        }
+    }
+
+    /**
+     * Create new scan (from text).
+     */
+    async createManualScan() {
         try {
             if (!this.photo) throw new Error('Не выбрано фото для сканирования');
 

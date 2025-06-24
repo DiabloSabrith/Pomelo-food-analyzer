@@ -11,6 +11,7 @@ export const PhotoScanner: FC = () => {
               registerClickHandler: registerScannerButtonClickHandler,
               setButtonType       : setScannerButtonType
           } = useScannerButtonContext();
+
     const { photo } = scannerStore;
 
     const cameraRef = useRef<CameraRefType>(null);
@@ -23,7 +24,7 @@ export const PhotoScanner: FC = () => {
 
         // Create new scan
         if (photo && scannerStore.scanningStatus === ScanningStatues.INITIAL) {
-            scannerStore.createScan();
+            scannerStore.createPhotoScan();
             setScannerButtonType('loading');
         }
     }
