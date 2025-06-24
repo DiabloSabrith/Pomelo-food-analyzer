@@ -10,16 +10,17 @@
     "lint": "next lint"
   },
   "dependencies": {
-    "@heroui/button": "^2.2.20-beta.1",
-    "@heroui/input": "^2.4.20-beta.1",
-    "@heroui/react": "^2.8.0-beta.4",
-    "@heroui/system": "^2.4.16-beta.1",
-    "@heroui/theme": "^2.4.16-beta.1",
+    "@heroui/button": "^2.2.22-beta.1",
+    "@heroui/input": "^2.4.22-beta.1",
+    "@heroui/react": "^2.8.0-beta.9",
+    "@heroui/system": "^2.4.18-beta.1",
+    "@heroui/theme": "^2.4.18-beta.1",
     "@next/bundle-analyzer": "^15.3.2",
+    "@react-stately/toggle": "^3.8.5",
     "@tailwindcss/postcss": "^4.1.6",
     "@tanstack/react-query": "^5.75.7",
     "axios": "^1.9.0",
-    "framer-motion": "^12.10.5",
+    "framer-motion": "^12.18.1",
     "mobx": "^6.13.7",
     "mobx-react-lite": "^4.1.0",
     "next": "^15.3.2",
@@ -30,7 +31,7 @@
     "reflect-metadata": "^0.2.2",
     "sass": "^1.88.0",
     "tailwind-merge": "^3.2.0",
-    "tailwindcss": "^4.1.8",
+    "tailwindcss": "^4.1.10",
     "vaul": "^1.1.2"
   },
   "devDependencies": {

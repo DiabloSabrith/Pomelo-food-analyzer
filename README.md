@@ -2,7 +2,6 @@
 
 ### Installation
 
-
 1. Clone repository
 ```bash
 git clone https://github.com/Color-Kat/Pomelo-food-analyzer.git ./Pomelo-food-analyzer
@@ -24,6 +23,12 @@ docker compose -f docker-compose.prod.yml up --build
 5. Wait until message `Application is running on: http://localhost:3000` appears in the console.
 
 6. Ping all microservices through kafka: open in browser [http://localhost:3000/ping](http://localhost:3000/ping)
+
+## Installation on MacOS (colima)
+```bash
+colima start --cpu 6 --memory 6
+docker compose up --build
+```
 
 ### Troubleshooting
 For development mode you should disable docker WSL2 in Docker desktop settings
