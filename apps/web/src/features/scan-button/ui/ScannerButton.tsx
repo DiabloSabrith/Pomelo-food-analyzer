@@ -4,10 +4,7 @@ import { useScannerButtonContext } from "@/features/scan-button/context/ScannerB
 import { ROUTES } from "@/shared/constants";
 import { usePathname } from "next/navigation";
 import React, { FC, MouseEvent } from 'react';
-import {
-    FaCamera,
-    FaEye,
-} from "react-icons/fa6";
+import { FaCamera, FaEye, } from "react-icons/fa6";
 import { ImSpinner2 } from "react-icons/im";
 import { twJoin } from "tailwind-merge";
 import { Tooltip } from "./Tooltip";
@@ -63,8 +60,8 @@ export const ScannerButton: FC<{ isActive: boolean }> = ({
                 isActive ? "opacity-100" : "opacity-0"
             )}>
 
-                {/* ----- Capture ----- */}
-                {buttonType === 'capture' && isActive && <Tooltip
+                {/* ----- Capture-photo ----- */}
+                {buttonType === 'capture-photo' && isActive && <Tooltip
                     content="Сделайте чёткое фото состава"
                 >
                     <div className={twJoin(
@@ -74,8 +71,8 @@ export const ScannerButton: FC<{ isActive: boolean }> = ({
                     )}/>
                 </Tooltip>}
 
-                {/* ----- Scan ----- */}
-                {buttonType === 'scan' && isActive && <Tooltip
+                {/* ----- Scan-photo ----- */}
+                {buttonType === 'scan-photo' && isActive && <Tooltip
                     content="Если состав виден чётко, можно начать анализ"
                 >
                     <div className={twJoin(
@@ -88,8 +85,8 @@ export const ScannerButton: FC<{ isActive: boolean }> = ({
                     </div>
                 </Tooltip>}
 
-                {/* ----- Analyze-text ----- */}
-                {buttonType === 'analyze-text' && isActive && <Tooltip
+                {/* ----- Enter-text ----- */}
+                {buttonType === 'enter-text' && isActive && <Tooltip
                     content="Введите состав продукта"
                 >
                     <div className={twJoin(
@@ -97,6 +94,20 @@ export const ScannerButton: FC<{ isActive: boolean }> = ({
                         "bg-accent-green bg-capture",
                         "absolute inset-2 rounded-full z-20",
                     )}/>
+                </Tooltip>}
+
+                {/* ----- Scan-text ----- */}
+                {buttonType === 'scan-text' && isActive && <Tooltip
+                    content="Можно начинать нализ"
+                >
+                    <div className={twJoin(
+                        "absolute inset-2 rounded-full",
+                        "bg-accent-coral bg-scan flex-center",
+                    )}>
+                        <FaEye className={twJoin(
+                            "size-12 z-30 text-primary-white",
+                        )}/>
+                    </div>
                 </Tooltip>}
 
                 {/* ----- Loading ----- */}

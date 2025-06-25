@@ -1,6 +1,6 @@
 import { ScanningStatues } from "@/entities/scan";
 import { Progress } from "@heroui/react";
-import React, {memo, FC} from 'react';
+import React, { FC, memo } from 'react';
 
 const progressByStatus = {
     [ScanningStatues.INITIAL]: 0,
@@ -20,7 +20,7 @@ const progressByStatus = {
 
 const labelByStatus = {
     [ScanningStatues.INITIAL]: "Ожидание",
-    [ScanningStatues.UPLOADING]: "Загрузка фото",
+    [ScanningStatues.UPLOADING]: "Отправляем на анализ",
     [ScanningStatues.CREATED]: "В очереди",
     [ScanningStatues.RECOGNITION_PENDING]: "Ожидание распознавания состава",
     [ScanningStatues.RECOGNIZING]: "Извлечение состава",

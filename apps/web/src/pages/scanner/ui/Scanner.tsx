@@ -1,12 +1,8 @@
 'use client';
 
 import { AnalysisLoader } from "@/features/analysis-loader";
-import { ManualScanner } from "@/features/manual-scanner";
-import {
-    PhotoScanner,
-    PhotoScannerDepsContext,
-    RetakePhoto
-} from "@/features/photo-scanner";
+import { ManualScanner, ManualScannerDepsContext } from "@/features/manual-scanner";
+import { PhotoScanner, PhotoScannerDepsContext, RetakePhoto } from "@/features/photo-scanner";
 import { SelectPhotoFromGallery } from "@/features/photo-scanner/ui/SelectPhotoFromGallery";
 import { useScannerButtonContext } from "@/features/scan-button/context/ScannerButtonContext";
 import { ScanResult } from "@/features/scan-result";
@@ -26,27 +22,49 @@ export const Scanner: FC = observer(() => {
           } = useScannerButtonContext();
 
     const [scannerMode, setScannerMode] = useState<ScannerMode>('manual');
+    const defaultScannerButtonType = scannerMode == 'photo' ? 'capture-photo' : 'enter-text';
 
     return (
         <ComposeChildren>
             <PhotoScannerDepsContext.Provider
                 value={{
-                    photo      : scannerStore.photo,
-                    setPhoto   : (photo: File | null) => {
+                    photo          : scannerStore.photo,
+                    setPhoto       : (photo: File | null) => {
                         scannerStore.setPhoto(photo);
-                        setScannerButtonType(photo ? 'scan' : 'capture');
+                        setScannerButtonType(photo ? 'scan-photo' : 'capture-photo');
                     },
-                    retakePhoto: () => {
-                        setScannerButtonType('capture');
+                    retakePhoto    : () => {
+                        setScannerButtonType('capture-photo');
                         scannerStore.reset();
                     },
+
+                    setScannerButtonType,
+                    registerHandler: registerScannerButtonClickHandler,
+
+                    scanningStatus : scannerStore.scanningStatus,
+                    createScan     : () => scannerStore.createPhotoScan()
+                }}
+            />
+
+            <ManualScannerDepsContext.Provider
+                value={{
+                    text   : scannerStore.text,
+                    setText: (text: string) => {
+                        scannerStore.setText(text);
+                    },
+
+                    setScannerButtonType,
+                    registerHandler: registerScannerButtonClickHandler,
+
+                    scanningStatus : scannerStore.scanningStatus,
+                    createScan     : () =>scannerStore.createManualScan()
                 }}
             />
 
             <div className="h-screen w-screen relative">
 
-                {scannerMode == 'photo' && <PhotoScanner />}
-                {scannerMode == 'manual' && <ManualScanner />}
+                {scannerMode == 'photo' && <PhotoScanner/>}
+                {scannerMode == 'manual' && <ManualScanner/>}
 
                 {scannerStore.error && (
                     <BgBlur className="flex-col">
@@ -58,7 +76,7 @@ export const Scanner: FC = observer(() => {
                         <Button
                             className="mt-4 rounded-2xl bg-accent-green text-white shadow-sm"
                             onPress={() => {
-                                setScannerButtonType('capture');
+                                setScannerButtonType(defaultScannerButtonType);
                                 scannerStore.reset();
                             }}
                         >
@@ -76,13 +94,13 @@ export const Scanner: FC = observer(() => {
                     isScanResultOpen={scannerStore.isScanResultOpen}
                     close={() => {
                         scannerStore.closeScanResult();
-                        setScannerButtonType('capture');
+                        setScannerButtonType(defaultScannerButtonType);
                     }}
                 />
 
                 {/* Buttons */}
                 <div className="fixed left-4 right-4 bottom-25 flex justify-around z-10 pointer-events-none">
-                    <SelectPhotoFromGallery />
+                    <SelectPhotoFromGallery/>
 
                     <div className="w-16"/>
 

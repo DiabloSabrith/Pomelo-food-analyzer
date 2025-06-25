@@ -1,6 +1,5 @@
 import { Scan, scanApi, ScanningStatues, ScanStatusChanged, ScanType } from "@/entities/scan";
 import { errorMessageByStatus } from "@/pages/scanner/model/messges";
-import { scanResult } from "@/pages/scanner/model/scan-result-mock";
 import { SSEService } from "@/shared/api/sse-service";
 import { action, makeAutoObservable, runInAction } from "mobx";
 
@@ -82,7 +81,7 @@ class ScannerStore {
         } catch (error) {
             console.log(`Ошибка: ${(error as Error).message}`);
             runInAction(() => {
-                this.error = (error as Error).message;
+                this.error = (error as Error).message || 'Неизвестная ошибка';
                 this.scanningStatus = ScanningStatues.INITIAL;
             });
         }
@@ -93,23 +92,23 @@ class ScannerStore {
      */
     async createManualScan() {
         try {
-            if (!this.photo) throw new Error('Не выбрано фото для сканирования');
+            if (!this.text) throw new Error('Не введен текст для анализа');
 
             runInAction(() => {
                 this.scanningStatus = ScanningStatues.UPLOADING;
                 this.error = '';
             });
 
-            const { data } = await scanApi.createScan({
-                photo : this.photo,
-                userId: 'admin',
-                type  : ScanType.FOOD
-            });
-
-            runInAction(() => {
-                this.scanId = data.scan.id;
-                this.scanningStatus = ScanningStatues.CREATED;
-            });
+            // const { data } = await scanApi.createScan({
+            //     text: this.text,
+            //     userId: 'admin',
+            //     type  : ScanType.FOOD
+            // });
+            //
+            // runInAction(() => {
+            //     this.scanId = data.scan.id;
+            //     this.scanningStatus = ScanningStatues.CREATED;
+            // });
 
             this.subscribeToScanStatusUpdates();
         } catch (error) {

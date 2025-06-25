@@ -1,8 +1,8 @@
 import { arrayRand } from "@/shared/lib/arrays";
 import Image from "next/image";
 import { FC, memo } from 'react';
-import facts from './facts.json';
 import avocado from '../assets/avocado.svg';
+import facts from './facts.json';
 
 export const Fact: FC = memo(() => {
     const fact = arrayRand(facts);
