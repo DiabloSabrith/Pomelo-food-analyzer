@@ -1,14 +1,18 @@
 import { Button, ButtonProps } from "@heroui/button";
 import { FC } from 'react';
+import { twMerge } from "tailwind-merge";
 
 export const GreenButton: FC<ButtonProps> = (props) => {
 
     return (
         <Button
-            className="bg-accent-green shadow-accent-green"
             variant="shadow"
             color="primary"
             {...props}
+            className={twMerge(
+                "bg-accent-green shadow-accent-green",
+                props.className,
+            )}
         >
             {props.children}
         </Button>

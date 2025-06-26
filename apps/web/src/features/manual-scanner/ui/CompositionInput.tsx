@@ -1,6 +1,6 @@
 import { useManualScannerDeps } from "@/features/manual-scanner/deps";
 import { Textarea } from "@heroui/input";
-import React, { ChangeEvent, FC } from 'react';
+import React, { FC } from 'react';
 
 export const CompositionInput: FC = () => {
 
@@ -10,9 +10,9 @@ export const CompositionInput: FC = () => {
               setScannerButtonType,
           } = useManualScannerDeps();
 
-    const handleTextChange = (e: ChangeEvent<HTMLInputElement>) => {
-        setText(e.target.value);
-        if (!e.target.value) setScannerButtonType('enter-text');
+    const handleTextChange = (value: string) => {
+        setText(value);
+        if (!value) setScannerButtonType('enter-text');
         else setScannerButtonType('scan-text');
     };
 
@@ -20,12 +20,17 @@ export const CompositionInput: FC = () => {
         <Textarea
             className="w-full max-w-sm"
             classNames={{
-                
+                // input: 'h-56',
             }}
-            label="Состав"
+            isClearable
+            minRows={8}
+
+            label="Введите состав:"
             placeholder="E-1337, хрен, соль..."
+
             value={text}
-            onChange={handleTextChange}
+            onChange={(e) => handleTextChange(e.target.value)}
+            onClear={() => handleTextChange('')}
         />
     );
 }

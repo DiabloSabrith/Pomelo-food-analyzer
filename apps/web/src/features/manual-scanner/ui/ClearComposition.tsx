@@ -12,12 +12,13 @@ export const ClearComposition: FC = () => {
 
     return (
         <GreenButton
-            // className="bg-accent-green"
             onPress={() => {
                 setText('');
                 setScannerButtonType('enter-text');
             }}
             isIconOnly
+            className="shadow-non text-green-accent bg-white"
+
         >
             <FaXmark />
         </GreenButton>
