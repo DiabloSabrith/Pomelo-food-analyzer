@@ -98,7 +98,7 @@ export const ScannerButton: FC<{ isActive: boolean }> = ({
 
                 {/* ----- Scan-text ----- */}
                 {buttonType === 'scan-text' && isActive && <Tooltip
-                    content="Можно начинать нализ"
+                    content="Можно начинать анализ"
                 >
                     <div className={twJoin(
                         "absolute inset-2 rounded-full",

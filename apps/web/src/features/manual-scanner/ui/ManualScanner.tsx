@@ -2,16 +2,14 @@ import { useManualScannerDeps } from "@/features/manual-scanner/deps";
 import { useScannerButton } from "@/features/manual-scanner/lib/use-scanner-button";
 import { CompositionInput } from "@/features/manual-scanner/ui/CompositionInput";
 import { PasteFromClipboard } from "@/features/manual-scanner/ui/PasteFromClipboard";
-import { Logo } from "@/shared/ui/Logo";
+import { Header } from "@/shared/ui/layout/Header";
 import { Card, CardBody, CardHeader } from "@heroui/card";
 import { Spacer } from "@heroui/react";
 import { observer } from "mobx-react-lite";
 import Image from "next/image";
-import Link from "next/link";
 import React, { FC } from 'react';
-import { twJoin } from "tailwind-merge";
 
-import manualScannerIcon from "../assets/manual-scanner.png";
+import manualScannerIcon from "../assets/manual-scanner-green.png";
 
 export const ManualScanner: FC = observer(() => {
 
@@ -21,24 +19,13 @@ export const ManualScanner: FC = observer(() => {
 
     return (
         <div
-            className="absolute inset-0 flex flex-center z-0 px-3 pb-[70px]"
+            className="w-full h-full flex-center z-0 px-3 pt-21 pb-[180px]"
         >
-            <header className={twJoin(
-                "fixed top-0 left-0 right-0 h-18",
-                "bg-white shadow-medium rounded-b-3xl",
-                "flex items-center",
-                "px-2"
-            )}>
-                <Link href="/" className="flex items-center">
-                    <Logo className="size-16"/>
-
-                    <div className="ml-2 text-3xl font-extrabold font-nunito text-accent-green">Pomelo</div>
-                </Link>
-            </header>
+            <Header />
 
             <Card
                 shadow="lg"
-                className="w-full max-w-sm rounded-3xl z-0 mb-20"
+                className="w-full max-w-sm h-max rounded-3xl z-0 mb-5"
             >
                 <CardHeader className="pt-4 pb-2 px-4 flex-row justify-between items-start">
 

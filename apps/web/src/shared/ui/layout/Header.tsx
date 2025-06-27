@@ -1,0 +1,22 @@
+import { Logo } from "@/shared/ui/Logo";
+import Link from "next/link";
+import React, { FC } from 'react';
+import { twJoin } from "tailwind-merge";
+
+export const Header: FC = () => {
+
+    return (
+        <header className={twJoin(
+            "fixed top-3 left-3 right-3 h-18",
+            "bg-white shadow-medium rounded-3xl",
+            "flex items-center",
+            "px-2"
+        )}>
+            <Link href="/" className="flex items-center">
+                <Logo className="size-16"/>
+
+                <div className="ml-2 text-3xl font-extrabold font-nunito text-accent-green">Pomelo</div>
+            </Link>
+        </header>
+    );
+}
