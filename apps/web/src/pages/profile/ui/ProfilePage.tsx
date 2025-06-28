@@ -13,8 +13,6 @@ export const ProfilePage: NextPage = ({}) => {
                 <h1 className="font-bold text-6xl text-shadow-md text-shadow-orange-300 text-orange-300">
                     Profile
                 </h1>
-
-
             </div>
         </div>
     );
