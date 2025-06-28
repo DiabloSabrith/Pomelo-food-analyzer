@@ -1,26 +1,17 @@
 import { useManualScannerDeps } from "@/features/manual-scanner/deps";
-import { GreenButton } from "@/shared/ui/buttons/GreenButton";
-import { FC } from 'react';
+import { SquareButton } from "@/shared/ui/buttons/SquareButton";
+import React, { FC } from 'react';
 import { FaXmark } from "react-icons/fa6";
 
 export const ClearComposition: FC = () => {
-    const {
-              setComposition,
-              setScannerButtonType
-          } = useManualScannerDeps();
-
+    const {clearComposition} = useManualScannerDeps();
 
     return (
-        <GreenButton
-            onPress={() => {
-                setComposition('');
-                setScannerButtonType('enter-text');
-            }}
-            isIconOnly
-            className="shadow-non text-green-accent bg-white"
-
+        <SquareButton
+            ariaLabel="Отмена"
+            onPress={clearComposition}
         >
-            <FaXmark />
-        </GreenButton>
+            <FaXmark className="size-10" />
+        </SquareButton>
     );
 }

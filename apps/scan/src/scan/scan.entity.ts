@@ -1,5 +1,4 @@
 import { Analysis, Scan, ScanStatus, ScanType } from "@app/interfaces";
-import { Prisma } from "../../prisma/generated/client";
 
 export class ScanEntity implements Scan {
     id: string;
@@ -24,7 +23,7 @@ export class ScanEntity implements Scan {
         this.userId = scan.userId || '';
 
         this.name = scan.name || '';
-        this.photoUrl = scan.photoUrl || '';
+        this.photoUrl = scan.photoUrl || '/images/no-scan-photo.png';
         this.composition = scan.composition || '';
         this.ingredients = scan.ingredients || [];
         this.analysis = scan.analysis || null;

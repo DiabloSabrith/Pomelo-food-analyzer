@@ -2,6 +2,7 @@
 
 import { AnalysisLoader } from "@/features/analysis-loader";
 import { ManualScanner, ManualScannerDepsContext } from "@/features/manual-scanner";
+import { ClearComposition } from "@/features/manual-scanner/ui/ClearComposition";
 import { PhotoScanner, PhotoScannerDepsContext, RetakePhoto } from "@/features/photo-scanner";
 import { SelectPhotoFromGallery } from "@/features/photo-scanner/ui/SelectPhotoFromGallery";
 import { useScannerButtonContext } from "@/features/scan-button/context/ScannerButtonContext";
@@ -28,12 +29,12 @@ export const Scanner: FC = observer(() => {
         <ComposeChildren>
             <PhotoScannerDepsContext.Provider
                 value={{
-                    photo          : scannerStore.photo,
-                    setPhoto       : (photo: File | null) => {
+                    photo      : scannerStore.photo,
+                    setPhoto   : (photo: File | null) => {
                         scannerStore.setPhoto(photo);
                         setScannerButtonType(photo ? 'scan-photo' : 'capture-photo');
                     },
-                    retakePhoto    : () => {
+                    retakePhoto: () => {
                         setScannerButtonType('capture-photo');
                         scannerStore.reset();
                     },
@@ -41,23 +42,27 @@ export const Scanner: FC = observer(() => {
                     setScannerButtonType,
                     registerHandler: registerScannerButtonClickHandler,
 
-                    scanningStatus : scannerStore.scanningStatus,
-                    createScan     : () => scannerStore.createPhotoScan()
+                    scanningStatus: scannerStore.scanningStatus,
+                    createScan    : () => scannerStore.createPhotoScan()
                 }}
             />
 
             <ManualScannerDepsContext.Provider
                 value={{
-                    composition: scannerStore.composition,
-                    setComposition: (text: string) => {
+                    composition     : scannerStore.composition,
+                    setComposition  : (text: string) => {
                         scannerStore.setComposition(text);
+                    },
+                    clearComposition: () => {
+                        setScannerButtonType('enter-text');
+                        scannerStore.reset();
                     },
 
                     setScannerButtonType,
                     registerHandler: registerScannerButtonClickHandler,
 
-                    scanningStatus : scannerStore.scanningStatus,
-                    createScan     : () => scannerStore.createManualScan()
+                    scanningStatus: scannerStore.scanningStatus,
+                    createScan    : () => scannerStore.createManualScan()
                 }}
             />
 
@@ -103,8 +108,11 @@ export const Scanner: FC = observer(() => {
 
                     <div className="w-16"/>
 
-                    {scannerStore.photo
-                        ? <RetakePhoto/>
+                    {(scannerStore.photo || scannerStore.composition)
+                        ? <>
+                            {scannerMode == 'photo' && <RetakePhoto />}
+                            {scannerMode == 'manual' && <ClearComposition />}
+                        </>
                         : <ScannerModeSwitch
                             scannerMode={scannerMode}
                             setScannerMode={setScannerMode}

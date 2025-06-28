@@ -4,6 +4,7 @@ import { createStrictContext, useStrictContext } from "@/shared/lib/react";
 export type ManualScannerDeps = {
     composition: string;
     setComposition: (text: string) => void;
+    clearComposition: () => void;
 
     /**
      * Change appearance of scanner button

@@ -35,6 +35,7 @@ class ScannerStore {
     reset() {
         runInAction(() => {
             this.photo = null;
+            this.composition = '';
             this.scanningStatus = ScanningStatues.INITIAL;
             this.scanResult = null;
             this.scanId = '';
