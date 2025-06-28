@@ -3,7 +3,10 @@ import { GreenButton } from "@/shared/ui/buttons/GreenButton";
 import { FC } from "react";
 
 export const PasteFromClipboard: FC = () => {
-    const { setText } = useManualScannerDeps();
+    const {
+              setComposition,
+              setScannerButtonType,
+          } = useManualScannerDeps();
 
     const handlePaste = async () => {
         if (!navigator.clipboard) {
@@ -13,11 +16,17 @@ export const PasteFromClipboard: FC = () => {
 
         try {
             const text = await navigator.clipboard.readText();
-            setText(text);
+            handleCompositionChange(text);
         } catch (error) {
             alert("Не удалось получить данные из буфера обмена. Возможно, нет разрешения.");
             console.error(error);
         }
+    };
+
+    const handleCompositionChange = (value: string) => {
+        setComposition(value);
+        if (!value) setScannerButtonType('enter-text');
+        else setScannerButtonType('scan-text');
     };
 
     return (

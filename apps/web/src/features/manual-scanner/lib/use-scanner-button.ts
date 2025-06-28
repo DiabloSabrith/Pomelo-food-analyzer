@@ -4,7 +4,7 @@ import { useEffect } from "react";
 
 export const useScannerButton = () => {
     const {
-              text,
+              composition,
               registerHandler,
               setScannerButtonType,
 
@@ -14,7 +14,7 @@ export const useScannerButton = () => {
 
     const handleScannerButtonClick = async () => {
         // Create new manual scan
-        if (text && scanningStatus === ScanningStatues.INITIAL) {
+        if (composition && scanningStatus === ScanningStatues.INITIAL) {
             createScan();
             setScannerButtonType('loading');
         }

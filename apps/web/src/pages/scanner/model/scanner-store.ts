@@ -6,7 +6,7 @@ import { action, makeAutoObservable, runInAction } from "mobx";
 class ScannerStore {
 
     photo: File | null = null;
-    text: string = '';
+    composition: string = '';
 
     scanningStatus: ScanningStatues = ScanningStatues.INITIAL;
     // scanResult: Scan | null = scanResult;
@@ -50,8 +50,8 @@ class ScannerStore {
         });
     }
 
-    setText(text: string) {
-        this.text = text;
+    setComposition(text: string) {
+        this.composition = text;
     }
 
     /**
@@ -92,7 +92,7 @@ class ScannerStore {
      */
     async createManualScan() {
         try {
-            if (!this.text) throw new Error('Не введен текст для анализа');
+            if (!this.composition) throw new Error('Не введен текст для анализа');
 
             runInAction(() => {
                 this.scanningStatus = ScanningStatues.UPLOADING;

@@ -48,9 +48,9 @@ export const Scanner: FC = observer(() => {
 
             <ManualScannerDepsContext.Provider
                 value={{
-                    text   : scannerStore.text,
-                    setText: (text: string) => {
-                        scannerStore.setText(text);
+                    composition: scannerStore.composition,
+                    setComposition: (text: string) => {
+                        scannerStore.setComposition(text);
                     },
 
                     setScannerButtonType,

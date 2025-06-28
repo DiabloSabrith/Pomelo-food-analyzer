@@ -5,13 +5,13 @@ import React, { FC } from 'react';
 export const CompositionInput: FC = () => {
 
     const {
-              text,
-              setText,
+              composition,
+              setComposition,
               setScannerButtonType,
           } = useManualScannerDeps();
 
-    const handleTextChange = (value: string) => {
-        setText(value);
+    const handleCompositionChange = (value: string) => {
+        setComposition(value);
         if (!value) setScannerButtonType('enter-text');
         else setScannerButtonType('scan-text');
     };
@@ -28,9 +28,9 @@ export const CompositionInput: FC = () => {
             label="Введите состав:"
             placeholder="E-1337, хрен, соль..."
 
-            value={text}
-            onChange={(e) => handleTextChange(e.target.value)}
-            onClear={() => handleTextChange('')}
+            value={composition}
+            onChange={(e) => handleCompositionChange(e.target.value)}
+            onClear={() => handleCompositionChange('')}
         />
     );
 }

@@ -5,7 +5,7 @@ import { FaXmark } from "react-icons/fa6";
 
 export const ClearComposition: FC = () => {
     const {
-              setText,
+              setComposition,
               setScannerButtonType
           } = useManualScannerDeps();
 
@@ -13,7 +13,7 @@ export const ClearComposition: FC = () => {
     return (
         <GreenButton
             onPress={() => {
-                setText('');
+                setComposition('');
                 setScannerButtonType('enter-text');
             }}
             isIconOnly

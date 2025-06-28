@@ -2,9 +2,8 @@ import { ScanningStatues } from "@/entities/scan";
 import { createStrictContext, useStrictContext } from "@/shared/lib/react";
 
 export type ManualScannerDeps = {
-    text: string,
-    setText: (text: string) => void,
-
+    composition: string;
+    setComposition: (text: string) => void;
 
     /**
      * Change appearance of scanner button
