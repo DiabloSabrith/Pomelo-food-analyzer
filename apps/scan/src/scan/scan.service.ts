@@ -42,35 +42,29 @@ export class ScanService {
         createScanDto: ScanCreate.Request,
         photo: Express.Multer.File
     ) {
+        if (createScanDto.composition)
+            return this.createFromText(createScanDto);
+
+        return this.createFromPhoto(createScanDto, photo);
+    }
+
+    private async createFromPhoto(
+        createScanDto: ScanCreate.Request,
+        photo: Express.Multer.File,
+    ) {
         const scanEntity = new ScanEntity(
             createScanDto
         );
 
+        console.log('photo')
+
         // Upload file to S3 and set photo URL
-        const {url: photoUrl, filePath} = await this.s3Service.uploadFile(photo, "scans/");
+        const { url: photoUrl, filePath } = await this.s3Service.uploadFile(photo, "scans/");
         await scanEntity.setPhoto(photoUrl);
 
         // Save scan to db
         const result = await this.scanRepository.create(scanEntity);
         scanEntity.id = result.id;
-
-
-        // Mock status change
-        // setInterval(() => {
-        //     switch (scanEntity.status) {
-        //         case ScanStatus.CREATED:
-        //             scanEntity.setStatus(ScanStatus.RECOGNIZING);
-        //             break;
-        //         case ScanStatus.RECOGNIZING:
-        //             scanEntity.setStatus(ScanStatus.ANALYZING);
-        //             break;
-        //         case ScanStatus.ANALYZING:
-        //             scanEntity.setStatus(ScanStatus.COMPLETED);
-        //             break;
-        //     }
-        //
-        //     this.emitScanStatusChanged(scanEntity.id, scanEntity.status);
-        // }, 1000)
 
         // Use setTimeout to delay the emission of the event
         // To client will be able to subscribe to SSE scan status updates.
@@ -81,9 +75,41 @@ export class ScanService {
             }));
 
             this.kafkaService.emit<void, ScanPhotoSubmitted.Payload>(ScanPhotoSubmitted.topic, {
-                scanId: scanEntity.id,
-                type: scanEntity.type,
+                scanId  : scanEntity.id,
+                type    : scanEntity.type,
                 photoUrl: scanEntity.photoUrl,
+            });
+        }, 250);
+
+        return result;
+    }
+
+    private async createFromText(
+        createScanDto: ScanCreate.Request,
+    ) {
+        const scanEntity = new ScanEntity(
+            createScanDto
+        );
+
+        console.log('compo', scanEntity)
+
+
+        // Save scan to db
+        const result = await this.scanRepository.create(scanEntity);
+        scanEntity.id = result.id;
+
+        // Use setTimeout to delay the emission of the event
+        // To client will be able to subscribe to SSE scan status updates.
+        setTimeout(async () => {
+            await firstValueFrom(this.kafkaService.emit<void, ScanStatusChanged.Payload>(ScanStatusChanged.topic, {
+                scanId: scanEntity.id,
+                status: ScanStatusChanged.Statuses.ANALYSIS_PENDING,
+            }));
+
+            this.kafkaService.emit<void, ScanCompositionChanged.Payload>(ScanCompositionChanged.topic, {
+                scanId     : scanEntity.id,
+                type       : scanEntity.type,
+                composition: scanEntity.composition,
             });
         }, 250);
 
@@ -108,8 +134,8 @@ export class ScanService {
         });
 
         this.kafkaService.emit<void, ScanCompositionChanged.Payload>(ScanCompositionChanged.topic, {
-            scanId: scanEntity.id,
-            type: scanEntity.type,
+            scanId     : scanEntity.id,
+            type       : scanEntity.type,
             composition: scanEntity.composition
         });
     }
@@ -156,8 +182,8 @@ export class ScanService {
 
             // Send data to product-analyzer microservice
             await firstValueFrom(this.kafkaService.emit<void, ScanCompositionChanged.Payload>(ScanCompositionChanged.topic, {
-                scanId: scanEntity.id,
-                type: scanEntity.type,
+                scanId     : scanEntity.id,
+                type       : scanEntity.type,
                 composition: scanEntity.composition
             }));
         }
@@ -175,8 +201,8 @@ export class ScanService {
 
             // Send data to OCR microservice
             await firstValueFrom(this.kafkaService.emit<void, ScanPhotoSubmitted.Payload>(ScanPhotoSubmitted.topic, {
-                scanId: scanEntity.id,
-                type: scanEntity.type,
+                scanId  : scanEntity.id,
+                type    : scanEntity.type,
                 photoUrl: scanEntity.photoUrl,
             }));
         }

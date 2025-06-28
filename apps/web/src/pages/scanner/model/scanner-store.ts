@@ -50,8 +50,8 @@ class ScannerStore {
         });
     }
 
-    setComposition(text: string) {
-        this.composition = text;
+    setComposition(composition: string) {
+        this.composition = composition;
     }
 
     /**
@@ -99,16 +99,16 @@ class ScannerStore {
                 this.error = '';
             });
 
-            // const { data } = await scanApi.createScan({
-            //     text: this.text,
-            //     userId: 'admin',
-            //     type  : ScanType.FOOD
-            // });
-            //
-            // runInAction(() => {
-            //     this.scanId = data.scan.id;
-            //     this.scanningStatus = ScanningStatues.CREATED;
-            // });
+            const { data } = await scanApi.createScan({
+                userId     : 'admin',
+                type       : ScanType.FOOD,
+                composition: this.composition,
+            });
+
+            runInAction(() => {
+                this.scanId = data.scan.id;
+                this.scanningStatus = ScanningStatues.CREATED;
+            });
 
             this.subscribeToScanStatusUpdates();
         } catch (error) {

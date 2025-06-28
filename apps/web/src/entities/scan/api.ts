@@ -25,9 +25,15 @@ export const scanApi = {
         }
     },
 
-    createScan: async ({photo, type, userId}: ScanCreate.Request) => {
+    createScan: async ({
+        type,
+        userId,
+        photo,
+        composition,
+    }: ScanCreate.Request) => {
         const formData = new FormData();
-        formData.append('photo', photo);
+        if (photo) formData.append('photo', photo);
+        if (composition) formData.append('composition', composition);
         formData.append('userId', userId);
         formData.append('type', type);
 

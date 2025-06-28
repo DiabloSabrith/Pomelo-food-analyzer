@@ -57,7 +57,7 @@ export const Scanner: FC = observer(() => {
                     registerHandler: registerScannerButtonClickHandler,
 
                     scanningStatus : scannerStore.scanningStatus,
-                    createScan     : () =>scannerStore.createManualScan()
+                    createScan     : () => scannerStore.createManualScan()
                 }}
             />
 

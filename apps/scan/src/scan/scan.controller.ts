@@ -1,24 +1,13 @@
-import {ProductAnalyzerAnalyzed, ScanCreate, ScanGetScansByUserId, ScanUpdate} from "@app/contracts";
+import { ProductAnalyzerAnalyzed, ScanCreate, ScanUpdate } from "@app/contracts";
 import {
     IngredientsRecognitionRecognized
 } from "@app/contracts/ingredients-recognition/ingredients-recognition.recognized";
-import {ScanGetScan} from "@app/contracts/scan/scan.get-scan";
-import {ScanGetScans} from "@app/contracts/scan/scan.get-scans";
-import {
-    Body,
-    Controller,
-    FileTypeValidator,
-    Get,
-    MaxFileSizeValidator,
-    Param,
-    ParseFilePipe, Patch,
-    Post,
-    UploadedFile,
-    UseInterceptors
-} from '@nestjs/common';
-import {EventPattern} from "@nestjs/microservices";
-import {FileInterceptor} from "@nestjs/platform-express";
-import {ScanService} from './scan.service';
+import { ScanGetScan } from "@app/contracts/scan/scan.get-scan";
+import { ScanGetScans } from "@app/contracts/scan/scan.get-scans";
+import { Body, Controller, Get, Param, Patch, Post, UploadedFile, UseInterceptors } from '@nestjs/common';
+import { EventPattern } from "@nestjs/microservices";
+import { FileInterceptor } from "@nestjs/platform-express";
+import { ScanService } from './scan.service';
 
 @Controller('scans')
 export class ScanController {
@@ -44,12 +33,12 @@ export class ScanController {
     async create(
         @Body() createScanDto: ScanCreate.Request,
         @UploadedFile(
-            new ParseFilePipe({
-                validators: [
-                    new MaxFileSizeValidator({maxSize: 10 * 1024 * 1024}),
-                    new FileTypeValidator({fileType: 'image/*'}),
-                ],
-            }),
+            // new ParseFilePipe({
+            //     validators: [
+            //         new MaxFileSizeValidator({maxSize: 10 * 1024 * 1024}),
+            //         new FileTypeValidator({fileType: 'image/*'}),
+            //     ],
+            // }),
         )
         photo: Express.Multer.File,
     ): Promise<ScanCreate.Response> {

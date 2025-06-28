@@ -1,11 +1,10 @@
-import {ScanService} from "@api-gateway/scan/scan.service";
-import {ScanCreate, ScanUpdate} from "@app/contracts";
-import {ScanStatusChanged} from "@app/contracts/scan/scan.status-changed";
-import {HttpService} from "@nestjs/axios";
-import {Body, Controller, Get, Inject, OnModuleInit, Param, Patch, Post, Req, Sse} from '@nestjs/common';
-import {ConfigService} from "@nestjs/config";
-import {ClientKafka, EventPattern} from "@nestjs/microservices";
-import {firstValueFrom} from "rxjs";
+import { ScanService } from "@api-gateway/scan/scan.service";
+import { ScanCreate, ScanUpdate } from "@app/contracts";
+import { ScanStatusChanged } from "@app/contracts/scan/scan.status-changed";
+import { HttpService } from "@nestjs/axios";
+import { Body, Controller, Get, Inject, OnModuleInit, Param, Patch, Post, Req, Sse } from '@nestjs/common';
+import { ConfigService } from "@nestjs/config";
+import { ClientKafka, EventPattern } from "@nestjs/microservices";
 
 @Controller('scans')
 export class ScanController implements OnModuleInit {
