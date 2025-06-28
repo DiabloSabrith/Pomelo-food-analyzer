@@ -15,9 +15,10 @@ RUN npm install
 COPY tsconfig*.json ./
 COPY libs ./libs/
 
-# Deps for web app
-COPY apps/web/package*.json ./apps/web/
 WORKDIR /app/apps/web
+
+# Deps for web app
+COPY apps/web/package*.json ./
 RUN npm install
 
 # Copy web app
@@ -36,7 +37,7 @@ COPY --from=builder /app/apps/web/public ./public/
 COPY --from=builder /app/apps/web/next.config.ts ./
 
 # Install only production dependencies
-RUN npm install --production
+RUN npm install --omit=dev
 
 EXPOSE ${WEB_PORT}
 
