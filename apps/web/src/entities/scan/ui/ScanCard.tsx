@@ -1,14 +1,11 @@
 import { Scan, ScanType } from "@/entities/scan";
-import { HistorySkeleton } from "@/pages/history/ui/HistorySkeleton";
-import { getIndicatorBgColor, getTextColor } from "../model/colors";
-import { ProductTags } from "./widgets/ProductTags";
 import { Card, CardBody } from "@heroui/card";
 import { Image } from "@heroui/image";
 import { Progress, Spacer } from "@heroui/react";
 import React, { FC, memo } from 'react';
 import { twJoin } from "tailwind-merge";
-
-import noPhoto from '../assets/no-photo-1.png';
+import { getIndicatorBgColor, getTextColor } from "../model/colors";
+import { ProductTags } from "./widgets/ProductTags";
 
 interface ScanCardProps {
     scan: Scan;
@@ -54,7 +51,7 @@ export const ScanCard: FC<ScanCardProps> = memo(({
 
                 <div className="col-span-4 aspect-square">
                     <Image
-                        src={scan.photoUrl ?? ''}
+                        src={scan.photoUrl ?? '/images/no-scan-image.png'}
                         // fallbackSrc={noPhoto.src}
                         isBlurred
                         alt={scan.name || 'Фото продукта'}

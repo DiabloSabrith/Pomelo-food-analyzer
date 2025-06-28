@@ -1,4 +1,4 @@
-import { ROUTES } from "@/shared/constants";
+import { ROUTES } from "@/shared/consts";
 import { GreenButton } from "@/shared/ui/buttons/GreenButton";
 import { Link } from "@heroui/link";
 import { NextPage } from 'next';

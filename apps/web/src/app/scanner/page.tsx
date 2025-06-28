@@ -1,3 +1,4 @@
-import { ScannerPage } from "@/pages/scanner";
+import { generateScannerMetadata, ScannerPage } from "@/pages/scanner";
 
+export const generateMetadata = generateScannerMetadata;
 export default ScannerPage;

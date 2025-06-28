@@ -1,0 +1,11 @@
+export const ROUTES = {
+    HOME: '/',
+
+    HISTORY      : '/history',
+    SCANNER      : '/scanner',
+    PROFILE      : '/profile',
+    AUTH_LOGIN   : '/auth/login',
+    AUTH_REGISTER: '/auth/register',
+
+    SCAN_DETAILS: (scanId: string) => `/scans/${scanId}`,
+} as const;

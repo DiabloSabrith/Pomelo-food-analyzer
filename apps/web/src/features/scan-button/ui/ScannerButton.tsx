@@ -1,7 +1,7 @@
 'use client';
 
 import { useScannerButtonContext } from "@/features/scan-button/context/ScannerButtonContext";
-import { ROUTES } from "@/shared/constants";
+import { ROUTES } from "@/shared/consts";
 import { usePathname } from "next/navigation";
 import React, { FC, MouseEvent } from 'react';
 import { FaCamera, FaEye, } from "react-icons/fa6";

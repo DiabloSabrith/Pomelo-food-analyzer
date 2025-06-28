@@ -162,8 +162,9 @@ class ScannerStore {
         runInAction(() => {
             this.isScanResultOpen = false;
             this.photo = null;
+            this.composition = '';
             this.scanningStatus = ScanningStatues.INITIAL;
-            this.scanId = "";
+            this.scanId = '';
         });
     }
 

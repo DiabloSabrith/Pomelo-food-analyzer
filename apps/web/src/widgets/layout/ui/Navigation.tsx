@@ -1,6 +1,6 @@
 'use client';
 import { ScannerButton } from "@/features/scan-button";
-import { ROUTES } from "@/shared/constants";
+import { ROUTES } from "@/shared/consts";
 // import { Link } from "@heroui/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -32,7 +32,7 @@ export function Navigation() {
         },
         {
             title: "Профиль",
-            link : ROUTES.HOME,
+            link : ROUTES.PROFILE,
             component: () => <FaUser className="size-6" />
         }
     ];

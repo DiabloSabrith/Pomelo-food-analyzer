@@ -1,7 +1,7 @@
 'use client';
 import { Scan } from "@/entities/scan";
 import { ScanCard } from "@/entities/scan/ui/ScanCard";
-import { ROUTES } from "@/shared/constants";
+import { ROUTES } from "@/shared/consts";
 import { Button } from "@heroui/button";
 import { Image } from "@heroui/image";
 import { Link } from "@heroui/link";
