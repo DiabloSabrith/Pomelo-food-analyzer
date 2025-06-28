@@ -18,6 +18,7 @@ export const CameraError: FC<CameraErrorProps> = ({
     rawError
 }) => {
     const [error, setError] = useState<CameraErrorType | undefined>(undefined);
+
     useEffect(() => {
         if (!rawError) return setError(undefined);
 
@@ -43,6 +44,30 @@ export const CameraError: FC<CameraErrorProps> = ({
             }
         }
     }, [rawError, setError]);
+
+    return (
+        <div
+            className="absolute top-1/2 left-1/2 -translate-1/2 flex flex-col items-center p-6 bg-white/90 text-zinc-800 rounded-3xl shadow-xl w-xs z-10"
+        >
+            <FaCamera className="size-18 mb-3"/>
+            <h2 className="text-lg font-semibold text-gray-800 mb-2 text-center">
+                Анализ состава по фото
+            </h2>
+
+            <p className="text-gray-600 text-sm mb-4 text-center">
+                Временно не доступен. Воспользуйтесь ручным вводом ✏️
+            </p>
+
+            <Button
+                onPress={() => window.location.reload()}
+                color="primary"
+                radius="lg"
+                className="bg-lime-600 text-zinc-200"
+            >
+                Перезагрузить
+            </Button>
+        </div>
+    );
 
     if (!error) return null;
 
