@@ -22,7 +22,7 @@ export const Scanner: FC = observer(() => {
               setButtonType       : setScannerButtonType
           } = useScannerButtonContext();
 
-    const [scannerMode, setScannerMode] = useState<ScannerMode>('manual');
+    const [scannerMode, setScannerMode] = useState<ScannerMode>('photo');
     const defaultScannerButtonType = scannerMode == 'photo' ? 'capture-photo' : 'enter-text';
 
     return (
