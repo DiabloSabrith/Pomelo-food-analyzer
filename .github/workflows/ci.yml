@@ -42,7 +42,7 @@ jobs:
       #   run: npm run lint
 
       - name: Run Tests
-        run: npm test --passWithNoTests
+        run: npm test
 
   nextjs-frontend:
     runs-on: ubuntu-latest
@@ -56,13 +56,13 @@ jobs:
         run: npm ci
       - name: Install npm deps (frontend)
         run: npm ci
-        working-directory: ./apps/webÒ
+        working-directory: ./apps/web
       - name: Build NextJS app
         run: npm run build
         working-directory: ./apps/web
 
   python-ingredients-recognition:
-    runs-on: ubuntu-22.0
+    runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v4
       - name: Setup Python
