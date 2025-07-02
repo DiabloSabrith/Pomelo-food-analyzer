@@ -9,7 +9,7 @@ on:
     branches: [master]
 
 jobs:
-  build-and-test:
+  nestjs-microservices:
     runs-on: ubuntu-latest
 
 #    services:
@@ -38,35 +38,42 @@ jobs:
       - name: Build NestJS Apps
         run: npm run build
 
-      # Build NextJS
-      - name: Install web deps
-        run: npm ci
-        working-directory: ./apps/web
-
-      - name: Build NextJS app
-        run: npm run build
-        working-directory: ./apps/web
-
       # (Отключено) Линтинг и тесты JS/TS
-      # - name: Run ESLint
+      # - name: Linter
       #   run: npm run lint
 
-      # - name: Run Tests
-      #   run: npm test
+      - name: Run Tests
+        run: npm test
 
-      # Проверка Docker Compose (можно тоже отключить на первое время)
-      # - name: Compose build
-      #   run: docker compose -f docker-compose.yml up --build -d
+  nextjs-frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install npm deps
+        run: npm ci
+        working-directory: apps/web
+      - name: Build NextJS app
+        run: npm run build
+        working-directory: apps/web
 
-      # (Отключено) Python сервис - тесты/линтинг
-      # - name: Install Python
-      #   uses: actions/setup-python@v5
-      #   with:
-      #     python-version: 3.10
+  python-ingredients-recognition:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: 3.10
+      - name: Install Python deps
+        run: pip install -r requirements.txt
+        working-directory: apps/ingredients-recognition
 
-      # - name: Install Python deps
-      #   run: pip install -r apps/ingredients-recognition/requirements.txt
-
-      # - name: Run Python tests
+      # - name: Linter
       #   run: pytest
       #   working-directory: ./apps/ingredients-recognition
+
+      # - name: Docker-compose build
+      #   run: docker compose -f docker-compose.yml up --build -d
