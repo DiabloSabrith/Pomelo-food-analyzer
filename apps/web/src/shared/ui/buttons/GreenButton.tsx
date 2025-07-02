@@ -3,7 +3,6 @@ import { FC } from 'react';
 import { twMerge } from "tailwind-merge";
 
 export const GreenButton: FC<ButtonProps> = (props) => {
-
     return (
         <Button
             variant="shadow"
