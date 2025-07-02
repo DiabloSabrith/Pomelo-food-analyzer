@@ -26,7 +26,6 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
-
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
@@ -48,6 +47,7 @@ jobs:
   nextjs-frontend:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
@@ -60,7 +60,7 @@ jobs:
         working-directory: ./apps/web
 
   python-ingredients-recognition:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.0
     steps:
       - uses: actions/checkout@v4
       - name: Setup Python
