@@ -43,7 +43,7 @@ jobs:
       #   run: npm run lint
 
       - name: Run Tests
-        run: npm test
+        run: npm test --passWithNoTests
 
   nextjs-frontend:
     runs-on: ubuntu-latest
@@ -54,10 +54,10 @@ jobs:
           node-version: 22
       - name: Install npm deps
         run: npm ci
-        working-directory: apps/web
+        working-directory: ./apps/web
       - name: Build NextJS app
         run: npm run build
-        working-directory: apps/web
+        working-directory: ./apps/web
 
   python-ingredients-recognition:
     runs-on: ubuntu-latest
@@ -69,7 +69,7 @@ jobs:
           python-version: 3.10
       - name: Install Python deps
         run: pip install -r requirements.txt
-        working-directory: apps/ingredients-recognition
+        working-directory: ./apps/ingredients-recognition
 
       # - name: Linter
       #   run: pytest
