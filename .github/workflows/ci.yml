@@ -62,13 +62,13 @@ jobs:
         working-directory: ./apps/web
 
   python-ingredients-recognition:
-    runs-on: ubuntu-20.04
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
-          python-version: 3.10
+          python-version: '3.10'
       - name: Install Python deps
         run: pip install -r requirements.txt
         working-directory: ./apps/ingredients-recognition
