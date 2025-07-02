@@ -6,27 +6,26 @@ name: CI
 
 on:
   push:
-    branches: [master]
+    branches: [ master ]
 
 jobs:
   nestjs-microservices:
     runs-on: ubuntu-latest
 
-#    services:
-#      postgres:
-#        image: postgres:14
-#        ports: [5432:5432]
-#        env:
-#          POSTGRES_PASSWORD: password
-#        options: >-
-#          --health-cmd="pg_isready"
-#          --health-interval=10s
-#          --health-timeout=5s
-#          --health-retries=5
+    #    services:
+    #      postgres:
+    #        image: postgres:14
+    #        ports: [5432:5432]
+    #        env:
+    #          POSTGRES_PASSWORD: password
+    #        options: >-
+    #          --health-cmd="pg_isready"
+    #          --health-interval=10s
+    #          --health-timeout=5s
+    #          --health-retries=5
 
     steps:
       - uses: actions/checkout@v4
-
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
@@ -48,19 +47,22 @@ jobs:
   nextjs-frontend:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Install npm deps
+      - name: Install npm deps (backend)
         run: npm ci
-        working-directory: ./apps/web
+      - name: Install npm deps (frontend)
+        run: npm ci
+        working-directory: ./apps/webÒ
       - name: Build NextJS app
         run: npm run build
         working-directory: ./apps/web
 
   python-ingredients-recognition:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.0
     steps:
       - uses: actions/checkout@v4
       - name: Setup Python
