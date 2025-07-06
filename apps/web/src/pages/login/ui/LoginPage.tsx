@@ -8,7 +8,7 @@ export const LoginPage: NextPage = ({}) => {
 
     return (
         <div className="flex-center h-full">
-            <h1>CI/CD check</h1>
+            <h1>CI/CD check 2</h1>
             <Form
                 className="w-full max-w-xs flex flex-col gap-4"
                 // onSubmit={(e) => {
