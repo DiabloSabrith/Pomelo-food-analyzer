@@ -37,10 +37,10 @@ export const LoginPage: NextPage = ({}) => {
                 />
                 <div className="flex gap-2">
                     <GreenButton color="primary" type="submit">
-                        Submit
+                        Войти
                     </GreenButton>
                     <Button type="reset" variant="flat">
-                        Reset
+                        Регистрация
                     </Button>
                 </div>
             </Form>
