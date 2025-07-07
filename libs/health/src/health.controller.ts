@@ -1,15 +1,9 @@
 import { HttpService } from "@nestjs/axios";
 import { Controller, Get, Inject } from '@nestjs/common';
+import { firstValueFrom } from "rxjs";
 
 @Controller()
 export class HealthController {
-    private readonly services = [
-        'api-gateway',
-        'scan',
-        'product-analyzer',
-        'ingredients-recognition'
-    ];
-
     constructor(
         private readonly httpService: HttpService,
         @Inject('SERVICE_NAME') private readonly serviceName: string,
@@ -17,6 +11,17 @@ export class HealthController {
 
     @Get('health')
     async checkHealth(): Promise<any> {
-        return this.serviceName;
+        const response = await firstValueFrom(
+            this.httpService.get<Record<string, {
+                status: 'up' | 'down';
+            }>>('http://localhost:3000/ping')
+        );
+
+        if (response.data[this.serviceName].status !== 'up') {
+            console.log(this.serviceName + ' is not healthy. Kafka connection is down')
+            throw new Error('Service is not healthy, kafka connection is down');
+        }
+
+        return response.data;
     }
 }

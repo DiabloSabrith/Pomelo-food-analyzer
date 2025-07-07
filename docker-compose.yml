@@ -55,6 +55,14 @@ services:
       - db
       - kafka
 
+#    healthcheck:
+#      test: curl --fail http://localhost:3000/health || exit 1
+#      interval: 10s
+#      timeout: 5s
+#      retries: 3
+#
+#    restart: always
+
   product-analyzer:
     container_name: product-analyzer
     build:
