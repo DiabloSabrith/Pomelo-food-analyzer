@@ -1,4 +1,5 @@
 import { ConfigModule } from "@app/config/config.module";
+import { HealthModule } from "@app/health";
 import { KafkaModule } from "@app/kafka";
 import { MetricsModule } from "@app/metrics";
 import { HttpModule } from "@nestjs/axios";
@@ -12,12 +13,12 @@ import { UserModule } from './user/user.module';
 @Module({
     imports    : [
         KafkaModule.register('api-gateway'),
+        HealthModule.register('api-gateway'),
         ConfigModule,
         MetricsModule,
         HttpModule.register({
             global: true
         }),
-
         ScanModule,
         StorageModule,
         UserModule,
