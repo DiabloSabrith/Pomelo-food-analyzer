@@ -17,10 +17,10 @@ export class HealthController {
             }>>('http://localhost:3000/ping')
         );
 
-        if (response.data[this.serviceName].status !== 'up') {
-            console.log(this.serviceName + ' is not healthy. Kafka connection is down')
-            throw new Error('Service is not healthy, kafka connection is down');
-        }
+        // if (response.data[this.serviceName].status !== 'up') {
+        //     console.log(this.serviceName + ' is not healthy. Kafka connection is down')
+        //     throw new Error('Service is not healthy, kafka connection is down');
+        // }
 
         return response.data;
     }

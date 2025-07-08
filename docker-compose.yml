@@ -20,6 +20,13 @@ services:
       - db
       - kafka
 
+    healthcheck:
+      test: [ "CMD", "curl", "-f", "http://localhost:3000/health" ]
+      start_period: 7s
+      interval: 5s
+      timeout: 5s
+      retries: 1
+
   web:
     build:
       context: .
@@ -54,14 +61,6 @@ services:
     depends_on:
       - db
       - kafka
-
-#    healthcheck:
-#      test: curl --fail http://localhost:3000/health || exit 1
-#      interval: 10s
-#      timeout: 5s
-#      retries: 3
-#
-#    restart: always
 
   product-analyzer:
     container_name: product-analyzer
@@ -145,6 +144,17 @@ services:
 #      KAFKA_CLUSTERS_0_NAME: local
 #      KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: kafka:9092
 #      KAFKA_CLUSTERS_0_ZOOKEEPER: zookeeper:22181
+
+  autoheal:
+    image: willfarrell/autoheal:1.2.0
+    deploy:
+      replicas: 1
+    environment:
+      AUTOHEAL_CONTAINER_LABEL: all
+    restart: always
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - /var/run/docker.sock:/var/run/docker.sock
 
 volumes:
   postgres-data:
