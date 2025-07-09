@@ -14,7 +14,7 @@ export class HealthController {
         const response = await firstValueFrom(
             this.httpService.get<Record<string, {
                 status: 'up' | 'down';
-            }>>('http://localhost:3000/ping')
+            }>>('http://api-gateway:3000/ping')
         );
 
         // if (response.data[this.serviceName].status !== 'up') {
