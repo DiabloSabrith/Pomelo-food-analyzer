@@ -1,5 +1,5 @@
 import { HttpService } from "@nestjs/axios";
-import { Controller, Get, Inject, Optional } from '@nestjs/common';
+import { Controller, Get, Inject } from '@nestjs/common';
 import { ClientKafka } from "@nestjs/microservices";
 import { firstValueFrom } from "rxjs";
 
@@ -8,7 +8,7 @@ export class HealthController {
     constructor(
         private readonly httpService: HttpService,
         @Inject('SERVICE_NAME') private readonly serviceName: string,
-        @Optional() @Inject('KAFKA_SERVICE') private readonly kafkaService?: ClientKafka,
+        @Inject('KAFKA_SERVICE') private readonly kafkaService: ClientKafka,
     ) {}
  
     @Get('health')
@@ -18,7 +18,7 @@ export class HealthController {
         //         status: 'up' | 'down';
         //     }>>('http://api-gateway:3000/ping')
         // );
-
+        return await firstValueFrom(this.kafkaService.status);
         const isKafkaHealthy = this.kafkaService ? await firstValueFrom(this.kafkaService.status) : false;
 
         if (
