@@ -7,14 +7,14 @@ import asyncio
 class OCRController(BaseController):
     @EventPattern("ingredients-recognition.ping.request")
     async def handle_ping(self, data):
-        print(f"Received ping message: {data}")
+#         print(f"Received ping message: {data}")
 
         pong_data = {
             "status": "ok",
             "service": "ingredients-recognition",
             "requestTime": f"{round(time.time()*1000 - data['startTime'])}ms"
         }
-        print(f"Send pong reply: {pong_data}")
+#         print(f"Send pong reply: {pong_data}")
 
         return pong_data  # Auto reply to .reply topic
 

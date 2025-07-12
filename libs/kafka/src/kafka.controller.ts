@@ -1,7 +1,7 @@
-import {Controller, Get, Inject, OnModuleInit} from '@nestjs/common';
-import {ClientKafka} from "@nestjs/microservices";
-import {catchError, firstValueFrom, timeout} from "rxjs";
-import {PingContract} from "@app/kafka/ping.contract";
+import { PingContract } from "@app/kafka/ping.contract";
+import { Controller, Get, Inject, OnModuleInit } from '@nestjs/common';
+import { ClientKafka } from "@nestjs/microservices";
+import { catchError, firstValueFrom, timeout } from "rxjs";
 
 @Controller()
 export class KafkaController implements OnModuleInit {
@@ -25,7 +25,7 @@ export class KafkaController implements OnModuleInit {
     }
 
     @Get('ping')
-    async pingMicroservices(): Promise<any> {
+    async pingMicroservices() {
         const responses = {};
 
         const pingPromises = this.services.map(async (service) => {

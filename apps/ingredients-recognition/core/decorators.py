@@ -23,7 +23,7 @@ def EventPattern(topic):
                     headers=[('kafka_correlationId', correlation_id)] if correlation_id else None
                 )
                 
-                print(f"Auto reply to {reply_topic}: {result}")
+#                 print(f"Auto reply to {reply_topic}: {result}")
                 
         wrapper._event_pattern = topic
         return wrapper
