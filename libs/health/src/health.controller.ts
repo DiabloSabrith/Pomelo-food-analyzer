@@ -18,7 +18,6 @@ export class HealthController {
         //         status: 'up' | 'down';
         //     }>>('http://api-gateway:3000/ping')
         // );
-        return await firstValueFrom(this.kafkaService.status);
         const isKafkaHealthy = this.kafkaService ? await firstValueFrom(this.kafkaService.status) : false;
 
         if (
