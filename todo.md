@@ -4,4 +4,7 @@ Republish messages back to the broker
 3. Todo paint textarea red when text is empty
 4. Auth
 5. Linter and api test
-6. Health checks
+6. Decrease threshold for fuse js
+7. Bug with navigation menu
+8. Save history for uuid
+9. Добавить индексные файлы в ui lib model 
