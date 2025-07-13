@@ -18,7 +18,6 @@ export const ScannerButton: FC<{ isActive: boolean }> = ({
     const { handleClick, buttonType } = useScannerButtonContext();
 
     const onClickHandler = (e: MouseEvent<HTMLButtonElement>) => {
-        // e.preventDefault();
         if (pathname != ROUTES.SCANNER) return;
 
         // Handle click only if it's scanner page
@@ -30,7 +29,7 @@ export const ScannerButton: FC<{ isActive: boolean }> = ({
             className={twJoin(
                 isActive
                     ? "size-[110px]"
-                    : "size-12",
+                    : "size-12 pointer-events-none",
                 'relative rounded-full transition-all duration-100',
                 'flex items-center justify-center',
                 'cursor-pointer scale-100 active:scale-95',
@@ -48,6 +47,7 @@ export const ScannerButton: FC<{ isActive: boolean }> = ({
             {/*    "absolute inset-3 animate-spin rounded-full"*/}
             {/*)}></div>*/}
 
+            {/* Solid white blob */}
             <div className="bg-white rounded-full absolute inset-0"></div>
 
             <FaCamera className={twJoin(
@@ -55,8 +55,9 @@ export const ScannerButton: FC<{ isActive: boolean }> = ({
                 isActive ? "opacity-0" : "opacity-100"
             )}/>
 
+            {/* Active Button */}
             <div className={twJoin(
-                "transition-opacity duration-1000",
+                "transition-opacity duration-1000 absolute inset-0 bg-white rounded-full",
                 isActive ? "opacity-100" : "opacity-0"
             )}>
 
@@ -111,7 +112,7 @@ export const ScannerButton: FC<{ isActive: boolean }> = ({
                 </Tooltip>}
 
                 {/* ----- Loading ----- */}
-                {buttonType === 'loading' && <div className={twJoin(
+                {buttonType === 'loading' && isActive && <div className={twJoin(
                     "absolute inset-2 rounded-full flex-center",
                     "bg-zinc-700 bg-loading"
                 )}>
@@ -121,13 +122,13 @@ export const ScannerButton: FC<{ isActive: boolean }> = ({
                 </div>}
 
                 {/* ----- Cancel ----- */}
-                {buttonType === 'cancel' && <div className={twJoin(
+                {buttonType === 'cancel' && isActive && <div className={twJoin(
                     "absolute inset-2 rounded-full flex-center",
                 )}>
                     X
                 </div>}
-            </div>
 
+            </div>
         </button>
     );
 }
