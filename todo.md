@@ -5,6 +5,6 @@ Republish messages back to the broker
 4. Auth
 5. Linter and api test
 6. Decrease threshold for fuse js
-7. Bug with navigation menu
-8. Save history for uuid
-9. Добавить индексные файлы в ui lib model 
+7. Save history for uuid
+8. Добавить индексные файлы в ui lib model 
+9. Navigation link title overflow

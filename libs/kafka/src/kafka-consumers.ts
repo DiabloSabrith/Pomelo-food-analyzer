@@ -1,5 +1,5 @@
-import {kafkaAddress} from "@app/kafka/config";
-import {KafkaOptions, MicroserviceOptions, Transport} from "@nestjs/microservices";
+import { kafkaAddress } from "@app/kafka/config";
+import { KafkaOptions, MicroserviceOptions, Transport } from "@nestjs/microservices";
 
 interface KafkaConsumers {
     apiGatewayService: MicroserviceOptions;
@@ -32,9 +32,9 @@ const createKafkaMicroserviceOptions = (serviceName: string): KafkaOptions => ({
         },
         consumer: {
             groupId: `${serviceName}-consumer`,
-            sessionTimeout: 6000,
+            sessionTimeout: 60000,
             rebalanceTimeout: 1000,
-            heartbeatInterval: 500,
+            heartbeatInterval: 5000,
             allowAutoTopicCreation: true,
             // retry: {
             //     retries: 2,

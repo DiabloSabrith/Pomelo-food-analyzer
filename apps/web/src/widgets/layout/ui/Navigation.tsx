@@ -58,16 +58,18 @@ export function Navigation() {
                                 {item.component({isActive: active == i})}
                             </span>
 
-                            <span className={twJoin(
-                                "select-none duration-300 text-primary-dark",
-                                i === centerIndex ? "text-lg" : "text-xs",
-                                active == i
-                                    ? (active !== centerIndex
-                                            ? "-translate-y-1.5 opacity-100"
-                                            : "-translate-y-16 font-bold opacity-100"
-                                    )
-                                    : "opacity-0 translate-y-5"
-                            )}>
+                            <span
+                                className={twJoin(
+                                    "select-none duration-1000 text-primary-dark",
+                                    i === centerIndex ? "text-lg" : "text-xs",
+                                    active == i
+                                        ? (active !== centerIndex
+                                                ? "-translate-y-1.5 opacity-100"
+                                                : "-translate-y-16 font-bold opacity-100"
+                                        )
+                                        : "opacity-0 translate-y-5"
+                                )}
+                            >
                                 {item.title}
                             </span>
                         </Link>

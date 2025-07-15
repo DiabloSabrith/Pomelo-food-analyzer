@@ -1,5 +1,6 @@
 import { GreenButton } from "@/shared/ui/buttons/GreenButton";
 import { Button } from "@heroui/button";
+import { Card, CardBody, CardHeader } from "@heroui/card";
 import { Form } from "@heroui/form";
 import { Input } from "@heroui/input";
 import { NextPage } from 'next';
@@ -7,44 +8,64 @@ import { NextPage } from 'next';
 export const LoginPage: NextPage = ({}) => {
 
     return (
-        <div className="flex-center h-full">
-            <h1>CI/CD check 2</h1>
-            <Form
-                className="w-full max-w-xs flex flex-col gap-4"
-                // onSubmit={(e) => {
-                //     e.preventDefault();
-                //     let data = Object.fromEntries(new FormData(e.currentTarget));
-                //
-                // }}
+        <div
+            className="flex-center size-full px-3 py-16"
+        >
+            <Card
+                shadow="sm"
+                className="w-full max-w-sm rounded-3xl z-0 bg-accent-green"
             >
-                <Input
-                    isRequired
-                    errorMessage="Please enter a valid username"
-                    label="Username"
-                    labelPlacement="outside"
-                    name="username"
-                    placeholder="Enter your username"
-                    type="text"
-                />
+                <CardHeader className="text-white flex flex-col items-start">
+                    <h2 className="text-xl font-bold">
+                        Авторизация
+                    </h2>
 
-                <Input
-                    isRequired
-                    errorMessage="Please enter a valid email"
-                    label="Email"
-                    labelPlacement="outside"
-                    name="email"
-                    placeholder="Enter your email"
-                    type="email"
-                />
-                <div className="flex gap-2">
-                    <GreenButton color="primary" type="submit">
-                        Войти
-                    </GreenButton>
-                    <Button type="reset" variant="flat">
-                        Регистрация
-                    </Button>
-                </div>
-            </Form>
+                    <p className="text-xs text-pretty">
+                        Сохраняйте сканы и настраивайте свою диету
+                    </p>
+                </CardHeader>
+
+                <CardBody className="bg-white rounded-t-3xl">
+                    <Form
+                        className="w-full flex flex-col gap-4"
+                        // onSubmit={(e) => {
+                        //     e.preventDefault();
+                        //     let data = Object.fromEntries(new FormData(e.currentTarget));
+                        //
+                        // }}
+                    >
+                        <Input
+                            isRequired
+                            errorMessage="Некорректный email"
+                            label="Почта"
+                            labelPlacement="outside"
+                            name="email"
+                            placeholder="Введите вашу почту"
+                            type="email"
+                        />
+
+                        <Input
+                            isRequired
+                            errorMessage="Пароль должен быть не менее 6 символов"
+                            label="Пароль"
+                            labelPlacement="outside"
+                            name="password"
+                            placeholder="Введите пароль"
+                            type="text"
+                        />
+
+                        <div className="w-full flex justify-between gap-2">
+                            <Button type="reset" variant="light">
+                                Регистрация
+                            </Button>
+
+                            <GreenButton color="primary" type="submit">
+                                Войти
+                            </GreenButton>
+                        </div>
+                    </Form>
+                </CardBody>
+            </Card>
         </div>
     );
 };
