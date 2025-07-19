@@ -181,7 +181,7 @@ export const Ingredients: FC<IngredientsProps> = memo(({
 
             <ul className="flex flex-col mt-2 divide-y-1 divide-gray-700/20">
                 {ingredients
-                    .sort((a, b) => b.danger - a.danger)
+                    // .sort((a, b) => b.danger - a.danger)
                     .map(ingredient => (
                         <IngredientItem
                             isOpen={activeIngredient === ingredient.code}
