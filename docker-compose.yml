@@ -75,6 +75,24 @@ services:
       - kafka
       - redis
 
+  account:
+    container_name: account
+    build:
+      context: .
+      dockerfile: ./apps/account/Dockerfile.dev
+    ports:
+      - ${ACCOUNT_PORT}:${ACCOUNT_PORT}
+    volumes:
+      - ./apps/account:/app/apps/account
+      - ./libs:/app/libs
+    environment:
+      - NODE_ENV=development
+      - DATABASE_URL=postgresql://${DB_USER}:${DB_PASSWORD}@${DB_HOST}:5432/${ACCOUNT_DB_NAME}?schema=public
+    env_file:
+      - .env
+    depends_on:
+      - db
+
   ingredients-recognition:
     container_name: ingredients-recognition
     build:

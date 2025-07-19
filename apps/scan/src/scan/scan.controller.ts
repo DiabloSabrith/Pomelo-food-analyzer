@@ -1,4 +1,4 @@
-import { ProductAnalyzerAnalyzed, ScanCreate, ScanUpdate } from "@app/contracts";
+import { ProductAnalyzerAnalyzed, ScanCreate, ScanGetScansByUserId, ScanUpdate } from "@app/contracts";
 import {
     IngredientsRecognitionRecognized
 } from "@app/contracts/ingredients-recognition/ingredients-recognition.recognized";
@@ -9,26 +9,33 @@ import { EventPattern } from "@nestjs/microservices";
 import { FileInterceptor } from "@nestjs/platform-express";
 import { ScanService } from './scan.service';
 
-@Controller('scans')
+@Controller()
 export class ScanController {
     constructor(private readonly scanService: ScanService) {
     }
 
-    @Get()
+    @Get('scans')
     async findAll(): Promise<ScanGetScans.Response> {
         return {
             scans: await this.scanService.findAll()
         };
     }
 
-    @Get(':scanId')
+    @Get('users/:userId/scans')
+    async getScansByUserId(@Param('userId') userId: string): Promise<ScanGetScansByUserId.Response> {
+        return {
+            scans: await this.scanService.findAllByUserId(userId)
+        }
+    }
+
+    @Get('scans/:scanId')
     async findOne(@Param('scanId') scanId: string): Promise<ScanGetScan.Response> {
         return {
             scan: await this.scanService.findOne(scanId)
         };
     }
 
-    @Post()
+    @Post('scans')
     @UseInterceptors(FileInterceptor('photo'))
     async create(
         @Body() createScanDto: ScanCreate.Request,
@@ -47,7 +54,7 @@ export class ScanController {
         };
     }
 
-    @Patch(':scanId')
+    @Patch('scans/:scanId')
     async update(
         @Param('scanId') scanId: string,
         @Body() updateScanDto: ScanUpdate.Request

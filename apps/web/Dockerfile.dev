@@ -21,7 +21,7 @@ WORKDIR /app
 # Copy monorepo shared config and deps
 COPY tsconfig*.json ./
 COPY package*.json ./
-RUN npm install
+RUN npm install --verbose
 
 # Copy web app files
 COPY libs ./libs/
