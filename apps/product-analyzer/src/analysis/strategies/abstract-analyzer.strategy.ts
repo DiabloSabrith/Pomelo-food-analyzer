@@ -1,10 +1,10 @@
-import {Analysis} from "@app/interfaces";
-import {Ingredient} from "@app/interfaces/ingredient.interface";
-import {Injectable} from "@nestjs/common";
-import {IAnalyzerData, IAnalyzerStrategy} from "@product-analyzer/analysis/strategies/analyzer-strategy.interface";
-import {IngredientEntity} from "@product-analyzer/ingredient/ingredient.entity";
+import { Analysis } from "@app/interfaces";
+import { Ingredient } from "@app/interfaces/ingredient.interface";
+import { Injectable } from "@nestjs/common";
+import { IAnalyzerData, IAnalyzerStrategy } from "@product-analyzer/analysis/strategies/analyzer-strategy.interface";
+import { IngredientEntity } from "@product-analyzer/ingredient/ingredient.entity";
 import Fuse from 'fuse.js';
-import {v4 as uuid} from 'uuid';
+import { v4 as uuid } from 'uuid';
 
 @Injectable()
 export abstract class AbstractAnalyzerStrategy implements IAnalyzerStrategy {
@@ -21,7 +21,7 @@ export abstract class AbstractAnalyzerStrategy implements IAnalyzerStrategy {
             isCaseSensitive: false,
             ignoreDiacritics: true,
             ignoreLocation: true,
-            threshold: 0.3, // 0.3 - GOOD
+            threshold: 0.15, // 0.3 - GOOD
             shouldSort: true,
             includeScore: true,
             includeMatches: false,

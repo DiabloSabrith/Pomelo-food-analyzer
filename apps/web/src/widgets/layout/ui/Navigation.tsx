@@ -60,7 +60,7 @@ export function Navigation() {
 
                             <span
                                 className={twJoin(
-                                    "select-none duration-1000 text-primary-dark",
+                                    "select-none duration-300 text-primary-dark",
                                     i === centerIndex ? "text-lg" : "text-xs",
                                     active == i
                                         ? (active !== centerIndex
