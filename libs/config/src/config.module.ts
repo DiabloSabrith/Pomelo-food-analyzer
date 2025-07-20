@@ -48,7 +48,10 @@ import * as Joi from 'joi';
                 OPENAI_API_KEY: Joi.string().required(),
 
                 // Auth
-                JWT_SECRET: Joi.string().required(),
+                ACCESS_TOKEN_SECRET: Joi.string().required(),
+                ACCESS_TOKEN_EXPIRATION: Joi.string().required(),
+                REFRESH_TOKEN_SECRET: Joi.string().required(),
+                REFRESH_TOKEN_EXPIRATION: Joi.string().required(),
             }),
             validationOptions: {
                 abortEarly: false, // Show all validation errors

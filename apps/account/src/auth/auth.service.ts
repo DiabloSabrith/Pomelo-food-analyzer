@@ -71,7 +71,7 @@ export class AuthService {
 
         if(!isPasswordCorrect) throw new Error('Неверный логин или пароль');
 
-        return user;
+        return userEntity;
     }
 
     async login(dto: AccountLogin.Request): Promise<AccountLogin.Response> {

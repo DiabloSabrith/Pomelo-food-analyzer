@@ -13,7 +13,7 @@ export class UserEntity implements User {
     updatedAt?: Date | string;
 
     // List of events that should be dispatched when entity changes.
-    events: IDomainEvent[] = [];
+    // events: IDomainEvent[] = [];
 
     constructor(user: Partial<User>) {
         if (user.id) this.id = user.id;

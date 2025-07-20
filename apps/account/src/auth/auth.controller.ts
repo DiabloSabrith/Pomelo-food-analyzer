@@ -1,7 +1,8 @@
 import { AccountLogin, AccountRegister, AccountSocialLogin } from "@app/contracts";
 import { AccountValidateToken } from "@app/contracts/account/account.validate-token";
-import { Body, Controller, Param, Post, UnauthorizedException } from '@nestjs/common';
+import { Body, Controller, Param, Post, UnauthorizedException, UseGuards } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
+import { AuthGuard } from "@nestjs/passport";
 import { AuthService } from './auth.service';
 
 @Controller('auth')
@@ -20,6 +21,7 @@ export class AuthController {
     }
 
     @Post(AccountLogin.url)
+    @UseGuards(AuthGuard('local'))
     async login(
         @Body() dto: AccountLogin.Request
     ): Promise<AccountLogin.Response> {

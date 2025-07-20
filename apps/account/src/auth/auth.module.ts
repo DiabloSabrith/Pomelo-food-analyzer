@@ -1,17 +1,20 @@
+import { LocalStrategy } from "@account/auth/strategies/local.strategy";
 import { getJwtConfig } from "@account/configs/jwt.config";
 import { UserModule } from "@account/user/user.module";
 import { UserRepository } from "@account/user/user.repository";
 import { Module } from '@nestjs/common';
 import { JwtModule } from "@nestjs/jwt";
+import { PassportModule } from "@nestjs/passport";
 import { AuthController } from './auth.controller';
 import { AuthService } from './auth.service';
 
 @Module({
     imports: [
         JwtModule.register(getJwtConfig()),
+        PassportModule,
         UserModule,
     ],
-    providers: [AuthService, UserRepository],
+    providers: [AuthService, UserRepository, LocalStrategy],
     controllers: [AuthController],
     exports: [AuthService],
 })
