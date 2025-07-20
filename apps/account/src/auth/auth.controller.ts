@@ -13,14 +13,14 @@ export class AuthController {
     ) {
     }
 
-    @Post(AccountRegister.url)
+    @Post('register')
     async register(
         @Body() dto: AccountRegister.Request,
     ): Promise<AccountRegister.Response> {
         return this.authService.register(dto);
     }
 
-    @Post(AccountLogin.url)
+    @Post('login')
     @UseGuards(AuthGuard('local'))
     async login(
         @Body() dto: AccountLogin.Request
@@ -29,7 +29,7 @@ export class AuthController {
     }
 
     // Social login (универсальный endpoint)
-    @Post(AccountSocialLogin.url)
+    @Post('social-login')
     async socialLogin(
         @Param('provider') provider: string,
         @Body() dto: AccountSocialLogin.Request,
@@ -45,7 +45,7 @@ export class AuthController {
         return { access_token: '' };
     }
 
-    @Post(AccountValidateToken.url)
+    @Post('validate-token')
     async validateToken(
         @Body() dto: AccountValidateToken.Request
     ): Promise<AccountValidateToken.Response> {

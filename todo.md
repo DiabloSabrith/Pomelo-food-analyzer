@@ -8,3 +8,4 @@ Republish messages back to the broker
 7. Save history for uuid
 8. Добавить индексные файлы в ui lib model 
 9. Navigation link title overflow
+10. fix 3x zoom
