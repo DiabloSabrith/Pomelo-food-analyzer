@@ -15,10 +15,10 @@ datasource db {
 }
 
 model User {
-  id           String  @id @default(uuid())
-  email        String  @unique
-  passwordHash String?
-  name         String?
+  id       String  @id @default(uuid())
+  email    String  @unique
+  password String?
+  name     String?
 
   provider   String? // email | google | github | vk etc.
   providerId String? // Social ID

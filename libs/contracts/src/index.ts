@@ -10,3 +10,8 @@ export * from './scan/scan.status-changed';
 export * from './ingredients-recognition/ingredients-recognition.recognized';
 
 export * from './product-analyzer/product-analyzer.analyzed';
+
+export * from './account/account.login'
+export * from './account/account.social-login'
+export * from './account/account.register'
+export * from './account/account.validate-token'

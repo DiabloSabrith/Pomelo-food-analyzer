@@ -1,5 +1,5 @@
-import {Module} from '@nestjs/common';
-import {ConfigModule as NestConfigModule} from '@nestjs/config';
+import { Module } from '@nestjs/common';
+import { ConfigModule as NestConfigModule } from '@nestjs/config';
 import * as Joi from 'joi';
 
 @Module({
@@ -46,6 +46,9 @@ import * as Joi from 'joi';
 
                 // OCR
                 OPENAI_API_KEY: Joi.string().required(),
+
+                // Auth
+                JWT_SECRET: Joi.string().required(),
             }),
             validationOptions: {
                 abortEarly: false, // Show all validation errors
