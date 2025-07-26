@@ -10,7 +10,7 @@ class OCRController(BaseController):
 #         print(f"Received ping message: {data}")
 
         pong_data = {
-            "status": "ok",
+            "status": "up",
             "service": "ingredients-recognition",
             "requestTime": f"{round(time.time()*1000 - data['startTime'])}ms"
         }
