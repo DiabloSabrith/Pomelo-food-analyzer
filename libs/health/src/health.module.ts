@@ -1,4 +1,5 @@
 import { HealthController } from "@app/health/health.controller";
+import { HealthService } from "@app/health/health.service";
 import { HttpModule } from "@nestjs/axios";
 import { DynamicModule, Global, Module } from '@nestjs/common';
 
@@ -14,6 +15,7 @@ export class HealthModule {
                     provide: 'SERVICE_NAME',
                     useValue: serviceName,
                 },
+                HealthService,
             ],
             controllers: [HealthController],
             imports: [HttpModule],

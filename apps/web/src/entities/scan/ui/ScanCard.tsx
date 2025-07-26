@@ -51,7 +51,7 @@ export const ScanCard: FC<ScanCardProps> = memo(({
 
                 <div className="col-span-4 aspect-square">
                     <Image
-                        src={scan.photoUrl ?? '/images/no-scan-image.png'}
+                        src={scan.photoUrl || '/images/no-scan-photo.png'}
                         // fallbackSrc={noPhoto.src}
                         isBlurred
                         alt={scan.name || 'Фото продукта'}

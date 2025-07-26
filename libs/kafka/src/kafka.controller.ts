@@ -24,23 +24,28 @@ export class KafkaController implements OnModuleInit {
         this.kafkaService.connect();
     }
 
-    @Get('ping')
-    async pingMicroservices() {
-        const responses = {};
+    @Get('ping-kafka')
+    async pingMicroservices(): Promise<Record<string, PingContract.Response>> {
+        const responses: Record<string, PingContract.Response> = {};
 
         const pingPromises = this.services.map(async (service) => {
-            responses[service] = await firstValueFrom(
+            responses[service] = <PingContract.Response>await firstValueFrom(
                 this.kafkaService
                     .send<PingContract.Response, PingContract.Request>(
                         `${service}.ping.request`,
                         {
                             serviceName: service,
-                            startTime: Date.now()
+                            startTime  : Date.now()
                         }
                     )
                     .pipe(
-                        timeout(3000),
-                        catchError(() => ['timeout 3s'])
+                        timeout(1000),
+                        catchError(() => [{
+                            status     : 'down',
+                            service,
+                            requestTime: '1s',
+                            message    : 'timeout',
+                        }])
                     )
             );
         });
