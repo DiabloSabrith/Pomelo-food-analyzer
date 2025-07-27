@@ -62,23 +62,29 @@ export class AuthService {
         return { user: newUser, access_token };
     }
 
-    async validateUser({ email, password }: AccountLogin.Request): Promise<User> {
+    async validateUser({ email, password }: AccountLogin.Request): Promise<User | null> {
         const user = await this.userRepository.findOneByEmail(email);
-        if (!user) throw new Error('Неверный логин или пароль');
+        if (!user) return null;
 
         const userEntity = new UserEntity(user);
         const isPasswordCorrect = await userEntity.validatePassword(password);
 
-        if(!isPasswordCorrect) throw new Error('Неверный логин или пароль');
+        if(!isPasswordCorrect) return null;
 
         return userEntity;
     }
 
-    async login(dto: AccountLogin.Request): Promise<AccountLogin.Response> {
-        const user = await this.validateUser(dto);
-        const access_token = await this.generateJwtToken(user);
-        return { user, access_token };
+    // async login(dto: AccountLogin.Request): Promise<AccountLogin.Response> {
+    //     const user = await this.validateUser(dto);
+    //     const access_token = await this.generateJwtToken(user);
+    //     return { user, access_token };
+    // }
 
+    async login(user: User): Promise<AccountLogin.Response> {
+        const payload = { email: user.email, sub: user.id };
+        return {
+            access_token: this.jwtService.sign(payload),
+        };
     }
 
     async socialLogin(provider: string, providerId: string, email?: string): Promise<User> {

@@ -1,5 +1,4 @@
 import { microserviceUrls } from "@app/config/microservice-urls";
-import { User } from "@app/interfaces";
 import { IsEmail, IsString, Min } from 'class-validator';
 
 export namespace AccountLogin {
@@ -15,7 +14,6 @@ export namespace AccountLogin {
     }
 
     export class Response {
-        user: User;
         access_token: string;
     }
 }

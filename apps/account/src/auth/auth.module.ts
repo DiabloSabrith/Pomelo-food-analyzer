@@ -1,3 +1,4 @@
+import { JwtStrategy } from "@account/auth/strategies/jwt.strategy";
 import { LocalStrategy } from "@account/auth/strategies/local.strategy";
 import { getJwtConfig } from "@account/configs/jwt.config";
 import { UserModule } from "@account/user/user.module";
@@ -14,7 +15,12 @@ import { AuthService } from './auth.service';
         PassportModule,
         UserModule,
     ],
-    providers: [AuthService, UserRepository, LocalStrategy],
+    providers: [
+        AuthService,
+        UserRepository,
+        LocalStrategy,
+        JwtStrategy
+    ],
     controllers: [AuthController],
     exports: [AuthService],
 })

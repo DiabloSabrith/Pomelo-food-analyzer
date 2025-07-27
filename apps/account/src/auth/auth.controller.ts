@@ -1,8 +1,10 @@
+import { JwtAuthGuard } from "@account/auth/guards/jwt-auth.guard";
+import { LocalAuthGuard } from "@account/auth/guards/local-auth.guard";
 import { AccountLogin, AccountRegister, AccountSocialLogin } from "@app/contracts";
 import { AccountValidateToken } from "@app/contracts/account/account.validate-token";
-import { Body, Controller, Param, Post, UnauthorizedException, UseGuards } from '@nestjs/common';
+import { User } from "@app/interfaces";
+import { Body, Controller, Get, Param, Post, Request, UnauthorizedException, UseGuards } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import { AuthGuard } from "@nestjs/passport";
 import { AuthService } from './auth.service';
 
 @Controller('auth')
@@ -21,11 +23,11 @@ export class AuthController {
     }
 
     @Post('login')
-    @UseGuards(AuthGuard('local'))
+    @UseGuards(LocalAuthGuard)
     async login(
-        @Body() dto: AccountLogin.Request
+        @Request() req: {user: User}
     ): Promise<AccountLogin.Response> {
-        return this.authService.login(dto);
+        return this.authService.login(req.user);
     }
 
     // Social login (универсальный endpoint)
@@ -52,5 +54,11 @@ export class AuthController {
         const user = await this.authService.validateToken(dto.access_token);
         if (!user) throw new UnauthorizedException();
         return { user };
+    }
+
+    @Get('profile')
+    @UseGuards(JwtAuthGuard)
+    getProfile(@Request() req) {
+        return req.user;
     }
 }
