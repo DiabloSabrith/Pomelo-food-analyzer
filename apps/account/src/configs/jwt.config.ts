@@ -1,19 +1,24 @@
 import { ConfigService } from '@nestjs/config';
-import { JwtModuleAsyncOptions } from '@nestjs/jwt';
 
-export const jwtConfigFactory = (configService: ConfigService) => {
+export const getJwtConfig = (configService: ConfigService) => {
     const secret = configService.get<string>('ACCESS_TOKEN_SECRET');
-    const expiration = configService.get<string|number>('ACCESS_TOKEN_EXPIRATION');
+    const expiration = configService.get<string>('ACCESS_TOKEN_EXPIRATION');
+    const secretRefresh = configService.get<string>('REFRESH_TOKEN_SECRET');
+    const expirationRefresh = configService.get<string>('REFRESH_TOKEN_EXPIRATION');
 
-    if (!secret) throw new Error('JWT_SECRET is not defined');
+    if (!secret) throw new Error('ACCESS_TOKEN_SECRET is not defined');
+    if (!secretRefresh) throw new Error('REFRESH_TOKEN_SECRET is not defined');
 
     return {
         secret,
-        signOptions: { expiresIn: expiration },
+        secretRefresh,
+        expiration,
+        expirationRefresh,
+        // signOptions: { expiresIn: expiration },
     };
 }
 
-export const getJwtConfig = (): JwtModuleAsyncOptions => ({
-    inject: [ConfigService],
-    useFactory: jwtConfigFactory,
-});
+// export const getJwtConfig = (): JwtModuleAsyncOptions => ({
+//     inject: [ConfigService],
+//     useFactory: jwtConfigFactory,
+// });

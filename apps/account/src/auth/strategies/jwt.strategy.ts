@@ -1,4 +1,5 @@
-import { jwtConfigFactory } from "@account/configs/jwt.config";
+import { JwtPayload } from "@account/auth/types/jwt-payload.interface";
+import { getJwtConfig } from "@account/configs/jwt.config";
 import { Injectable } from "@nestjs/common";
 import { ConfigService } from "@nestjs/config";
 import { PassportStrategy } from "@nestjs/passport";
@@ -10,13 +11,16 @@ export class JwtStrategy extends PassportStrategy(Strategy, 'jwt') {
         private readonly configService: ConfigService
     ) {
         super({
+            // jwtFromRequest: ExtractJwt.fromExtractors([
+            //     (request: Request) => request.cookies?.Authentication,
+            // ]),
             jwtFromRequest:  ExtractJwt.fromAuthHeaderAsBearerToken(),
             ignoreExpiration: false,
-            secretOrKey: jwtConfigFactory(configService).secret
-        } as any);
+            secretOrKey: getJwtConfig(configService).secret
+        });
     }
 
-    async validate(payload: {sub: string, email: string}) {
+    async validate(payload: JwtPayload) {
         return { userId: payload.sub, email: payload.email };
     }
 }

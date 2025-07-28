@@ -20,11 +20,12 @@ model User {
   password String?
   name     String?
 
-  provider   String? // email | google | github | vk etc.
-  providerId String? // Social ID
+  provider      String? // email | google | github | vk etc.
+  providerId    String? // Social ID
+  refreshTokens RefreshToken[]
 
   // Account for additional information
-  account Account
+  account Account?
 
   updatedAt DateTime @updatedAt @map("updated_at")
   createdAt DateTime @default(now()) @map("created_at")
@@ -43,4 +44,20 @@ model Account {
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+}
+
+model RefreshToken {
+  id     String @id @default(uuid())
+  userId String
+  user   User   @relation(fields: [userId], references: [id])
+
+  hashedToken String  @unique
+  userAgent   String?
+  device      String?
+  ip          String?
+
+  createdAt DateTime @default(now())
+  expiresAt DateTime
+
+  @@index([userId])
 }

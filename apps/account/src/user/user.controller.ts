@@ -1,9 +1,15 @@
-import { Controller } from '@nestjs/common';
+import { JwtAuthGuard } from "@account/auth/guards/jwt-auth.guard";
+import { Controller, Get, Request, UseGuards } from '@nestjs/common';
 import { UserService } from './user.service';
 
-@Controller('user')
+@Controller('users')
 export class UserController {
-  constructor(private readonly userService: UserService) {}
+    constructor(private readonly userService: UserService) {}
 
+    @Get('me')
+    @UseGuards(JwtAuthGuard)
+    getProfile(@Request() req) {
+        return req.user;
+    }
 }
  

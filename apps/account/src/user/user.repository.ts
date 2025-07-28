@@ -1,5 +1,5 @@
 import { PrismaService } from "@account/database/prisma.service";
-import { UserEntity } from "@account/user/user.entity";
+import { UserEntity } from "@account/user/entities/user.entity";
 import { User } from "@app/interfaces";
 import { Injectable } from '@nestjs/common';
 

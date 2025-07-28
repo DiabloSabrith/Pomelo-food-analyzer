@@ -1,9 +1,11 @@
 import { JwtAuthGuard } from "@account/auth/guards/jwt-auth.guard";
+import { JwtRefreshGuard } from "@account/auth/guards/jwt-refresh.guard";
 import { LocalAuthGuard } from "@account/auth/guards/local-auth.guard";
-import { AccountLogin, AccountRegister, AccountSocialLogin } from "@app/contracts";
-import { User } from "@app/interfaces";
-import { Body, Controller, Get, Param, Post, Request, UseGuards } from '@nestjs/common';
+import { getDeviceInfo } from "@account/auth/helpers/get-device-info";
+import { AccountLogin, AccountRegister } from "@app/contracts";
+import { Body, Controller, Post, Req, UseGuards } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
+import { Request } from "express";
 import { AuthService } from './auth.service';
 
 @Controller('auth')
@@ -17,34 +19,69 @@ export class AuthController {
     @Post('register')
     async register(
         @Body() dto: AccountRegister.Request,
+        @Req() req: Request,
     ): Promise<AccountRegister.Response> {
-        return this.authService.register(dto);
+        return this.authService.register({
+            ...dto,
+            ...getDeviceInfo(req),
+        });
     }
 
     @Post('login')
     @UseGuards(LocalAuthGuard)
     async login(
-        @Request() req: {user: User}
+        @Req() req,
     ): Promise<AccountLogin.Response> {
-        return this.authService.login(req.user);
+        return this.authService.login({
+            user: req.user,
+            ...getDeviceInfo(req),
+        });
     }
 
-    // Social login (универсальный endpoint)
-    @Post('social-login')
-    async socialLogin(
-        @Param('provider') provider: string,
-        @Body() dto: AccountSocialLogin.Request,
-    ): Promise<AccountSocialLogin.Response> {
-        // let emailFromProvider: string | undefined = dto.email;
-        //
-        // if (provider === 'google') {
-        //     emailFromProvider = await this.validateGoogleToken(dto.token);
-        //     if (!emailFromProvider) throw new UnauthorizedException('Invalid Google token');
-        // }
-        //
-        // const user = await this.authService.socialLogin(provider, emailFromProvider!, dto.token);
-        return { access_token: '' };
+    @Post('refresh')
+    @UseGuards(JwtRefreshGuard)
+    async refresh(@Req() req) {
+        // return 'Ты прошел, воин';
+        return this.authService.refresh({
+            user: req.user,
+            oldToken: req.user.refreshToken,
+            ...getDeviceInfo(req)
+        });
     }
+
+    @UseGuards(JwtAuthGuard)
+    @Post('logout')
+    async logout(@Req() req) {
+        const authHeader = req.headers['authorization']?.replace('Bearer ', '');
+        await this.authService.logout(authHeader);
+        return { success: true };
+    }
+
+    // Social login
+    // @Post('social-login')
+    // async socialLogin(
+    //     @Param('provider') provider: string,
+    //     @Body() dto: AccountSocialLogin.Request,
+    // ): Promise<AccountSocialLogin.Response> {
+    //     let emailFromProvider: string | undefined = dto.email;
+    //
+    //     if (provider === 'google') {
+    //         emailFromProvider = await this.validateGoogleToken(dto.token);
+    //         if (!emailFromProvider) throw new UnauthorizedException('Invalid Google token');
+    //     }
+    //
+    //     const user = await this.authService.socialLogin(provider, emailFromProvider!, dto.token);
+    //     return { access_token: '' };
+    // }
+
+    // @Post('refresh')
+    // @UseGuards(JwtRefreshAuthGuard)
+    // async refresh(
+    //     @CurrentUser() user: typeof schema.users.$inferSelect,
+    //     @Res({ passthrough: true }) response: Response,
+    // ) {
+    //     await this.authService.login(user, response);
+    // }
 
     // @Post('validate-token')
     // async validateToken(
@@ -54,10 +91,4 @@ export class AuthController {
     //     if (!user) throw new UnauthorizedException();
     //     return { user };
     // }
-
-    @Get('account')
-    @UseGuards(JwtAuthGuard)
-    getProfile(@Request() req) {
-        return req.user;
-    }
 }

@@ -1,6 +1,7 @@
+import { RefreshTokenRepository } from "@account/auth/refresh-token.repository";
+import { JwtRefreshStrategy } from "@account/auth/strategies/jwt-refresh.strategy";
 import { JwtStrategy } from "@account/auth/strategies/jwt.strategy";
 import { LocalStrategy } from "@account/auth/strategies/local.strategy";
-import { getJwtConfig } from "@account/configs/jwt.config";
 import { UserModule } from "@account/user/user.module";
 import { UserRepository } from "@account/user/user.repository";
 import { Module } from '@nestjs/common';
@@ -11,15 +12,17 @@ import { AuthService } from './auth.service';
 
 @Module({
     imports: [
-        JwtModule.registerAsync(getJwtConfig()),
+        JwtModule.register({}),
         PassportModule,
         UserModule,
     ],
     providers: [
         AuthService,
         UserRepository,
+        RefreshTokenRepository,
         LocalStrategy,
-        JwtStrategy
+        JwtStrategy,
+        JwtRefreshStrategy,
     ],
     controllers: [AuthController],
     exports: [AuthService],
