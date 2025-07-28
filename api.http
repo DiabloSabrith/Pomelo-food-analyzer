@@ -32,3 +32,26 @@ GET http://localhost:3000/users/admin2/scans
 # ===== Analysis ====== #
 ### Test fuzzy search
 GET http://localhost:3030/analysis/test
+
+# ===== Auth ====== #
+### Registration
+POST http://localhost:3015/auth/register
+Content-Type: application/json
+
+{
+  "email": "coco@co.co",
+  "password": "coco12"
+}
+
+### Login
+POST http://localhost:3015/auth/login
+Content-Type: application/json
+
+{
+  "email": "coco@co.co",
+  "password": "coco12"
+}
+
+### Protected route
+GET http://localhost:3015/auth/account
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImNvY29AY28uY28iLCJzdWIiOiJhZDIxOGIxMC03YmQ0LTRiOTEtYTk5Ni03YjIwZjBjMGJlYzYiLCJpYXQiOjE3NTM2OTQwOTQsImV4cCI6MTc1MzY5NDk5NH0.7kBUN_V6PATAz7GMKISTD2_p7Zb1BbkA9TIWUKhPtqc

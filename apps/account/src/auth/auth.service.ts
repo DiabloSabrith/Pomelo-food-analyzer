@@ -2,7 +2,7 @@ import { UserEntity } from "@account/user/user.entity";
 import { UserRepository } from "@account/user/user.repository";
 import { AccountLogin, AccountRegister } from "@app/contracts";
 import { User } from "@app/interfaces";
-import { Injectable } from '@nestjs/common';
+import { ConflictException, Injectable } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 
 @Injectable()
@@ -44,22 +44,20 @@ export class AuthService {
         { email, password }: AccountRegister.Request
     ): Promise<AccountRegister.Response> {
         const exists = await this.userRepository.findOneByEmail(email);
-        if (exists) throw new Error('Пользователь с таким email уже существует');
+        if (exists) throw new ConflictException('Пользователь с таким email уже существует');
 
         const userEntity = await new UserEntity({
             email,
             password: '',
             provider: 'email',
             providerId: null,
-            accountId: undefined,
             createdAt: new Date(),
             updatedAt: new Date(),
         }).setPassword(password);
 
         const newUser = await this.userRepository.create(userEntity);
 
-        const access_token = await this.generateJwtToken(newUser);
-        return { user: newUser, access_token };
+        return this.login(newUser);
     }
 
     async validateUser({ email, password }: AccountLogin.Request): Promise<User | null> {

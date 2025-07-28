@@ -4,11 +4,14 @@ import { PassportStrategy } from "@nestjs/passport";
 import { Strategy } from "passport-local";
 
 @Injectable()
-export class LocalStrategy extends PassportStrategy(Strategy, 'local') {
+export class LocalStrategy extends PassportStrategy(Strategy) {
     constructor(
         private readonly authService: AuthService,
     ) {
-        super();
+        super({
+            usernameField: 'email',
+            passwordField: 'password'
+        });
     }
 
     async validate(email: string, password: string) {

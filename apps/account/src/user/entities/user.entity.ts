@@ -22,7 +22,9 @@ export class UserEntity implements User {
 
         this.provider = user.provider ?? '';
         this.providerId = user.providerId ?? '';
-        this.accountId = user.accountId ?? '';
+
+        // Can delete, I think
+        // this.accountId = user.accountId ?? '';
 
         this.createdAt = user.createdAt || undefined
         this.updatedAt = user.updatedAt || undefined;

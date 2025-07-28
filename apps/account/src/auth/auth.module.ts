@@ -11,7 +11,7 @@ import { AuthService } from './auth.service';
 
 @Module({
     imports: [
-        JwtModule.register(getJwtConfig()),
+        JwtModule.registerAsync(getJwtConfig()),
         PassportModule,
         UserModule,
     ],

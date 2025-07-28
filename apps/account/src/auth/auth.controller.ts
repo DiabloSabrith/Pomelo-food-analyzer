@@ -1,9 +1,8 @@
 import { JwtAuthGuard } from "@account/auth/guards/jwt-auth.guard";
 import { LocalAuthGuard } from "@account/auth/guards/local-auth.guard";
 import { AccountLogin, AccountRegister, AccountSocialLogin } from "@app/contracts";
-import { AccountValidateToken } from "@app/contracts/account/account.validate-token";
 import { User } from "@app/interfaces";
-import { Body, Controller, Get, Param, Post, Request, UnauthorizedException, UseGuards } from '@nestjs/common';
+import { Body, Controller, Get, Param, Post, Request, UseGuards } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { AuthService } from './auth.service';
 
@@ -47,16 +46,16 @@ export class AuthController {
         return { access_token: '' };
     }
 
-    @Post('validate-token')
-    async validateToken(
-        @Body() dto: AccountValidateToken.Request
-    ): Promise<AccountValidateToken.Response> {
-        const user = await this.authService.validateToken(dto.access_token);
-        if (!user) throw new UnauthorizedException();
-        return { user };
-    }
+    // @Post('validate-token')
+    // async validateToken(
+    //     @Body() dto: AccountValidateToken.Request
+    // ): Promise<AccountValidateToken.Response> {
+    //     const user = await this.authService.validateToken(dto.access_token);
+    //     if (!user) throw new UnauthorizedException();
+    //     return { user };
+    // }
 
-    @Get('profile')
+    @Get('account')
     @UseGuards(JwtAuthGuard)
     getProfile(@Request() req) {
         return req.user;
