@@ -41,6 +41,7 @@ export class AuthController {
     @Post('refresh')
     @UseGuards(JwtRefreshGuard)
     async refresh(@Req() req) {
+        // console.log(req.user)
         // return 'Ты прошел, воин';
         return this.authService.refresh({
             user: req.user,

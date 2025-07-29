@@ -14,6 +14,12 @@ export class RefreshTokenRepository {
         }) as Promise<RefreshToken>;
     }
 
+    async findTokenByHashedToken(hashedToken: string): Promise<RefreshToken> {
+        return this.prisma.refreshToken.findUnique({
+            where: { hashedToken }
+        }) as Promise<RefreshToken>;
+    }
+
     async findTokensByUserId(userId: string): Promise<RefreshToken[]> {
         return this.prisma.refreshToken.findMany({
             where: { userId }

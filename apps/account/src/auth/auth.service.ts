@@ -139,13 +139,16 @@ export class AuthService {
         ip?: string;
     }) {
         // Create entity and create a hash of refresh token
-        const refreshTokenEntity = await new RefreshTokenEntity({
+        const refreshTokenEntity = new RefreshTokenEntity({
             userId,
             userAgent,
             device,
             ip,
             expiresAt,
-        }).setToken(refreshToken);
+        }).setToken(
+            refreshToken,
+            getJwtConfig(this.configService).secretRefresh
+        );
 
         // Save refresh_token to db with additional device info
         await this.refreshTokenRepository.saveToken(refreshTokenEntity);
@@ -167,20 +170,25 @@ export class AuthService {
     }
 
     async validateUserByRefreshToken(refreshToken: string, userId: string) {
-        const tokens = await this.refreshTokenRepository.findTokensByUserId(userId);
+        // Hash refreshToken to find it in db
+        const { hashedToken } = new RefreshTokenEntity({}).setToken(
+            refreshToken,
+            getJwtConfig(this.configService).secretRefresh
+        );
 
-        for (const token of tokens) {
-            const tokenEntity = new RefreshTokenEntity(token);
-            if (await tokenEntity.validateToken(refreshToken)) {
-                const user = await this.userRepository.findOneById(userId);
-                return {
-                    ...user,
-                    refreshToken: tokenEntity
-                }
-            }
+        const existRefreshToken = await this.refreshTokenRepository.findTokenByHashedToken(
+            hashedToken,
+        );
+
+        if (!existRefreshToken || existRefreshToken.userId !== userId) return null;
+
+        const user = await this.userRepository.findOneById(existRefreshToken.userId);
+        if (!user) return null;
+
+        return {
+            ...user,
+            refreshToken: existRefreshToken,
         }
-
-        return null;
     }
 
     // Удалить refresh токен по id
