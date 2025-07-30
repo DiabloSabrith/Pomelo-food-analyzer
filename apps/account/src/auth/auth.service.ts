@@ -1,6 +1,7 @@
 import { RefreshTokenEntity } from "@account/auth/entities/refresh-token.entity";
 import { DeviceInfo } from "@account/auth/helpers/get-device-info";
 import { RefreshTokenRepository } from "@account/auth/refresh-token.repository";
+import { JwtPayload } from "@account/auth/types/jwt-payload.interface";
 import { getJwtConfig } from "@account/configs/jwt.config";
 import { PrismaService } from "@account/database/prisma.service";
 import { UserEntity } from "@account/user/entities/user.entity";
@@ -10,6 +11,7 @@ import { User } from "@app/interfaces";
 import { ConflictException, Injectable, UnauthorizedException } from '@nestjs/common';
 import { ConfigService } from "@nestjs/config";
 import { JwtService } from '@nestjs/jwt';
+import { Cron } from "@nestjs/schedule";
 
 @Injectable()
 export class AuthService {
@@ -20,6 +22,53 @@ export class AuthService {
         private readonly jwtService: JwtService,
         private readonly prismaService: PrismaService,
     ) {
+    }
+
+    /**
+     * Validate email + password pair for LocalStrategy.
+     */
+    async validateUserByLocal({ email, password }: AccountLogin.Request): Promise<User | null> {
+        const user = await this.userRepository.findOneByEmail(email);
+        if (!user) return null;
+
+        const userEntity = new UserEntity(user);
+        const isPasswordCorrect = await userEntity.validatePassword(password);
+
+        if (!isPasswordCorrect) return null;
+
+        return userEntity;
+    }
+
+    async validateUserByJwt(payload: JwtPayload) {
+        return { userId: payload.sub, email: payload.email };
+    }
+
+    /**
+     * Validate refreshToken for JwtRefreshStrategy.
+     */
+    async validateUserByRefreshToken(
+        refreshToken: string,
+        userId: string
+    ) {
+        // Hash refreshToken to find it in db
+        const { hashedToken } = new RefreshTokenEntity({}).setToken(
+            refreshToken,
+            getJwtConfig(this.configService).secretRefresh
+        );
+
+        const existRefreshToken = await this.refreshTokenRepository.findTokenByHashedToken(
+            hashedToken,
+        );
+
+        if (!existRefreshToken || existRefreshToken.userId !== userId) return null;
+
+        const user = await this.userRepository.findOneById(existRefreshToken.userId);
+        if (!user) return null;
+
+        return {
+            ...user,
+            refreshToken: existRefreshToken,
+        }
     }
 
     /**
@@ -154,43 +203,6 @@ export class AuthService {
         await this.refreshTokenRepository.saveToken(refreshTokenEntity);
     }
 
-    /**
-     * Validate email + password pair for LocalStrategy.
-     */
-    async validateUser({ email, password }: AccountLogin.Request): Promise<User | null> {
-        const user = await this.userRepository.findOneByEmail(email);
-        if (!user) return null;
-
-        const userEntity = new UserEntity(user);
-        const isPasswordCorrect = await userEntity.validatePassword(password);
-
-        if (!isPasswordCorrect) return null;
-
-        return userEntity;
-    }
-
-    async validateUserByRefreshToken(refreshToken: string, userId: string) {
-        // Hash refreshToken to find it in db
-        const { hashedToken } = new RefreshTokenEntity({}).setToken(
-            refreshToken,
-            getJwtConfig(this.configService).secretRefresh
-        );
-
-        const existRefreshToken = await this.refreshTokenRepository.findTokenByHashedToken(
-            hashedToken,
-        );
-
-        if (!existRefreshToken || existRefreshToken.userId !== userId) return null;
-
-        const user = await this.userRepository.findOneById(existRefreshToken.userId);
-        if (!user) return null;
-
-        return {
-            ...user,
-            refreshToken: existRefreshToken,
-        }
-    }
-
     // Удалить refresh токен по id
     async removeRefreshToken(tokenId: string) {
         await this.prismaService.refreshToken.delete({ where: { id: tokenId } });
@@ -230,4 +242,11 @@ export class AuthService {
     //
     //     return this.userRepository.create(newUser);
     // }
+
+    // @Cron(CronExpression.EVERY_DAY_AT_MIDNIGHT)
+    @Cron('* * * * *')
+    async handleCron() {
+        const count = await this.refreshTokenRepository.revokeExpiredTokens();
+        console.log(`Revoked ${count} expired refresh tokens`);
+    }
 }

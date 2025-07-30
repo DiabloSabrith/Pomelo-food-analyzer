@@ -55,6 +55,7 @@ Content-Type: application/json
 ### Protected route
 GET http://localhost:3015/users/me
 Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImNvY29AY28uY28iLCJzdWIiOiJhZDIxOGIxMC03YmQ0LTRiOTEtYTk5Ni03YjIwZjBjMGJlYzYiLCJpYXQiOjE3NTM4MTY2NjksImV4cCI6MTc1MzgxNzU2OX0._RHRle3A7BDtnUl7EHFYbqDjyuhVvCrK05MKhLTlCXE
+
 ### Refresh token
 POST http://localhost:3015/auth/refresh
 Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImNvY29AY28uY28iLCJzdWIiOiJhZDIxOGIxMC03YmQ0LTRiOTEtYTk5Ni03YjIwZjBjMGJlYzYiLCJpYXQiOjE3NTM4MTY2NjksImV4cCI6MTc1NjQwODY2OX0.qjzBD1bGWuONCVf2hMRiGD2g5rJlC6jwKIOUgp-9WUk

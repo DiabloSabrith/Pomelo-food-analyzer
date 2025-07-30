@@ -43,4 +43,12 @@ export class RefreshTokenRepository {
             where: { userId }
         });
     }
+
+    async revokeExpiredTokens() {
+        return (await this.prisma.refreshToken.deleteMany({
+            where: {
+                expiresAt: { lt: new Date() },
+            },
+        })).count;
+    }
 }

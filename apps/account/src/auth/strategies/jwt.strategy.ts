@@ -1,3 +1,4 @@
+import { AuthService } from "@account/auth/auth.service";
 import { JwtPayload } from "@account/auth/types/jwt-payload.interface";
 import { getJwtConfig } from "@account/configs/jwt.config";
 import { Injectable } from "@nestjs/common";
@@ -8,7 +9,8 @@ import { ExtractJwt, Strategy } from "passport-jwt";
 @Injectable()
 export class JwtStrategy extends PassportStrategy(Strategy, 'jwt') {
     constructor(
-        private readonly configService: ConfigService
+        private readonly configService: ConfigService,
+        private readonly authService: AuthService,
     ) {
         super({
             // jwtFromRequest: ExtractJwt.fromExtractors([
@@ -21,6 +23,6 @@ export class JwtStrategy extends PassportStrategy(Strategy, 'jwt') {
     }
 
     async validate(payload: JwtPayload) {
-        return { userId: payload.sub, email: payload.email };
+        this.authService.validateUserByJwt(payload)
     }
 }
