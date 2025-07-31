@@ -1,4 +1,5 @@
 import { RefreshTokenRepository } from "@account/auth/refresh-token.repository";
+import { GoogleStrategy } from "@account/auth/strategies/google.strategy";
 import { JwtRefreshStrategy } from "@account/auth/strategies/jwt-refresh.strategy";
 import { JwtStrategy } from "@account/auth/strategies/jwt.strategy";
 import { LocalStrategy } from "@account/auth/strategies/local.strategy";
@@ -23,6 +24,7 @@ import { AuthService } from './auth.service';
         LocalStrategy,
         JwtStrategy,
         JwtRefreshStrategy,
+        GoogleStrategy,
     ],
     controllers: [AuthController],
     exports: [AuthService],

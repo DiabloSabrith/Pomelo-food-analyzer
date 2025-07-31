@@ -1,9 +1,10 @@
+import { GoogleAuthGuard } from "@account/auth/guards/google-auth.guard";
 import { JwtAuthGuard } from "@account/auth/guards/jwt-auth.guard";
 import { JwtRefreshGuard } from "@account/auth/guards/jwt-refresh.guard";
 import { LocalAuthGuard } from "@account/auth/guards/local-auth.guard";
 import { getDeviceInfo } from "@account/auth/helpers/get-device-info";
 import { AccountLogin, AccountLogout, AccountLogoutAll, AccountRefresh, AccountRegister } from "@app/contracts";
-import { Body, Controller, Post, Req, UseGuards } from '@nestjs/common';
+import { Body, Controller, Get, Post, Req, UseGuards } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { Request } from "express";
 import { AuthService } from './auth.service';
@@ -32,6 +33,22 @@ export class AuthController {
     async login(
         @Req() req,
     ): Promise<AccountLogin.Response> {
+        return this.authService.login({
+            user: req.user,
+            ...getDeviceInfo(req),
+        });
+    }
+
+    @Get('google')
+    @UseGuards(GoogleAuthGuard)
+    async googleAuth() {
+        // Passport перенаправит пользователя на Google
+    }
+
+    @Get('google/callback')
+    @UseGuards(GoogleAuthGuard)
+    async googleAuthRedirect(@Req() req) {
+        console.log(req.user)
         return this.authService.login({
             user: req.user,
             ...getDeviceInfo(req),

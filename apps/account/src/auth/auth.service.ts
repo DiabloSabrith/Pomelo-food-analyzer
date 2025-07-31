@@ -2,6 +2,7 @@ import { RefreshToken, RefreshTokenEntity } from "@account/auth/entities/refresh
 import { DeviceInfo } from "@account/auth/helpers/get-device-info";
 import { RefreshTokenRepository } from "@account/auth/refresh-token.repository";
 import { JwtPayload } from "@account/auth/types/jwt-payload.interface";
+import { getJwtRefreshConfig } from "@account/configs/jwt-refresh.config";
 import { getJwtConfig } from "@account/configs/jwt.config";
 import { PrismaService } from "@account/database/prisma.service";
 import { UserEntity } from "@account/user/entities/user.entity";
@@ -61,7 +62,7 @@ export class AuthService {
         // Hash refreshToken to find it in db
         const { hashedToken } = new RefreshTokenEntity({}).setToken(
             token,
-            getJwtConfig(this.configService).secretRefresh
+            getJwtRefreshConfig(this.configService).secret
         );
 
         const existRefreshToken = await this.refreshTokenRepository.findTokenByHashedToken(hashedToken,);
@@ -165,7 +166,7 @@ export class AuthService {
     async logout(token: string) {
         const { hashedToken } = new RefreshTokenEntity({}).setToken(
             token,
-            getJwtConfig(this.configService).secretRefresh
+            getJwtRefreshConfig(this.configService).secret
         );
 
         await this.refreshTokenRepository.revokeToken(hashedToken);
@@ -194,8 +195,8 @@ export class AuthService {
         });
 
         const refreshToken = this.jwtService.sign(payload, {
-            secret   : getJwtConfig(this.configService).secretRefresh,
-            expiresIn: getJwtConfig(this.configService).expirationRefresh,
+            secret   : getJwtRefreshConfig(this.configService).secret,
+            expiresIn: getJwtRefreshConfig(this.configService).expiration,
         });
 
         return {
@@ -231,7 +232,7 @@ export class AuthService {
             expiresAt,
         }).setToken(
             refreshToken,
-            getJwtConfig(this.configService).secretRefresh
+            getJwtRefreshConfig(this.configService).secret
         );
 
         // Save refresh_token to db with additional device info

@@ -4,9 +4,7 @@ import { Injectable } from '@nestjs/common';
 
 @Injectable()
 export class RefreshTokenRepository {
-    constructor(private readonly prisma: PrismaService) {
-
-    }
+    constructor(private readonly prisma: PrismaService) {}
 
     async saveToken(data: RefreshTokenEntity): Promise<RefreshToken> {
         return this.prisma.refreshToken.create({
@@ -18,12 +16,6 @@ export class RefreshTokenRepository {
         return this.prisma.refreshToken.findUnique({
             where: { hashedToken }
         }) as Promise<RefreshToken>;
-    }
-
-    async findTokensByUserId(userId: string): Promise<RefreshToken[]> {
-        return this.prisma.refreshToken.findMany({
-            where: { userId }
-        }) as Promise<RefreshToken[]>;
     }
 
     async revokeTokenById(id: string) {

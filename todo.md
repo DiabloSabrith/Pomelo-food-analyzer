@@ -10,3 +10,4 @@ Republish messages back to the broker
 9. Navigation link title overflow
 10. fix 3x zoom
 11. dvh для фикса высоты страницы
+12. Подсказка, что можно использовать ручной режим
