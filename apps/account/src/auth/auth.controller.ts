@@ -2,7 +2,7 @@ import { JwtAuthGuard } from "@account/auth/guards/jwt-auth.guard";
 import { JwtRefreshGuard } from "@account/auth/guards/jwt-refresh.guard";
 import { LocalAuthGuard } from "@account/auth/guards/local-auth.guard";
 import { getDeviceInfo } from "@account/auth/helpers/get-device-info";
-import { AccountLogin, AccountRegister } from "@app/contracts";
+import { AccountLogin, AccountRefresh, AccountRegister } from "@app/contracts";
 import { Body, Controller, Post, Req, UseGuards } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { Request } from "express";
@@ -40,9 +40,7 @@ export class AuthController {
 
     @Post('refresh')
     @UseGuards(JwtRefreshGuard)
-    async refresh(@Req() req) {
-        // console.log(req.user)
-        // return 'Ты прошел, воин';
+    async refresh(@Req() req): Promise<AccountRefresh.Response> {
         return this.authService.refresh({
             user: req.user,
             oldToken: req.user.refreshToken,
@@ -55,6 +53,13 @@ export class AuthController {
     async logout(@Req() req) {
         const authHeader = req.headers['authorization']?.replace('Bearer ', '');
         await this.authService.logout(authHeader);
+        return { success: true };
+    }
+
+    @UseGuards(JwtAuthGuard)
+    @Post('logout-all')
+    async logoutAll(@Req() req) {
+        await this.authService.logoutAll(req.user.id);
         return { success: true };
     }
 

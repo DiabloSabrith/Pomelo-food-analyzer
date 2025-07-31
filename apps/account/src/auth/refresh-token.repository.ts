@@ -32,9 +32,9 @@ export class RefreshTokenRepository {
         });
     }
 
-    async revokeToken(token: string) {
+    async revokeToken(hashedToken: string) {
         await this.prisma.refreshToken.deleteMany({
-            where: { hashedToken: token }
+            where: { hashedToken }
         });
     }
 

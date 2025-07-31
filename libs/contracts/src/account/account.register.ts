@@ -15,5 +15,6 @@ export namespace AccountRegister {
 
     export class Response {
         access_token: string;
+        refresh_token: string;
     }
 }

@@ -7,7 +7,6 @@ export interface User {
 
     provider?: string;
     providerId?: string | null;
-    refreshToken?: string;
 
     updatedAt?: Date | string;
     createdAt?: Date | string;

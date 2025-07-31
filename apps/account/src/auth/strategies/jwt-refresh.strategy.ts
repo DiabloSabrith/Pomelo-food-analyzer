@@ -33,13 +33,13 @@ export class JwtRefreshStrategy extends PassportStrategy(Strategy, 'jwt-refresh'
 
     async validate(req, payload: JwtPayload) {
         const refreshToken = ExtractJwt.fromAuthHeaderAsBearerToken()(req) || '';
-        const result = await this.authService.validateUserByRefreshToken(
+        const userWithRefreshToken = await this.authService.validateUserByRefreshToken(
             refreshToken,
             payload.sub,
         )
 
-        if (!result) throw new UnauthorizedException('Invalid refresh token');
+        if (!userWithRefreshToken) throw new UnauthorizedException('Invalid refresh token');
 
-        return result;
+        return userWithRefreshToken;
     }
 }

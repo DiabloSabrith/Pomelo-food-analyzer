@@ -39,7 +39,7 @@ POST http://localhost:3015/auth/register
 Content-Type: application/json
 
 {
-  "email": "coco@co.co",
+  "email": "coco2@co.co",
   "password": "coco12"
 }
 
@@ -48,14 +48,14 @@ POST http://localhost:3015/auth/login
 Content-Type: application/json
 
 {
-  "email": "coco@co.co",
+  "email": "coco2@co.co",
   "password": "coco12"
 }
 
 ### Protected route
 GET http://localhost:3015/users/me
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImNvY29AY28uY28iLCJzdWIiOiJhZDIxOGIxMC03YmQ0LTRiOTEtYTk5Ni03YjIwZjBjMGJlYzYiLCJpYXQiOjE3NTM4MTY2NjksImV4cCI6MTc1MzgxNzU2OX0._RHRle3A7BDtnUl7EHFYbqDjyuhVvCrK05MKhLTlCXE
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImNvY28yQGNvLmNvIiwic3ViIjoiMzg1OTY3ODEtNjFhMy00YTVlLTgxYWQtYWVhN2FlOTQ4NjA2IiwiaWF0IjoxNzUzOTg4MDU0LCJleHAiOjE3NTM5ODg5NTR9.NVke40_ENYdEvl4-MhQWC2sU1xFaO0JyxMvNWk1ipOA
 
 ### Refresh token
 POST http://localhost:3015/auth/refresh
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImNvY29AY28uY28iLCJzdWIiOiJhZDIxOGIxMC03YmQ0LTRiOTEtYTk5Ni03YjIwZjBjMGJlYzYiLCJpYXQiOjE3NTM4MTY2NjksImV4cCI6MTc1NjQwODY2OX0.qjzBD1bGWuONCVf2hMRiGD2g5rJlC6jwKIOUgp-9WUk
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImNvY28yQGNvLmNvIiwic3ViIjoiMzg1OTY3ODEtNjFhMy00YTVlLTgxYWQtYWVhN2FlOTQ4NjA2IiwiaWF0IjoxNzUzOTg4MDk0LCJleHAiOjE3NTY1ODAwOTR9.kUqOPNBwvjV4PvqivxxV5TN7DmJ4e7TyKUAa0drOyKU
