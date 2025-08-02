@@ -1234,11 +1234,11 @@ export namespace Prisma {
 
   export type UserGroupByOutputType = {
     id: string
-    email: string
+    email: string | null
     password: string | null
     name: string | null
-    provider: string | null
-    providerId: string | null
+    provider: string
+    providerId: string
     updatedAt: Date
     createdAt: Date
     _count: UserCountAggregateOutputType | null
@@ -1324,11 +1324,11 @@ export namespace Prisma {
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
-      email: string
+      email: string | null
       password: string | null
       name: string | null
-      provider: string | null
-      providerId: string | null
+      provider: string
+      providerId: string
       updatedAt: Date
       createdAt: Date
     }, ExtArgs["result"]["user"]>
@@ -4545,11 +4545,11 @@ export namespace Prisma {
     OR?: UserWhereInput[]
     NOT?: UserWhereInput | UserWhereInput[]
     id?: StringFilter<"User"> | string
-    email?: StringFilter<"User"> | string
+    email?: StringNullableFilter<"User"> | string | null
     password?: StringNullableFilter<"User"> | string | null
     name?: StringNullableFilter<"User"> | string | null
-    provider?: StringNullableFilter<"User"> | string | null
-    providerId?: StringNullableFilter<"User"> | string | null
+    provider?: StringFilter<"User"> | string
+    providerId?: StringFilter<"User"> | string
     updatedAt?: DateTimeFilter<"User"> | Date | string
     createdAt?: DateTimeFilter<"User"> | Date | string
     refreshTokens?: RefreshTokenListRelationFilter
@@ -4558,11 +4558,11 @@ export namespace Prisma {
 
   export type UserOrderByWithRelationInput = {
     id?: SortOrder
-    email?: SortOrder
+    email?: SortOrderInput | SortOrder
     password?: SortOrderInput | SortOrder
     name?: SortOrderInput | SortOrder
-    provider?: SortOrderInput | SortOrder
-    providerId?: SortOrderInput | SortOrder
+    provider?: SortOrder
+    providerId?: SortOrder
     updatedAt?: SortOrder
     createdAt?: SortOrder
     refreshTokens?: RefreshTokenOrderByRelationAggregateInput
@@ -4572,26 +4572,27 @@ export namespace Prisma {
   export type UserWhereUniqueInput = Prisma.AtLeast<{
     id?: string
     email?: string
+    provider_providerId?: UserProviderProviderIdCompoundUniqueInput
     AND?: UserWhereInput | UserWhereInput[]
     OR?: UserWhereInput[]
     NOT?: UserWhereInput | UserWhereInput[]
     password?: StringNullableFilter<"User"> | string | null
     name?: StringNullableFilter<"User"> | string | null
-    provider?: StringNullableFilter<"User"> | string | null
-    providerId?: StringNullableFilter<"User"> | string | null
+    provider?: StringFilter<"User"> | string
+    providerId?: StringFilter<"User"> | string
     updatedAt?: DateTimeFilter<"User"> | Date | string
     createdAt?: DateTimeFilter<"User"> | Date | string
     refreshTokens?: RefreshTokenListRelationFilter
     account?: XOR<AccountNullableScalarRelationFilter, AccountWhereInput> | null
-  }, "id" | "email">
+  }, "id" | "email" | "provider_providerId">
 
   export type UserOrderByWithAggregationInput = {
     id?: SortOrder
-    email?: SortOrder
+    email?: SortOrderInput | SortOrder
     password?: SortOrderInput | SortOrder
     name?: SortOrderInput | SortOrder
-    provider?: SortOrderInput | SortOrder
-    providerId?: SortOrderInput | SortOrder
+    provider?: SortOrder
+    providerId?: SortOrder
     updatedAt?: SortOrder
     createdAt?: SortOrder
     _count?: UserCountOrderByAggregateInput
@@ -4604,11 +4605,11 @@ export namespace Prisma {
     OR?: UserScalarWhereWithAggregatesInput[]
     NOT?: UserScalarWhereWithAggregatesInput | UserScalarWhereWithAggregatesInput[]
     id?: StringWithAggregatesFilter<"User"> | string
-    email?: StringWithAggregatesFilter<"User"> | string
+    email?: StringNullableWithAggregatesFilter<"User"> | string | null
     password?: StringNullableWithAggregatesFilter<"User"> | string | null
     name?: StringNullableWithAggregatesFilter<"User"> | string | null
-    provider?: StringNullableWithAggregatesFilter<"User"> | string | null
-    providerId?: StringNullableWithAggregatesFilter<"User"> | string | null
+    provider?: StringWithAggregatesFilter<"User"> | string
+    providerId?: StringWithAggregatesFilter<"User"> | string
     updatedAt?: DateTimeWithAggregatesFilter<"User"> | Date | string
     createdAt?: DateTimeWithAggregatesFilter<"User"> | Date | string
   }
@@ -4755,11 +4756,11 @@ export namespace Prisma {
 
   export type UserCreateInput = {
     id?: string
-    email: string
+    email?: string | null
     password?: string | null
     name?: string | null
-    provider?: string | null
-    providerId?: string | null
+    provider: string
+    providerId: string
     updatedAt?: Date | string
     createdAt?: Date | string
     refreshTokens?: RefreshTokenCreateNestedManyWithoutUserInput
@@ -4768,11 +4769,11 @@ export namespace Prisma {
 
   export type UserUncheckedCreateInput = {
     id?: string
-    email: string
+    email?: string | null
     password?: string | null
     name?: string | null
-    provider?: string | null
-    providerId?: string | null
+    provider: string
+    providerId: string
     updatedAt?: Date | string
     createdAt?: Date | string
     refreshTokens?: RefreshTokenUncheckedCreateNestedManyWithoutUserInput
@@ -4781,11 +4782,11 @@ export namespace Prisma {
 
   export type UserUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
-    email?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
     password?: NullableStringFieldUpdateOperationsInput | string | null
     name?: NullableStringFieldUpdateOperationsInput | string | null
-    provider?: NullableStringFieldUpdateOperationsInput | string | null
-    providerId?: NullableStringFieldUpdateOperationsInput | string | null
+    provider?: StringFieldUpdateOperationsInput | string
+    providerId?: StringFieldUpdateOperationsInput | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     refreshTokens?: RefreshTokenUpdateManyWithoutUserNestedInput
@@ -4794,11 +4795,11 @@ export namespace Prisma {
 
   export type UserUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
-    email?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
     password?: NullableStringFieldUpdateOperationsInput | string | null
     name?: NullableStringFieldUpdateOperationsInput | string | null
-    provider?: NullableStringFieldUpdateOperationsInput | string | null
-    providerId?: NullableStringFieldUpdateOperationsInput | string | null
+    provider?: StringFieldUpdateOperationsInput | string
+    providerId?: StringFieldUpdateOperationsInput | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     refreshTokens?: RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
@@ -4807,33 +4808,33 @@ export namespace Prisma {
 
   export type UserCreateManyInput = {
     id?: string
-    email: string
+    email?: string | null
     password?: string | null
     name?: string | null
-    provider?: string | null
-    providerId?: string | null
+    provider: string
+    providerId: string
     updatedAt?: Date | string
     createdAt?: Date | string
   }
 
   export type UserUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
-    email?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
     password?: NullableStringFieldUpdateOperationsInput | string | null
     name?: NullableStringFieldUpdateOperationsInput | string | null
-    provider?: NullableStringFieldUpdateOperationsInput | string | null
-    providerId?: NullableStringFieldUpdateOperationsInput | string | null
+    provider?: StringFieldUpdateOperationsInput | string
+    providerId?: StringFieldUpdateOperationsInput | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type UserUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
-    email?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
     password?: NullableStringFieldUpdateOperationsInput | string | null
     name?: NullableStringFieldUpdateOperationsInput | string | null
-    provider?: NullableStringFieldUpdateOperationsInput | string | null
-    providerId?: NullableStringFieldUpdateOperationsInput | string | null
+    provider?: StringFieldUpdateOperationsInput | string
+    providerId?: StringFieldUpdateOperationsInput | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -5049,6 +5050,11 @@ export namespace Prisma {
 
   export type RefreshTokenOrderByRelationAggregateInput = {
     _count?: SortOrder
+  }
+
+  export type UserProviderProviderIdCompoundUniqueInput = {
+    provider: string
+    providerId: string
   }
 
   export type UserCountOrderByAggregateInput = {
@@ -5591,11 +5597,11 @@ export namespace Prisma {
 
   export type UserCreateWithoutAccountInput = {
     id?: string
-    email: string
+    email?: string | null
     password?: string | null
     name?: string | null
-    provider?: string | null
-    providerId?: string | null
+    provider: string
+    providerId: string
     updatedAt?: Date | string
     createdAt?: Date | string
     refreshTokens?: RefreshTokenCreateNestedManyWithoutUserInput
@@ -5603,11 +5609,11 @@ export namespace Prisma {
 
   export type UserUncheckedCreateWithoutAccountInput = {
     id?: string
-    email: string
+    email?: string | null
     password?: string | null
     name?: string | null
-    provider?: string | null
-    providerId?: string | null
+    provider: string
+    providerId: string
     updatedAt?: Date | string
     createdAt?: Date | string
     refreshTokens?: RefreshTokenUncheckedCreateNestedManyWithoutUserInput
@@ -5631,11 +5637,11 @@ export namespace Prisma {
 
   export type UserUpdateWithoutAccountInput = {
     id?: StringFieldUpdateOperationsInput | string
-    email?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
     password?: NullableStringFieldUpdateOperationsInput | string | null
     name?: NullableStringFieldUpdateOperationsInput | string | null
-    provider?: NullableStringFieldUpdateOperationsInput | string | null
-    providerId?: NullableStringFieldUpdateOperationsInput | string | null
+    provider?: StringFieldUpdateOperationsInput | string
+    providerId?: StringFieldUpdateOperationsInput | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     refreshTokens?: RefreshTokenUpdateManyWithoutUserNestedInput
@@ -5643,11 +5649,11 @@ export namespace Prisma {
 
   export type UserUncheckedUpdateWithoutAccountInput = {
     id?: StringFieldUpdateOperationsInput | string
-    email?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
     password?: NullableStringFieldUpdateOperationsInput | string | null
     name?: NullableStringFieldUpdateOperationsInput | string | null
-    provider?: NullableStringFieldUpdateOperationsInput | string | null
-    providerId?: NullableStringFieldUpdateOperationsInput | string | null
+    provider?: StringFieldUpdateOperationsInput | string
+    providerId?: StringFieldUpdateOperationsInput | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     refreshTokens?: RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
@@ -5655,11 +5661,11 @@ export namespace Prisma {
 
   export type UserCreateWithoutRefreshTokensInput = {
     id?: string
-    email: string
+    email?: string | null
     password?: string | null
     name?: string | null
-    provider?: string | null
-    providerId?: string | null
+    provider: string
+    providerId: string
     updatedAt?: Date | string
     createdAt?: Date | string
     account?: AccountCreateNestedOneWithoutUserInput
@@ -5667,11 +5673,11 @@ export namespace Prisma {
 
   export type UserUncheckedCreateWithoutRefreshTokensInput = {
     id?: string
-    email: string
+    email?: string | null
     password?: string | null
     name?: string | null
-    provider?: string | null
-    providerId?: string | null
+    provider: string
+    providerId: string
     updatedAt?: Date | string
     createdAt?: Date | string
     account?: AccountUncheckedCreateNestedOneWithoutUserInput
@@ -5695,11 +5701,11 @@ export namespace Prisma {
 
   export type UserUpdateWithoutRefreshTokensInput = {
     id?: StringFieldUpdateOperationsInput | string
-    email?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
     password?: NullableStringFieldUpdateOperationsInput | string | null
     name?: NullableStringFieldUpdateOperationsInput | string | null
-    provider?: NullableStringFieldUpdateOperationsInput | string | null
-    providerId?: NullableStringFieldUpdateOperationsInput | string | null
+    provider?: StringFieldUpdateOperationsInput | string
+    providerId?: StringFieldUpdateOperationsInput | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     account?: AccountUpdateOneWithoutUserNestedInput
@@ -5707,11 +5713,11 @@ export namespace Prisma {
 
   export type UserUncheckedUpdateWithoutRefreshTokensInput = {
     id?: StringFieldUpdateOperationsInput | string
-    email?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
     password?: NullableStringFieldUpdateOperationsInput | string | null
     name?: NullableStringFieldUpdateOperationsInput | string | null
-    provider?: NullableStringFieldUpdateOperationsInput | string | null
-    providerId?: NullableStringFieldUpdateOperationsInput | string | null
+    provider?: StringFieldUpdateOperationsInput | string
+    providerId?: StringFieldUpdateOperationsInput | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     account?: AccountUncheckedUpdateOneWithoutUserNestedInput

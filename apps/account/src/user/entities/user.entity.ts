@@ -5,8 +5,8 @@ export class UserEntity implements User {
     id: string;
     email: string;
     password?: string;
-    provider?: string;
-    providerId?: string;
+    provider: string;
+    providerId: string;
     accountId?: string;
 
     createdAt?: Date | string;
@@ -49,7 +49,6 @@ export class UserEntity implements User {
     public async setPassword(password: string): Promise<this> {
         const salt = await genSalt(10);
         this.password = await hash(password, salt);
-
         return this;
     }
 
@@ -60,5 +59,11 @@ export class UserEntity implements User {
     public async validatePassword(password: string): Promise<boolean> {
         if (!this.password) return false;
         return compare(password, this.password);
+    }
+
+    public setProvider(provider: string, providerId: string) {
+        this.provider = provider;
+        this.providerId = providerId;
+        return this;
     }
 }

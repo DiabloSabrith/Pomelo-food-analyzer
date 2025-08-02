@@ -2,6 +2,8 @@ import { RefreshToken, RefreshTokenEntity } from "@account/auth/entities/refresh
 import { DeviceInfo } from "@account/auth/helpers/get-device-info";
 import { RefreshTokenRepository } from "@account/auth/refresh-token.repository";
 import { JwtPayload } from "@account/auth/types/jwt-payload.interface";
+import { JwtRefreshPayload } from "@account/auth/types/jwt-refresh-payload.interface";
+import { OAuthPayload } from "@account/auth/types/oauth-payload.interface";
 import { getJwtRefreshConfig } from "@account/configs/jwt-refresh.config";
 import { getJwtConfig } from "@account/configs/jwt.config";
 import { PrismaService } from "@account/database/prisma.service";
@@ -47,7 +49,52 @@ export class AuthService {
      */
     async validateUserByJwt(payload: JwtPayload): Promise<User | null> {
         const user = await this.userRepository.findOneById(payload.sub);
+
         if (!user) return null;
+
+        return user;
+    }
+
+    /**
+     * Validate socialProfile for GoogleStrategy and other providers.
+     * Login or register using social profile.
+     * - If user with providerId exists, log in.
+     * - If user with same email exists, update provider info.
+     * - Otherwise, create new user.
+     */
+    async validateUserByOAuth({
+        provider,
+        providerId,
+        email,
+        name,
+        avatar,
+    }: OAuthPayload): Promise<User | null> {
+        // Try to find user by provider
+        let user = await this.userRepository.findOneByProvider(provider, providerId);
+
+        if (!user) {
+            // Try to find user by email
+            // for cases when user has already got account with the same email.
+            user = await this.userRepository.findOneByEmail(email);
+
+            if (user) {
+                // Link provider to existing user
+                const userEntity = new UserEntity(user).setProvider(provider, providerId);
+                await this.userRepository.update(userEntity);
+            } else {
+                // Create new user
+                user = await this.userRepository.create(new UserEntity({
+                    email,
+                    password   : '',
+                    provider   : provider,
+                    providerId : providerId,
+                    createdAt  : new Date(),
+                    updatedAt  : new Date(),
+                }));
+
+                // TODO: Save name and avatar for social login
+            }
+        }
 
         return user;
     }
@@ -98,7 +145,7 @@ export class AuthService {
             email,
             password  : '',
             provider  : 'email',
-            providerId: null,
+            providerId: email,
             createdAt : new Date(),
             updatedAt : new Date(),
         }).setPassword(password);
@@ -188,13 +235,14 @@ export class AuthService {
         access_token: string;
         refresh_token: string 
     } {
-        const payload = { email: user.email, sub: user.id };
+        const payload: JwtPayload = { email: user.email, sub: user.id };
         const accessToken = this.jwtService.sign(payload, {
             secret   : getJwtConfig(this.configService).secret,
             expiresIn: getJwtConfig(this.configService).expiration,
         });
 
-        const refreshToken = this.jwtService.sign(payload, {
+        const refreshPayload: JwtRefreshPayload = { email: user.email, sub: user.id };
+        const refreshToken = this.jwtService.sign(refreshPayload, {
             secret   : getJwtRefreshConfig(this.configService).secret,
             expiresIn: getJwtRefreshConfig(this.configService).expiration,
         });

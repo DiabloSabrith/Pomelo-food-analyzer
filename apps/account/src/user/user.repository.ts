@@ -28,6 +28,15 @@ export class UserRepository {
         }) as Promise<User>;
     }
 
+    async findOneByProvider(provider: string, providerId: string) {
+        return this.prismaService.user.findFirst({
+            where: {
+                provider,
+                providerId
+            }
+        }) as Promise<User>;
+    }
+
     async create(data: UserEntity) {
         return this.prismaService.user.create({
             data

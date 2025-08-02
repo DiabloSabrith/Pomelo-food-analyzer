@@ -1,5 +1,5 @@
 import { AuthService } from "@account/auth/auth.service";
-import { JwtPayload } from "@account/auth/types/jwt-payload.interface";
+import { JwtRefreshPayload } from "@account/auth/types/jwt-refresh-payload.interface";
 import { getJwtRefreshConfig } from "@account/configs/jwt-refresh.config";
 import { Injectable, UnauthorizedException } from "@nestjs/common";
 import { ConfigService } from "@nestjs/config";
@@ -8,18 +8,6 @@ import { ExtractJwt, Strategy } from "passport-jwt";
 
 @Injectable()
 export class JwtRefreshStrategy extends PassportStrategy(Strategy, 'jwt-refresh') {
-    // constructor(
-    // ) {
-    //     super({
-    //         jwtFromRequest:  ExtractJwt.fromAuthHeaderAsBearerToken(),
-    //         secretOrKey: getJwtConfig(configService).secretRefresh
-    //     });
-    // }
-
-    // async validate(payload: {sub: string, email: string}) {
-    //     return { userId: payload.sub, email: payload.email };
-    // }
-
     constructor(
         private readonly configService: ConfigService,
         private readonly authService: AuthService,
@@ -31,7 +19,7 @@ export class JwtRefreshStrategy extends PassportStrategy(Strategy, 'jwt-refresh'
         });
     }
 
-    async validate(req, payload: JwtPayload) {
+    async validate(req, payload: JwtRefreshPayload) {
         const refreshToken = ExtractJwt.fromAuthHeaderAsBearerToken()(req) || '';
         const userWithRefreshToken = await this.authService.validateUserByRefreshToken(
             refreshToken,

@@ -42,13 +42,12 @@ export class AuthController {
     @Get('google')
     @UseGuards(GoogleAuthGuard)
     async googleAuth() {
-        // Passport перенаправит пользователя на Google
+        // Passport will redirect user to google oauth page.
     }
 
     @Get('google/callback')
     @UseGuards(GoogleAuthGuard)
     async googleAuthRedirect(@Req() req) {
-        console.log(req.user)
         return this.authService.login({
             user: req.user,
             ...getDeviceInfo(req),

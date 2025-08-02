@@ -39,7 +39,7 @@ POST http://localhost:3015/auth/register
 Content-Type: application/json
 
 {
-  "email": "coco2@co.co",
+  "email": "katik7979@gmail.com",
   "password": "coco12"
 }
 
@@ -54,8 +54,8 @@ Content-Type: application/json
 
 ### Protected route
 GET http://localhost:3015/users/me
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImNvY28yQGNvLmNvIiwic3ViIjoiMzg1OTY3ODEtNjFhMy00YTVlLTgxYWQtYWVhN2FlOTQ4NjA2IiwiaWF0IjoxNzUzOTg4MDU0LCJleHAiOjE3NTM5ODg5NTR9.NVke40_ENYdEvl4-MhQWC2sU1xFaO0JyxMvNWk1ipOA
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImthdGlrNzk3OUBnbWFpbC5jb20iLCJzdWIiOiI3MjhhMTdkZS1iOWNkLTQxYWUtYWM4ZS02ODNkNzA5ZDIyMWQiLCJpYXQiOjE3NTQxNDM2NjEsImV4cCI6MTc1NDE0Mzk2MX0.sNx-_ClXIihWu0xeC2c0KeVM4AkjO9RCadJJqQd_gDw
 
 ### Refresh token
 POST http://localhost:3015/auth/refresh
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImNvY28yQGNvLmNvIiwic3ViIjoiMzg1OTY3ODEtNjFhMy00YTVlLTgxYWQtYWVhN2FlOTQ4NjA2IiwiaWF0IjoxNzUzOTg4MDk0LCJleHAiOjE3NTY1ODAwOTR9.kUqOPNBwvjV4PvqivxxV5TN7DmJ4e7TyKUAa0drOyKU
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImNvY28yQGNvLmNvIiwic3ViIjoiMzg1OTY3ODEtNjFhMy00YTVlLTgxYWQtYWVhN2FlOTQ4NjA2IiwiaWF0IjoxNzU0MTQwMTIyLCJleHAiOjE3NTQxNDE5MjJ9.U7Xb6CxsUVTi98MCGWcBiQgjIuNst2g6Y-dH1j8ggZE

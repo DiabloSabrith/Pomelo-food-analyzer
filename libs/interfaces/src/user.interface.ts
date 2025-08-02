@@ -5,8 +5,8 @@ export interface User {
 
     accountId?: string;
 
-    provider?: string;
-    providerId?: string | null;
+    provider: string;
+    providerId: string;
 
     updatedAt?: Date | string;
     createdAt?: Date | string;
