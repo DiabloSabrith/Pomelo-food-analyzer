@@ -11,11 +11,3 @@ Republish messages back to the broker
 10. fix 3x zoom
 11. dvh для фикса высоты страницы
 12. Подсказка, что можно использовать ручной режим
-
-### Auth
-- roles
-- additional info in account. Save name from social
-- google
-- user decorator
-- library
-- auth in api gateway

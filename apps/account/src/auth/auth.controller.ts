@@ -78,39 +78,4 @@ export class AuthController {
         await this.authService.logoutAll(req.user.id);
         return { success: true };
     }
-
-    // Social login
-    // @Post('social-login')
-    // async socialLogin(
-    //     @Param('provider') provider: string,
-    //     @Body() dto: AccountSocialLogin.Request,
-    // ): Promise<AccountSocialLogin.Response> {
-    //     let emailFromProvider: string | undefined = dto.email;
-    //
-    //     if (provider === 'google') {
-    //         emailFromProvider = await this.validateGoogleToken(dto.token);
-    //         if (!emailFromProvider) throw new UnauthorizedException('Invalid Google token');
-    //     }
-    //
-    //     const user = await this.authService.socialLogin(provider, emailFromProvider!, dto.token);
-    //     return { access_token: '' };
-    // }
-
-    // @Post('refresh')
-    // @UseGuards(JwtRefreshAuthGuard)
-    // async refresh(
-    //     @CurrentUser() user: typeof schema.users.$inferSelect,
-    //     @Res({ passthrough: true }) response: Response,
-    // ) {
-    //     await this.authService.login(user, response);
-    // }
-
-    // @Post('validate-token')
-    // async validateToken(
-    //     @Body() dto: AccountValidateToken.Request
-    // ): Promise<AccountValidateToken.Response> {
-    //     const user = await this.authService.validateToken(dto.access_token);
-    //     if (!user) throw new UnauthorizedException();
-    //     return { user };
-    // }
 }
