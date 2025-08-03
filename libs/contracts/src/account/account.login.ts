@@ -1,15 +1,15 @@
-import { microserviceUrls } from "@app/config/microservice-urls";
-import { IsEmail, IsString, Min } from 'class-validator';
+import { microserviceUrls } from '@app/config/microservice-urls';
+import { IsEmail, IsString, MinLength } from 'class-validator';
 
 export namespace AccountLogin {
-    export const url = microserviceUrls.account + "/auth/login";
+    export const url = microserviceUrls.account + '/auth/login';
 
     export class Request {
         @IsEmail()
         email: string;
 
         @IsString()
-        @Min(6)
+        @MinLength(6)
         password: string;
     }
 

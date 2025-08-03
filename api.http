@@ -39,16 +39,16 @@ POST http://localhost:3015/auth/register
 Content-Type: application/json
 
 {
-  "email": "katik7979@gmail.com",
+  "email": "coco@co.co",
   "password": "coco12"
 }
 
 ### Login
-POST http://localhost:3015/auth/login
+POST http://localhost:3000/auth/login
 Content-Type: application/json
 
 {
-  "email": "katik7979@gmail.com",
+  "email": "coco@co.co",
   "password": "coco12"
 }
 
