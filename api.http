@@ -48,13 +48,13 @@ POST http://localhost:3015/auth/login
 Content-Type: application/json
 
 {
-  "email": "coco2@co.co",
+  "email": "katik7979@gmail.com",
   "password": "coco12"
 }
 
 ### Protected route
 GET http://localhost:3015/users/me
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImthdGlrNzk3OUBnbWFpbC5jb20iLCJzdWIiOiI3MjhhMTdkZS1iOWNkLTQxYWUtYWM4ZS02ODNkNzA5ZDIyMWQiLCJpYXQiOjE3NTQxNDM2NjEsImV4cCI6MTc1NDE0Mzk2MX0.sNx-_ClXIihWu0xeC2c0KeVM4AkjO9RCadJJqQd_gDw
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImthdGlrNzk3OUBnbWFpbC5jb20iLCJzdWIiOiI3MjhhMTdkZS1iOWNkLTQxYWUtYWM4ZS02ODNkNzA5ZDIyMWQiLCJpYXQiOjE3NTQyMTE5MjAsImV4cCI6MTc1NDIxMjIyMH0.GIxS5WkKRbQapOz8aIjQZsAvx-tjm9sGgE3kV1O_RzI
 
 ### Refresh token
 POST http://localhost:3015/auth/refresh

@@ -1,6 +1,6 @@
 import { RefreshToken, RefreshTokenEntity } from "@account/auth/entities/refresh-token.entity";
 import { DeviceInfo } from "@account/auth/helpers/get-device-info";
-import { RefreshTokenRepository } from "@account/auth/refresh-token.repository";
+import { RefreshTokenRepository } from "@account/auth/repositories/refresh-token.repository";
 import { JwtPayload } from "@account/auth/types/jwt-payload.interface";
 import { JwtRefreshPayload } from "@account/auth/types/jwt-refresh-payload.interface";
 import { OAuthPayload } from "@account/auth/types/oauth-payload.interface";
@@ -8,7 +8,7 @@ import { getJwtRefreshConfig } from "@account/configs/jwt-refresh.config";
 import { getJwtConfig } from "@account/configs/jwt.config";
 import { PrismaService } from "@account/database/prisma.service";
 import { UserEntity } from "@account/user/entities/user.entity";
-import { UserRepository } from "@account/user/user.repository";
+import { UserRepository } from "@account/user/repositories/user.repository";
 import { AccountLogin, AccountRegister } from "@app/contracts";
 import { User } from "@app/interfaces";
 import { ConflictException, Injectable, UnauthorizedException } from '@nestjs/common';
