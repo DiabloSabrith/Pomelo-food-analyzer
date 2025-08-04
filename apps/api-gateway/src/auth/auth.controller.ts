@@ -1,6 +1,7 @@
-import { AccountLogin } from "@app/contracts";
+import { AccountLogin, AccountRegister } from "@app/contracts";
 import { HttpService } from "@nestjs/axios";
-import { Body, Controller, Post, Request } from '@nestjs/common';
+import { Body, Controller, Post, Req } from '@nestjs/common';
+import { Request } from "express";
 import { firstValueFrom } from "rxjs";
 import { AuthService } from './auth.service';
 
@@ -12,33 +13,34 @@ export class AuthController {
     ) {
     }
 
-    // @Post('register')
-    // async register(
-    //     @Body() dto: AccountRegister.Request,
-    //     @Req() request: Request,
-    // ): Promise<AccountRegister.Response> {
-    //     // Redirect request (with image form data)
-    //     const response = await firstValueFrom(
-    //         this.httpService.post<
-    //             AccountRegister.Response,
-    //             AccountRegister.Request
-    //         >(
-    //             AccountRegister.url,
-    //             request,
-    //             {
-    //                 headers: request.headers as any,
-    //                 responseType: 'json',
-    //             },
-    //         )
-    //     );
-    //
-    //     return response.data;
-    // }
+    @Post('register')
+    async register(
+        @Body() dto: AccountRegister.Request,
+        @Req() request: Request,
+    ): Promise<AccountRegister.Response> {
+        const response = await firstValueFrom(
+            this.httpService.post<
+                AccountRegister.Response,
+                AccountRegister.Request
+            >(
+                AccountRegister.url,
+                dto,
+                {
+                    headers: {
+                        'x-forwarded-for': request.ip,
+                        'user-agent': request.headers['user-agent'],
+                    },
+                }
+            )
+        );
+
+        return response.data;
+    }
 
     @Post('login')
     async login(
         @Body() dto: AccountLogin.Request,
-        @Request() request,
+        @Req() request: Request,
     ): Promise<AccountLogin.Response> {
         const response = await firstValueFrom(
             this.httpService.post<AccountLogin.Response, AccountLogin.Request>(

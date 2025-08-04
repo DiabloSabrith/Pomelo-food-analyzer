@@ -35,11 +35,11 @@ GET http://localhost:3030/analysis/test
 
 # ===== Auth ====== #
 ### Registration
-POST http://localhost:3015/auth/register
+POST http://localhost:3000/auth/register
 Content-Type: application/json
 
 {
-  "email": "coco@co.co",
+  "email": "coco2@co.co",
   "password": "coco12"
 }
 
