@@ -1,6 +1,6 @@
 import { AccountLogin, AccountRegister } from "@app/contracts";
 import { HttpService } from "@nestjs/axios";
-import { Body, Controller, Post, Req, Res } from '@nestjs/common';
+import { Body, Controller, Get, Post, Req, Res } from '@nestjs/common';
 import { Request, Response } from "express";
 import { AuthService } from './auth.service';
 
@@ -47,8 +47,8 @@ export class AuthController {
     // async googleAuthRedirect(@Req() req) {
     //
     // }
-    //
-    @Post('refresh')
+
+    @Get('refresh')
     async refresh(
         @Req() req: Request,
         @Res({ passthrough: true }) res: Response,
@@ -58,12 +58,13 @@ export class AuthController {
             res,
         )
     }
-    //
-    // @Post('logout')
-    // async logout(@Req() req): Promise<AccountLogout.Response> {
-    //
-    // }
-    //
+
+    @Get('logout')
+    async logout(@Res({ passthrough: true }) res: Response,
+    ) {
+        return this.authService.logout(res)
+    }
+
     // @Post('logout-all')
     // async logoutAll(@Req() req): Promise<AccountLogoutAll.Response> {
     //
