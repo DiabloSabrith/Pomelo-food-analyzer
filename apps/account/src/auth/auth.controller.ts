@@ -38,7 +38,6 @@ export class AuthController {
     async login(
         @Req() req,
     ): Promise<AccountLogin.Response> {
-        return req.user;
         return this.authService.login({
             user: req.user,
             ...getDeviceInfo(req),

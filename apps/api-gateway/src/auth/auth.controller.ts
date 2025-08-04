@@ -1,6 +1,6 @@
 import { AccountLogin } from "@app/contracts";
 import { HttpService } from "@nestjs/axios";
-import { Body, Controller, Post } from '@nestjs/common';
+import { Body, Controller, Post, Request } from '@nestjs/common';
 import { firstValueFrom } from "rxjs";
 import { AuthService } from './auth.service';
 
@@ -38,15 +38,18 @@ export class AuthController {
     @Post('login')
     async login(
         @Body() dto: AccountLogin.Request,
+        @Request() request,
     ): Promise<AccountLogin.Response> {
-        console.log(dto)
         const response = await firstValueFrom(
-            this.httpService.post<
-                AccountLogin.Response,
-                AccountLogin.Request
-            >(
+            this.httpService.post<AccountLogin.Response, AccountLogin.Request>(
                 AccountLogin.url,
                 dto,
+                {
+                    headers: {
+                        'x-forwarded-for': request.ip,
+                        'user-agent': request.headers['user-agent'],
+                    },
+                }
             )
         );
 
