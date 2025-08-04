@@ -85,11 +85,11 @@ export class AuthService {
                 // Create new user
                 user = await this.userRepository.create(new UserEntity({
                     email,
-                    password   : '',
-                    provider   : provider,
-                    providerId : providerId,
-                    createdAt  : new Date(),
-                    updatedAt  : new Date(),
+                    password  : '',
+                    provider  : provider,
+                    providerId: providerId,
+                    createdAt : new Date(),
+                    updatedAt : new Date(),
                 }));
 
                 // TODO: Save name and avatar for social login
@@ -161,15 +161,15 @@ export class AuthService {
     /**
      * On login: generate tokens and save refresh token with device info in DB.
      */
-    async login({
-        user,
-        ...deviceInfo
-    }: { user: User } & DeviceInfo): Promise<AccountLogin.Response> {
+    async login(
+        { user, ...deviceInfo }: { user: User } & DeviceInfo,
+    ): Promise<AccountLogin.Response> {
         const tokens = this.getTokens(user);
 
         // Extract expiration date
-        const decoded: any = this.jwtService.decode(tokens.refresh_token);
-        const expiresAt = new Date(decoded.exp * 1000);
+        const accessDecoded: JwtPayload = this.jwtService.decode(tokens.access_token);
+        const refreshDecoded: JwtRefreshPayload = this.jwtService.decode(tokens.refresh_token);
+        const expiresAt = new Date((refreshDecoded.exp ?? 0) * 1000);
 
         // Save refresh token in DB
         await this.saveRefreshToken({
@@ -179,7 +179,12 @@ export class AuthService {
             ...deviceInfo
         });
 
-        return tokens;
+        return {
+            access_token: tokens.access_token,
+            access_token_expires_in: (accessDecoded.exp ?? 0) * 1000,
+            refresh_token: tokens.refresh_token,
+            refresh_token_expires_in: (refreshDecoded.exp  ?? 0) * 1000,
+        };
     }
 
     /**
@@ -233,7 +238,7 @@ export class AuthService {
      */
     getTokens(user: User): {
         access_token: string;
-        refresh_token: string 
+        refresh_token: string
     } {
         const payload: JwtPayload = { email: user.email, sub: user.id };
         const accessToken = this.jwtService.sign(payload, {

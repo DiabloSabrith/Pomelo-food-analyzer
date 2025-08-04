@@ -1,8 +1,7 @@
 import { AccountLogin, AccountRegister } from "@app/contracts";
 import { HttpService } from "@nestjs/axios";
-import { Body, Controller, Post, Req } from '@nestjs/common';
-import { Request } from "express";
-import { firstValueFrom } from "rxjs";
+import { Body, Controller, Post, Req, Res } from '@nestjs/common';
+import { Request, Response } from "express";
 import { AuthService } from './auth.service';
 
 @Controller('auth')
@@ -16,46 +15,27 @@ export class AuthController {
     @Post('register')
     async register(
         @Body() dto: AccountRegister.Request,
-        @Req() request: Request,
-    ): Promise<AccountRegister.Response> {
-        const response = await firstValueFrom(
-            this.httpService.post<
-                AccountRegister.Response,
-                AccountRegister.Request
-            >(
-                AccountRegister.url,
-                dto,
-                {
-                    headers: {
-                        'x-forwarded-for': request.ip,
-                        'user-agent': request.headers['user-agent'],
-                    },
-                }
-            )
-        );
-
-        return response.data;
+        @Req() req: Request,
+        @Res({ passthrough: true }) res: Response,
+    ) {
+        return this.authService.register(
+            dto,
+            req,
+            res,
+        )
     }
 
     @Post('login')
     async login(
         @Body() dto: AccountLogin.Request,
-        @Req() request: Request,
-    ): Promise<AccountLogin.Response> {
-        const response = await firstValueFrom(
-            this.httpService.post<AccountLogin.Response, AccountLogin.Request>(
-                AccountLogin.url,
-                dto,
-                {
-                    headers: {
-                        'x-forwarded-for': request.ip,
-                        'user-agent': request.headers['user-agent'],
-                    },
-                }
-            )
-        );
-
-        return response.data;
+        @Req() req: Request,
+        @Res({ passthrough: true }) res: Response,
+    ) {
+        return this.authService.login(
+            dto,
+            req,
+            res,
+        )
     }
 
     // @Get('google')
@@ -68,10 +48,16 @@ export class AuthController {
     //
     // }
     //
-    // @Post('refresh')
-    // async refresh(@Req() req): Promise<AccountRefresh.Response> {
-    //
-    // }
+    @Post('refresh')
+    async refresh(
+        @Req() req: Request,
+        @Res({ passthrough: true }) res: Response,
+    ) {
+        return this.authService.refresh(
+            req,
+            res,
+        )
+    }
     //
     // @Post('logout')
     // async logout(@Req() req): Promise<AccountLogout.Response> {
