@@ -13,6 +13,7 @@ export * from './product-analyzer/product-analyzer.analyzed';
 
 export * from './account/account.register'
 export * from './account/account.login'
+export * from './account/account.google-auth'
 export * from './account/account.refresh'
 export * from './account/account.logout'
 export * from './account/account.logout-all'

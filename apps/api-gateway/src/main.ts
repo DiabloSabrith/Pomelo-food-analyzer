@@ -8,10 +8,10 @@ import { AxiosHttpExceptionFilter } from "../filters/axios-http-exception.filter
 import { AppModule } from "./app.module";
 
 async function bootstrap() {
-    const app = await NestFactory.create(AppModule);
+    const app = await NestFactory.create(AppModule, {bodyParser: true});
 
     const configService = app.get(ConfigService);
-    const port = configService.get<number>('API_GATEWAY_PORT', 3002);
+    const port = configService.get<number>('API_GATEWAY_PORT', 3000);
 
     app.useGlobalPipes(new ValidationPipe({ transform: true }));
     app.useGlobalFilters(new AxiosHttpExceptionFilter());

@@ -28,11 +28,6 @@ export class AuthController {
         });
     }
 
-    @Get('test')
-    async test() {
-        return 'hurray';
-    }
-
     @Post('login')
     @UseGuards(LocalAuthGuard)
     async login(
