@@ -15,6 +15,7 @@ import { ConflictException, Injectable, UnauthorizedException } from '@nestjs/co
 import { ConfigService } from "@nestjs/config";
 import { JwtService } from '@nestjs/jwt';
 import { Cron, CronExpression } from "@nestjs/schedule";
+import { Response } from "express";
 
 type AddProperty<T, K extends string, V> = T & { [P in K]: V }
 
@@ -104,7 +105,7 @@ export class AuthService {
      */
     async validateUserByRefreshToken(
         token: string,
-        userId: string
+        userId: string,
     ): Promise<(User & { refreshToken: RefreshToken }) | null> {
         // Hash refreshToken to find it in db
         const { hashedToken } = new RefreshTokenEntity({}).setToken(
@@ -113,7 +114,6 @@ export class AuthService {
         );
 
         const existRefreshToken = await this.refreshTokenRepository.findTokenByHashedToken(hashedToken,);
-
         if (!existRefreshToken || existRefreshToken.userId !== userId) return null;
 
         const user = await this.userRepository.findOneById(existRefreshToken.userId);
@@ -137,6 +137,7 @@ export class AuthService {
             password,
             ...deviceInfo
         }: AccountRegister.Request & DeviceInfo,
+        res: Response,
     ): Promise<AccountRegister.Response> {
         const exists = await this.userRepository.findOneByEmail(email);
         if (exists) throw new ConflictException('Пользователь с таким email уже существует');
@@ -153,51 +154,70 @@ export class AuthService {
         const newUser = await this.userRepository.create(userEntity);
 
         return this.login({
+            ...deviceInfo,
             user: newUser,
-            ...deviceInfo
-        });
+        }, res);
     }
 
     /**
-     * On login: generate tokens and save refresh token with device info in DB.
+     * On login:
+     * - generate tokens.
+     * - save refresh token with device info in DB.
+     * - set auth cookies in response.
      */
     async login(
         { user, ...deviceInfo }: { user: User } & DeviceInfo,
+        res: Response,
     ): Promise<AccountLogin.Response> {
-        const tokens = this.getTokens(user);
-
-        // Extract expiration date
-        const accessDecoded: JwtPayload = this.jwtService.decode(tokens.access_token);
-        const refreshDecoded: JwtRefreshPayload = this.jwtService.decode(tokens.refresh_token);
-        const expiresAt = new Date((refreshDecoded.exp ?? 0) * 1000);
+        const {
+                  accessToken,
+                  accessExpiresAt,
+                  refreshToken,
+                  refreshExpiresAt,
+              } = this.getTokens(user);
 
         // Save refresh token in DB
         await this.saveRefreshToken({
-            refreshToken: tokens.refresh_token,
+            refreshToken,
             userId      : user.id,
-            expiresAt,
+            expiresAt   : refreshExpiresAt,
             ...deviceInfo
         });
 
+        res.cookie('access_token', accessToken, {
+            httpOnly: true,
+            secure  : true,
+            sameSite: 'lax',
+            expires : accessExpiresAt
+        });
+
+        res.cookie('refresh_token', refreshToken, {
+            httpOnly: true,
+            secure  : true,
+            sameSite: 'lax',
+            expires : refreshExpiresAt
+        });
+
         return {
-            access_token: tokens.access_token,
-            access_token_expires_in: (accessDecoded.exp ?? 0) * 1000,
-            refresh_token: tokens.refresh_token,
-            refresh_token_expires_in: (refreshDecoded.exp  ?? 0) * 1000,
-        };
+            success: true,
+            user
+        }
     }
 
     /**
      * On refresh, revoke the used refresh token, issue a new pair of tokens
      */
-    async refresh({
-        user,
-        oldToken,
-        ...deviceInfo
-    }: {
-        user: User,
-        oldToken: RefreshTokenEntity
-    } & DeviceInfo) {
+    async refresh(
+        {
+            user,
+            oldToken,
+            ...deviceInfo
+        }: {
+            user: User,
+            oldToken: RefreshTokenEntity
+        } & DeviceInfo,
+        res: Response
+    ) {
         // Delete the old refresh_token
         await this.refreshTokenRepository.revokeTokenById(oldToken.id);
 
@@ -209,52 +229,72 @@ export class AuthService {
         return this.login({
             user: existUser,
             ...deviceInfo,
-        });
+        }, res);
     }
 
-    /**
-     * On logout, revoke the used refresh token
-     */
-    async logout(token: string) {
-        const { hashedToken } = new RefreshTokenEntity({}).setToken(
-            token,
-            getJwtRefreshConfig(this.configService).secret
-        );
+    async logout(res: Response) {
+        res.clearCookie('access_token');
+        res.clearCookie('refresh_token');
 
-        await this.refreshTokenRepository.revokeToken(hashedToken);
+        return {
+            success: true,
+        }
     }
 
-    /**
-     * Delete all user's refresh tokens (logout all sessions).
-     * @param userId
-     */
-    async logoutAll(userId: string) {
-        await this.refreshTokenRepository.revokeAllForUser(userId);
-    }
+    // /**
+    //  * On logout, revoke the used refresh token
+    //  */
+    // async logout(token: string) {
+    //     const { hashedToken } = new RefreshTokenEntity({}).setToken(
+    //         token,
+    //         getJwtRefreshConfig(this.configService).secret
+    //     );
+    //
+    //     await this.refreshTokenRepository.revokeToken(hashedToken);
+    // }
+    //
+    // /**
+    //  * Delete all user's refresh tokens (logout all sessions).
+    //  * @param userId
+    //  */
+    // async logoutAll(userId: string) {
+    //     await this.refreshTokenRepository.revokeAllForUser(userId);
+    // }
 
     /**
      * Generate access_token and refresh_token for user object.
      * @param user
      */
     getTokens(user: User): {
-        access_token: string;
-        refresh_token: string
+        accessToken: string;
+        accessExpiresAt: Date;
+        refreshToken: string;
+        refreshExpiresAt: Date;
     } {
+        // Access token
         const payload: JwtPayload = { email: user.email, sub: user.id };
         const accessToken = this.jwtService.sign(payload, {
             secret   : getJwtConfig(this.configService).secret,
             expiresIn: getJwtConfig(this.configService).expiration,
         });
+        const accessDecoded: JwtPayload = this.jwtService.decode(accessToken);
+        const accessExpiresAt = new Date((accessDecoded.exp ?? 0) * 1000);
 
+        // Refresh token
         const refreshPayload: JwtRefreshPayload = { email: user.email, sub: user.id };
         const refreshToken = this.jwtService.sign(refreshPayload, {
             secret   : getJwtRefreshConfig(this.configService).secret,
             expiresIn: getJwtRefreshConfig(this.configService).expiration,
         });
+        const refreshDecoded: JwtRefreshPayload = this.jwtService.decode(refreshToken);
+        const refreshExpiresAt = new Date((refreshDecoded.exp ?? 0) * 1000);
+
 
         return {
-            access_token : accessToken,
-            refresh_token: refreshToken,
+            accessToken,
+            accessExpiresAt,
+            refreshToken,
+            refreshExpiresAt,
         };
     }
 
@@ -287,6 +327,8 @@ export class AuthService {
             refreshToken,
             getJwtRefreshConfig(this.configService).secret
         );
+
+        console.log(refreshToken, refreshTokenEntity)
 
         // Save refresh_token to db with additional device info
         await this.refreshTokenRepository.saveToken(refreshTokenEntity);

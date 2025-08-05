@@ -1,6 +1,7 @@
 import { ValidationPipe } from "@nestjs/common";
 import { ConfigService } from "@nestjs/config";
 import { NestFactory } from '@nestjs/core';
+import * as cookieParser from "cookie-parser";
 import { AppModule } from './app.module';
 
 async function bootstrap() {
@@ -9,6 +10,7 @@ async function bootstrap() {
     const port = configService.get<number>('ACCOUNT_PORT', 3010);
 
     app.useGlobalPipes(new ValidationPipe({ transform: true }));
+    app.use(cookieParser());
 
     await app.listen(port);
 

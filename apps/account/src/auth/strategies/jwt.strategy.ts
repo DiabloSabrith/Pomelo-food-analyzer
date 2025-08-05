@@ -14,24 +14,15 @@ export class JwtStrategy extends PassportStrategy(Strategy, 'jwt') {
         private readonly authService: AuthService,
     ) {
         super({
-            // jwtFromRequest: ExtractJwt.fromExtractors([
-            //     (request: Request) => request.cookies?.Authentication,
-            // ]),
-            jwtFromRequest:  ExtractJwt.fromAuthHeaderAsBearerToken(),
+            jwtFromRequest: ExtractJwt.fromExtractors([
+                (request: Request) => {
+                    return request.cookies?.access_token;
+                }
+            ]),
+            // jwtFromRequest:  ExtractJwt.fromAuthHeaderAsBearerToken(),
             ignoreExpiration: false,
             secretOrKey: getJwtConfig(configService).secret
         });
-    }
-
-    private static extractJWT(req: Request): string | null {
-        if (
-            req.cookies &&
-            'access_token' in req.cookies &&
-            req.cookies.access_token.length > 0
-        ) {
-            return req.cookies.token;
-        }
-        return null;
     }
 
     async validate(payload: JwtPayload) {

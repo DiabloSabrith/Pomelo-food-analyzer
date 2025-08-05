@@ -1,8 +1,6 @@
-import { AccountLogin, AccountRefresh, AccountRegister } from "@app/contracts";
 import { HttpService } from "@nestjs/axios";
 import { Injectable } from '@nestjs/common';
-import { Request, Response } from "express";
-import { firstValueFrom } from "rxjs";
+import { Response } from "express";
 
 @Injectable()
 export class AuthService {
@@ -18,7 +16,6 @@ export class AuthService {
         refresh_token: string;
         refresh_token_expires_in: number;
     }, res: Response) {
-        console.log(data)
         res.cookie('access_token', data.access_token, {
             httpOnly: true,
             secure: true,
@@ -34,83 +31,83 @@ export class AuthService {
         });
     }
 
-    async register(
-        dto: AccountRegister.Request,
-        req: Request,
-        res: Response,
-    ) {
-        const {data} = await firstValueFrom(
-            this.httpService.post<
-                AccountRegister.Response,
-                AccountRegister.Request
-            >(
-                AccountRegister.url,
-                dto,
-                {
-                    headers: {
-                        'x-forwarded-for': req.ip,
-                        'user-agent': req.headers['user-agent'],
-                    },
-                }
-            )
-        );
+    // async register(
+    //     dto: AccountRegister.Request,
+    //     req: Request,
+    //     res: Response,
+    // ) {
+    //     const {data} = await firstValueFrom(
+    //         this.httpService.post<
+    //             AccountRegister.Response,
+    //             AccountRegister.Request
+    //         >(
+    //             AccountRegister.url,
+    //             dto,
+    //             {
+    //                 headers: {
+    //                     'x-forwarded-for': req.ip,
+    //                     'user-agent': req.headers['user-agent'],
+    //                 },
+    //             }
+    //         )
+    //     );
+    //
+    //     this.setAuthCookies(data, res);
+    //
+    //     return {
+    //         success: true,
+    //     }
+    // }
 
-        this.setAuthCookies(data, res);
-
-        return {
-            success: true,
-        }
-    }
-
-    async login(
-        dto: AccountLogin.Request,
-        req: Request,
-        res: Response,
-    ) {
-        const {data} = await firstValueFrom(
-            this.httpService.post<AccountLogin.Response, AccountLogin.Request>(
-                AccountLogin.url,
-                dto,
-                {
-                    headers: {
-                        'x-forwarded-for': req.ip,
-                        'user-agent': req.headers['user-agent'],
-                    },
-                }
-            )
-        );
-
-        this.setAuthCookies(data, res);
-
-        return {
-            success: true,
-        }
-    }
-
-    async refresh(
-        req: Request,
-        res: Response,
-    ) {
-        const {data} = await firstValueFrom(
-            this.httpService.post<AccountRefresh.Response, AccountRefresh.Request>(
-                AccountRefresh.url,
-                {},
-                {
-                    headers: {
-                        'x-forwarded-for': req.ip,
-                        'user-agent': req.headers['user-agent'],
-                        'Authorization': `Bearer ${req.cookies.refresh_token}`
-                    },
-                }
-            )
-        );
-
-        this.setAuthCookies(data, res);
-
-        return {
-            success: true,
-        }
-    }
+    // async login(
+    //     dto: AccountLogin.Request,
+    //     req: Request,
+    //     res: Response,
+    // ) {
+    //     const {data} = await firstValueFrom(
+    //         this.httpService.post<AccountLogin.Response, AccountLogin.Request>(
+    //             AccountLogin.url,
+    //             dto,
+    //             {
+    //                 headers: {
+    //                     'x-forwarded-for': req.ip,
+    //                     'user-agent': req.headers['user-agent'],
+    //                 },
+    //             }
+    //         )
+    //     );
+    //
+    //     this.setAuthCookies(data, res);
+    //
+    //     return {
+    //         success: true,
+    //     }
+    // }
+    //
+    // async refresh(
+    //     req: Request,
+    //     res: Response,
+    // ) {
+    //     const {data} = await firstValueFrom(
+    //         this.httpService.post<AccountRefresh.Response, AccountRefresh.Request>(
+    //             AccountRefresh.url,
+    //             {},
+    //             {
+    //                 headers: {
+    //                     'x-forwarded-for': req.ip,
+    //                     'user-agent': req.headers['user-agent'],
+    //                     'Authorization': `Bearer ${req.cookies.refresh_token}`
+    //                 },
+    //             }
+    //         )
+    //     );
+    //
+    //     this.setAuthCookies(data, res);
+    //
+    //     return {
+    //         success: true,
+    //     }
+    // }
 
     async logout(res: Response) {
         res.clearCookie('access_token');

@@ -1,4 +1,5 @@
 import { microserviceUrls } from "@app/config/microservice-urls";
+import { User } from "@app/interfaces";
 
 export namespace AccountRefresh {
     export const url = microserviceUrls.account + "/auth/refresh";
@@ -8,9 +9,7 @@ export namespace AccountRefresh {
     }
 
     export class Response {
-        access_token: string;
-        access_token_expires_in: number;
-        refresh_token: string;
-        refresh_token_expires_in: number;
+        success: boolean;
+        user: User;
     }
 }

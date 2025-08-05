@@ -1,4 +1,5 @@
 import { microserviceUrls } from "@app/config/microservice-urls";
+import { User } from "@app/interfaces";
 import { IsEmail, IsOptional, IsString } from 'class-validator';
 
 export namespace AccountSocialLogin {
@@ -18,9 +19,7 @@ export namespace AccountSocialLogin {
     }
 
     export class Response {
-        access_token: string;
-        access_token_expires_in: number;
-        refresh_token: string;
-        refresh_token_expires_in: number;
+        success: boolean;
+        user: User;
     }
 }

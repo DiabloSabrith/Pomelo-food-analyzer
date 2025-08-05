@@ -5,6 +5,7 @@ export function proxyMiddlewareFactory(target: string) {
         target,
         // changeOrigin: true,
         ignorePath: true,
+        xfwd      : true,
 
         /**
          * Fix bodyParser.
@@ -16,4 +17,5 @@ export function proxyMiddlewareFactory(target: string) {
             proxyReq: fixRequestBody,
         },
     });
+
 }
