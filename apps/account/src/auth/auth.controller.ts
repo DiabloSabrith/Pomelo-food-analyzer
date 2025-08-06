@@ -3,7 +3,10 @@ import { JwtAuthGuard } from "@account/auth/guards/jwt-auth.guard";
 import { JwtRefreshGuard } from "@account/auth/guards/jwt-refresh.guard";
 import { LocalAuthGuard } from "@account/auth/guards/local-auth.guard";
 import { getDeviceInfo } from "@account/auth/helpers/get-device-info";
+import { GetUser } from "@app/auth";
 import { AccountLogin, AccountLogout, AccountRefresh, AccountRegister } from "@app/contracts";
+import { AccountValidate } from "@app/contracts/account/account.validate";
+import { User } from "@app/interfaces";
 import { Body, Controller, Get, Post, Req, Res, UseGuards } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { Request, Response } from "express";
@@ -84,4 +87,10 @@ export class AuthController {
     //     await this.authService.logoutAll(req.user.id);
     //     return { success: true };
     // }
+
+    @UseGuards(JwtAuthGuard)
+    @Post('validate')
+    async validate (@GetUser() user: User): Promise<AccountValidate.Response> {
+        return { user };
+    }
 }

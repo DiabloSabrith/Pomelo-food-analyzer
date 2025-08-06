@@ -5,3 +5,4 @@
 - additional info in account. Save name from social
 - library
 - auth in api gateway
+- Email verification

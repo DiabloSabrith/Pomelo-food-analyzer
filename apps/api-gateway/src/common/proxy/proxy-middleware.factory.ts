@@ -19,5 +19,4 @@ export function proxyMiddlewareFactory(target: string) {
             proxyReq: fixRequestBody,
         },
     });
-
 }

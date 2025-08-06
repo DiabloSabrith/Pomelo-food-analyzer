@@ -1,9 +1,9 @@
 import { RefreshToken, RefreshTokenEntity } from "@account/auth/entities/refresh-token.entity";
 import { DeviceInfo } from "@account/auth/helpers/get-device-info";
+import { JwtPayload } from "@account/auth/interfaces/jwt-payload.interface";
+import { JwtRefreshPayload } from "@account/auth/interfaces/jwt-refresh-payload.interface";
+import { OAuthPayload } from "@account/auth/interfaces/oauth-payload.interface";
 import { RefreshTokenRepository } from "@account/auth/repositories/refresh-token.repository";
-import { JwtPayload } from "@account/auth/types/jwt-payload.interface";
-import { JwtRefreshPayload } from "@account/auth/types/jwt-refresh-payload.interface";
-import { OAuthPayload } from "@account/auth/types/oauth-payload.interface";
 import { getJwtRefreshConfig } from "@account/configs/jwt-refresh.config";
 import { getJwtConfig } from "@account/configs/jwt.config";
 import { PrismaService } from "@account/database/prisma.service";
@@ -183,7 +183,6 @@ export class AuthService {
             expiresAt   : refreshExpiresAt,
             ...deviceInfo
         });
-        console.log(accessToken, refreshToken)
         res.cookie('access_token', accessToken, {
             httpOnly: true,
             secure  : true,
@@ -327,8 +326,6 @@ export class AuthService {
             refreshToken,
             getJwtRefreshConfig(this.configService).secret
         );
-
-        console.log(refreshToken, refreshTokenEntity)
 
         // Save refresh_token to db with additional device info
         await this.refreshTokenRepository.saveToken(refreshTokenEntity);

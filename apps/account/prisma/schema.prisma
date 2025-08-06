@@ -28,6 +28,8 @@ model User {
   // Account for additional information
   account Account?
 
+  // emailVerifiedAt DateTime? @map("email_verified_at")
+
   updatedAt DateTime @updatedAt @map("updated_at")
   createdAt DateTime @default(now()) @map("created_at")
 

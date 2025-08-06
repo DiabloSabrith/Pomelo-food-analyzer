@@ -1,5 +1,5 @@
 import { AuthService } from "@account/auth/auth.service";
-import { JwtPayload } from "@account/auth/types/jwt-payload.interface";
+import { JwtPayload } from "@account/auth/interfaces/jwt-payload.interface";
 import { getJwtConfig } from "@account/configs/jwt.config";
 import { Injectable } from "@nestjs/common";
 import { ConfigService } from "@nestjs/config";
@@ -16,7 +16,7 @@ export class JwtStrategy extends PassportStrategy(Strategy, 'jwt') {
         super({
             jwtFromRequest: ExtractJwt.fromExtractors([
                 (request: Request) => {
-                    return request.cookies?.access_token;
+                    return request.cookies?.access_token ?? ExtractJwt.fromAuthHeaderAsBearerToken()(request);
                 }
             ]),
             // jwtFromRequest:  ExtractJwt.fromAuthHeaderAsBearerToken(),
