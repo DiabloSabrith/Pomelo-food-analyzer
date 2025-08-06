@@ -183,7 +183,7 @@ export class AuthService {
             expiresAt   : refreshExpiresAt,
             ...deviceInfo
         });
-
+        console.log(accessToken, refreshToken)
         res.cookie('access_token', accessToken, {
             httpOnly: true,
             secure  : true,
