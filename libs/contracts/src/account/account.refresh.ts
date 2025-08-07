@@ -1,5 +1,5 @@
 import { microserviceUrls } from "@app/config/microservice-urls";
-import { User } from "@app/interfaces";
+import { PublicUser } from "@app/interfaces";
 
 export namespace AccountRefresh {
     export const url = microserviceUrls.account + "/auth/refresh";
@@ -10,6 +10,6 @@ export namespace AccountRefresh {
 
     export class Response {
         success: boolean;
-        user: User;
+        user: PublicUser;
     }
 }

@@ -1,16 +1,19 @@
-import { User } from '@app/interfaces'
+import { AccountEntity } from "@account/user/entities/account.entity";
+import { PublicUser, User } from '@app/interfaces'
 import { compare, genSalt, hash } from 'bcryptjs';
 
 export class UserEntity implements User {
     id: string;
     email: string;
-    password?: string;
     provider: string;
     providerId: string;
     accountId?: string;
+    account: AccountEntity;
 
     createdAt?: Date | string;
     updatedAt?: Date | string;
+
+    password?: string;
 
     // List of events that should be dispatched when entity changes.
     // events: IDomainEvent[] = [];
@@ -23,23 +26,11 @@ export class UserEntity implements User {
         this.provider = user.provider ?? '';
         this.providerId = user.providerId ?? '';
 
-        // Can delete, I think
-        // this.accountId = user.accountId ?? '';
+        this.accountId = user.accountId || undefined;
+        this.account = new AccountEntity(user.account ?? {});
 
         this.createdAt = user.createdAt || undefined
         this.updatedAt = user.updatedAt || undefined;
-    }
-
-    /**
-     * Return public profile object of the user info.
-     */
-    public getPublicProfile() {
-        return {
-            email: this.email,
-            account: {
-                name: 'my-name'
-            }
-        };
     }
 
     /**
@@ -65,5 +56,14 @@ export class UserEntity implements User {
         this.provider = provider;
         this.providerId = providerId;
         return this;
+    }
+
+    /**
+     * Return public profile object of the user info.
+     */
+    public getPublicProfile(): PublicUser {
+        const {password, providerId, ...user} = this;
+
+        return user;
     }
 }

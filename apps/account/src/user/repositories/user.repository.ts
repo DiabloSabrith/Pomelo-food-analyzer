@@ -9,50 +9,63 @@ export class UserRepository {
     }
 
     async findAll() {
-        return this.prismaService.user.findMany() as Promise<User[]>;
+        return this.prismaService.user.findMany({
+            include: { account: true }
+        }) as Promise<User[]>;
     }
 
     async findOneById(id: string) {
         return this.prismaService.user.findUnique({
-            where: {
-                id
-            }
+            where  : { id },
+            include: { account: true }
         }) as Promise<User>;
     }
 
     async findOneByEmail(email: string) {
         return this.prismaService.user.findUnique({
-            where: {
-                email
-            }
+            where  : { email },
+            include: { account: true }
         }) as Promise<User>;
     }
 
     async findOneByProvider(provider: string, providerId: string) {
         return this.prismaService.user.findFirst({
-            where: {
+            where  : {
                 provider,
                 providerId
-            }
+            },
+            include: { account: true }
         }) as Promise<User>;
     }
 
     async create(data: UserEntity) {
         return this.prismaService.user.create({
-            data
+            data   : {
+                ...data,
+                account: {
+                    create: data.account
+                }
+            },
+            include: { account: true }
         }) as Promise<User>;
     }
 
     async update(data: UserEntity) {
         return this.prismaService.user.update({
-            where: {id: data.id},
-            data
+            where: { id: data.id },
+            data: {
+                ...data,
+                account: {
+                    create: data.account
+                }
+            },
+            include: { account: true }
         }) as Promise<User>;
     }
 
     async delete(data: UserEntity) {
         return this.prismaService.user.delete({
-            where: {id: data.id},
+            where: { id: data.id },
         });
     }
 }

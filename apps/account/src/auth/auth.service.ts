@@ -7,6 +7,7 @@ import { RefreshTokenRepository } from "@account/auth/repositories/refresh-token
 import { getJwtRefreshConfig } from "@account/configs/jwt-refresh.config";
 import { getJwtConfig } from "@account/configs/jwt.config";
 import { PrismaService } from "@account/database/prisma.service";
+import { AccountEntity } from "@account/user/entities/account.entity";
 import { UserEntity } from "@account/user/entities/user.entity";
 import { UserRepository } from "@account/user/repositories/user.repository";
 import { AccountLogin, AccountRegister } from "@app/contracts";
@@ -87,6 +88,10 @@ export class AuthService {
                 user = await this.userRepository.create(new UserEntity({
                     email,
                     password  : '',
+                    account: new AccountEntity({
+                        name: name || undefined,
+                        avatar: avatar || undefined,
+                    }),
                     provider  : provider,
                     providerId: providerId,
                     createdAt : new Date(),
@@ -199,7 +204,7 @@ export class AuthService {
 
         return {
             success: true,
-            user
+            user: new UserEntity(user).getPublicProfile()
         }
     }
 

@@ -133,8 +133,7 @@ exports.Prisma.AccountScalarFieldEnum = {
   userId: 'userId',
   avatar: 'avatar',
   name: 'name',
-  banIngredients: 'banIngredients',
-  banSugar: 'banSugar',
+  bannedIngredients: 'bannedIngredients',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };

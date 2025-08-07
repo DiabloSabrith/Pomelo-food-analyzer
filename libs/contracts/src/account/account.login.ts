@@ -1,5 +1,5 @@
 import { microserviceUrls } from '@app/config/microservice-urls';
-import { User } from "@app/interfaces";
+import { PublicUser } from "@app/interfaces";
 import { IsEmail, IsString, MinLength } from 'class-validator';
 
 export namespace AccountLogin {
@@ -16,6 +16,6 @@ export namespace AccountLogin {
 
     export class Response {
         success: boolean;
-        user: User;
+        user: PublicUser;
     }
 }

@@ -2228,7 +2228,6 @@ export namespace Prisma {
     userId: string | null
     avatar: string | null
     name: string | null
-    banSugar: boolean | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -2238,7 +2237,6 @@ export namespace Prisma {
     userId: string | null
     avatar: string | null
     name: string | null
-    banSugar: boolean | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -2248,8 +2246,7 @@ export namespace Prisma {
     userId: number
     avatar: number
     name: number
-    banIngredients: number
-    banSugar: number
+    bannedIngredients: number
     createdAt: number
     updatedAt: number
     _all: number
@@ -2261,7 +2258,6 @@ export namespace Prisma {
     userId?: true
     avatar?: true
     name?: true
-    banSugar?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -2271,7 +2267,6 @@ export namespace Prisma {
     userId?: true
     avatar?: true
     name?: true
-    banSugar?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -2281,8 +2276,7 @@ export namespace Prisma {
     userId?: true
     avatar?: true
     name?: true
-    banIngredients?: true
-    banSugar?: true
+    bannedIngredients?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -2365,8 +2359,7 @@ export namespace Prisma {
     userId: string
     avatar: string | null
     name: string | null
-    banIngredients: string[]
-    banSugar: boolean
+    bannedIngredients: string[]
     createdAt: Date
     updatedAt: Date
     _count: AccountCountAggregateOutputType | null
@@ -2393,8 +2386,7 @@ export namespace Prisma {
     userId?: boolean
     avatar?: boolean
     name?: boolean
-    banIngredients?: boolean
-    banSugar?: boolean
+    bannedIngredients?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     user?: boolean | UserDefaultArgs<ExtArgs>
@@ -2405,8 +2397,7 @@ export namespace Prisma {
     userId?: boolean
     avatar?: boolean
     name?: boolean
-    banIngredients?: boolean
-    banSugar?: boolean
+    bannedIngredients?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     user?: boolean | UserDefaultArgs<ExtArgs>
@@ -2417,8 +2408,7 @@ export namespace Prisma {
     userId?: boolean
     avatar?: boolean
     name?: boolean
-    banIngredients?: boolean
-    banSugar?: boolean
+    bannedIngredients?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     user?: boolean | UserDefaultArgs<ExtArgs>
@@ -2429,13 +2419,12 @@ export namespace Prisma {
     userId?: boolean
     avatar?: boolean
     name?: boolean
-    banIngredients?: boolean
-    banSugar?: boolean
+    bannedIngredients?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type AccountOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "avatar" | "name" | "banIngredients" | "banSugar" | "createdAt" | "updatedAt", ExtArgs["result"]["account"]>
+  export type AccountOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "avatar" | "name" | "bannedIngredients" | "createdAt" | "updatedAt", ExtArgs["result"]["account"]>
   export type AccountInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     user?: boolean | UserDefaultArgs<ExtArgs>
   }
@@ -2456,8 +2445,7 @@ export namespace Prisma {
       userId: string
       avatar: string | null
       name: string | null
-      banIngredients: string[]
-      banSugar: boolean
+      bannedIngredients: string[]
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["account"]>
@@ -2888,8 +2876,7 @@ export namespace Prisma {
     readonly userId: FieldRef<"Account", 'String'>
     readonly avatar: FieldRef<"Account", 'String'>
     readonly name: FieldRef<"Account", 'String'>
-    readonly banIngredients: FieldRef<"Account", 'String[]'>
-    readonly banSugar: FieldRef<"Account", 'Boolean'>
+    readonly bannedIngredients: FieldRef<"Account", 'String[]'>
     readonly createdAt: FieldRef<"Account", 'DateTime'>
     readonly updatedAt: FieldRef<"Account", 'DateTime'>
   }
@@ -4436,8 +4423,7 @@ export namespace Prisma {
     userId: 'userId',
     avatar: 'avatar',
     name: 'name',
-    banIngredients: 'banIngredients',
-    banSugar: 'banSugar',
+    bannedIngredients: 'bannedIngredients',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
@@ -4513,13 +4499,6 @@ export namespace Prisma {
    * Reference to a field of type 'DateTime[]'
    */
   export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime[]'>
-    
-
-
-  /**
-   * Reference to a field of type 'Boolean'
-   */
-  export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
     
 
 
@@ -4622,8 +4601,7 @@ export namespace Prisma {
     userId?: StringFilter<"Account"> | string
     avatar?: StringNullableFilter<"Account"> | string | null
     name?: StringNullableFilter<"Account"> | string | null
-    banIngredients?: StringNullableListFilter<"Account">
-    banSugar?: BoolFilter<"Account"> | boolean
+    bannedIngredients?: StringNullableListFilter<"Account">
     createdAt?: DateTimeFilter<"Account"> | Date | string
     updatedAt?: DateTimeFilter<"Account"> | Date | string
     user?: XOR<UserScalarRelationFilter, UserWhereInput>
@@ -4634,8 +4612,7 @@ export namespace Prisma {
     userId?: SortOrder
     avatar?: SortOrderInput | SortOrder
     name?: SortOrderInput | SortOrder
-    banIngredients?: SortOrder
-    banSugar?: SortOrder
+    bannedIngredients?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     user?: UserOrderByWithRelationInput
@@ -4649,8 +4626,7 @@ export namespace Prisma {
     NOT?: AccountWhereInput | AccountWhereInput[]
     avatar?: StringNullableFilter<"Account"> | string | null
     name?: StringNullableFilter<"Account"> | string | null
-    banIngredients?: StringNullableListFilter<"Account">
-    banSugar?: BoolFilter<"Account"> | boolean
+    bannedIngredients?: StringNullableListFilter<"Account">
     createdAt?: DateTimeFilter<"Account"> | Date | string
     updatedAt?: DateTimeFilter<"Account"> | Date | string
     user?: XOR<UserScalarRelationFilter, UserWhereInput>
@@ -4661,8 +4637,7 @@ export namespace Prisma {
     userId?: SortOrder
     avatar?: SortOrderInput | SortOrder
     name?: SortOrderInput | SortOrder
-    banIngredients?: SortOrder
-    banSugar?: SortOrder
+    bannedIngredients?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: AccountCountOrderByAggregateInput
@@ -4678,8 +4653,7 @@ export namespace Prisma {
     userId?: StringWithAggregatesFilter<"Account"> | string
     avatar?: StringNullableWithAggregatesFilter<"Account"> | string | null
     name?: StringNullableWithAggregatesFilter<"Account"> | string | null
-    banIngredients?: StringNullableListFilter<"Account">
-    banSugar?: BoolWithAggregatesFilter<"Account"> | boolean
+    bannedIngredients?: StringNullableListFilter<"Account">
     createdAt?: DateTimeWithAggregatesFilter<"Account"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Account"> | Date | string
   }
@@ -4843,8 +4817,7 @@ export namespace Prisma {
     id?: string
     avatar?: string | null
     name?: string | null
-    banIngredients?: AccountCreatebanIngredientsInput | string[]
-    banSugar: boolean
+    bannedIngredients?: AccountCreatebannedIngredientsInput | string[]
     createdAt?: Date | string
     updatedAt?: Date | string
     user: UserCreateNestedOneWithoutAccountInput
@@ -4855,8 +4828,7 @@ export namespace Prisma {
     userId: string
     avatar?: string | null
     name?: string | null
-    banIngredients?: AccountCreatebanIngredientsInput | string[]
-    banSugar: boolean
+    bannedIngredients?: AccountCreatebannedIngredientsInput | string[]
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -4865,8 +4837,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     name?: NullableStringFieldUpdateOperationsInput | string | null
-    banIngredients?: AccountUpdatebanIngredientsInput | string[]
-    banSugar?: BoolFieldUpdateOperationsInput | boolean
+    bannedIngredients?: AccountUpdatebannedIngredientsInput | string[]
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneRequiredWithoutAccountNestedInput
@@ -4877,8 +4848,7 @@ export namespace Prisma {
     userId?: StringFieldUpdateOperationsInput | string
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     name?: NullableStringFieldUpdateOperationsInput | string | null
-    banIngredients?: AccountUpdatebanIngredientsInput | string[]
-    banSugar?: BoolFieldUpdateOperationsInput | boolean
+    bannedIngredients?: AccountUpdatebannedIngredientsInput | string[]
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -4888,8 +4858,7 @@ export namespace Prisma {
     userId: string
     avatar?: string | null
     name?: string | null
-    banIngredients?: AccountCreatebanIngredientsInput | string[]
-    banSugar: boolean
+    bannedIngredients?: AccountCreatebannedIngredientsInput | string[]
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -4898,8 +4867,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     name?: NullableStringFieldUpdateOperationsInput | string | null
-    banIngredients?: AccountUpdatebanIngredientsInput | string[]
-    banSugar?: BoolFieldUpdateOperationsInput | boolean
+    bannedIngredients?: AccountUpdatebannedIngredientsInput | string[]
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -4909,8 +4877,7 @@ export namespace Prisma {
     userId?: StringFieldUpdateOperationsInput | string
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     name?: NullableStringFieldUpdateOperationsInput | string | null
-    banIngredients?: AccountUpdatebanIngredientsInput | string[]
-    banSugar?: BoolFieldUpdateOperationsInput | boolean
+    bannedIngredients?: AccountUpdatebannedIngredientsInput | string[]
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -5148,11 +5115,6 @@ export namespace Prisma {
     isEmpty?: boolean
   }
 
-  export type BoolFilter<$PrismaModel = never> = {
-    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
-    not?: NestedBoolFilter<$PrismaModel> | boolean
-  }
-
   export type UserScalarRelationFilter = {
     is?: UserWhereInput
     isNot?: UserWhereInput
@@ -5163,8 +5125,7 @@ export namespace Prisma {
     userId?: SortOrder
     avatar?: SortOrder
     name?: SortOrder
-    banIngredients?: SortOrder
-    banSugar?: SortOrder
+    bannedIngredients?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -5174,7 +5135,6 @@ export namespace Prisma {
     userId?: SortOrder
     avatar?: SortOrder
     name?: SortOrder
-    banSugar?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -5184,17 +5144,8 @@ export namespace Prisma {
     userId?: SortOrder
     avatar?: SortOrder
     name?: SortOrder
-    banSugar?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
-  }
-
-  export type BoolWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
-    not?: NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedBoolFilter<$PrismaModel>
-    _max?: NestedBoolFilter<$PrismaModel>
   }
 
   export type RefreshTokenCountOrderByAggregateInput = {
@@ -5316,7 +5267,7 @@ export namespace Prisma {
     update?: XOR<XOR<AccountUpdateToOneWithWhereWithoutUserInput, AccountUpdateWithoutUserInput>, AccountUncheckedUpdateWithoutUserInput>
   }
 
-  export type AccountCreatebanIngredientsInput = {
+  export type AccountCreatebannedIngredientsInput = {
     set: string[]
   }
 
@@ -5326,13 +5277,9 @@ export namespace Prisma {
     connect?: UserWhereUniqueInput
   }
 
-  export type AccountUpdatebanIngredientsInput = {
+  export type AccountUpdatebannedIngredientsInput = {
     set?: string[]
     push?: string | string[]
-  }
-
-  export type BoolFieldUpdateOperationsInput = {
-    set?: boolean
   }
 
   export type UserUpdateOneRequiredWithoutAccountNestedInput = {
@@ -5466,19 +5413,6 @@ export namespace Prisma {
     _max?: NestedDateTimeFilter<$PrismaModel>
   }
 
-  export type NestedBoolFilter<$PrismaModel = never> = {
-    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
-    not?: NestedBoolFilter<$PrismaModel> | boolean
-  }
-
-  export type NestedBoolWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
-    not?: NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedBoolFilter<$PrismaModel>
-    _max?: NestedBoolFilter<$PrismaModel>
-  }
-
   export type RefreshTokenCreateWithoutUserInput = {
     id?: string
     hashedToken: string
@@ -5513,8 +5447,7 @@ export namespace Prisma {
     id?: string
     avatar?: string | null
     name?: string | null
-    banIngredients?: AccountCreatebanIngredientsInput | string[]
-    banSugar: boolean
+    bannedIngredients?: AccountCreatebannedIngredientsInput | string[]
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -5523,8 +5456,7 @@ export namespace Prisma {
     id?: string
     avatar?: string | null
     name?: string | null
-    banIngredients?: AccountCreatebanIngredientsInput | string[]
-    banSugar: boolean
+    bannedIngredients?: AccountCreatebannedIngredientsInput | string[]
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -5579,8 +5511,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     name?: NullableStringFieldUpdateOperationsInput | string | null
-    banIngredients?: AccountUpdatebanIngredientsInput | string[]
-    banSugar?: BoolFieldUpdateOperationsInput | boolean
+    bannedIngredients?: AccountUpdatebannedIngredientsInput | string[]
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -5589,8 +5520,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     name?: NullableStringFieldUpdateOperationsInput | string | null
-    banIngredients?: AccountUpdatebanIngredientsInput | string[]
-    banSugar?: BoolFieldUpdateOperationsInput | boolean
+    bannedIngredients?: AccountUpdatebannedIngredientsInput | string[]
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
