@@ -1,5 +1,6 @@
 import { DatabaseModule } from "@account/database/database.module";
 import { ConfigModule } from "@app/config/config.module";
+import { MailModule } from "@app/mail";
 import { MetricsModule } from "@app/metrics";
 import { Module } from '@nestjs/common';
 import { ScheduleModule } from "@nestjs/schedule";
@@ -10,6 +11,7 @@ import { UserModule } from './user/user.module';
 
 @Module({
     imports: [
+        MailModule.forRoot(),
         ScheduleModule.forRoot(),
         DatabaseModule,
         MetricsModule,

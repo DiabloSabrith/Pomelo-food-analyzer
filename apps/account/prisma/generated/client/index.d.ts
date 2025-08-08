@@ -1098,6 +1098,7 @@ export namespace Prisma {
     name: string | null
     provider: string | null
     providerId: string | null
+    emailConfirmedAt: Date | null
     updatedAt: Date | null
     createdAt: Date | null
   }
@@ -1109,6 +1110,7 @@ export namespace Prisma {
     name: string | null
     provider: string | null
     providerId: string | null
+    emailConfirmedAt: Date | null
     updatedAt: Date | null
     createdAt: Date | null
   }
@@ -1120,6 +1122,7 @@ export namespace Prisma {
     name: number
     provider: number
     providerId: number
+    emailConfirmedAt: number
     updatedAt: number
     createdAt: number
     _all: number
@@ -1133,6 +1136,7 @@ export namespace Prisma {
     name?: true
     provider?: true
     providerId?: true
+    emailConfirmedAt?: true
     updatedAt?: true
     createdAt?: true
   }
@@ -1144,6 +1148,7 @@ export namespace Prisma {
     name?: true
     provider?: true
     providerId?: true
+    emailConfirmedAt?: true
     updatedAt?: true
     createdAt?: true
   }
@@ -1155,6 +1160,7 @@ export namespace Prisma {
     name?: true
     provider?: true
     providerId?: true
+    emailConfirmedAt?: true
     updatedAt?: true
     createdAt?: true
     _all?: true
@@ -1239,6 +1245,7 @@ export namespace Prisma {
     name: string | null
     provider: string
     providerId: string
+    emailConfirmedAt: Date | null
     updatedAt: Date
     createdAt: Date
     _count: UserCountAggregateOutputType | null
@@ -1267,6 +1274,7 @@ export namespace Prisma {
     name?: boolean
     provider?: boolean
     providerId?: boolean
+    emailConfirmedAt?: boolean
     updatedAt?: boolean
     createdAt?: boolean
     refreshTokens?: boolean | User$refreshTokensArgs<ExtArgs>
@@ -1281,6 +1289,7 @@ export namespace Prisma {
     name?: boolean
     provider?: boolean
     providerId?: boolean
+    emailConfirmedAt?: boolean
     updatedAt?: boolean
     createdAt?: boolean
   }, ExtArgs["result"]["user"]>
@@ -1292,6 +1301,7 @@ export namespace Prisma {
     name?: boolean
     provider?: boolean
     providerId?: boolean
+    emailConfirmedAt?: boolean
     updatedAt?: boolean
     createdAt?: boolean
   }, ExtArgs["result"]["user"]>
@@ -1303,11 +1313,12 @@ export namespace Prisma {
     name?: boolean
     provider?: boolean
     providerId?: boolean
+    emailConfirmedAt?: boolean
     updatedAt?: boolean
     createdAt?: boolean
   }
 
-  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "email" | "password" | "name" | "provider" | "providerId" | "updatedAt" | "createdAt", ExtArgs["result"]["user"]>
+  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "email" | "password" | "name" | "provider" | "providerId" | "emailConfirmedAt" | "updatedAt" | "createdAt", ExtArgs["result"]["user"]>
   export type UserInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     refreshTokens?: boolean | User$refreshTokensArgs<ExtArgs>
     account?: boolean | User$accountArgs<ExtArgs>
@@ -1329,6 +1340,7 @@ export namespace Prisma {
       name: string | null
       provider: string
       providerId: string
+      emailConfirmedAt: Date | null
       updatedAt: Date
       createdAt: Date
     }, ExtArgs["result"]["user"]>
@@ -1762,6 +1774,7 @@ export namespace Prisma {
     readonly name: FieldRef<"User", 'String'>
     readonly provider: FieldRef<"User", 'String'>
     readonly providerId: FieldRef<"User", 'String'>
+    readonly emailConfirmedAt: FieldRef<"User", 'DateTime'>
     readonly updatedAt: FieldRef<"User", 'DateTime'>
     readonly createdAt: FieldRef<"User", 'DateTime'>
   }
@@ -4411,6 +4424,7 @@ export namespace Prisma {
     name: 'name',
     provider: 'provider',
     providerId: 'providerId',
+    emailConfirmedAt: 'emailConfirmedAt',
     updatedAt: 'updatedAt',
     createdAt: 'createdAt'
   };
@@ -4529,6 +4543,7 @@ export namespace Prisma {
     name?: StringNullableFilter<"User"> | string | null
     provider?: StringFilter<"User"> | string
     providerId?: StringFilter<"User"> | string
+    emailConfirmedAt?: DateTimeNullableFilter<"User"> | Date | string | null
     updatedAt?: DateTimeFilter<"User"> | Date | string
     createdAt?: DateTimeFilter<"User"> | Date | string
     refreshTokens?: RefreshTokenListRelationFilter
@@ -4542,6 +4557,7 @@ export namespace Prisma {
     name?: SortOrderInput | SortOrder
     provider?: SortOrder
     providerId?: SortOrder
+    emailConfirmedAt?: SortOrderInput | SortOrder
     updatedAt?: SortOrder
     createdAt?: SortOrder
     refreshTokens?: RefreshTokenOrderByRelationAggregateInput
@@ -4559,6 +4575,7 @@ export namespace Prisma {
     name?: StringNullableFilter<"User"> | string | null
     provider?: StringFilter<"User"> | string
     providerId?: StringFilter<"User"> | string
+    emailConfirmedAt?: DateTimeNullableFilter<"User"> | Date | string | null
     updatedAt?: DateTimeFilter<"User"> | Date | string
     createdAt?: DateTimeFilter<"User"> | Date | string
     refreshTokens?: RefreshTokenListRelationFilter
@@ -4572,6 +4589,7 @@ export namespace Prisma {
     name?: SortOrderInput | SortOrder
     provider?: SortOrder
     providerId?: SortOrder
+    emailConfirmedAt?: SortOrderInput | SortOrder
     updatedAt?: SortOrder
     createdAt?: SortOrder
     _count?: UserCountOrderByAggregateInput
@@ -4589,6 +4607,7 @@ export namespace Prisma {
     name?: StringNullableWithAggregatesFilter<"User"> | string | null
     provider?: StringWithAggregatesFilter<"User"> | string
     providerId?: StringWithAggregatesFilter<"User"> | string
+    emailConfirmedAt?: DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
     updatedAt?: DateTimeWithAggregatesFilter<"User"> | Date | string
     createdAt?: DateTimeWithAggregatesFilter<"User"> | Date | string
   }
@@ -4735,6 +4754,7 @@ export namespace Prisma {
     name?: string | null
     provider: string
     providerId: string
+    emailConfirmedAt?: Date | string | null
     updatedAt?: Date | string
     createdAt?: Date | string
     refreshTokens?: RefreshTokenCreateNestedManyWithoutUserInput
@@ -4748,6 +4768,7 @@ export namespace Prisma {
     name?: string | null
     provider: string
     providerId: string
+    emailConfirmedAt?: Date | string | null
     updatedAt?: Date | string
     createdAt?: Date | string
     refreshTokens?: RefreshTokenUncheckedCreateNestedManyWithoutUserInput
@@ -4761,6 +4782,7 @@ export namespace Prisma {
     name?: NullableStringFieldUpdateOperationsInput | string | null
     provider?: StringFieldUpdateOperationsInput | string
     providerId?: StringFieldUpdateOperationsInput | string
+    emailConfirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     refreshTokens?: RefreshTokenUpdateManyWithoutUserNestedInput
@@ -4774,6 +4796,7 @@ export namespace Prisma {
     name?: NullableStringFieldUpdateOperationsInput | string | null
     provider?: StringFieldUpdateOperationsInput | string
     providerId?: StringFieldUpdateOperationsInput | string
+    emailConfirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     refreshTokens?: RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
@@ -4787,6 +4810,7 @@ export namespace Prisma {
     name?: string | null
     provider: string
     providerId: string
+    emailConfirmedAt?: Date | string | null
     updatedAt?: Date | string
     createdAt?: Date | string
   }
@@ -4798,6 +4822,7 @@ export namespace Prisma {
     name?: NullableStringFieldUpdateOperationsInput | string | null
     provider?: StringFieldUpdateOperationsInput | string
     providerId?: StringFieldUpdateOperationsInput | string
+    emailConfirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -4809,6 +4834,7 @@ export namespace Prisma {
     name?: NullableStringFieldUpdateOperationsInput | string | null
     provider?: StringFieldUpdateOperationsInput | string
     providerId?: StringFieldUpdateOperationsInput | string
+    emailConfirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -4988,6 +5014,17 @@ export namespace Prisma {
     not?: NestedStringNullableFilter<$PrismaModel> | string | null
   }
 
+  export type DateTimeNullableFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
+  }
+
   export type DateTimeFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
@@ -5031,6 +5068,7 @@ export namespace Prisma {
     name?: SortOrder
     provider?: SortOrder
     providerId?: SortOrder
+    emailConfirmedAt?: SortOrder
     updatedAt?: SortOrder
     createdAt?: SortOrder
   }
@@ -5042,6 +5080,7 @@ export namespace Prisma {
     name?: SortOrder
     provider?: SortOrder
     providerId?: SortOrder
+    emailConfirmedAt?: SortOrder
     updatedAt?: SortOrder
     createdAt?: SortOrder
   }
@@ -5053,6 +5092,7 @@ export namespace Prisma {
     name?: SortOrder
     provider?: SortOrder
     providerId?: SortOrder
+    emailConfirmedAt?: SortOrder
     updatedAt?: SortOrder
     createdAt?: SortOrder
   }
@@ -5091,6 +5131,20 @@ export namespace Prisma {
     _count?: NestedIntNullableFilter<$PrismaModel>
     _min?: NestedStringNullableFilter<$PrismaModel>
     _max?: NestedStringNullableFilter<$PrismaModel>
+  }
+
+  export type DateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedDateTimeNullableFilter<$PrismaModel>
+    _max?: NestedDateTimeNullableFilter<$PrismaModel>
   }
 
   export type DateTimeWithAggregatesFilter<$PrismaModel = never> = {
@@ -5215,6 +5269,10 @@ export namespace Prisma {
     set?: string | null
   }
 
+  export type NullableDateTimeFieldUpdateOperationsInput = {
+    set?: Date | string | null
+  }
+
   export type DateTimeFieldUpdateOperationsInput = {
     set?: Date | string
   }
@@ -5332,6 +5390,17 @@ export namespace Prisma {
     not?: NestedStringNullableFilter<$PrismaModel> | string | null
   }
 
+  export type NestedDateTimeNullableFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
+  }
+
   export type NestedDateTimeFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
@@ -5397,6 +5466,20 @@ export namespace Prisma {
     gt?: number | IntFieldRefInput<$PrismaModel>
     gte?: number | IntFieldRefInput<$PrismaModel>
     not?: NestedIntNullableFilter<$PrismaModel> | number | null
+  }
+
+  export type NestedDateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedDateTimeNullableFilter<$PrismaModel>
+    _max?: NestedDateTimeNullableFilter<$PrismaModel>
   }
 
   export type NestedDateTimeWithAggregatesFilter<$PrismaModel = never> = {
@@ -5532,6 +5615,7 @@ export namespace Prisma {
     name?: string | null
     provider: string
     providerId: string
+    emailConfirmedAt?: Date | string | null
     updatedAt?: Date | string
     createdAt?: Date | string
     refreshTokens?: RefreshTokenCreateNestedManyWithoutUserInput
@@ -5544,6 +5628,7 @@ export namespace Prisma {
     name?: string | null
     provider: string
     providerId: string
+    emailConfirmedAt?: Date | string | null
     updatedAt?: Date | string
     createdAt?: Date | string
     refreshTokens?: RefreshTokenUncheckedCreateNestedManyWithoutUserInput
@@ -5572,6 +5657,7 @@ export namespace Prisma {
     name?: NullableStringFieldUpdateOperationsInput | string | null
     provider?: StringFieldUpdateOperationsInput | string
     providerId?: StringFieldUpdateOperationsInput | string
+    emailConfirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     refreshTokens?: RefreshTokenUpdateManyWithoutUserNestedInput
@@ -5584,6 +5670,7 @@ export namespace Prisma {
     name?: NullableStringFieldUpdateOperationsInput | string | null
     provider?: StringFieldUpdateOperationsInput | string
     providerId?: StringFieldUpdateOperationsInput | string
+    emailConfirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     refreshTokens?: RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
@@ -5596,6 +5683,7 @@ export namespace Prisma {
     name?: string | null
     provider: string
     providerId: string
+    emailConfirmedAt?: Date | string | null
     updatedAt?: Date | string
     createdAt?: Date | string
     account?: AccountCreateNestedOneWithoutUserInput
@@ -5608,6 +5696,7 @@ export namespace Prisma {
     name?: string | null
     provider: string
     providerId: string
+    emailConfirmedAt?: Date | string | null
     updatedAt?: Date | string
     createdAt?: Date | string
     account?: AccountUncheckedCreateNestedOneWithoutUserInput
@@ -5636,6 +5725,7 @@ export namespace Prisma {
     name?: NullableStringFieldUpdateOperationsInput | string | null
     provider?: StringFieldUpdateOperationsInput | string
     providerId?: StringFieldUpdateOperationsInput | string
+    emailConfirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     account?: AccountUpdateOneWithoutUserNestedInput
@@ -5648,6 +5738,7 @@ export namespace Prisma {
     name?: NullableStringFieldUpdateOperationsInput | string | null
     provider?: StringFieldUpdateOperationsInput | string
     providerId?: StringFieldUpdateOperationsInput | string
+    emailConfirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     account?: AccountUncheckedUpdateOneWithoutUserNestedInput

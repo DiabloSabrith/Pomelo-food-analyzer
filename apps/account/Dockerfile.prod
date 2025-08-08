@@ -24,6 +24,7 @@ RUN npm install --omit=dev && \
 # Copy the built application and Prisma schema from the build stage
 COPY --from=build /app/dist/apps/account ./dist
 COPY --from=build /app/apps/scan/prisma ./prisma
+COPY --from=build /app/mail-templates ./mail-templates
 
 # Run Prisma generation, migrations, and start the app at runtime
 CMD npx prisma generate && \

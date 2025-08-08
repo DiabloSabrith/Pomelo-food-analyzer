@@ -1,17 +1,21 @@
+import { MailService } from "@app/mail";
 import { Controller, Get } from '@nestjs/common';
-import { ConfigService } from "@nestjs/config";
 import { AppService } from './app.service';
 
 @Controller()
 export class AppController {
     constructor(
-        private readonly configService: ConfigService,
         private readonly appService: AppService,
+        private readonly mailService: MailService,
     ) {
     }
 
     @Get()
     getHello(): string {
+        this.mailService.sendUserConfirmation(
+            'katik7979@gmail.com',
+            'token-poken'
+        )
         return this.appService.getHello();
     }
 }

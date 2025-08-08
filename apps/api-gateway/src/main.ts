@@ -3,7 +3,7 @@ import { ValidationPipe } from "@nestjs/common";
 import { ConfigService } from "@nestjs/config";
 import { NestFactory } from "@nestjs/core";
 import { MicroserviceOptions } from "@nestjs/microservices";
-import * as cookieParser from "cookie-parser";
+import cookieParser from "cookie-parser";
 import { AxiosHttpExceptionFilter } from "../filters/axios-http-exception.filter";
 import { AppModule } from "./app.module";
 
