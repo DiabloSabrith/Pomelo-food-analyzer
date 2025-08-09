@@ -21,15 +21,17 @@ export class MailModule {
                     imports: [ConfigModule],
                     useFactory: async (configService: ConfigService): Promise<MailerOptions> => {
                         const config = getMailConfig(configService);
+                        console.log(config)
                         return {
                             transport: {
                                 host: config.host,
                                 port: config.port,
-                                secure: config.secure,
                                 auth: {
                                     user: config.user,
                                     pass: config.password,
                                 },
+                                // debug: true,
+                                logger: true
                             },
                             defaults: {
                                 from: config.from,
