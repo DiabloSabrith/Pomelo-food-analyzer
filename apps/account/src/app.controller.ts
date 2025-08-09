@@ -12,9 +12,9 @@ export class AppController {
 
     @Get()
     getHello(): string {
-        this.mailService.sendUserConfirmation(
+        this.mailService.sendConfirmEmail(
             'katik7979@gmail.com',
-            'token-poken'
+            'https://pomelo.colorbit.ru'
         )
         return this.appService.getHello();
     }

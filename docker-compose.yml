@@ -84,6 +84,7 @@ services:
       - ${ACCOUNT_PORT}:${ACCOUNT_PORT}
     volumes:
       - ./apps/account:/app/apps/account
+      - ./mail-templates:/app/mail-templates
       - ./libs:/app/libs
     environment:
       - NODE_ENV=development
