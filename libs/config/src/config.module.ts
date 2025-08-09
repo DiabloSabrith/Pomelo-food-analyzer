@@ -56,6 +56,12 @@ import * as Joi from 'joi';
                 GOOGLE_CLIENT_ID    : Joi.string().required(),
                 GOOGLE_CLIENT_SECRET: Joi.string().required(),
                 GOOGLE_CALLBACK_URL : Joi.string().uri().required(),
+
+                // Mail
+                MAIL_HOST: Joi.string().required(),
+                MAIL_PORT: Joi.number().required(),
+                MAIL_USER: Joi.string().required(),
+                MAIL_PASSWORD: Joi.string().required(),
             }),
             validationOptions: {
                 abortEarly: false, // Show all validation errors

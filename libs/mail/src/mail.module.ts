@@ -21,7 +21,6 @@ export class MailModule {
                     imports: [ConfigModule],
                     useFactory: async (configService: ConfigService): Promise<MailerOptions> => {
                         const config = getMailConfig(configService);
-                        console.log(config)
                         return {
                             transport: {
                                 host: config.host,
@@ -34,7 +33,7 @@ export class MailModule {
                                 logger: true
                             },
                             defaults: {
-                                from: config.from,
+                                from: config.user,
                             },
                             template: {
                                 dir: join(process.cwd(), options?.mailTemplatesDir ?? 'mail-templates'),
