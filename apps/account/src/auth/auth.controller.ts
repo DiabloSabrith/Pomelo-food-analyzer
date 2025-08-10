@@ -5,6 +5,8 @@ import { LocalAuthGuard } from "@account/auth/guards/local-auth.guard";
 import { getDeviceInfo } from "@account/auth/helpers/get-device-info";
 import { AuthGuard, GetUser } from "@app/auth";
 import { AccountLogin, AccountLogout, AccountRefresh, AccountRegister } from "@app/contracts";
+import { AccountConfirm } from "@app/contracts/account/account.confirm";
+import { AccountSendEmailConfirmation } from "@app/contracts/account/account.send-email-confirmation";
 import { AccountValidate } from "@app/contracts/account/account.validate";
 import { User } from "@app/interfaces";
 import { Body, Controller, Get, Post, Query, Req, Res, UseGuards } from '@nestjs/common';
@@ -77,13 +79,15 @@ export class AuthController {
 
     @Get('send-email-confirmation')
     @UseGuards(AuthGuard)
-    async sendEmailConfirmation(@GetUser() user: User) {
+    async sendEmailConfirmation(@GetUser() user: User): Promise<AccountSendEmailConfirmation.Response> {
        return this.authService.sendEmailConfirmation(user);
     }
 
     @Get('confirm')
-    async confirmEmail(@Query('token') token: string) {
-        return this.authService.confirmEmail(token);
+    async confirmEmail(@Query('token') token: string): Promise<AccountConfirm.Response> {
+        return {
+            message: await this.authService.confirmEmail(token)
+        };
     }
 
     @UseGuards(JwtAuthGuard)

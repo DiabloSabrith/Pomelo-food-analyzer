@@ -12,6 +12,7 @@ import { AccountEntity } from "@account/user/entities/account.entity";
 import { UserEntity } from "@account/user/entities/user.entity";
 import { UserRepository } from "@account/user/repositories/user.repository";
 import { AccountLogin, AccountRegister } from "@app/contracts";
+import { AccountSendEmailConfirmation } from "@app/contracts/account/account.send-email-confirmation";
 import { User } from "@app/interfaces";
 import { MailService } from "@app/mail";
 import {
@@ -251,7 +252,9 @@ export class AuthService {
         }, res);
     }
 
-    async sendEmailConfirmation(user: User) {
+    async sendEmailConfirmation(user: User): Promise<AccountSendEmailConfirmation.Response>  {
+        if(user.emailConfirmedAt) throw new BadRequestException('Почта уже подтверждена')
+        
         const config = getEmailConfirmationConfig(this.configService)
         const payload: JwtEmailConfirmPayload = { sub: user.id };
         const token = this.jwtService.sign(payload, {
@@ -267,7 +270,7 @@ export class AuthService {
         }
     }
 
-    async confirmEmail(token: string) {
+    async confirmEmail(token: string): Promise<string> {
         if (!token) throw new BadRequestException('token is not provided')
 
         let payload: JwtEmailConfirmPayload;

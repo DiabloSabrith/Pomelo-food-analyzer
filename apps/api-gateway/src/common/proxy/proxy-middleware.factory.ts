@@ -4,8 +4,8 @@ export function proxyMiddlewareFactory(target: string) {
     return createProxyMiddleware({
         target,
         xfwd        : true, // Add x-forwarded-for header
-        ignorePath: true, // Set target url with path manually
         changeOrigin: true,
+        // ignorePath: true, // Set target url with path manually (conflicts with query params)
 
         followRedirects: false,
 

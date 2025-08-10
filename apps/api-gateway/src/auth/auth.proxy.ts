@@ -1,19 +1,14 @@
-import {
-    AccountGoogleAuth,
-    AccountGoogleCallback,
-    AccountLogin,
-    AccountLogout,
-    AccountRefresh,
-    AccountRegister
-} from "@app/contracts";
+import { microserviceUrls } from "@app/config";
 
 export const AUTH_PROXY = [
-    { path: '/auth/register', target: AccountRegister.url },
-    { path: '/auth/login', target: AccountLogin.url },
-    { path: '/auth/google', target: AccountGoogleAuth.url },
-    { path: '/auth/google/callback', target: AccountGoogleCallback.url },
-    { path: '/auth/refresh', target: AccountRefresh.url },
-    { path: '/auth/logout', target: AccountLogout.url },
+    { path: '/auth/register', target: microserviceUrls.account },
+    { path: '/auth/login', target: microserviceUrls.account },
+    { path: '/auth/google', target: microserviceUrls.account },
+    { path: '/auth/google/callback', target: microserviceUrls.account },
+    { path: '/auth/refresh', target: microserviceUrls.account },
+    { path: '/auth/logout', target: microserviceUrls.account },
+    { path: '/auth/send-email-confirmation', target: microserviceUrls.account },
+    { path: '/auth/confirm', target: microserviceUrls.account },
 
     { path: '/users/me', target: 'http://account:3010/users/me' },
 ];
