@@ -10,9 +10,11 @@ export interface User {
 
     provider: string;
     providerId: string;
+    tokenVersion: number;
 
+    emailConfirmedAt?: Date | string;
     updatedAt?: Date | string;
     createdAt?: Date | string;
 }
 
-export type PublicUser = Omit<User, 'password' | 'providerId'>
+export type PublicUser = Omit<User, 'password' | 'providerId' | 'tokenVersion'>

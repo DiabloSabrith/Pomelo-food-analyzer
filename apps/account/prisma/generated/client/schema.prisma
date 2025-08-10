@@ -20,13 +20,14 @@ model User {
   password String?
   name     String?
 
+  // Account for additional information
+  account Account?
+
   provider   String // email | google | github | vk etc.
   providerId String // Social ID or email (for unique)
 
   refreshTokens RefreshToken[]
-
-  // Account for additional information
-  account Account?
+  tokenVersion  Int            @default(0) @map("token_version")
 
   emailConfirmedAt DateTime? @map("email_confirmed_at")
 

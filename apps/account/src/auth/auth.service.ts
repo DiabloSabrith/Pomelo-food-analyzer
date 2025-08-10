@@ -18,8 +18,6 @@ import { JwtService } from '@nestjs/jwt';
 import { Cron, CronExpression } from "@nestjs/schedule";
 import { Response } from "express";
 
-type AddProperty<T, K extends string, V> = T & { [P in K]: V }
-
 @Injectable()
 export class AuthService {
     constructor(
@@ -51,8 +49,13 @@ export class AuthService {
      */
     async validateUserByJwt(payload: JwtPayload): Promise<User | null> {
         const user = await this.userRepository.findOneById(payload.sub);
-
         if (!user) return null;
+
+        // Access token has a version that can be updated,
+        // for example after password reset,
+        // then all access tokens for all this user's sessions
+        // must be immediately revoked
+        if (user.tokenVersion !== payload.version) return null;
 
         return user;
     }
@@ -97,8 +100,6 @@ export class AuthService {
                     createdAt : new Date(),
                     updatedAt : new Date(),
                 }));
-
-                // TODO: Save name and avatar for social login
             }
         }
 
@@ -123,6 +124,10 @@ export class AuthService {
 
         const user = await this.userRepository.findOneById(existRefreshToken.userId);
         if (!user) return null;
+
+        // If user.accessTokenVersion changes
+        // immediately revoke all user's tokens
+        if (user.tokenVersion !== this.jwtService.decode(token).version) return null;
 
         return {
             ...user,
@@ -276,7 +281,12 @@ export class AuthService {
         refreshExpiresAt: Date;
     } {
         // Access token
-        const payload: JwtPayload = { email: user.email, sub: user.id };
+        const payload: JwtPayload = {
+            sub: user.id,
+            email: user.email,
+            version: user.tokenVersion
+        };
+
         const accessToken = this.jwtService.sign(payload, {
             secret   : getJwtConfig(this.configService).secret,
             expiresIn: getJwtConfig(this.configService).expiration,
@@ -285,14 +295,17 @@ export class AuthService {
         const accessExpiresAt = new Date((accessDecoded.exp ?? 0) * 1000);
 
         // Refresh token
-        const refreshPayload: JwtRefreshPayload = { email: user.email, sub: user.id };
+        const refreshPayload: JwtRefreshPayload = {
+            sub: user.id,
+            email: user.email,
+            version: user.tokenVersion
+        };
         const refreshToken = this.jwtService.sign(refreshPayload, {
             secret   : getJwtRefreshConfig(this.configService).secret,
             expiresIn: getJwtRefreshConfig(this.configService).expiration,
         });
         const refreshDecoded: JwtRefreshPayload = this.jwtService.decode(refreshToken);
         const refreshExpiresAt = new Date((refreshDecoded.exp ?? 0) * 1000);
-
 
         return {
             accessToken,

@@ -5,15 +5,20 @@ import { compare, genSalt, hash } from 'bcryptjs';
 export class UserEntity implements User {
     id: string;
     email: string;
+
     provider: string;
     providerId: string;
+    tokenVersion: number;
+
     accountId?: string;
     account: AccountEntity;
 
+    emailConfirmedAt?: Date | string;
     createdAt?: Date | string;
     updatedAt?: Date | string;
 
     password?: string;
+
 
     // List of events that should be dispatched when entity changes.
     // events: IDomainEvent[] = [];
@@ -22,6 +27,7 @@ export class UserEntity implements User {
         if (user.id) this.id = user.id;
         this.email = user.email ?? '';
         this.password = user.password ?? '';
+        this.tokenVersion = user.tokenVersion ?? 0;
 
         this.provider = user.provider ?? '';
         this.providerId = user.providerId ?? '';
@@ -29,6 +35,7 @@ export class UserEntity implements User {
         this.accountId = user.accountId || undefined;
         this.account = new AccountEntity(user.account ?? {});
 
+        this.emailConfirmedAt = user.emailConfirmedAt || undefined
         this.createdAt = user.createdAt || undefined
         this.updatedAt = user.updatedAt || undefined;
     }
@@ -62,7 +69,7 @@ export class UserEntity implements User {
      * Return public profile object of the user info.
      */
     public getPublicProfile(): PublicUser {
-        const {password, providerId, ...user} = this;
+        const {password, providerId, tokenVersion, ...user} = this;
 
         return user;
     }
