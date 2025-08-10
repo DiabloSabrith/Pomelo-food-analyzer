@@ -35,7 +35,7 @@ export class UserEntity implements User {
         this.accountId = user.accountId || undefined;
         this.account = new AccountEntity(user.account ?? {});
 
-        this.emailConfirmedAt = user.emailConfirmedAt || undefined
+        this.emailConfirmedAt = user.emailConfirmedAt || undefined;
         this.createdAt = user.createdAt || undefined
         this.updatedAt = user.updatedAt || undefined;
     }

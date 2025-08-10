@@ -85,6 +85,7 @@ export class AuthService {
             if (user) {
                 // Link provider to existing user
                 const userEntity = new UserEntity(user).setProvider(provider, providerId);
+                if (!userEntity.emailConfirmedAt) userEntity.emailConfirmedAt = new Date();
                 await this.userRepository.update(userEntity);
             } else {
                 // Create new user
@@ -97,6 +98,7 @@ export class AuthService {
                     }),
                     provider  : provider,
                     providerId: providerId,
+                    emailConfirmedAt: new Date(),
                     createdAt : new Date(),
                     updatedAt : new Date(),
                 }));

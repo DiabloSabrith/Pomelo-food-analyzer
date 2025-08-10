@@ -39,7 +39,7 @@ model User {
 
 model Account {
   id     String @id @default(uuid())
-  user   User   @relation(fields: [userId], references: [id])
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
   userId String @unique
 
   avatar String?
@@ -54,7 +54,7 @@ model Account {
 model RefreshToken {
   id     String @id @default(uuid())
   userId String
-  user   User   @relation(fields: [userId], references: [id])
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   hashedToken String  @unique
   userAgent   String?

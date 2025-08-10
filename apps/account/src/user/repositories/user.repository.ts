@@ -51,12 +51,13 @@ export class UserRepository {
     }
 
     async update(data: UserEntity) {
+        const {userId, ...account} = data.account;
         return this.prismaService.user.update({
             where: { id: data.id },
             data: {
                 ...data,
                 account: {
-                    create: data.account
+                    update: account,
                 }
             },
             include: { account: true }
