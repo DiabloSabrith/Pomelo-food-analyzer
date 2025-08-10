@@ -12,7 +12,7 @@ export class AppController {
 
     @Get()
     getHello(): string {
-        this.mailService.sendConfirmEmail(
+        this.mailService.sendResetPassword(
             'katik7979@gmail.com',
             'https://pomelo.colorbit.ru'
         )
