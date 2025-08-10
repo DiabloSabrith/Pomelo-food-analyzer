@@ -2,6 +2,7 @@ import { DatabaseModule } from "@account/database/database.module";
 import { ConfigModule } from "@app/config/config.module";
 import { MailModule } from "@app/mail";
 import { MetricsModule } from "@app/metrics";
+import { HttpModule } from "@nestjs/axios";
 import { Module } from '@nestjs/common';
 import { ScheduleModule } from "@nestjs/schedule";
 import { AppController } from './app.controller';
@@ -13,6 +14,9 @@ import { UserModule } from './user/user.module';
     imports: [
         MailModule.forRoot(),
         ScheduleModule.forRoot(),
+        HttpModule.register({
+            global: true
+        }),
         DatabaseModule,
         MetricsModule,
         ConfigModule,

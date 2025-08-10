@@ -52,6 +52,9 @@ import * as Joi from 'joi';
                 ACCESS_TOKEN_EXPIRATION : Joi.string().required(),
                 REFRESH_TOKEN_SECRET    : Joi.string().required(),
                 REFRESH_TOKEN_EXPIRATION: Joi.string().required(),
+                EMAIL_CONFIRM_TOKEN_SECRET: Joi.string().required(),
+                PASSWORD_RESET_TOKEN_SECRET: Joi.string().required(),
+                EMAIL_CONFIRM_URL: Joi.string().uri().required(),
 
                 GOOGLE_CLIENT_ID    : Joi.string().required(),
                 GOOGLE_CLIENT_SECRET: Joi.string().required(),

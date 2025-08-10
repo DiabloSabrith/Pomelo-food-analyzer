@@ -3,11 +3,11 @@ import { JwtAuthGuard } from "@account/auth/guards/jwt-auth.guard";
 import { JwtRefreshGuard } from "@account/auth/guards/jwt-refresh.guard";
 import { LocalAuthGuard } from "@account/auth/guards/local-auth.guard";
 import { getDeviceInfo } from "@account/auth/helpers/get-device-info";
-import { GetUser } from "@app/auth";
+import { AuthGuard, GetUser } from "@app/auth";
 import { AccountLogin, AccountLogout, AccountRefresh, AccountRegister } from "@app/contracts";
 import { AccountValidate } from "@app/contracts/account/account.validate";
 import { User } from "@app/interfaces";
-import { Body, Controller, Get, Post, Req, Res, UseGuards } from '@nestjs/common';
+import { Body, Controller, Get, Post, Query, Req, Res, UseGuards } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { Request, Response } from "express";
 import { AuthService } from './auth.service';
@@ -73,6 +73,17 @@ export class AuthController {
             oldToken: req.user.refreshToken,
             ...getDeviceInfo(req)
         }, res);
+    }
+
+    @Get('send-email-confirmation')
+    @UseGuards(AuthGuard)
+    async sendEmailConfirmation(@GetUser() user: User) {
+       return this.authService.sendEmailConfirmation(user);
+    }
+
+    @Get('confirm')
+    async confirmEmail(@Query('token') token: string) {
+        return this.authService.confirmEmail(token);
     }
 
     @UseGuards(JwtAuthGuard)

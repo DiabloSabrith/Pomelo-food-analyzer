@@ -1,18 +1,26 @@
 import { RefreshToken, RefreshTokenEntity } from "@account/auth/entities/refresh-token.entity";
 import { DeviceInfo } from "@account/auth/helpers/get-device-info";
+import { JwtEmailConfirmPayload } from "@account/auth/interfaces/jwt-email-confirm.interface";
 import { JwtPayload } from "@account/auth/interfaces/jwt-payload.interface";
 import { JwtRefreshPayload } from "@account/auth/interfaces/jwt-refresh-payload.interface";
 import { OAuthPayload } from "@account/auth/interfaces/oauth-payload.interface";
 import { RefreshTokenRepository } from "@account/auth/repositories/refresh-token.repository";
+import { getEmailConfirmationConfig } from "@account/configs/email-confirmation.config";
 import { getJwtRefreshConfig } from "@account/configs/jwt-refresh.config";
 import { getJwtConfig } from "@account/configs/jwt.config";
-import { PrismaService } from "@account/database/prisma.service";
 import { AccountEntity } from "@account/user/entities/account.entity";
 import { UserEntity } from "@account/user/entities/user.entity";
 import { UserRepository } from "@account/user/repositories/user.repository";
 import { AccountLogin, AccountRegister } from "@app/contracts";
 import { User } from "@app/interfaces";
-import { ConflictException, Injectable, UnauthorizedException } from '@nestjs/common';
+import { MailService } from "@app/mail";
+import {
+    BadRequestException,
+    ConflictException,
+    Injectable,
+    NotFoundException,
+    UnauthorizedException
+} from '@nestjs/common';
 import { ConfigService } from "@nestjs/config";
 import { JwtService } from '@nestjs/jwt';
 import { Cron, CronExpression } from "@nestjs/schedule";
@@ -25,7 +33,7 @@ export class AuthService {
         private readonly refreshTokenRepository: RefreshTokenRepository,
         private readonly configService: ConfigService,
         private readonly jwtService: JwtService,
-        private readonly prismaService: PrismaService,
+        private readonly mailService: MailService,
     ) {
     }
 
@@ -241,6 +249,49 @@ export class AuthService {
             user: existUser,
             ...deviceInfo,
         }, res);
+    }
+
+    async sendEmailConfirmation(user: User) {
+        const config = getEmailConfirmationConfig(this.configService)
+        const payload: JwtEmailConfirmPayload = { sub: user.id };
+        const token = this.jwtService.sign(payload, {
+            secret   : config.secret,
+            expiresIn: '1d',
+        });
+        const confirmUrl = config.confirmUrl + '?token=' + token;
+
+        await this.mailService.sendConfirmEmail(user.email, confirmUrl);
+
+        return {
+            success: true
+        }
+    }
+
+    async confirmEmail(token: string) {
+        if (!token) throw new BadRequestException('token is not provided')
+
+        let payload: JwtEmailConfirmPayload;
+
+        try {
+            const config = getEmailConfirmationConfig(this.configService)
+            payload = this.jwtService.verify(token, {
+                secret: config.secret,
+            });
+        } catch (e) {
+            throw new UnauthorizedException('Неверный или просроченный токен');
+        }
+
+        const user = await this.userRepository.findOneById(payload.sub);
+        if (!user) throw new NotFoundException('Такой пользователь не найден');
+        const userEntity = new UserEntity(user);
+
+        if (!userEntity.emailConfirmedAt) {
+            userEntity.emailConfirmedAt = new Date();
+            await this.userRepository.update(userEntity);
+            return 'Почта успешно подтверждена';
+        } else {
+            return 'Почта уже была подтверждена ранее'
+        }
     }
 
     async logout(res: Response) {
