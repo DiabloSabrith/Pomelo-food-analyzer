@@ -29,7 +29,8 @@ export class ScanRepository {
             },
             orderBy: {
                 createdAt: 'desc'
-            }
+            },
+            take: 15
         }) as Promise<Scan[]>;
     }
 
