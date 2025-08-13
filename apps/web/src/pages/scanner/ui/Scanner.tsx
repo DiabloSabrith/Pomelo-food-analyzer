@@ -66,7 +66,7 @@ export const Scanner: FC = observer(() => {
                 }}
             />
 
-            <div className="h-screen w-screen relative">
+            <div className="size-full relative">
 
                 {scannerMode == 'photo' && <PhotoScanner/>}
                 {scannerMode == 'manual' && <ManualScanner/>}
