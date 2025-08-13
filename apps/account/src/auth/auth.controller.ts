@@ -4,7 +4,14 @@ import { JwtRefreshGuard } from "@account/auth/guards/jwt-refresh.guard";
 import { LocalAuthGuard } from "@account/auth/guards/local-auth.guard";
 import { getDeviceInfo } from "@account/auth/helpers/get-device-info";
 import { AuthGuard, GetUser } from "@app/auth";
-import { AccountLogin, AccountLogout, AccountRefresh, AccountRegister } from "@app/contracts";
+import {
+    AccountLogin,
+    AccountLogout,
+    AccountRefresh,
+    AccountRegister,
+    AccountResetPassword,
+    AccountSendResetPassword
+} from "@app/contracts";
 import { AccountConfirm } from "@app/contracts/account/account.confirm";
 import { AccountSendEmailConfirmation } from "@app/contracts/account/account.send-email-confirmation";
 import { AccountValidate } from "@app/contracts/account/account.validate";
@@ -96,6 +103,22 @@ export class AuthController {
         return this.authService.logout(res);
     }
 
+    @Post('send-reset-password')
+    async sendResetPassword(
+        @Body() dto: AccountSendResetPassword.Request,
+    ): Promise<AccountSendResetPassword.Response> {
+        return this.authService.sendResetPassword(dto.email);
+    }
+
+    @Post('reset-password')
+    async resetPassword(
+        @Body() dto: AccountResetPassword.Request,
+    ): Promise<AccountResetPassword.Response> {
+        return {
+            message: await this.authService.resetPassword(dto.token, dto.password)
+        };
+    }
+
     // @UseGuards(JwtAuthGuard)
     // @Post('logout-all')
     // async logoutAll(@Req() req): Promise<AccountLogoutAll.Response> {
@@ -103,6 +126,10 @@ export class AuthController {
     //     return { success: true };
     // }
 
+    /**
+     * Public endpoint that used to check if user is authorized from another microservice.
+     * @param user
+     */
     @UseGuards(JwtAuthGuard)
     @Post('validate')
     async validate (@GetUser() user: User): Promise<AccountValidate.Response> {

@@ -1,17 +1,19 @@
 import { RefreshToken, RefreshTokenEntity } from "@account/auth/entities/refresh-token.entity";
 import { DeviceInfo } from "@account/auth/helpers/get-device-info";
 import { JwtEmailConfirmPayload } from "@account/auth/interfaces/jwt-email-confirm.interface";
+import { JwtPasswordResetInterface } from "@account/auth/interfaces/jwt-password-reset.interface";
 import { JwtPayload } from "@account/auth/interfaces/jwt-payload.interface";
 import { JwtRefreshPayload } from "@account/auth/interfaces/jwt-refresh-payload.interface";
 import { OAuthPayload } from "@account/auth/interfaces/oauth-payload.interface";
 import { RefreshTokenRepository } from "@account/auth/repositories/refresh-token.repository";
 import { getEmailConfirmationConfig } from "@account/configs/email-confirmation.config";
+import { getJwtPasswordResetConfig } from "@account/configs/jwt-password-reset.config";
 import { getJwtRefreshConfig } from "@account/configs/jwt-refresh.config";
 import { getJwtConfig } from "@account/configs/jwt.config";
 import { AccountEntity } from "@account/user/entities/account.entity";
 import { UserEntity } from "@account/user/entities/user.entity";
 import { UserRepository } from "@account/user/repositories/user.repository";
-import { AccountLogin, AccountRegister } from "@app/contracts";
+import { AccountLogin, AccountRegister, AccountSendResetPassword } from "@app/contracts";
 import { AccountSendEmailConfirmation } from "@app/contracts/account/account.send-email-confirmation";
 import { User } from "@app/interfaces";
 import { MailService } from "@app/mail";
@@ -299,6 +301,50 @@ export class AuthService {
         }
     }
 
+    async sendResetPassword(email: string): Promise<AccountSendResetPassword.Response>  {
+        const user = await this.userRepository.findOneByEmail(email);
+        console.log(user)
+        if(!user) throw new BadRequestException('Пользователь с таким email не найден')
+
+        const config = getJwtPasswordResetConfig(this.configService)
+        const payload: JwtPasswordResetInterface = { sub: user.id };
+        const token = this.jwtService.sign(payload, {
+            secret   : config.secret,
+            expiresIn: '30m',
+        });
+        const resetUrl = config.resetUrl + '?token=' + token;
+
+        await this.mailService.sendResetPassword(user.email, resetUrl);
+
+        return {
+            success: true
+        }
+    }
+
+    async resetPassword(token: string, newPassword: string): Promise<string> {
+        if (!token) throw new BadRequestException('token is not provided')
+
+        let payload: JwtPasswordResetInterface;
+
+        try {
+            const config = getJwtPasswordResetConfig(this.configService)
+            payload = this.jwtService.verify(token, {
+                secret: config.secret,
+            });
+        } catch (e) {
+            throw new UnauthorizedException('Неверный или просроченный токен');
+        }
+
+        const user = await this.userRepository.findOneById(payload.sub);
+        if (!user) throw new NotFoundException('Такой пользователь не найден');
+        const userEntity = new UserEntity(user);
+
+        await userEntity.setPassword(newPassword)
+        await this.userRepository.update(userEntity);
+        
+        return 'Пароль успешно изменен';
+    }
+
     async logout(res: Response) {
         res.clearCookie('access_token');
         res.clearCookie('refresh_token');
@@ -308,18 +354,6 @@ export class AuthService {
         }
     }
 
-    // /**
-    //  * On logout, revoke the used refresh token
-    //  */
-    // async logout(token: string) {
-    //     const { hashedToken } = new RefreshTokenEntity({}).setToken(
-    //         token,
-    //         getJwtRefreshConfig(this.configService).secret
-    //     );
-    //
-    //     await this.refreshTokenRepository.revokeToken(hashedToken);
-    // }
-    //
     // /**
     //  * Delete all user's refresh tokens (logout all sessions).
     //  * @param userId
@@ -406,26 +440,6 @@ export class AuthService {
         // Save refresh_token to db with additional device info
         await this.refreshTokenRepository.saveToken(refreshTokenEntity);
     }
-
-
-    // async socialLogin(provider: string, providerId: string, email?: string): Promise<User> {
-    //     const existUser = await this.userRepository.findOneByEmail(email ?? '');
-    //     if (
-    //         existUser &&
-    //         providerId &&
-    //         existUser.provider === provider &&
-    //         existUser.providerId === providerId
-    //     ) return existUser
-    //
-    //     const newUser = new UserEntity({
-    //         id   : '',
-    //         email: email ?? `${providerId}@${provider}.oauth.local`,
-    //         provider,
-    //         providerId,
-    //     });
-    //
-    //     return this.userRepository.create(newUser);
-    // }
 
     /**
      * Every day clean database from expired refresh tokens
