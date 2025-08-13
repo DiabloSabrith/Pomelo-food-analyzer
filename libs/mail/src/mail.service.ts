@@ -3,29 +3,39 @@ import { Injectable } from '@nestjs/common';
 
 @Injectable()
 export class MailService {
-    constructor(private readonly mailerService: MailerService) {}
+    constructor(private readonly mailerService: MailerService) {
+    }
 
     async sendConfirmEmail(email: string, confirmUrl: string) {
         await this.mailerService.sendMail({
-            to: email,
-            subject: 'Подтвердите вашу почту | Pomelo — Анализ состава продуктов',
+            to      : email,
+            subject : 'Подтвердите вашу почту | Pomelo — Анализ состава продуктов',
             template: 'confirm-email',
-            context: {
+            context : {
                 confirmUrl,
                 year: new Date().getFullYear(),
             },
+            text    : `Привет!
+Молодец, что используешь Pomelo и следишь за своим здоровьем!
+Чтобы подтвердить почту, перейди по этой ссылке: ${confirmUrl}
+
+Pomelo — Анализ состава продуктов © ${new Date().getFullYear()}`
         });
     }
 
     async sendResetPassword(email: string, resetUrl: string) {
         await this.mailerService.sendMail({
-            to: email,
-            subject: 'Сброс пароля | Pomelo — Анализ состава продуктов',
+            to      : email,
+            subject : 'Сброс пароля | Pomelo — Анализ состава продуктов',
             template: 'reset-password',
-            context: {
+            context : {
                 resetUrl,
                 year: new Date().getFullYear(),
             },
+            text    : `Привет!
+Вот твоя ссылка для сброса пароля в Pomelo: ${resetUrl}
+
+Pomelo — Анализ состава продуктов © ${new Date().getFullYear()}`
         });
     }
 }

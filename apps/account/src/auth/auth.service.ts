@@ -174,6 +174,8 @@ export class AuthService {
 
         const newUser = await this.userRepository.create(userEntity);
 
+        await this.sendEmailConfirmation(newUser);
+
         return this.login({
             ...deviceInfo,
             user: newUser,
