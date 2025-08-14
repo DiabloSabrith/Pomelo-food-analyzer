@@ -19,7 +19,6 @@ export class UserEntity implements User {
 
     password?: string;
 
-
     // List of events that should be dispatched when entity changes.
     // events: IDomainEvent[] = [];
 
@@ -62,6 +61,14 @@ export class UserEntity implements User {
     public setProvider(provider: string, providerId: string) {
         this.provider = provider;
         this.providerId = providerId;
+        return this;
+    }
+
+    /**
+     * Increment tokenVersion to revoke all jwt tokens.
+     */
+    public incrementTokenVersion(): this {
+        this.tokenVersion++;
         return this;
     }
 

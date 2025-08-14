@@ -326,6 +326,7 @@ export class AuthService {
 
         let payload: JwtPasswordResetInterface;
 
+        // Check if token is correct
         try {
             const config = getJwtPasswordResetConfig(this.configService)
             payload = this.jwtService.verify(token, {
@@ -335,12 +336,16 @@ export class AuthService {
             throw new UnauthorizedException('Неверный или просроченный токен');
         }
 
+        // Find user for password reset
         const user = await this.userRepository.findOneById(payload.sub);
         if (!user) throw new NotFoundException('Такой пользователь не найден');
         const userEntity = new UserEntity(user);
 
+        userEntity.incrementTokenVersion(); // Increment token version to revoke all jwt tokens
         await userEntity.setPassword(newPassword)
         await this.userRepository.update(userEntity);
+
+        await this.revokeAllRefreshTokens(userEntity.id);
         
         return 'Пароль успешно изменен';
     }
@@ -354,13 +359,13 @@ export class AuthService {
         }
     }
 
-    // /**
-    //  * Delete all user's refresh tokens (logout all sessions).
-    //  * @param userId
-    //  */
-    // async logoutAll(userId: string) {
-    //     await this.refreshTokenRepository.revokeAllForUser(userId);
-    // }
+    /**
+     * Delete all user's refresh tokens.
+     * @param userId
+     */
+    async revokeAllRefreshTokens(userId: string) {
+        await this.refreshTokenRepository.revokeAllForUser(userId);
+    }
 
     /**
      * Generate access_token and refresh_token for user object.
