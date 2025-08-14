@@ -51,12 +51,6 @@
       "@app/contracts/*": [
         "libs/contracts/src/*"
       ],
-      "@app/mail": [
-        "libs/mail/src"
-      ],
-      "@app/mail/*": [
-        "libs/mail/src/*"
-      ],
       "@app/health": [
         "libs/health/src"
       ],
@@ -75,11 +69,23 @@
       "@app/kafka/*": [
         "libs/kafka/src/*"
       ],
+      "@app/mail": [
+        "libs/mail/src"
+      ],
+      "@app/mail/*": [
+        "libs/mail/src/*"
+      ],
       "@app/metrics": [
         "libs/metrics/src"
       ],
       "@app/metrics/*": [
         "libs/metrics/src/*"
+      ],
+      "@app/response-formatters": [
+        "libs/response-formatters/src"
+      ],
+      "@app/response-formatters/*": [
+        "libs/response-formatters/src/*"
       ],
       "@app/s3": [
         "libs/s3/src"

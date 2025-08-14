@@ -24,8 +24,9 @@
       "sourceRoot": "apps/account/src",
       "compilerOptions": {
         "tsConfigPath": "apps/account/tsconfig.app.json",
-
-        "assets": ["assets/**/*"]
+        "assets": [
+          "assets/**/*"
+        ]
       }
     },
     "api-gateway": {
@@ -73,19 +74,6 @@
         "tsConfigPath": "libs/contracts/tsconfig.lib.json"
       }
     },
-    "mail": {
-      "type": "library",
-      "root": "libs/mail",
-      "entryFile": "index",
-      "sourceRoot": "libs/mail/src",
-      "compilerOptions": {
-        "tsConfigPath": "libs/mail/tsconfig.lib.json",
-        "assets": [{
-          "include": "libs/mail/src/templates/**/*",
-          "watchAssets": true
-        }]
-      }
-    },
     "health": {
       "type": "library",
       "root": "libs/health",
@@ -113,6 +101,21 @@
         "tsConfigPath": "libs/kafka/tsconfig.lib.json"
       }
     },
+    "mail": {
+      "type": "library",
+      "root": "libs/mail",
+      "entryFile": "index",
+      "sourceRoot": "libs/mail/src",
+      "compilerOptions": {
+        "tsConfigPath": "libs/mail/tsconfig.lib.json",
+        "assets": [
+          {
+            "include": "libs/mail/src/templates/**/*",
+            "watchAssets": true
+          }
+        ]
+      }
+    },
     "metrics": {
       "type": "library",
       "root": "libs/metrics",
@@ -129,6 +132,15 @@
       "sourceRoot": "apps/product-analyzer/src",
       "compilerOptions": {
         "tsConfigPath": "apps/product-analyzer/tsconfig.app.json"
+      }
+    },
+    "response-formatters": {
+      "type": "library",
+      "root": "libs/response-formatters",
+      "entryFile": "index",
+      "sourceRoot": "libs/response-formatters/src",
+      "compilerOptions": {
+        "tsConfigPath": "libs/response-formatters/tsconfig.lib.json"
       }
     },
     "s3": {

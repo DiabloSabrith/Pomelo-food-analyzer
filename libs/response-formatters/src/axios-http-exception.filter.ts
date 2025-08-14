@@ -1,6 +1,6 @@
-import {ArgumentsHost, Catch, ExceptionFilter} from "@nestjs/common";
-import {AxiosError} from "axios";
-import {Response} from "express";
+import { ArgumentsHost, Catch, ExceptionFilter } from "@nestjs/common";
+import { AxiosError } from "axios";
+import { Response } from "express";
 
 @Catch(AxiosError)
 export class AxiosHttpExceptionFilter implements ExceptionFilter {
@@ -11,11 +11,12 @@ export class AxiosHttpExceptionFilter implements ExceptionFilter {
 
         if (exception.response?.data) {
             response.status(status).json(exception.response?.data);
-        } else
+        } else {
             response.status(status).json({
                 statusCode: status,
                 message: 'Something went wrong',
-                error: 'Bad Request',
+                error: exception,
             });
+        }
     }
 }

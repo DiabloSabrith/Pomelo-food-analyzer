@@ -12,10 +12,6 @@ export class AppController {
 
     @Get()
     getHello(): string {
-        this.mailService.sendResetPassword(
-            'katik7979@gmail.com',
-            'https://pomelo.colorbit.ru'
-        )
         return this.appService.getHello();
     }
 }

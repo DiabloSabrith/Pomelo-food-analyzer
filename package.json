@@ -125,11 +125,12 @@
       "^@app/cache(|/.*)$": "<rootDir>/libs/cache/src/$1",
       "^@app/config(|/.*)$": "<rootDir>/libs/config/src/$1",
       "^@app/contracts(|/.*)$": "<rootDir>/libs/contracts/src/$1",
-      "^@app/mail(|/.*)$": "<rootDir>/libs/mail/src/$1",
       "^@app/health(|/.*)$": "<rootDir>/libs/health/src/$1",
       "^@app/interfaces(|/.*)$": "<rootDir>/libs/interfaces/src/$1",
       "^@app/kafka(|/.*)$": "<rootDir>/libs/kafka/src/$1",
+      "^@app/mail(|/.*)$": "<rootDir>/libs/mail/src/$1",
       "^@app/metrics(|/.*)$": "<rootDir>/libs/metrics/src/$1",
+      "^@app/response-formatters(|/.*)$": "<rootDir>/libs/response-formatters/src/$1",
       "^@app/s3(|/.*)$": "<rootDir>/libs/s3/src/$1",
       "^@app/utils(|/.*)$": "<rootDir>/libs/utils/src/$1"
     }

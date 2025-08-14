@@ -1,10 +1,10 @@
 import { kafkaConsumers } from "@app/kafka";
+import { AxiosHttpExceptionFilter } from "@app/response-formatters";
 import { ValidationPipe } from "@nestjs/common";
 import { ConfigService } from "@nestjs/config";
 import { NestFactory } from "@nestjs/core";
 import { MicroserviceOptions } from "@nestjs/microservices";
 import cookieParser from "cookie-parser";
-import { AxiosHttpExceptionFilter } from "../filters/axios-http-exception.filter";
 import { AppModule } from "./app.module";
 
 async function bootstrap() {
