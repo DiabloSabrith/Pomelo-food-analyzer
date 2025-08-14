@@ -43,14 +43,14 @@ export class AuthService {
     /**
      * Validate email + password for LocalStrategy.
      */
-    async validateUserByLocal({ email, password }: AccountLogin.Request): Promise<User | null> {
+    async validateUserByLocal({ email, password }: AccountLogin.Request): Promise<User> {
         const user = await this.userRepository.findOneByEmail(email);
-        if (!user) return null;
+        if (!user) throw new UnauthorizedException('Неверный логин или пароль');
 
         const userEntity = new UserEntity(user);
         const isPasswordCorrect = await userEntity.validatePassword(password);
 
-        if (!isPasswordCorrect) return null;
+        if (!isPasswordCorrect) throw new UnauthorizedException('Неверный логин или пароль');
 
         return userEntity;
     }
@@ -58,15 +58,18 @@ export class AuthService {
     /**
      * Validate jwt for JwtStrategy.
      */
-    async validateUserByJwt(payload: JwtPayload): Promise<User | null> {
+    async validateUserByJwt(payload: JwtPayload): Promise<User> {
         const user = await this.userRepository.findOneById(payload.sub);
-        if (!user) return null;
+
+        if (!user) throw new UnauthorizedException('Пользователь не найден');
 
         // Access token has a version that can be updated,
         // for example after password reset,
         // then all access tokens for all this user's sessions
         // must be immediately revoked
-        if (user.tokenVersion !== payload.version) return null;
+        if (user.tokenVersion !== payload.version) {
+            throw new UnauthorizedException('Access_token устарел');
+        }
 
         return user;
     }
@@ -84,7 +87,7 @@ export class AuthService {
         email,
         name,
         avatar,
-    }: OAuthPayload): Promise<User | null> {
+    }: OAuthPayload): Promise<User> {
         // Try to find user by provider
         let user = await this.userRepository.findOneByProvider(provider, providerId);
 
@@ -125,7 +128,7 @@ export class AuthService {
     async validateUserByRefreshToken(
         token: string,
         userId: string,
-    ): Promise<(User & { refreshToken: RefreshToken }) | null> {
+    ): Promise<(User & { refreshToken: RefreshToken })> {
         // Hash refreshToken to find it in db
         const { hashedToken } = new RefreshTokenEntity({}).setToken(
             token,
@@ -133,14 +136,16 @@ export class AuthService {
         );
 
         const existRefreshToken = await this.refreshTokenRepository.findTokenByHashedToken(hashedToken,);
-        if (!existRefreshToken || existRefreshToken.userId !== userId) return null;
+        if (!existRefreshToken || existRefreshToken.userId !== userId)
+            throw new UnauthorizedException('Refresh_token устарел');
 
         const user = await this.userRepository.findOneById(existRefreshToken.userId);
-        if (!user) return null;
+        if (!user) throw new NotFoundException('Пользователь не найден');
 
         // If user.accessTokenVersion changes
         // immediately revoke all user's tokens
-        if (user.tokenVersion !== this.jwtService.decode(token).version) return null;
+        if (user.tokenVersion !== this.jwtService.decode(token).version)
+            throw new UnauthorizedException('Refresh_token устарел');
 
         return {
             ...user,

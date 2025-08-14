@@ -47,7 +47,6 @@ export class AuthController {
         @Req() req,
         @Res({passthrough: true}) res: Response,
     ): Promise<AccountLogin.Response> {
-        req.fsdfasd.fa =213123;
         return this.authService.login({
             user: req.user,
             ...getDeviceInfo(req),
