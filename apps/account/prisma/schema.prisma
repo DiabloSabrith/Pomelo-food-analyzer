@@ -23,6 +23,9 @@ model User {
   // Account for additional information
   account Account?
 
+  // Roles and permissions
+  roles Role[]
+
   provider   String // email | google | github | vk etc.
   providerId String // Social ID or email (for unique)
 
@@ -47,8 +50,8 @@ model Account {
 
   bannedIngredients String[]
 
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
 }
 
 model RefreshToken {
@@ -65,4 +68,21 @@ model RefreshToken {
   expiresAt DateTime
 
   @@index([userId])
+}
+
+model Permission {
+  id    Int    @id @default(autoincrement())
+  name  String @unique // e.g., "users.create", "dashboard.view"
+  roles Role[] @relation("PermissionToRole")
+
+  createdAt DateTime @default(now()) @map("created_at")
+}
+
+model Role {
+  id          Int          @id @default(autoincrement())
+  name        String       @unique // e.g., "ADMIN", "USER"
+  permissions Permission[] @relation("PermissionToRole")
+  users       User[]
+
+  createdAt DateTime @default(now()) @map("created_at")
 }

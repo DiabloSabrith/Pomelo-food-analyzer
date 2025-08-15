@@ -1,10 +1,12 @@
-import {PrismaClient} from "./generated/client";
-import * as ingredients from './other_ingredients.json';
-import * as parsedAdditives from './parsed_additives.json';
+import { PrismaClient } from "../../prisma/generated/client";
+import ingredients from './other_ingredients.json';
+import parsedAdditives from './parsed_additives.json';
 
 const prisma = new PrismaClient();
 
-async function main() {
+export async function seed() {
+    console.log('Start seeding...');
+    
     const result = await prisma.ingredient.createMany({
         skipDuplicates: true,
         data          : [
@@ -28,14 +30,6 @@ async function main() {
             }
         })
     });
-}
 
-main()
-    .then(async () => {
-        await prisma.$disconnect();
-    })
-    .catch(async (e) => {
-        console.error(e);
-        await prisma.$disconnect();
-        process.exit(1);
-    })
+    console.log('Seeding finished 🌱');
+}

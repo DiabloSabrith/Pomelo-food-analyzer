@@ -10,6 +10,7 @@ import * as Joi from 'joi';
                 // Postgresql settings
                 DB_USER                 : Joi.string().required(),
                 DB_PASSWORD             : Joi.string().required(),
+                DB_PORT                 : Joi.number().port().required(),
                 DB_HOST                 : Joi.string().required(),
                 SCAN_DB_NAME            : Joi.string().required(),
                 PRODUCT_ANALYZER_DB_NAME: Joi.string().required(),
