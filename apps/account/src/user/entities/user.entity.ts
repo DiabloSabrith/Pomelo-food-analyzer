@@ -1,5 +1,6 @@
 import { AccountEntity } from "@account/user/entities/account.entity";
-import { PublicUser, User } from '@app/interfaces'
+import { FullUserProfile, PublicUser, User } from '@app/interfaces'
+import { Role } from "@app/interfaces/role.interface";
 import { compare, genSalt, hash } from 'bcryptjs';
 
 export class UserEntity implements User {
@@ -12,6 +13,8 @@ export class UserEntity implements User {
 
     accountId?: string;
     account: AccountEntity;
+
+    roles: Role[];
 
     emailConfirmedAt?: Date | string;
     createdAt?: Date | string;
@@ -33,6 +36,8 @@ export class UserEntity implements User {
 
         this.accountId = user.accountId || undefined;
         this.account = new AccountEntity(user.account ?? {});
+
+        this.roles = user.roles ?? [];
 
         this.emailConfirmedAt = user.emailConfirmedAt || undefined;
         this.createdAt = user.createdAt || undefined
@@ -73,11 +78,47 @@ export class UserEntity implements User {
     }
 
     /**
+     * Get all unique permissions from user's roles.
+     * @returns {string[]} - array of string permission names.
+     */
+    public getPermissions(): string[] {
+        if (!this.roles || this.roles.length === 0) {
+            return [];
+        }
+
+        const permissions = this.roles
+                                .flatMap((role) => role.permissions)
+                                .map((permission) => permission.name);
+
+        return [...new Set(permissions)]; // Only unique
+    }
+
+    /**
+     * Return full profile data of auth user.
+     * Include roles and permission.
+     */
+    public getFullProfile(): FullUserProfile {
+        const {password, providerId, tokenVersion, ...user} = this;
+        return {
+            ...user,
+            permissions: this.getPermissions(),
+        };
+    }
+
+    /**
      * Return public profile object of the user info.
+     * Only public info.
      */
     public getPublicProfile(): PublicUser {
-        const {password, providerId, tokenVersion, ...user} = this;
+        return {
+            id: this.id,
 
-        return user;
+            roles: this.roles.map(role => role.name),
+            account: this.account,
+
+            emailConfirmedAt: this.emailConfirmedAt,
+            createdAt: this.createdAt,
+            updatedAt: this.updatedAt,
+        };
     }
 }

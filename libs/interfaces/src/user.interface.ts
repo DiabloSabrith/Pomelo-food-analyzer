@@ -1,4 +1,5 @@
 import { Account } from "@app/interfaces";
+import { Role } from "@app/interfaces/role.interface";
 
 export interface User {
     id: string;
@@ -7,6 +8,8 @@ export interface User {
 
     accountId?: string;
     account: Account;
+
+    roles: Role[];
 
     provider: string;
     providerId: string;
@@ -17,4 +20,20 @@ export interface User {
     createdAt?: Date | string;
 }
 
-export type PublicUser = Omit<User, 'password' | 'providerId' | 'tokenVersion'>
+export type PublicUser = Pick<
+    User,
+    'id' |
+    'account' |
+    'emailConfirmedAt' |
+    'updatedAt' |
+    'createdAt'
+> & {
+    roles: string[]
+}
+
+export type FullUserProfile = Omit<
+    User,
+    'password' |
+    'providerId' |
+    'tokenVersion'
+>

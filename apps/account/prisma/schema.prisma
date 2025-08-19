@@ -18,7 +18,6 @@ model User {
   id       String  @id @default(uuid())
   email    String? @unique
   password String?
-  name     String?
 
   // Account for additional information
   account Account?
@@ -29,13 +28,12 @@ model User {
   provider   String // email | google | github | vk etc.
   providerId String // Social ID or email (for unique)
 
-  refreshTokens RefreshToken[]
   tokenVersion  Int            @default(0) @map("token_version")
+  refreshTokens RefreshToken[]
 
   emailConfirmedAt DateTime? @map("email_confirmed_at")
-
-  updatedAt DateTime @updatedAt @map("updated_at")
-  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt        DateTime  @updatedAt @map("updated_at")
+  createdAt        DateTime  @default(now()) @map("created_at")
 
   @@unique([provider, providerId])
 }

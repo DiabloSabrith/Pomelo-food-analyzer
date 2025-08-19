@@ -1367,7 +1367,6 @@ export namespace Prisma {
     id: string | null
     email: string | null
     password: string | null
-    name: string | null
     provider: string | null
     providerId: string | null
     tokenVersion: number | null
@@ -1380,7 +1379,6 @@ export namespace Prisma {
     id: string | null
     email: string | null
     password: string | null
-    name: string | null
     provider: string | null
     providerId: string | null
     tokenVersion: number | null
@@ -1393,7 +1391,6 @@ export namespace Prisma {
     id: number
     email: number
     password: number
-    name: number
     provider: number
     providerId: number
     tokenVersion: number
@@ -1416,7 +1413,6 @@ export namespace Prisma {
     id?: true
     email?: true
     password?: true
-    name?: true
     provider?: true
     providerId?: true
     tokenVersion?: true
@@ -1429,7 +1425,6 @@ export namespace Prisma {
     id?: true
     email?: true
     password?: true
-    name?: true
     provider?: true
     providerId?: true
     tokenVersion?: true
@@ -1442,7 +1437,6 @@ export namespace Prisma {
     id?: true
     email?: true
     password?: true
-    name?: true
     provider?: true
     providerId?: true
     tokenVersion?: true
@@ -1542,7 +1536,6 @@ export namespace Prisma {
     id: string
     email: string | null
     password: string | null
-    name: string | null
     provider: string
     providerId: string
     tokenVersion: number
@@ -1574,7 +1567,6 @@ export namespace Prisma {
     id?: boolean
     email?: boolean
     password?: boolean
-    name?: boolean
     provider?: boolean
     providerId?: boolean
     tokenVersion?: boolean
@@ -1591,7 +1583,6 @@ export namespace Prisma {
     id?: boolean
     email?: boolean
     password?: boolean
-    name?: boolean
     provider?: boolean
     providerId?: boolean
     tokenVersion?: boolean
@@ -1604,7 +1595,6 @@ export namespace Prisma {
     id?: boolean
     email?: boolean
     password?: boolean
-    name?: boolean
     provider?: boolean
     providerId?: boolean
     tokenVersion?: boolean
@@ -1617,7 +1607,6 @@ export namespace Prisma {
     id?: boolean
     email?: boolean
     password?: boolean
-    name?: boolean
     provider?: boolean
     providerId?: boolean
     tokenVersion?: boolean
@@ -1626,7 +1615,7 @@ export namespace Prisma {
     createdAt?: boolean
   }
 
-  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "email" | "password" | "name" | "provider" | "providerId" | "tokenVersion" | "emailConfirmedAt" | "updatedAt" | "createdAt", ExtArgs["result"]["user"]>
+  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "email" | "password" | "provider" | "providerId" | "tokenVersion" | "emailConfirmedAt" | "updatedAt" | "createdAt", ExtArgs["result"]["user"]>
   export type UserInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     account?: boolean | User$accountArgs<ExtArgs>
     roles?: boolean | User$rolesArgs<ExtArgs>
@@ -1647,7 +1636,6 @@ export namespace Prisma {
       id: string
       email: string | null
       password: string | null
-      name: string | null
       provider: string
       providerId: string
       tokenVersion: number
@@ -2083,7 +2071,6 @@ export namespace Prisma {
     readonly id: FieldRef<"User", 'String'>
     readonly email: FieldRef<"User", 'String'>
     readonly password: FieldRef<"User", 'String'>
-    readonly name: FieldRef<"User", 'String'>
     readonly provider: FieldRef<"User", 'String'>
     readonly providerId: FieldRef<"User", 'String'>
     readonly tokenVersion: FieldRef<"User", 'Int'>
@@ -6942,7 +6929,6 @@ export namespace Prisma {
     id: 'id',
     email: 'email',
     password: 'password',
-    name: 'name',
     provider: 'provider',
     providerId: 'providerId',
     tokenVersion: 'tokenVersion',
@@ -7094,7 +7080,6 @@ export namespace Prisma {
     id?: StringFilter<"User"> | string
     email?: StringNullableFilter<"User"> | string | null
     password?: StringNullableFilter<"User"> | string | null
-    name?: StringNullableFilter<"User"> | string | null
     provider?: StringFilter<"User"> | string
     providerId?: StringFilter<"User"> | string
     tokenVersion?: IntFilter<"User"> | number
@@ -7110,7 +7095,6 @@ export namespace Prisma {
     id?: SortOrder
     email?: SortOrderInput | SortOrder
     password?: SortOrderInput | SortOrder
-    name?: SortOrderInput | SortOrder
     provider?: SortOrder
     providerId?: SortOrder
     tokenVersion?: SortOrder
@@ -7130,7 +7114,6 @@ export namespace Prisma {
     OR?: UserWhereInput[]
     NOT?: UserWhereInput | UserWhereInput[]
     password?: StringNullableFilter<"User"> | string | null
-    name?: StringNullableFilter<"User"> | string | null
     provider?: StringFilter<"User"> | string
     providerId?: StringFilter<"User"> | string
     tokenVersion?: IntFilter<"User"> | number
@@ -7146,7 +7129,6 @@ export namespace Prisma {
     id?: SortOrder
     email?: SortOrderInput | SortOrder
     password?: SortOrderInput | SortOrder
-    name?: SortOrderInput | SortOrder
     provider?: SortOrder
     providerId?: SortOrder
     tokenVersion?: SortOrder
@@ -7167,7 +7149,6 @@ export namespace Prisma {
     id?: StringWithAggregatesFilter<"User"> | string
     email?: StringNullableWithAggregatesFilter<"User"> | string | null
     password?: StringNullableWithAggregatesFilter<"User"> | string | null
-    name?: StringNullableWithAggregatesFilter<"User"> | string | null
     provider?: StringWithAggregatesFilter<"User"> | string
     providerId?: StringWithAggregatesFilter<"User"> | string
     tokenVersion?: IntWithAggregatesFilter<"User"> | number
@@ -7412,7 +7393,6 @@ export namespace Prisma {
     id?: string
     email?: string | null
     password?: string | null
-    name?: string | null
     provider: string
     providerId: string
     tokenVersion?: number
@@ -7428,7 +7408,6 @@ export namespace Prisma {
     id?: string
     email?: string | null
     password?: string | null
-    name?: string | null
     provider: string
     providerId: string
     tokenVersion?: number
@@ -7444,7 +7423,6 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     email?: NullableStringFieldUpdateOperationsInput | string | null
     password?: NullableStringFieldUpdateOperationsInput | string | null
-    name?: NullableStringFieldUpdateOperationsInput | string | null
     provider?: StringFieldUpdateOperationsInput | string
     providerId?: StringFieldUpdateOperationsInput | string
     tokenVersion?: IntFieldUpdateOperationsInput | number
@@ -7460,7 +7438,6 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     email?: NullableStringFieldUpdateOperationsInput | string | null
     password?: NullableStringFieldUpdateOperationsInput | string | null
-    name?: NullableStringFieldUpdateOperationsInput | string | null
     provider?: StringFieldUpdateOperationsInput | string
     providerId?: StringFieldUpdateOperationsInput | string
     tokenVersion?: IntFieldUpdateOperationsInput | number
@@ -7476,7 +7453,6 @@ export namespace Prisma {
     id?: string
     email?: string | null
     password?: string | null
-    name?: string | null
     provider: string
     providerId: string
     tokenVersion?: number
@@ -7489,7 +7465,6 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     email?: NullableStringFieldUpdateOperationsInput | string | null
     password?: NullableStringFieldUpdateOperationsInput | string | null
-    name?: NullableStringFieldUpdateOperationsInput | string | null
     provider?: StringFieldUpdateOperationsInput | string
     providerId?: StringFieldUpdateOperationsInput | string
     tokenVersion?: IntFieldUpdateOperationsInput | number
@@ -7502,7 +7477,6 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     email?: NullableStringFieldUpdateOperationsInput | string | null
     password?: NullableStringFieldUpdateOperationsInput | string | null
-    name?: NullableStringFieldUpdateOperationsInput | string | null
     provider?: StringFieldUpdateOperationsInput | string
     providerId?: StringFieldUpdateOperationsInput | string
     tokenVersion?: IntFieldUpdateOperationsInput | number
@@ -7848,7 +7822,6 @@ export namespace Prisma {
     id?: SortOrder
     email?: SortOrder
     password?: SortOrder
-    name?: SortOrder
     provider?: SortOrder
     providerId?: SortOrder
     tokenVersion?: SortOrder
@@ -7865,7 +7838,6 @@ export namespace Prisma {
     id?: SortOrder
     email?: SortOrder
     password?: SortOrder
-    name?: SortOrder
     provider?: SortOrder
     providerId?: SortOrder
     tokenVersion?: SortOrder
@@ -7878,7 +7850,6 @@ export namespace Prisma {
     id?: SortOrder
     email?: SortOrder
     password?: SortOrder
-    name?: SortOrder
     provider?: SortOrder
     providerId?: SortOrder
     tokenVersion?: SortOrder
@@ -8724,7 +8695,6 @@ export namespace Prisma {
     id?: string
     email?: string | null
     password?: string | null
-    name?: string | null
     provider: string
     providerId: string
     tokenVersion?: number
@@ -8739,7 +8709,6 @@ export namespace Prisma {
     id?: string
     email?: string | null
     password?: string | null
-    name?: string | null
     provider: string
     providerId: string
     tokenVersion?: number
@@ -8770,7 +8739,6 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     email?: NullableStringFieldUpdateOperationsInput | string | null
     password?: NullableStringFieldUpdateOperationsInput | string | null
-    name?: NullableStringFieldUpdateOperationsInput | string | null
     provider?: StringFieldUpdateOperationsInput | string
     providerId?: StringFieldUpdateOperationsInput | string
     tokenVersion?: IntFieldUpdateOperationsInput | number
@@ -8785,7 +8753,6 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     email?: NullableStringFieldUpdateOperationsInput | string | null
     password?: NullableStringFieldUpdateOperationsInput | string | null
-    name?: NullableStringFieldUpdateOperationsInput | string | null
     provider?: StringFieldUpdateOperationsInput | string
     providerId?: StringFieldUpdateOperationsInput | string
     tokenVersion?: IntFieldUpdateOperationsInput | number
@@ -8800,7 +8767,6 @@ export namespace Prisma {
     id?: string
     email?: string | null
     password?: string | null
-    name?: string | null
     provider: string
     providerId: string
     tokenVersion?: number
@@ -8815,7 +8781,6 @@ export namespace Prisma {
     id?: string
     email?: string | null
     password?: string | null
-    name?: string | null
     provider: string
     providerId: string
     tokenVersion?: number
@@ -8846,7 +8811,6 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     email?: NullableStringFieldUpdateOperationsInput | string | null
     password?: NullableStringFieldUpdateOperationsInput | string | null
-    name?: NullableStringFieldUpdateOperationsInput | string | null
     provider?: StringFieldUpdateOperationsInput | string
     providerId?: StringFieldUpdateOperationsInput | string
     tokenVersion?: IntFieldUpdateOperationsInput | number
@@ -8861,7 +8825,6 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     email?: NullableStringFieldUpdateOperationsInput | string | null
     password?: NullableStringFieldUpdateOperationsInput | string | null
-    name?: NullableStringFieldUpdateOperationsInput | string | null
     provider?: StringFieldUpdateOperationsInput | string
     providerId?: StringFieldUpdateOperationsInput | string
     tokenVersion?: IntFieldUpdateOperationsInput | number
@@ -8926,7 +8889,6 @@ export namespace Prisma {
     id?: string
     email?: string | null
     password?: string | null
-    name?: string | null
     provider: string
     providerId: string
     tokenVersion?: number
@@ -8941,7 +8903,6 @@ export namespace Prisma {
     id?: string
     email?: string | null
     password?: string | null
-    name?: string | null
     provider: string
     providerId: string
     tokenVersion?: number
@@ -9005,7 +8966,6 @@ export namespace Prisma {
     id?: StringFilter<"User"> | string
     email?: StringNullableFilter<"User"> | string | null
     password?: StringNullableFilter<"User"> | string | null
-    name?: StringNullableFilter<"User"> | string | null
     provider?: StringFilter<"User"> | string
     providerId?: StringFilter<"User"> | string
     tokenVersion?: IntFilter<"User"> | number
@@ -9113,7 +9073,6 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     email?: NullableStringFieldUpdateOperationsInput | string | null
     password?: NullableStringFieldUpdateOperationsInput | string | null
-    name?: NullableStringFieldUpdateOperationsInput | string | null
     provider?: StringFieldUpdateOperationsInput | string
     providerId?: StringFieldUpdateOperationsInput | string
     tokenVersion?: IntFieldUpdateOperationsInput | number
@@ -9128,7 +9087,6 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     email?: NullableStringFieldUpdateOperationsInput | string | null
     password?: NullableStringFieldUpdateOperationsInput | string | null
-    name?: NullableStringFieldUpdateOperationsInput | string | null
     provider?: StringFieldUpdateOperationsInput | string
     providerId?: StringFieldUpdateOperationsInput | string
     tokenVersion?: IntFieldUpdateOperationsInput | number
@@ -9143,7 +9101,6 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     email?: NullableStringFieldUpdateOperationsInput | string | null
     password?: NullableStringFieldUpdateOperationsInput | string | null
-    name?: NullableStringFieldUpdateOperationsInput | string | null
     provider?: StringFieldUpdateOperationsInput | string
     providerId?: StringFieldUpdateOperationsInput | string
     tokenVersion?: IntFieldUpdateOperationsInput | number

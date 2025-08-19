@@ -1,5 +1,5 @@
-import { Permission } from "@app/interfaces/permissions.enum";
-import { Role } from "@app/interfaces/roles.enum";
+import { Permissions } from "@app/interfaces/permissions.interface";
+import { Roles } from "@app/interfaces/role.interface";
 import { PrismaClient } from "../../prisma/generated/client";
 
 const prisma = new PrismaClient();
@@ -9,7 +9,7 @@ export async function seed() {
 
     // 1. Create all permissions from enum
     const permissions = await Promise.all(
-        Object.values(Permission).map((permission) =>
+        Object.values(Permissions).map((permission) =>
             prisma.permission.upsert({
                 where: { name: permission },
                 update: {},
@@ -20,15 +20,15 @@ export async function seed() {
 
     // 2. Creating
     const adminRole = await prisma.role.upsert({
-        where: { name: Role.ADMIN },
+        where: { name: Roles.ADMIN },
         update: {},
-        create: { name: Role.ADMIN },
-    });
+        create: { name: Roles.ADMIN },
+    }); 
 
     const userRole = await prisma.role.upsert({
-        where: { name: Role.USER },
+        where: { name: Roles.USER },
         update: {},
-        create: { name: Role.USER },
+        create: { name: Roles.USER },
     });
 
     // 3. Assign permissions to roles
@@ -49,7 +49,7 @@ export async function seed() {
         data: {
             permissions: {
                 connect: [
-                    { name: Permission.ACCESS_AI_ANALYSIS },
+                    { name: Permissions.ACCESS_AI_ANALYSIS },
                 ],
             },
         },

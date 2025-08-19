@@ -121,7 +121,6 @@ exports.Prisma.UserScalarFieldEnum = {
   id: 'id',
   email: 'email',
   password: 'password',
-  name: 'name',
   provider: 'provider',
   providerId: 'providerId',
   tokenVersion: 'tokenVersion',
