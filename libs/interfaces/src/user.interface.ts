@@ -10,6 +10,7 @@ export interface User {
     account: Account;
 
     roles: Role[];
+    permissions?: string[];
 
     provider: string;
     providerId: string;
@@ -31,9 +32,7 @@ export type PublicUser = Pick<
     roles: string[]
 }
 
-export type FullUserProfile = Omit<
+export type FullUserProfile = PublicUser & Pick<
     User,
-    'password' |
-    'providerId' |
-    'tokenVersion'
+    'permissions'
 >

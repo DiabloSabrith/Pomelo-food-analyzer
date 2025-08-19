@@ -15,6 +15,7 @@ export class UserEntity implements User {
     account: AccountEntity;
 
     roles: Role[];
+    permissions: string[];
 
     emailConfirmedAt?: Date | string;
     createdAt?: Date | string;
@@ -38,6 +39,11 @@ export class UserEntity implements User {
         this.account = new AccountEntity(user.account ?? {});
 
         this.roles = user.roles ?? [];
+        this.permissions = [...new Set(
+            this.roles
+                .flatMap((role) => role.permissions)
+                .map((permission) => permission.name)
+        )];
 
         this.emailConfirmedAt = user.emailConfirmedAt || undefined;
         this.createdAt = user.createdAt || undefined
@@ -78,30 +84,13 @@ export class UserEntity implements User {
     }
 
     /**
-     * Get all unique permissions from user's roles.
-     * @returns {string[]} - array of string permission names.
-     */
-    public getPermissions(): string[] {
-        if (!this.roles || this.roles.length === 0) {
-            return [];
-        }
-
-        const permissions = this.roles
-                                .flatMap((role) => role.permissions)
-                                .map((permission) => permission.name);
-
-        return [...new Set(permissions)]; // Only unique
-    }
-
-    /**
      * Return full profile data of auth user.
      * Include roles and permission.
      */
     public getFullProfile(): FullUserProfile {
-        const {password, providerId, tokenVersion, ...user} = this;
         return {
-            ...user,
-            permissions: this.getPermissions(),
+            ...this.getPublicProfile(),
+            permissions: this.permissions
         };
     }
 
@@ -113,12 +102,12 @@ export class UserEntity implements User {
         return {
             id: this.id,
 
-            roles: this.roles.map(role => role.name),
+            roles  : this.roles.map(role => role.name),
             account: this.account,
 
             emailConfirmedAt: this.emailConfirmedAt,
-            createdAt: this.createdAt,
-            updatedAt: this.updatedAt,
+            createdAt       : this.createdAt,
+            updatedAt       : this.updatedAt,
         };
     }
 }

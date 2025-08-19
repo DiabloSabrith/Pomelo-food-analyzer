@@ -71,7 +71,7 @@ export class AuthService {
             throw new UnauthorizedException('Access_token устарел');
         }
 
-        return user;
+        return new UserEntity(user);
     }
 
     /**
