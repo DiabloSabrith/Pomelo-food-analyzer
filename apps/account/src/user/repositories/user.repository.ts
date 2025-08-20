@@ -50,17 +50,15 @@ export class UserRepository {
     }
 
     async create(data: UserEntity) {
-        const {permissions, ...user} = data;
-
         const defaultRole = await this.prismaService.role.findUnique({
             where: { name: Roles.USER }
         });
 
         return this.prismaService.user.create({
             data   : {
-                ...user,
+                ...data,
                 account: {
-                    create: user.account
+                    create: data.account
                 },
                 roles: {
                     connect: { id: defaultRole?.id },
@@ -72,7 +70,7 @@ export class UserRepository {
 
     async update(data: UserEntity) {
         const {userId, ...account} = data.account;
-        const {roles, permissions, ...user} = data;
+        const {roles, ...user} = data;
         return this.prismaService.user.update({
             where: { id: data.id },
             data: {
