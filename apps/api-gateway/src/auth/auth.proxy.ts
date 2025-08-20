@@ -12,5 +12,5 @@ export const AUTH_PROXY = [
     { path: '/auth/send-reset-password', target: microserviceUrls.account },
     { path: '/auth/reset-password', target: microserviceUrls.account },
 
-    { path: '/users/me', target: 'http://account:3010/users/me' },
+    { path: '/users/me', target: microserviceUrls.account },
 ];
