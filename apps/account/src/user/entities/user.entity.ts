@@ -15,7 +15,6 @@ export class UserEntity implements User {
     account: AccountEntity;
 
     roles: Role[];
-    permissions: string[];
 
     emailConfirmedAt?: Date | string;
     createdAt?: Date | string;
@@ -39,11 +38,6 @@ export class UserEntity implements User {
         this.account = new AccountEntity(user.account ?? {});
 
         this.roles = user.roles ?? [];
-        this.permissions = [...new Set(
-            this.roles
-                .flatMap((role) => role.permissions)
-                .map((permission) => permission.name)
-        )];
 
         this.emailConfirmedAt = user.emailConfirmedAt || undefined;
         this.createdAt = user.createdAt || undefined
@@ -84,13 +78,31 @@ export class UserEntity implements User {
     }
 
     /**
+     * Lazy calculated list of permissions.
+     * Return unique list of permissions from all user roles.
+     */
+    public getPermissions(): string[] {
+        if (!this._permissions) {
+            this._permissions = [
+                ...new Set(
+                    this.roles.flatMap((role) =>
+                        role.permissions.map((perm) => perm.name),
+                    ),
+                ),
+            ];
+        }
+        return this._permissions;
+    }
+    private _permissions?: string[];
+
+    /**
      * Return full profile data of auth user.
      * Include roles and permission.
      */
     public getFullProfile(): FullUserProfile {
         return {
             ...this.getPublicProfile(),
-            permissions: this.permissions
+            permissions: this.getPermissions(),
         };
     }
 

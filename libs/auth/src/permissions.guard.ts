@@ -17,7 +17,6 @@ export class PermissionsGuard implements CanActivate {
                 context.getClass(),
             ]
         );
-        console.log(requiredPermissions)
 
         // If no permissions passed, access allowed
         if (!requiredPermissions || requiredPermissions.length === 0) {
@@ -26,12 +25,19 @@ export class PermissionsGuard implements CanActivate {
 
         const request = context.switchToHttp().getRequest();
         const user = request.user as User;
-        console.log(user)
-        if (!user.permissions) return false;
+        const userPermissions = [
+            ...new Set(
+                user.roles.flatMap((role) =>
+                    role.permissions.map((perm) => perm.name),
+                ),
+            ),
+        ];
+        
+        if (!userPermissions) return false;
 
         // Check if user has required permissions
         return requiredPermissions.every((permission) =>
-            user.permissions?.includes(permission)
+            userPermissions?.includes(permission)
         );
     }
 }

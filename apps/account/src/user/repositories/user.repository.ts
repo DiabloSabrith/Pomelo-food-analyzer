@@ -35,7 +35,7 @@ export class UserRepository {
     async findOneByEmail(email: string) {
         return this.prismaService.user.findUnique({
             where  : { email },
-            include: this._include
+            include: this._include,
         }) as Promise<User>;
     }
 
@@ -43,9 +43,9 @@ export class UserRepository {
         return this.prismaService.user.findFirst({
             where  : {
                 provider,
-                providerId
+                providerId,
             },
-            include: this._include
+            include: this._include,
         }) as Promise<User>;
     }
 
@@ -81,7 +81,7 @@ export class UserRepository {
                     update: account,
                 }
             },
-            include: this._include
+            include: this._include,
         }) as Promise<User>;
     }
 

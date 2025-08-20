@@ -18,7 +18,7 @@ export class UserController {
     }
 
     @Get('/protected')
-    @HasPermissions(Permissions.CREATE_USERS)
+    @HasPermissions(Permissions.ACCESS_AI_ANALYSIS)
     @UseGuards(AuthGuard, PermissionsGuard)
     getProfile(@GetUser() user: User) {
         return 'you have access to this route!';
