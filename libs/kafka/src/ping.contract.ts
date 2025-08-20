@@ -9,8 +9,9 @@ export namespace PingContract {
     }
 
     export class Response {
-        status: string | number;
+        status: 'up' | 'down';
         service: string;
         requestTime: string;
+        message?: string;
     }
 }

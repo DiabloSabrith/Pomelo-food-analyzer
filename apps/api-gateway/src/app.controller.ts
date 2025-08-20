@@ -18,7 +18,7 @@ export class AppController {
     @MessagePattern(PingContract.getTopic('api-gateway'))
     async handlePing(data: PingContract.Request) {
         return {
-            status     : 'ok',
+            status     : 'up',
             service    : data.serviceName,
             requestTime: Date.now() - data.startTime + 'ms'
         };
