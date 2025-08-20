@@ -1,0 +1,1 @@
+Ссылка на веб-интерфейс хранилища: http://dev-minio-ck.lad-academy.ru:9049/browser

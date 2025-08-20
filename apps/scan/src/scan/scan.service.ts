@@ -23,7 +23,7 @@ export class ScanService {
     }
 
     findAll() {
-        return this.scanRepository.getAll();
+        return this.scanRepository.findAll();
     }
 
     async findOne(scanId: string) {

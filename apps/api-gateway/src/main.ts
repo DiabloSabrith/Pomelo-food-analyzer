@@ -1,19 +1,21 @@
 import { kafkaConsumers } from "@app/kafka";
+import { AxiosHttpExceptionFilter } from "@app/response-formatters";
 import { ValidationPipe } from "@nestjs/common";
 import { ConfigService } from "@nestjs/config";
 import { NestFactory } from "@nestjs/core";
 import { MicroserviceOptions } from "@nestjs/microservices";
-import { AxiosHttpExceptionFilter } from "../filters/axios-http-exception.filter";
+import cookieParser from "cookie-parser";
 import { AppModule } from "./app.module";
 
 async function bootstrap() {
-    const app = await NestFactory.create(AppModule);
+    const app = await NestFactory.create(AppModule, {bodyParser: true});
 
     const configService = app.get(ConfigService);
-    const port = configService.get<number>('API_GATEWAY_PORT', 3002);
+    const port = configService.get<number>('API_GATEWAY_PORT', 3000);
 
     app.useGlobalPipes(new ValidationPipe({ transform: true }));
     app.useGlobalFilters(new AxiosHttpExceptionFilter());
+    app.use(cookieParser());
     app.enableCors();
 
     // Connect Kafka

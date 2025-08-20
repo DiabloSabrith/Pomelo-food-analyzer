@@ -21,7 +21,7 @@ export abstract class AbstractAnalyzerStrategy implements IAnalyzerStrategy {
             isCaseSensitive: false,
             ignoreDiacritics: true,
             ignoreLocation: true,
-            threshold: 0.15, // 0.3 - GOOD
+            threshold: 0.25, // 0.3 - GOOD
             shouldSort: true,
             includeScore: true,
             includeMatches: false,

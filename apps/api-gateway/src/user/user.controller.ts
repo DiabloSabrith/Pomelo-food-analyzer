@@ -1,5 +1,5 @@
-import {Controller, Get, Param} from '@nestjs/common';
-import {ScanService} from "@api-gateway/scan/scan.service";
+import { ScanService } from "@api-gateway/scan/scan.service";
+import { Controller, Get, Param } from '@nestjs/common';
 
 @Controller('users')
 export class UserController {

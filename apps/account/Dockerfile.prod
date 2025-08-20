@@ -1,0 +1,34 @@
+FROM node:23-alpine as build
+
+WORKDIR /app
+COPY *.json ./
+RUN npm install
+COPY . .
+
+# Generate Prisma client
+WORKDIR /app/apps/account
+RUN npx prisma generate
+
+# Build application
+WORKDIR /app
+RUN npm run build account # Will create folder in ./dist/apps/account
+
+FROM node:23-alpine
+
+WORKDIR /app
+
+RUN apk add --no-cache curl
+
+COPY package.json ./
+
+RUN npm install --omit=dev && \
+    npm install prisma @prisma/client
+
+# Copy the built application and Prisma schema from the build stage
+COPY --from=build /app/dist/apps/account ./dist
+COPY --from=build /app/apps/account/prisma ./prisma
+COPY --from=build /app/mail-templates ./mail-templates
+
+# Run Prisma generation, migrations, and start the app at runtime
+CMD npx prisma migrate deploy && \
+    node ./dist/main.js

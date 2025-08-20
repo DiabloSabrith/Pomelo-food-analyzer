@@ -10,3 +10,16 @@ export * from './scan/scan.status-changed';
 export * from './ingredients-recognition/ingredients-recognition.recognized';
 
 export * from './product-analyzer/product-analyzer.analyzed';
+
+export * from './account/account.register'
+export * from './account/account.login'
+export * from './account/account.google-auth'
+export * from './account/account.google-callback'
+export * from './account/account.refresh'
+export * from './account/account.logout'
+export * from './account/account.logout-all'
+export * from './account/account.confirm'
+export * from './account/account.send-email-confirmation'
+export * from './account/account.send-reset-password'
+export * from './account/account.reset-password'
+export * from './account/account.validate'

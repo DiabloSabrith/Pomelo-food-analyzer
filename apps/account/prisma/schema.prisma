@@ -1,0 +1,86 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "./generated/client"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id       String  @id @default(uuid())
+  email    String? @unique
+  password String?
+
+  // Account for additional information
+  account Account?
+
+  // Roles and permissions
+  roles Role[]
+
+  provider   String // email | google | github | vk etc.
+  providerId String // Social ID or email (for unique)
+
+  tokenVersion  Int            @default(0) @map("token_version")
+  refreshTokens RefreshToken[]
+
+  emailConfirmedAt DateTime? @map("email_confirmed_at")
+  updatedAt        DateTime  @updatedAt @map("updated_at")
+  createdAt        DateTime  @default(now()) @map("created_at")
+
+  @@unique([provider, providerId])
+}
+
+model Account {
+  id     String @id @default(uuid())
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId String @unique
+
+  avatar String?
+  name   String?
+
+  bannedIngredients String[]
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+}
+
+model RefreshToken {
+  id     String @id @default(uuid())
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  hashedToken String  @unique
+  userAgent   String?
+  device      String?
+  ip          String?
+
+  createdAt DateTime @default(now())
+  expiresAt DateTime
+
+  @@index([userId])
+}
+
+model Permission {
+  id    Int    @id @default(autoincrement())
+  name  String @unique // e.g., "users.create", "dashboard.view"
+  roles Role[] @relation("PermissionToRole")
+
+  createdAt DateTime @default(now()) @map("created_at")
+}
+
+model Role {
+  id          Int          @id @default(autoincrement())
+  name        String       @unique // e.g., "ADMIN", "USER"
+  permissions Permission[] @relation("PermissionToRole")
+  users       User[]
+
+  createdAt DateTime @default(now()) @map("created_at")
+}

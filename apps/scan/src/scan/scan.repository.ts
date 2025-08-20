@@ -10,8 +10,10 @@ export class ScanRepository {
     constructor(private readonly prismaService: PrismaService) {
     }
 
-    async getAll() {
-        return this.prismaService.scan.findMany() as Promise<Scan[]>;
+    async findAll() {
+        return this.prismaService.scan.findMany({
+            take: 50
+        }) as Promise<Scan[]>;
     }
 
     async findOne(id: string) {
