@@ -1,7 +1,7 @@
 import { microserviceUrls } from "@app/config/microservice-urls";
 
 export namespace AccountLogout {
-    export const url = microserviceUrls.account + "/auth/logout";
+    export const url = microserviceUrls.apiGateway + "/auth/logout";
 
     export class Request {
 

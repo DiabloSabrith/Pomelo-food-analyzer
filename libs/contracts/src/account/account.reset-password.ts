@@ -2,7 +2,7 @@ import { microserviceUrls } from "@app/config/microservice-urls";
 import { IsString, MinLength } from 'class-validator';
 
 export namespace AccountResetPassword {
-    export const url = microserviceUrls.account + "/auth/reset-password";
+    export const url = microserviceUrls.apiGateway + "/auth/reset-password";
 
     export class Request {
         @IsString()

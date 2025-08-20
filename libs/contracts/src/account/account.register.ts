@@ -3,7 +3,7 @@ import { PublicUser } from "@app/interfaces";
 import { IsEmail, IsString, MinLength } from 'class-validator';
 
 export namespace AccountRegister {
-    export const url = microserviceUrls.account + "/auth/register";
+    export const url = microserviceUrls.apiGateway + "/auth/register";
 
     export class Request {
         @IsEmail()

@@ -1,7 +1,7 @@
 import { microserviceUrls } from "@app/config/microservice-urls";
 
 export namespace AccountConfirm {
-    export const url = microserviceUrls.account + "/auth/confirm";
+    export const url = microserviceUrls.apiGateway + "/auth/confirm";
 
     export class Request {
 
