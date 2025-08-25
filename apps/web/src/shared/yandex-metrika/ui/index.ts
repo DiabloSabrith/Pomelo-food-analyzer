@@ -1,0 +1,1 @@
+export {YandexMetrikaLoader} from './YandexMetrikaLoader'

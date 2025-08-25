@@ -67,6 +67,9 @@ import * as Joi from 'joi';
                 MAIL_PORT: Joi.number().required(),
                 MAIL_USER: Joi.string().required(),
                 MAIL_PASSWORD: Joi.string().required(),
+
+                // Yandex metrica
+                NEXT_PUBLIC_YANDEX_METRIKA_ID: Joi.string().required(),
             }),
             validationOptions: {
                 abortEarly: false, // Show all validation errors

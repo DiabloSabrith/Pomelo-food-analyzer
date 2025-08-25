@@ -308,7 +308,6 @@ export class AuthService {
 
     async sendResetPassword(email: string): Promise<AccountSendResetPassword.Response>  {
         const user = await this.userRepository.findOneByEmail(email);
-        console.log(user)
         if(!user) throw new BadRequestException('Пользователь с таким email не найден')
 
         const config = getJwtPasswordResetConfig(this.configService)
