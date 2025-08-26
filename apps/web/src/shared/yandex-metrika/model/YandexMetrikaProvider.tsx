@@ -9,7 +9,6 @@ export const YandexMetricaProvider: FC<PropsWithChildren> = ({ children }) => {
     const [ym, setYm] = useState<YandexMetrikaFunction | undefined>(undefined);
 
     const handleLoad = useCallback((ymInstance: YandexMetrikaFunction) => {
-        console.log(ymInstance)
         setYm(() => ymInstance);
     }, []);
 

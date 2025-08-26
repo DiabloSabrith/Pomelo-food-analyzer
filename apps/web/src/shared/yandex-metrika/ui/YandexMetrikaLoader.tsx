@@ -34,7 +34,7 @@ export const YandexMetrikaLoader: FC<{onLoad: (ym: YandexMetrikaFunction) => voi
                 id="yandex-metrica"
                 strategy="afterInteractive"
                 onLoad={() => {
-                    console.log(123123)
+                    console.log('metrika loaded', window.ym)
                     if (typeof window !== "undefined" && typeof window.ym === "function") {
                         onLoad(window.ym);
                     }
