@@ -40,6 +40,9 @@ export default function RootLayout({
             inter.variable,
             nunito.variable
         )}>
+        <head>
+            <YandexMetrikaLoader />
+        </head>
         <body className={`antialiased light`}>
 
         <YandexMetrikaLoader />

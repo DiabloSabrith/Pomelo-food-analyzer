@@ -22,8 +22,6 @@ export const CapturePhoto: FC<CapturePhotoProps> = observer(({cameraRef}) => {
               setPhoto,
           } = usePhotoScannerDeps();
 
-    console.log(123, window.ym)
-
     const webcamRef = useRef<Webcam>(null);
 
     const [showWebcam, setShowWebcam] = useState(true);
