@@ -1,11 +1,11 @@
 'use client';
 
 import { createStrictContext } from "@/shared/lib/react";
-import { YandexMetrikaFunction } from "@/shared/yandex-metrika/model/types";
+import { YandexMetrikaAction } from "@/shared/yandex-metrika/model/types";
 
 type IYandexMetrikaContext = {
     // Undefined if metrika is not loaded yet
-    ym?: YandexMetrikaFunction;
+    ym: (action: YandexMetrikaAction, ...args: any[]) => void;
 }
 
 export const YandexMetrikaContext = createStrictContext<IYandexMetrikaContext>();

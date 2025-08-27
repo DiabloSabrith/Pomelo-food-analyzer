@@ -1,6 +1,7 @@
 import 'reflect-metadata'; // polifill
 import { AppProvider } from "@/app/_/providers/AppProvider";
 import { initializeMobx } from "@/shared/lib/mobx";
+import { YandexMetrikaLoader } from "@/shared/yandex-metrika";
 import { Layout } from "@/widgets/layout";
 import type { Metadata } from 'next';
 import './_/styles/globals.scss';
@@ -39,6 +40,9 @@ export default function RootLayout({
             inter.variable,
             nunito.variable
         )}>
+        <head>
+            <YandexMetrikaLoader />
+        </head>
         <body className={`antialiased light`}>
         <AppProvider>
             <Layout>

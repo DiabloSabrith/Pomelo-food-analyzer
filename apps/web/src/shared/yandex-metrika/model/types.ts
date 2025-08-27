@@ -21,4 +21,6 @@ export type YandexMetrikaInitParameters = {
     sendTitle?: boolean;
 };
 
-export type YandexMetrikaFunction = (id: number, action: string, ...args: any[]) => void;
+export type YandexMetrikaAction = 'reachGoal' | 'params' | 'extLink' | 'file' | 'hit' | 'notBounce' | 'replacePhones' | 'getClientID';
+
+export type YandexMetrikaFunction = (id: number, action: YandexMetrikaAction, ...args: any[]) => void;
