@@ -3,7 +3,7 @@
 import { ScannerButtonProvider } from "@/features/scan-button";
 import { queryClient } from "@/shared/api/query-client";
 import { ComposeChildren } from "@/shared/lib/react";
-import { YandexMetrikaProvider } from "@/shared/yandex-metrika";
+import { YandexMetrikaLoader } from "@/shared/yandex-metrika/ui/YandexMetrikaLoader";
 import { HeroUIProvider } from "@heroui/system";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
@@ -17,8 +17,8 @@ export const AppProvider: FC<{ children?: ReactNode }> = ({
     return (
         <>
             <ComposeChildren>
-                <YandexMetrikaProvider />
-                {/*<YandexMetrikaLoader />*/}
+                {/*<YandexMetricaProvider />*/}
+                <YandexMetrikaLoader />
 
                 <HeroUIProvider navigate={router.push} children={<></>}/>
                 <QueryClientProvider client={queryClient}/>
