@@ -4,7 +4,6 @@ import { Link } from "@heroui/link";
 import { NextPage } from 'next';
 
 export const HomePage: NextPage = ({}) => {
-
     return (
         <div className="flex flex-col gap-10 justify-center items-center h-screen">
             <div className="flex flex-col items-center">
