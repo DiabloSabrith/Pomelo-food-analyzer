@@ -1,13 +1,13 @@
 import os
 import openai
 import json
-from dotenv import load_dotenv
 
-# load_dotenv()
 
 class OCRService:
     def __init__(self):
-        self.client = openai.AsyncOpenAI(api_key=os.getenv("OPENAI_API_KEY"))
+        self.client = openai.AsyncOpenAI(
+            base_url="https://openrouter.ai/api/v1", 
+            api_key=os.getenv("OPENROUTER_API_KEY"))
 
     async def extract_text(self, photo_url: str, type: str = 'food') -> dict:
         """
@@ -15,7 +15,7 @@ class OCRService:
         """
         try:
             response = await self.client.chat.completions.create(
-                model="gpt-4o-mini",
+                model="google/gemini-2.5-flash-lite",
                 messages=[
                     {
                         "role": "system",
@@ -69,6 +69,10 @@ class OCRService:
             )
 
             content = response.choices[0].message.content.strip()
+
+            # Remove ```json and ``` from the content
+            if content.startswith("```json"):
+                content = content[7:-3].strip()
             print(content)
 
             if not content.startswith("{"):

@@ -4,6 +4,7 @@ include:
 services:
   api-gateway:
     container_name: api-gateway
+    restart: always
     build:
       context: .
       dockerfile: ./apps/api-gateway/Dockerfile.dev
@@ -38,6 +39,7 @@ services:
 
   scan:
     container_name: scan
+    restart: always
     build:
       context: .
       dockerfile: ./apps/scan/Dockerfile.dev
@@ -57,6 +59,7 @@ services:
 
   product-analyzer:
     container_name: product-analyzer
+    restart: always
     build:
       context: .
       dockerfile: ./apps/product-analyzer/Dockerfile.dev
@@ -77,6 +80,7 @@ services:
 
   account:
     container_name: account
+    restart: always
     build:
       context: .
       dockerfile: ./apps/account/Dockerfile.dev
