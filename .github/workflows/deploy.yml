@@ -19,6 +19,6 @@ jobs:
             git config --global --add safe.directory /home/colorkat/pomelo
             cd /home/colorkat/pomelo
             git pull
-            docker compose down
-            docker system prune -f
-            docker compose -f docker-compose.prod.yml --profile monitoring up --build -d
+            docker compose -f docker-compose.prod.yml build
+            docker compose -f docker-compose.prod.yml --profile monitoring up -d
+            docker image prune -f
