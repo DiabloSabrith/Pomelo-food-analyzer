@@ -42,11 +42,6 @@ export const UserScans: FC = () => {
                 isScanResultOpen={isScanResultOpen}
                 close={() => setIsScanResultOpen(false)}
                 snapPoints={useMemo(() => [0.75, 1], [])}
-                onOpen={() => {
-                    console.log('open')
-                    // Reach goal when we've got a scan result.
-                    reachGoal('analysis-success');
-                }}
             />
         </>
     );
