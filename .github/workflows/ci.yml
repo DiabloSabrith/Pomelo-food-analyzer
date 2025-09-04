@@ -34,8 +34,17 @@ jobs:
       - name: Install npm deps
         run: npm ci
 
-      - name: Build NestJS Apps
-        run: npm run build
+      - name: Build Api-gateway
+        run: npm run build api-gateway
+
+      - name: Build Account
+        run: npm run build account
+
+      - name: Build Scan
+        run: npm run build scan
+
+      - name: Build Product-analyzer
+        run: npm run build product-analyzer
 
       # (Отключено) Линтинг и тесты JS/TS
       # - name: Linter
