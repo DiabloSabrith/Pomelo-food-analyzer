@@ -7,6 +7,7 @@ import { YandexMetrikaContext } from './context';
 
 export const YandexMetrikaProvider: FC<PropsWithChildren> = ({ children }) => {
     const contextValue = useMemo(() => {
+        // Automatically pass yandex matrika id.
         const ymWrapper = (action: string, ...args: any[]) => {
             if (typeof window !== 'undefined' && typeof window.ym === 'function') {
                 window.ym(yandexMetrikaConfig.id, action, ...args);
