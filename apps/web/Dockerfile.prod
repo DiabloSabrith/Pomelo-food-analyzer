@@ -1,5 +1,11 @@
 FROM node:23-alpine AS builder
 
+# Env vars for build (deprecated, you can remove it)
+ARG NODE_ENV
+ENV NODE_ENV $NODE_ENV
+ARG NEXT_PUBLIC_API_URL
+ENV NEXT_PUBLIC_API_URL $NEXT_PUBLIC_API_URL
+
 WORKDIR /app
 
 # Deps for monorepo shared libs
