@@ -1,1 +1,1 @@
-export {YandexMetricaProvider} from './YandexMetrikaProvider'
+export {YandexMetrikaProvider} from './YandexMetrikaProvider'

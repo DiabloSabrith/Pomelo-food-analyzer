@@ -1,3 +1,4 @@
+'use client'
 import { Button, ButtonProps } from "@heroui/button";
 import { FC } from 'react';
 import { twMerge } from "tailwind-merge";

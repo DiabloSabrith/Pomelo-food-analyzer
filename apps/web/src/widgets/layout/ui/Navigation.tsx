@@ -1,4 +1,5 @@
 'use client';
+import { useReachGoalCallback } from "@/shared/yandex-metrika/lib";
 import { navItems } from "@/widgets/layout/model";
 import { LiquidEffect } from "@/widgets/layout/ui/LiquidEffect";
 import Link from "next/link";
@@ -17,6 +18,9 @@ export function Navigation() {
     const pathname = usePathname();
     const [active, setActive] = useState<null | number>(getActiveIndex(pathname));
 
+    const reachGoal = useReachGoalCallback();
+    reachGoal('view')
+
     const centerIndex = Math.floor(navItems.length / 2);
 
     useEffect(() => {
@@ -28,7 +32,6 @@ export function Navigation() {
             "bottom-navigation h-[70px]",
             "fixed bottom-3 left-3 right-3 bg-white",
             "rounded-3xl shadow-2xl/80 drop-shadow-2xl",
-            // "flex items-center justify-between",
         )}>
             <LiquidEffect active={active} />
 
