@@ -1,3 +1,4 @@
+import { useReachGoalCallback } from "@/shared/yandex-metrika/lib";
 import { Button } from "@heroui/button";
 import React, { FC, RefObject, useCallback, useEffect, useState } from 'react';
 import { FaBolt } from "react-icons/fa6";
@@ -6,13 +7,14 @@ import { twJoin } from "tailwind-merge";
 
 interface TorchProps {
     isCameraReady: boolean;
-    webcamRef: RefObject<Webcam|null>;
+    webcamRef: RefObject<Webcam | null>;
 }
 
 export const Torch: FC<TorchProps> = ({
     isCameraReady,
     webcamRef
 }) => {
+    const reachGoal = useReachGoalCallback();
     const [isFlashEnabled, setIsFlashEnabled] = useState(false);
 
     // When camera is ready, check if torch is supported
@@ -49,10 +51,11 @@ export const Torch: FC<TorchProps> = ({
         const videoTrack = stream.getVideoTracks()[0];
         try {
             await videoTrack.applyConstraints({
-                advanced: [{torch: !isFlashEnabled} as MediaTrackConstraintSet],
+                advanced: [{ torch: !isFlashEnabled } as MediaTrackConstraintSet],
             });
 
             setIsFlashEnabled(prev => !prev);
+            reachGoal('enable-torch');
         } catch (error) {
             console.log("Can't turn on a torch:", error);
         }
@@ -72,7 +75,7 @@ export const Torch: FC<TorchProps> = ({
             onPress={toggleFlash}
             isDisabled={!hasTorch}
         >
-            <FaBolt className="size-8" />
+            <FaBolt className="size-8"/>
         </Button>
     );
 }

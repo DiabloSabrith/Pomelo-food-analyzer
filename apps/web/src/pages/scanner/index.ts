@@ -1,2 +1,2 @@
-export {ScannerPage} from './ui/ScannerPage'
+export {ScannerPage} from './ui'
 export {generateScannerMetadata} from './model/scanner-metadata'

@@ -1,5 +1,6 @@
 import { SetState } from "@/shared/lib/react";
 import { SquareButton } from "@/shared/ui/buttons/SquareButton";
+import { useReachGoalCallback } from "@/shared/yandex-metrika/lib";
 import { FC } from 'react';
 import { FaCamera, FaPen } from "react-icons/fa6";
 
@@ -12,11 +13,18 @@ export const ScannerModeSwitch: FC<{
     scannerMode,
     setScannerMode,
 }) => {
+    const reachGoal = useReachGoalCallback();
 
     const switchMode = () => {
         setScannerMode(prev => {
-           if (prev == 'photo') return 'manual';
-           if (prev == 'manual') return 'photo';
+           if (prev == 'photo') {
+               reachGoal('open-manual-scanner');
+               return 'manual';
+           }
+           if (prev == 'manual') {
+               reachGoal('open-photo-scanner');
+               return 'photo';
+           }
            return 'photo';
         });
     }

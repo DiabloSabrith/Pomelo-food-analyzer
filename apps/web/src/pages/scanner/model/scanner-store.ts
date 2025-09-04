@@ -140,7 +140,6 @@ class ScannerStore {
                 ) {
                     this.error = errorMessageByStatus[this.scanningStatus];
                     this.sseService.unsubscribe();
-                    // this.getScanResult();
                 }
             }),
             action((error) => {

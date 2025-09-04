@@ -1,17 +1,22 @@
 import { usePhotoScannerDeps } from "@/features/photo-scanner/deps";
+import { SquareButton } from "@/shared/ui/buttons/SquareButton";
+import { useReachGoalCallback } from "@/shared/yandex-metrika/lib";
 import React, { FC } from 'react';
 import { FaXmark } from "react-icons/fa6";
-import {SquareButton} from "@/shared/ui/buttons/SquareButton";
 
 export const RetakePhoto: FC = () => {
-    const {retakePhoto} = usePhotoScannerDeps();
+    const reachGoal = useReachGoalCallback()
+    const { retakePhoto } = usePhotoScannerDeps();
 
     return (
         <SquareButton
             ariaLabel="Перефотографировать"
-            onPress={retakePhoto}
+            onPress={() => {
+                reachGoal('retake-photo');
+                retakePhoto();
+            }}
         >
-            <FaXmark className="size-10" />
+            <FaXmark className="size-10"/>
         </SquareButton>
     );
 }
