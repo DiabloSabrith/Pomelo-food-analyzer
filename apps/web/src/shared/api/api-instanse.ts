@@ -1,7 +1,10 @@
 import axios, { AxiosInstance } from "axios";
 
 export const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000';
-console.log(API_BASE_URL)
+
+/**
+ * Global axios client
+ */
 export const api: AxiosInstance = axios.create({
     baseURL: API_BASE_URL,
     headers: {
@@ -10,7 +13,7 @@ export const api: AxiosInstance = axios.create({
     // withCredentials: true,
 });
 
-//
+
 // axiosInstance.interceptors.response.use(
 //     (response) => response.data,
 //     (error) => {

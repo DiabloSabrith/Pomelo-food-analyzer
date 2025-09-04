@@ -1,7 +1,5 @@
-import { microserviceUrls } from '@app/config/microservice-urls';
-
 export namespace AccountGoogleAuth {
-    export const url = microserviceUrls.apiGateway + '/auth/google';
+    export const path = '/auth/google';
 
     export class Request {
 

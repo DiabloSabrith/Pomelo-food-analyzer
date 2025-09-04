@@ -1,5 +1,8 @@
 import { API_BASE_URL } from "@/shared/api/api-instanse";
 
+/**
+ * Class for subscribing on SSE (server-sent-events)
+ */
 export class SSEService {
     private eventSource: EventSource | null = null;
 

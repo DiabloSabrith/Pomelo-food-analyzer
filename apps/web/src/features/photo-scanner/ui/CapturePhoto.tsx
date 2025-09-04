@@ -4,6 +4,7 @@ import { usePhotoScannerDeps } from "@/features/photo-scanner/deps";
 import { CameraError } from "@/features/photo-scanner/ui/CameraError";
 import { Torch } from "@/features/photo-scanner/ui/Torch";
 import { dataUriToFile } from "@/shared/lib/dataUriToFile";
+import { useReachGoalCallback } from "@/shared/yandex-metrika/lib";
 import { observer } from "mobx-react-lite";
 import { FC, Ref, useCallback, useImperativeHandle, useRef, useState } from "react";
 import Webcam from "react-webcam";
@@ -15,6 +16,7 @@ type CapturePhotoProps = {
 };
 
 export const CapturePhoto: FC<CapturePhotoProps> = observer(({cameraRef}) => {
+    const reachGoal = useReachGoalCallback();
     const {
               photo,
               setPhoto,
@@ -51,6 +53,7 @@ export const CapturePhoto: FC<CapturePhotoProps> = observer(({cameraRef}) => {
 
         setPhoto(dataUriToFile(screenshot, 'scan'));
         setIsReady(false);
+        reachGoal('take-photo');
     }, [webcamRef, setPhoto, setCameraError, showWebcam]);
 
     // Parent can call this function

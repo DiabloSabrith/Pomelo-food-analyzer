@@ -3,15 +3,18 @@
 import { Scan, scanApi, ScanList } from "@/entities/scan";
 import { ScanResult } from "@/features/scan-result";
 import { HistorySkeleton } from "@/pages/history/ui/HistorySkeleton";
-import { scannerStore } from "@/pages/scanner/model/scanner-store";
+import { useReachGoalCallback } from "@/shared/yandex-metrika/lib";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import React, { FC, useMemo, useState } from 'react';
 
+const userId = 'admin';
+
 export const UserScans: FC = () => {
-    const userId = 'admin';
-    const {data, isPending} = useSuspenseQuery({
-        queryKey: ['scans', 'by-user-id', userId],
-        queryFn: async () =>  scanApi.getScanByUserId(userId),
+    const reachGoal = useReachGoalCallback();
+
+    const { data, isPending } = useSuspenseQuery({
+        queryKey      : ['scans', 'by-user-id', userId],
+        queryFn       : async () => scanApi.getScanByUserId(userId),
         refetchOnMount: true,
     });
 
@@ -20,17 +23,15 @@ export const UserScans: FC = () => {
     const onScanSelect = (scan: Scan) => {
         setSelectedScan(scan);
         setIsScanResultOpen(true);
+        reachGoal('open-scan-result-from-history');
     }
 
     if (isPending) {
-        return <HistorySkeleton />;
+        return <HistorySkeleton/>;
     }
 
     return (
         <>
-
-            {/*<HistorySkeleton />;*/}
-
             <ScanList
                 scans={data?.scans || []}
                 onScanSelect={onScanSelect}

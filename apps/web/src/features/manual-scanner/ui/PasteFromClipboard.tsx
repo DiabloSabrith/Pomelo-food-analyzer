@@ -1,14 +1,18 @@
 import { useManualScannerDeps } from "@/features/manual-scanner/deps";
 import { GreenButton } from "@/shared/ui/buttons/GreenButton";
+import { useReachGoalCallback } from "@/shared/yandex-metrika/lib";
 import { FC } from "react";
 
 export const PasteFromClipboard: FC = () => {
+    const reachGoal = useReachGoalCallback();
     const {
               setComposition,
               setScannerButtonType,
           } = useManualScannerDeps();
 
     const handlePaste = async () => {
+        reachGoal('paste-composition-from-clipboard');
+
         if (!navigator.clipboard) {
             alert("Буфер обмена не поддерживается вашим браузером.");
             return;
