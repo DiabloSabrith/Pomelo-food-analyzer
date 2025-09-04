@@ -1,8 +1,7 @@
-import { microserviceUrls } from "@app/config/microservice-urls";
 import { PublicUser } from "@app/interfaces";
 
 export namespace AccountRefresh {
-    export const url = microserviceUrls.apiGateway + "/auth/refresh";
+    export const path = "/auth/refresh";
 
     export class Request {
 

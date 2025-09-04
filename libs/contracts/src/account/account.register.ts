@@ -1,9 +1,8 @@
-import { microserviceUrls } from "@app/config/microservice-urls";
 import { PublicUser } from "@app/interfaces";
 import { IsEmail, IsString, MinLength } from 'class-validator';
 
 export namespace AccountRegister {
-    export const url = microserviceUrls.apiGateway + "/auth/register";
+    export const path = "/auth/register";
 
     export class Request {
         @IsEmail()
