@@ -19,7 +19,7 @@ export const ScanResult: FC<ScanResultProps> = memo(({
     scan,
     isScanResultOpen,
     close,
-    snapPoints = defaultSnapPoints
+    snapPoints = defaultSnapPoints,
 }) => {
     const [snap, setSnap] = useState<number | string | null>(snapPoints[0]);
     const analysis = scan?.analysis;
@@ -30,7 +30,6 @@ export const ScanResult: FC<ScanResultProps> = memo(({
             onClose={() => {
                 close();
             }}
-            // onOpenChange={(open) => !open && setSnap(0)}
             snapPoints={snapPoints}
             activeSnapPoint={snap}
             setActiveSnapPoint={setSnap}
