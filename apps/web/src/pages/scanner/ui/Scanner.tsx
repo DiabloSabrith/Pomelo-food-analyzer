@@ -8,15 +8,15 @@ import { SelectPhotoFromGallery } from "@/features/photo-scanner/ui/SelectPhotoF
 import { useScannerButtonContext } from "@/features/scan-button/context/ScannerButtonContext";
 import { ScanResult } from "@/features/scan-result";
 import { ScannerMode, ScannerModeSwitch } from "@/features/scanner-mode-switch";
+import { ScanError } from "@/pages/scanner/ui/ScanError";
 import { ComposeChildren } from "@/shared/lib/react";
-import { BgBlur } from "@/shared/ui/BgBlur";
-import { ErrorCard } from "@/shared/ui/Error/ErrorCard";
-import { Button } from "@heroui/button";
+import { useReachGoalCallback } from "@/shared/yandex-metrika/lib";
 import { observer } from "mobx-react-lite";
-import React, { FC, useState } from 'react';
+import React, { FC, useEffect, useState } from 'react';
 import { scannerStore } from '../model/scanner-store';
 
 export const Scanner: FC = observer(() => {
+    const reachGoal = useReachGoalCallback();
     const {
               registerClickHandler: registerScannerButtonClickHandler,
               setButtonType       : setScannerButtonType
@@ -24,6 +24,11 @@ export const Scanner: FC = observer(() => {
 
     const [scannerMode, setScannerMode] = useState<ScannerMode>('photo');
     const defaultScannerButtonType = scannerMode == 'photo' ? 'capture-photo' : 'enter-text';
+
+    // Reach goal when we've got a scan result.
+    useEffect(() => {
+        if(scannerStore.isScanResultOpen) reachGoal('analysis-success');
+    }, [reachGoal, scannerStore.isScanResultOpen]);
 
     return (
         <ComposeChildren>
@@ -43,7 +48,10 @@ export const Scanner: FC = observer(() => {
                     registerHandler: registerScannerButtonClickHandler,
 
                     scanningStatus: scannerStore.scanningStatus,
-                    createScan    : () => scannerStore.createPhotoScan()
+                    createScan    : () => {
+                        scannerStore.createPhotoScan();
+                        reachGoal('send-photo-for-analysis');
+                    }
                 }}
             />
 
@@ -62,33 +70,28 @@ export const Scanner: FC = observer(() => {
                     registerHandler: registerScannerButtonClickHandler,
 
                     scanningStatus: scannerStore.scanningStatus,
-                    createScan    : () => scannerStore.createManualScan()
+                    createScan    : () => {
+                        scannerStore.createManualScan();
+                        reachGoal('send-composition-text-for-analysis');
+                    }
                 }}
             />
 
             <div className="size-full relative">
 
                 {scannerMode == 'photo' && <PhotoScanner/>}
+
                 {scannerMode == 'manual' && <ManualScanner/>}
 
-                {scannerStore.error && (
-                    <BgBlur className="flex-col">
-                        <ErrorCard
-                            title="Что-то пошло не так"
-                            message={scannerStore.error}
-                        />
-
-                        <Button
-                            className="mt-4 rounded-2xl bg-accent-green text-white shadow-sm"
-                            onPress={() => {
-                                setScannerButtonType(defaultScannerButtonType);
-                                scannerStore.reset();
-                            }}
-                        >
-                            Вернуться назад
-                        </Button>
-                    </BgBlur>
-                )}
+                {scannerStore.error && <ScanError
+                    title="Что-то пошло не так"
+                    message={scannerStore.error}
+                    buttonTitle="Вернуться назад"
+                    onPress={() => {
+                        setScannerButtonType(defaultScannerButtonType);
+                        scannerStore.reset();
+                    }}
+                />}
 
                 <AnalysisLoader
                     scanningStatus={scannerStore.scanningStatus}
@@ -111,8 +114,8 @@ export const Scanner: FC = observer(() => {
 
                     {(scannerStore.photo || scannerStore.composition)
                         ? <>
-                            {scannerMode == 'photo' && <RetakePhoto />}
-                            {scannerMode == 'manual' && <ClearComposition />}
+                            {scannerMode == 'photo' && <RetakePhoto/>}
+                            {scannerMode == 'manual' && <ClearComposition/>}
                         </>
                         : <ScannerModeSwitch
                             scannerMode={scannerMode}
