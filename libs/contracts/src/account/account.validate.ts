@@ -1,4 +1,4 @@
-import { microserviceUrls } from "@app/config";
+import { microserviceUrls } from '@app/config/microservice-urls';
 import { User } from "@app/interfaces";
 
 export namespace AccountValidate {
