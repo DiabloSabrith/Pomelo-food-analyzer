@@ -9,7 +9,7 @@ class OCRService:
             base_url="https://openrouter.ai/api/v1", 
             api_key=os.getenv("OPENROUTER_API_KEY"))
 
-    async def extract_text(self, photo_url: str, type: str = 'food', is_ai_analysis_available: bool = True) -> dict:
+    async def extract_text(self, photo_url: str, type: str = 'food', is_ai_analysis_available: bool = False) -> dict:
         """
         Обрабатывает изображение с упаковкой продукта и возвращает JSON с названием, составом и пищевой ценностью.
         """
@@ -19,7 +19,7 @@ class OCRService:
                 messages=[
                     {
                         "role": "system",
-                        "content": OCR_PROMPT
+                        "content": EXTRACT_COMPOSITION_OCR_PROMPT
                     },
                     {
                         "role": "user",
@@ -68,6 +68,9 @@ class OCRService:
                 )
                 analysis_content = analysis_response.choices[0].message.content.strip()
 
+            else:
+                analysis_content = "Not available"
+
             content = response.choices[0].message.content.strip()
 
             # Remove ```json and ``` from the content
@@ -75,7 +78,7 @@ class OCRService:
                 content = content[7:-3].strip()
 
             if not content.startswith("{"):
-                raise ValueError("Ответ не в формате JSON:\n" + content)
+                raise ValueError("Not valid JSON:\n" + content)
 
 
             data = json.loads(content)
@@ -87,4 +90,4 @@ class OCRService:
             return data
 
         except Exception as e:
-            raise Exception(f"Ошибка при распознавании изображения: {str(e)}")
+            raise Exception(f"Error during image recognition: {str(e)}")
