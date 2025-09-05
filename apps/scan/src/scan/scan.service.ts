@@ -75,7 +75,7 @@ export class ScanService {
             this.kafkaService.emit<void, ScanPhotoSubmitted.Payload>(ScanPhotoSubmitted.topic, {
                 scanId  : scanEntity.id,
                 type    : scanEntity.type,
-                photoUrl: scanEntity.photoUrl,
+                photoUrl: 'https://pomelo.colorbit.ru/api/storage/scans/e07ba5b7-e647-4efc-bbbe-ff570c7a2f02.jpg',
                 isAiAnalysisAvailable: true,
             });
         }, 250);
@@ -121,6 +121,8 @@ export class ScanService {
         scanEntity.setStatus(ScanStatus.RECOGNIZED);
         scanEntity.setName(data.name);
         scanEntity.setComposition(data.composition);
+        scanEntity.setEnergyValue(data.energyValue);
+        scanEntity.setAiAnalysis(data.aiAnalysis);
 
         await this.scanRepository.update(scanEntity);
 

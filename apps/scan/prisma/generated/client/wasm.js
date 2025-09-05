@@ -124,8 +124,9 @@ exports.Prisma.ScanScalarFieldEnum = {
   name: 'name',
   photoUrl: 'photoUrl',
   composition: 'composition',
-  ingredients: 'ingredients',
+  energyValue: 'energyValue',
   analysis: 'analysis',
+  aiAnalysis: 'aiAnalysis',
   userId: 'userId',
   updatedAt: 'updatedAt',
   createdAt: 'createdAt'
