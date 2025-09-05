@@ -56,8 +56,6 @@ export class ScanService {
             createScanDto
         );
 
-        console.log('photo')
-
         // Upload file to S3 and set photo URL
         const { url: photoUrl, filePath } = await this.s3Service.uploadFile(photo, "scans/");
         await scanEntity.setPhoto(photoUrl);
@@ -90,9 +88,6 @@ export class ScanService {
         const scanEntity = new ScanEntity(
             createScanDto
         );
-
-        console.log('compo', scanEntity)
-
 
         // Save scan to db
         const result = await this.scanRepository.create(scanEntity);
@@ -145,8 +140,6 @@ export class ScanService {
         if (!scan) throw new NotFoundException(`Скан с id=${data.scanId} не найден`);
 
         const scanEntity = new ScanEntity(scan);
-
-        console.log(data);
 
         scanEntity.setStatus(ScanStatus.COMPLETED);
         scanEntity.setAnalysis(data.analysisResult);
