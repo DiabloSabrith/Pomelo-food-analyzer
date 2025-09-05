@@ -1,16 +1,24 @@
 import { Analysis } from "@app/interfaces/analysis.interface";
 
 export enum ScanType {
-    FOOD = 'food',
+    FOOD     = 'food',
     COSMETIC = 'cosmetic',
 }
 
 export enum ScanStatus {
-    CREATED = "created",
+    CREATED            = "created",
     RECOGNITION_FAILED = "recognition_failed",
-    RECOGNIZED = "recognized",
-    ANALYSIS_FAILED = "analysis_failed",
-    COMPLETED = "completed",
+    RECOGNIZED         = "recognized",
+    ANALYSIS_FAILED    = "analysis_failed",
+    COMPLETED          = "completed",
+}
+
+export type EnergyValue = {
+    weight: string | null;
+    kcal: number | null;
+    protein: number | null;
+    fat: number | null;
+    carbohydrates: number | null;
 }
 
 export interface Scan {
@@ -22,8 +30,9 @@ export interface Scan {
     name: string | null;
     photoUrl: string | null;
     composition: string | null;
-    ingredients: string[];
+    energyValue: EnergyValue | null;
     analysis: Analysis | null;
+    aiAnalysis: string | null;
 
     updatedAt?: Date | string;
     createdAt?: Date | string;

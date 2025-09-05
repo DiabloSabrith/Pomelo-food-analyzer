@@ -1,4 +1,4 @@
-import { Analysis, Scan, ScanStatus, ScanType } from "@app/interfaces";
+import { Analysis, EnergyValue, Scan, ScanStatus, ScanType } from "@app/interfaces";
 
 export class ScanEntity implements Scan {
     id: string;
@@ -10,8 +10,9 @@ export class ScanEntity implements Scan {
     name: string;
     photoUrl: string;
     composition: string;
-    ingredients: string[];
+    energyValue: EnergyValue | null;
     analysis: Analysis | null;
+    aiAnalysis: string | null;
 
     createdAt?: Date | string;
     updatedAt?: Date | string;
@@ -25,8 +26,9 @@ export class ScanEntity implements Scan {
         this.name = scan.name || '';
         this.photoUrl = scan.photoUrl || '/images/no-scan-photo.png';
         this.composition = scan.composition || '';
-        this.ingredients = scan.ingredients || [];
+        this.energyValue = scan.energyValue || null;
         this.analysis = scan.analysis || null;
+        this.aiAnalysis = scan.aiAnalysis || null;
 
         this.createdAt = scan.createdAt || undefined
         this.updatedAt = scan.updatedAt || undefined;
@@ -62,9 +64,15 @@ export class ScanEntity implements Scan {
         return this;
     }
 
-    public setIngredients(ingredients?: string[]) {
-        if(!ingredients) return this;
-        this.ingredients = ingredients;
+    public setEnergyValue(energyValue?: EnergyValue) {
+        if(!energyValue) return this;
+        this.energyValue = energyValue;
+        return this;
+    }
+
+    public setAiAnalysis(aiAnalysis?: string | null) {
+        if(!aiAnalysis) return this;
+        this.aiAnalysis = aiAnalysis;
         return this;
     }
 

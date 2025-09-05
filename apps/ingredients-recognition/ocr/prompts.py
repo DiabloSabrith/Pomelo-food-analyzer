@@ -9,7 +9,7 @@ EXTRACT_COMPOSITION_OCR_PROMPT = f"""Извлеки информацию с уп
 {{
   "name": "название продукта",
   "composition": "ингредиент 1, ингредиент 2, ингредиент 3",
-  "energy_value": {{
+  "energyValue": {{
     "weight": "100г",
     "kcal": 250,
     "protein": 12.5,
@@ -23,7 +23,7 @@ EXTRACT_COMPOSITION_OCR_PROMPT = f"""Извлеки информацию с уп
 {{
   "name": "Активиа",
   "composition": "молоко, сахар, закваска",
-  "energy_value": {{
+  "energyValue": {{
     "weight": "100г",
     "kcal": 85,
     "protein": 3.2,

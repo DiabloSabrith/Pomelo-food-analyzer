@@ -121,6 +121,8 @@ export class ScanService {
         scanEntity.setStatus(ScanStatus.RECOGNIZED);
         scanEntity.setName(data.name);
         scanEntity.setComposition(data.composition);
+        scanEntity.setEnergyValue(data.energyValue);
+        scanEntity.setAiAnalysis(data.aiAnalysis);
 
         await this.scanRepository.update(scanEntity);
 

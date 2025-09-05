@@ -82,8 +82,9 @@ class OCRService:
 
 
             data = json.loads(content)
+
             # Add AI analysis to the JSON
-            data["ai_analysis"] = analysis_content
+            data["aiAnalysis"] = analysis_content
 
             print(data)
 
