@@ -3,7 +3,8 @@ import { Scan, ScanType } from "@app/interfaces/scan.interface";
 import { IsEnum, IsOptional, IsString } from 'class-validator';
 
 export namespace ScanCreate {
-    export const url = microserviceUrls.scan + "/scans";
+    export const path = '/scans';
+    export const url = microserviceUrls.scan + path;
 
     export class Request {
         @IsEnum(ScanType)

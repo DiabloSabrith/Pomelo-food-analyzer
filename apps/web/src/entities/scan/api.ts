@@ -11,13 +11,17 @@ export type ScanningStatues = typeof ScanningStatues[keyof typeof ScanningStatue
 
 export const scanApi = {
     getScanById: async (scanId: string) => {
-        const result = await api.get<ScanGetScan.Response>('/scans/' + scanId);
+        const result = await api.get<ScanGetScan.Response>(
+            ScanGetScan.getPath(scanId)
+        );
         return result.data;
     },
 
     getScanByUserId: async (userId: string) => {
         try{
-            const result = await api.get<ScanGetScansByUserId.Response>(`/users/${userId}/scans`);
+            const result = await api.get<ScanGetScansByUserId.Response>(
+                ScanGetScansByUserId.getPath(userId)
+            );
             return result.data;
         } catch (error) {
             console.log(error);
@@ -37,6 +41,9 @@ export const scanApi = {
         formData.append('userId', userId);
         formData.append('type', type);
 
-        return api.post<ScanCreate.Response>("/scans", formData);
+        return api.post<ScanCreate.Response>(
+            ScanCreate.path,
+            formData
+        );
     }
 }

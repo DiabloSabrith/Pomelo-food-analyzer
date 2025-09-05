@@ -3,10 +3,12 @@ import { Scan, ScanType } from "@app/interfaces";
 import { IsEnum, IsOptional, IsString } from 'class-validator';
 
 export namespace ScanUpdate {
-    export const url = microserviceUrls.scan + "/scans";
+    export function getPath(scanId: string): string {
+        return `/scans/${scanId}`;
+    }
 
     export function getUrl(scanId: string): string {
-        return `${url}/${scanId}`;
+        return microserviceUrls.scan + getPath(scanId);
     }
 
     export class Request {
