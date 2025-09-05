@@ -69,7 +69,7 @@ class OCRService:
                 analysis_content = analysis_response.choices[0].message.content.strip()
 
             else:
-                analysis_content = "Not available"
+                analysis_content = None
 
             content = response.choices[0].message.content.strip()
 
