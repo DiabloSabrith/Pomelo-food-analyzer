@@ -1,4 +1,4 @@
-import {ScanType} from "@app/interfaces";
+import { ScanType } from "@app/interfaces";
 
 export namespace ScanPhotoSubmitted {
     export const topic = "scan.photo-submitted.event";
@@ -7,5 +7,6 @@ export namespace ScanPhotoSubmitted {
         scanId: string;
         type: ScanType;
         photoUrl: string;
+        isAiAnalysisAvailable: boolean;
     }
 }
