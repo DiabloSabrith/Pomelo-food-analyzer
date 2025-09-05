@@ -76,6 +76,7 @@ export class ScanService {
                 scanId  : scanEntity.id,
                 type    : scanEntity.type,
                 photoUrl: scanEntity.photoUrl,
+                isAiAnalysisAvailable: true,
             });
         }, 250);
 
@@ -197,6 +198,7 @@ export class ScanService {
                 scanId  : scanEntity.id,
                 type    : scanEntity.type,
                 photoUrl: scanEntity.photoUrl,
+                isAiAnalysisAvailable: true
             }));
         }
 
