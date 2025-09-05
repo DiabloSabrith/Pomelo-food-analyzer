@@ -3,7 +3,7 @@ import { Injectable } from '@nestjs/common';
 import { PrismaService } from "@scan/database/prisma.service";
 import { ScanEntity } from "@scan/scan/scan.entity";
 
-type SafeScanEntity = ScanEntity & {analysis: object};
+type SafeScanEntity = ScanEntity & {analysis: object, energyValue: object};
 
 @Injectable()
 export class ScanRepository {
