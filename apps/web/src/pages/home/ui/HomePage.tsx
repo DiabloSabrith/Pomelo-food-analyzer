@@ -11,13 +11,16 @@ export const HomePage: NextPage = ({}) => {
         <div className="flex flex-col gap-10 justify-center items-center h-screen">
             <Header/>
 
-            <Alert
-                className="fixed top-26 w-fit left-4 right-4"
-                color="default"
-                title={<>
-                    Это бета-версия приложения, которая может работать нестабильно
-                </>}
-            />
+            <div className="fixed top-26 px-4">
+                <Alert
+                    className="w-full"
+                    color="default"
+                    title={<>
+                        Это бета-версия приложения, которая может работать нестабильно
+                    </>}
+                />
+            </div>
+
 
 
             <div className="flex flex-col items-center w-full px-4">
