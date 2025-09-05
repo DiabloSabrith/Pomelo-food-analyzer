@@ -24,6 +24,7 @@ class OCRController(BaseController):
         scan_id = data['scanId']
         photo_url = data['photoUrl']
         type = data['type'] # food or cosmetic
+        is_ai_analysis_available = data['isAiAnalysisAvailable']
 
         # Recognition is started
         await self.kafka_connection.send(
@@ -35,7 +36,7 @@ class OCRController(BaseController):
         )
 
         try:
-            recognition_result = await OCRService().extract_text(photo_url, type)
+            recognition_result = await OCRService().extract_text(photo_url, type, is_ai_analysis_available)
             recognition_result["scanId"] = scan_id
 
             # Send recognition result
