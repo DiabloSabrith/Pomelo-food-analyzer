@@ -37,11 +37,23 @@ jobs:
       - name: Build Api-gateway
         run: npm run build api-gateway
 
+      - name: Generate Prisma Client for Account
+        run: npx prisma generate
+        working-directory: ./apps/account
+
       - name: Build Account
         run: npm run build account
 
+      - name: Generate Prisma Client for Scan
+        run: npx prisma generate
+        working-directory: ./apps/scan
+
       - name: Build Scan
         run: npm run build scan
+
+      - name: Generate Prisma Client for Product Analyzer
+        run: npx prisma generate
+        working-directory: ./apps/product-analyzer
 
       - name: Build Product-analyzer
         run: npm run build product-analyzer
