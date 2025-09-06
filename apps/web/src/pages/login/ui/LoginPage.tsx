@@ -37,8 +37,8 @@ export const LoginPage: NextPage = ({}) => {
     }
 
     return (
-        <div className="bg-white">
-            <div className="relative h-64 bg-gradient-to-br from-accent-green via-emerald-500 to-accent-lightgreen">
+        <div className="bg-white h-screen flex flex-col">
+            <div className="absolute top-0 left-0 w-full h-screen bg-gradient-to-br from-accent-green via-emerald-500 to-accent-lightgreen">
                 <Image
                     src="/images/fresh.png"
                     alt="Authentication"
@@ -50,15 +50,16 @@ export const LoginPage: NextPage = ({}) => {
                     isIconOnly
                     onPress={() => router.push('/')}
                     variant="flat"
-                    className="absolute top-6 left-6 w-14 h-14 bg-gray-600/30 backdrop-blur-lg border border-white/40 shadow-lg active:scale-95 active:bg-white/35 transition-all duration-150 z-10"
+                    className="absolute top-6 left-6 w-14 h-14 bg-gray-600/30 backdrop-blur-lg border border-white/40 shadow-lg active:scale-95 active:bg-white/35 transition-all duration-150 z-50"
                     radius="full"
                 >
                     <FaArrowLeft className="text-white text-lg drop-shadow-md" />
                 </Button>
-                
             </div>
             
-             <div className="px-6 py-8 -mt-10 bg-white rounded-t-4xl relative z-10 shadow-2xl">
+            <div className="flex-1 min-h-24"></div>
+            
+            <div className="px-6 py-8 bg-white rounded-t-4xl relative z-10 shadow-2xl">
                  <div className="w-full max-w-md mx-auto">
                     <h1 className="text-gray-900 text-3xl font-semibold text-center mb-4 font-sans">
                         Войдите в аккаунт
