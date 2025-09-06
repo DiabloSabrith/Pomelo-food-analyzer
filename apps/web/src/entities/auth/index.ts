@@ -1,3 +1,1 @@
-export {authApi} from './api';
-export {AuthProvider} from './model'
-export {useAuthStore} from './lib'
+export * from './api';
