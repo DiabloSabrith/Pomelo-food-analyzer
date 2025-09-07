@@ -1,17 +1,53 @@
 import { api } from "@/shared/api/api-instanse";
-import { AccountLogin, AccountRegister, AccountValidate } from "@app/contracts";
+import {
+    AccountAuthGuest,
+    AccountCurrentUser,
+    AccountGoogleAuth,
+    AccountLogin,
+    AccountLogout,
+    AccountRefresh,
+    AccountRegister
+} from "@app/contracts";
 
 export const authApi = {
+    getCurrentUser: async () => {
+        const result = await api.post<AccountCurrentUser.Response>(
+            AccountCurrentUser.path
+        );
+        return result.data;
+    },
+    authGuest: async (dto: AccountAuthGuest.Request) => {
+        const result = await api.post<AccountAuthGuest.Response>(
+            AccountAuthGuest.path,
+            dto
+        );
+        return result.data;
+    },
     login: async (dto: AccountLogin.Request) => {
-        const result = await api.post<AccountLogin.Response>(AccountLogin.path, dto);
+        const result = await api.post<AccountLogin.Response>(
+            AccountLogin.path,
+            dto
+        );
+        return result.data;
+    },
+    googleAuth: async () => {
+        const result = await api.get<AccountGoogleAuth.Response>(AccountGoogleAuth.path);
         return result.data;
     },
     register: async (dto: AccountRegister.Request) => {
-        const result = await api.post<AccountRegister.Response>(AccountRegister.path, dto);
+        const result = await api.post<AccountRegister.Response>(
+            AccountRegister.path,
+            dto
+        );
         return result.data;
     },
-    validate: async (dto: AccountValidate.Request) => {
-        const result = await api.post<AccountValidate.Response>(AccountValidate.path, dto);
+    refresh: async () => {
+        const result = await api.get<AccountRefresh.Response>(AccountRefresh.path);
         return result.data;
-    }
+    },
+    logout: async () => {
+        const result = await api.get<AccountLogout.Response>(AccountLogout.path);
+        return result.data;
+    },
+
 }

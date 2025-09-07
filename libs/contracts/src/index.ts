@@ -11,6 +11,8 @@ export * from './ingredients-recognition/ingredients-recognition.recognized';
 
 export * from './product-analyzer/product-analyzer.analyzed';
 
+export * from './account/account.current-user'
+export * from './account/account.auth-guest'
 export * from './account/account.register'
 export * from './account/account.login'
 export * from './account/account.google-auth'
