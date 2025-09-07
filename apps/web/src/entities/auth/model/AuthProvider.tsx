@@ -1,6 +1,5 @@
 import { authApi } from "@/entities/auth";
 import { AuthStoreProvider } from "@/entities/auth/model/AuthStoreProvider";
-import { FullUserProfile } from "@app/interfaces";
 import { FC, PropsWithChildren } from "react";
 
 /**
@@ -10,15 +9,7 @@ import { FC, PropsWithChildren } from "react";
 export const AuthProvider: FC<PropsWithChildren> = async ({
     children,
 }) => {
-    console.log('AuthProvider')
-
-    let currentUser: FullUserProfile | null;
-    try {
-        currentUser = (await authApi.getCurrentUser()).fullUserProfile;
-    } catch {
-        currentUser = null;
-    }
-
+    let currentUser = (await authApi.getCurrentUser())?.fullUserProfile ?? null;
 
     return (
         <AuthStoreProvider currentUser={currentUser}>

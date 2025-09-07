@@ -11,10 +11,15 @@ import {
 
 export const authApi = {
     getCurrentUser: async () => {
-        const result = await api.post<AccountCurrentUser.Response>(
-            AccountCurrentUser.path
-        );
-        return result.data;
+        try {
+            const result = await api.post<AccountCurrentUser.Response>(
+                AccountCurrentUser.path
+            );
+
+            return result.data;
+        } catch (error) {
+            return null;
+        }
     },
     authGuest: async (dto: AccountAuthGuest.Request) => {
         const result = await api.post<AccountAuthGuest.Response>(
