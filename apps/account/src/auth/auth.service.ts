@@ -5,6 +5,7 @@ import { JwtPasswordResetInterface } from "@account/auth/interfaces/jwt-password
 import { JwtPayload } from "@account/auth/interfaces/jwt-payload.interface";
 import { JwtRefreshPayload } from "@account/auth/interfaces/jwt-refresh-payload.interface";
 import { OAuthPayload } from "@account/auth/interfaces/oauth-payload.interface";
+import { GuestRepository } from "@account/auth/repositories/guest.repository";
 import { RefreshTokenRepository } from "@account/auth/repositories/refresh-token.repository";
 import { getEmailConfirmationConfig } from "@account/configs/email-confirmation.config";
 import { getJwtPasswordResetConfig } from "@account/configs/jwt-password-reset.config";
@@ -13,7 +14,7 @@ import { getJwtConfig } from "@account/configs/jwt.config";
 import { AccountEntity } from "@account/user/entities/account.entity";
 import { UserEntity } from "@account/user/entities/user.entity";
 import { UserRepository } from "@account/user/repositories/user.repository";
-import { AccountLogin, AccountRegister, AccountSendResetPassword } from "@app/contracts";
+import { AccountAuthGuest, AccountLogin, AccountRegister, AccountSendResetPassword } from "@app/contracts";
 import { AccountSendEmailConfirmation } from "@app/contracts/account/account.send-email-confirmation";
 import { User } from "@app/interfaces";
 import { MailService } from "@app/mail";
@@ -34,6 +35,7 @@ export class AuthService {
     constructor(
         private readonly userRepository: UserRepository,
         private readonly refreshTokenRepository: RefreshTokenRepository,
+        private readonly guestRepository: GuestRepository,
         private readonly configService: ConfigService,
         private readonly jwtService: JwtService,
         private readonly mailService: MailService,
@@ -230,6 +232,33 @@ export class AuthService {
         return {
             success: true,
             user: new UserEntity(user).getPublicProfile()
+        }
+    }
+
+    /**
+     * Return (and set cookie) the same guestId for the same fingerprint.
+     */
+    async loginAsGuest(
+        { fingerprint, ...deviceInfo }: { fingerprint: string } & DeviceInfo,
+        res: Response,
+    ): Promise<AccountAuthGuest.Response> {
+        const guest = await this.guestRepository.findOrCreateByFingerprint({
+            fingerprint,
+            ...deviceInfo
+        })
+
+        const guestId = guest.id;
+
+        res.cookie('guest_id', guestId, {
+            httpOnly: true,
+            secure  : true,
+            sameSite: 'strict',
+            maxAge: 1000 * 60 * 60 * 24 * 365 * 10
+        });
+
+        return {
+            success: true,
+            guestId
         }
     }
 

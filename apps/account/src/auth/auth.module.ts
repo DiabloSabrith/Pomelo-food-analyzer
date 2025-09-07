@@ -1,3 +1,4 @@
+import { GuestRepository } from "@account/auth/repositories/guest.repository";
 import { RefreshTokenRepository } from "@account/auth/repositories/refresh-token.repository";
 import { GoogleStrategy } from "@account/auth/strategies/google.strategy";
 import { JwtRefreshStrategy } from "@account/auth/strategies/jwt-refresh.strategy";
@@ -19,6 +20,7 @@ import { AuthService } from './auth.service';
     providers: [
         AuthService,
         RefreshTokenRepository,
+        GuestRepository,
         LocalStrategy,
         JwtStrategy,
         JwtRefreshStrategy,

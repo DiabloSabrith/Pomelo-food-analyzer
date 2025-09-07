@@ -5,6 +5,7 @@ import { LocalAuthGuard } from "@account/auth/guards/local-auth.guard";
 import { getDeviceInfo } from "@account/auth/helpers/get-device-info";
 import { AuthGuard, GetUser } from "@app/auth";
 import {
+    AccountAuthGuest,
     AccountLogin,
     AccountLogout,
     AccountRefresh,
@@ -67,6 +68,18 @@ export class AuthController {
     ) {
         return this.authService.login({
             user: req.user,
+            ...getDeviceInfo(req),
+        }, res);
+    }
+
+    @Post('guest')
+    async loginAsGuest(
+        @Body() dto: AccountAuthGuest.Request,
+        @Req() req: Request,
+        @Res({passthrough: true}) res: Response,
+    ): Promise<AccountAuthGuest.Response> {
+        return this.authService.loginAsGuest({
+            ...dto,
             ...getDeviceInfo(req),
         }, res);
     }
