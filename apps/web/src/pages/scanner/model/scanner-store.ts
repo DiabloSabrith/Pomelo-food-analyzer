@@ -87,7 +87,7 @@ class ScannerStore {
     /**
      * Create new scan (from text).
      */
-    async createManualScan() {
+    async createManualScan(ownerId: string) {
         try {
             if (!this.composition) throw new Error('Не введен текст для анализа');
 

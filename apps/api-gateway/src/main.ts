@@ -16,7 +16,10 @@ async function bootstrap() {
     app.useGlobalPipes(new ValidationPipe({ transform: true }));
     app.useGlobalFilters(new AxiosHttpExceptionFilter());
     app.use(cookieParser());
-    app.enableCors();
+    app.enableCors({
+        origin: ['http://localhost:8000', 'https://pomelo.colorbit.ru'],
+        credentials: true,
+    });
 
     // Connect Kafka
     app.connectMicroservice<MicroserviceOptions>(

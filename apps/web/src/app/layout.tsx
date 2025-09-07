@@ -38,9 +38,9 @@ export default function RootLayout({
     return (
         <html lang="ru" className={twJoin(
             inter.variable,
-            nunito.variable
+            nunito.variable,
         )}>
-        <body className={`antialiased light`}>
+        <body className={`antialiased light bg-layout`}>
 
         <YandexMetrikaLoader />
 
