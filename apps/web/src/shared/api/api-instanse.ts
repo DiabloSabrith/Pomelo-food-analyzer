@@ -17,7 +17,6 @@ export const api: AxiosInstance = axios.create({
         Accept: "application/json",
     },
     withCredentials: true,
-
 });
 
 // Response interceptor for token refresh

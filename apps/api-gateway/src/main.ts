@@ -17,7 +17,7 @@ async function bootstrap() {
     app.useGlobalFilters(new AxiosHttpExceptionFilter());
     app.use(cookieParser());
     app.enableCors({
-        origin: ['http://localhost:8000', 'https://pomelo.colorbit.ru'],
+        origin: ['http://localhost:8000', 'https://pomelo.colorbit.ru', '*'],
         credentials: true,
     });
 

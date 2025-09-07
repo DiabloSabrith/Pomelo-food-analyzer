@@ -1,22 +1,10 @@
-import { GetGuestId, GetUserId } from "@app/auth";
-import { ProductAnalyzerAnalyzed, ScanCreate, ScanDelete, ScanGetMyScans, ScanUpdate } from "@app/contracts";
+import { ProductAnalyzerAnalyzed, ScanCreate, ScanGetScansByUserId, ScanUpdate } from "@app/contracts";
 import {
     IngredientsRecognitionRecognized
 } from "@app/contracts/ingredients-recognition/ingredients-recognition.recognized";
 import { ScanGetScan } from "@app/contracts/scan/scan.get-scan";
 import { ScanGetScans } from "@app/contracts/scan/scan.get-scans";
-import {
-    Body,
-    Controller,
-    Delete,
-    Get,
-    Param,
-    Patch,
-    Post,
-    Query,
-    UploadedFile,
-    UseInterceptors
-} from '@nestjs/common';
+import { Body, Controller, Get, Param, Patch, Post, UploadedFile, UseInterceptors } from '@nestjs/common';
 import { EventPattern } from "@nestjs/microservices";
 import { FileInterceptor } from "@nestjs/platform-express";
 import { ScanService } from './scan.service';
@@ -33,27 +21,14 @@ export class ScanController {
         };
     }
 
-    // @Get('users/:userId/scans')
-    // async getScansByUserId(
-    //     @Param('userId') userId: string,
-    // ): Promise<ScanGetScansByUserId.Response> {
-    //     return {
-    //         scans: await this.scanService.findAllByUserId(userId)
-    //     }
-    // }
-
-    @Get('scans/my')
-    async getMyScans(
-        @Query() dto: ScanGetMyScans.Request,
-        @GetUserId() userId?: string,
-        @GetGuestId() guestId?: string,
-    ): Promise<ScanGetMyScans.Response> {
-        return await this.scanService.paginateAllByUserOrGuestId(
-            dto,
-            { userId, guestId }
-        )
+    @Get('users/:userId/scans')
+    async getScansByUserId(
+        @Param('userId') userId: string,
+    ): Promise<ScanGetScansByUserId.Response> {
+        return {
+            scans: await this.scanService.findAllByUserId(userId)
+        }
     }
-
 
     @Get('scans/:scanId')
     async findOne(@Param('scanId') scanId: string): Promise<ScanGetScan.Response> {
@@ -63,21 +38,21 @@ export class ScanController {
     }
 
     @Post('scans')
-    @UseInterceptors(FileInterceptor('photo', {
-        limits: { fileSize: 10 * 1024 * 1024 }, // 10 MB
-    }))
+    @UseInterceptors(FileInterceptor('photo'))
     async create(
         @Body() createScanDto: ScanCreate.Request,
-        @UploadedFile() photo: Express.Multer.File,
-        @GetUserId() userId?: string,
-        @GetGuestId() guestId?: string,
+        @UploadedFile(
+            // new ParseFilePipe({
+            //     validators: [
+            //         new MaxFileSizeValidator({maxSize: 10 * 1024 * 1024}),
+            //         new FileTypeValidator({fileType: 'image/*'}),
+            //     ],
+            // }),
+        )
+        photo: Express.Multer.File,
     ): Promise<ScanCreate.Response> {
         return {
-            scan: await this.scanService.create(createScanDto, {
-                photo,
-                userId,
-                guestId
-            })
+            scan: await this.scanService.create(createScanDto, photo)
         };
     }
 
@@ -89,11 +64,6 @@ export class ScanController {
         return {
             scan: await this.scanService.update(scanId, updateScanDto)
         };
-    }
-
-    @Delete(':scanId')
-    async remove(@Param('scanId') scanId: string): Promise<ScanDelete.Response> {
-      return this.scanService.remove(scanId);
     }
 
     @EventPattern(IngredientsRecognitionRecognized.topic)
@@ -110,4 +80,11 @@ export class ScanController {
             console.warn("Error during analysis:", error);
         }
     }
+
+
+    //
+    // @Delete(':id')
+    // remove(@Param('id') id: string) {
+    //   return this.scanService.remove(+id);
+    // }
 }
