@@ -15,7 +15,6 @@ export const AuthStoreProvider: FC<Props> = ({
     children,
     currentUser,
 }) => {
-    console.log('AuthStoreProvider')
     const storeRef = useRef<AuthStore | null>(null);
 
     if (!storeRef.current) {
