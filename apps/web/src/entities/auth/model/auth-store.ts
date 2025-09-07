@@ -1,24 +1,11 @@
 import { authApi } from "@/entities/auth";
 import { queryClient } from "@/shared/api/query-client";
-import { isServer } from "@/shared/lib/utils";
 import { FullUserProfile } from "@app/interfaces";
 import { makeAutoObservable, runInAction } from "mobx";
 
-/**
- * In Pomelo, we have auth users and guests.
- * But we need to detect guests strictly, so they can't so easily bypass our limits for guests.
- * So we use fingerprintJS to create guestId on the server.
- * In case if user deletes cookie with guestId, we can easily restore guestId by browser's fingerprint.
- * But keep in mind that fingerprint is not unique and collisions can happen.
- */
 export class AuthStore {
     user: FullUserProfile | null = null;
-
-    // Fingerprint <-> guestId
-    fingerprint: string | null = null;
     guestId: string | null = null;
-
-    isLoading: boolean = false;
     error: string | null = null;
 
     constructor(initialUser: FullUserProfile | null) {
@@ -31,35 +18,11 @@ export class AuthStore {
     }
 
     isGuest() {
-        return !this.user;
+        return !this.user && !!this.guestId;
     }
 
-    setUser(user: FullUserProfile | null) {
+    login(user: FullUserProfile) {
         this.user = user;
-    }
-
-    /**
-     * Refetch user on the client side.
-     * Used when server got 401 Unauthorized error.
-     * Only sets loading state if user was null (prevents hydration mismatch)
-     */
-    async refetchUser() {
-        runInAction(() => {
-            this.isLoading = true;
-            this.error = null;
-        });
-
-        let currentUser;
-        try {
-            currentUser = (await authApi.getCurrentUser())?.fullUserProfile ?? null;
-        } catch (error) {
-            currentUser = null
-        }
-
-        runInAction(() => {
-            this.user = currentUser;
-            this.isLoading = false;
-        });
     }
 
     /**
@@ -67,7 +30,10 @@ export class AuthStore {
      * Fetch guestId using browser fingerprint
      */
     async loadGuestId() {
-        if (isServer || this.isAuth() || this.guestId) return;
+        if (typeof window === "undefined" || this.isAuth() || this.guestId) {
+            console.log('condition')
+            return;
+        }
 
         this.error = null;
 
@@ -75,12 +41,9 @@ export class AuthStore {
             // Get browser fingerprint
             const FingerprintJS = (await import('@fingerprintjs/fingerprintjs')).default;
             const fingerprint = (await (await FingerprintJS.load()).get()).visitorId;
+            console.log(fingerprint)
 
-            runInAction(() => {
-                this.fingerprint = fingerprint;
-            });
-
-            // Get guestId from the server by the fingerprint
+            // Get guestId by fingerprint
             const {guestId} = await authApi.authGuest({fingerprint});
 
             runInAction(() => {
@@ -106,5 +69,13 @@ export class AuthStore {
 
     hasPermission(permission: string) {
         return this.user?.permissions?.includes(permission) ?? false;
+    }
+
+    async refetchUser() {
+        const {fullUserProfile} = await authApi.getCurrentUser();
+
+        runInAction(() => {
+            this.user = fullUserProfile;
+        });
     }
 }

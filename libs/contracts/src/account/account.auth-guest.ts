@@ -9,7 +9,6 @@ export namespace AccountAuthGuest {
     }
 
     export class Response {
-        success: boolean;
         guestId: string;
     }
 }
