@@ -1,6 +1,4 @@
-import { ScanCreate, ScanGetScansByUserId, ScanUpdate } from "@app/contracts";
 import { ScanGetScan } from "@app/contracts/scan/scan.get-scan";
-import { ScanGetScans } from "@app/contracts/scan/scan.get-scans";
 import { ScanStatusChanged } from "@app/contracts/scan/scan.status-changed";
 import { HttpService } from "@nestjs/axios";
 import { Injectable, NotFoundException } from '@nestjs/common';
@@ -68,18 +66,6 @@ export class ScanService {
         }
     }
 
-    async getAll() {
-        // Redirect request to scan service
-        const response = await firstValueFrom(
-            this.httpService.get<
-                ScanGetScans.Response,
-                ScanGetScans.Request
-            >(ScanGetScans.url)
-        );
-
-        return response.data;
-    }
-
     async getOne(scanId: string) {
         // Redirect request to scan service
         const response = await firstValueFrom(
@@ -87,49 +73,6 @@ export class ScanService {
                 ScanGetScan.Response,
                 ScanGetScan.Request
             >(ScanGetScan.getUrl(scanId))
-        );
-
-        return response.data;
-    }
-
-    async getScansByUserId(userId: string) {
-        // Redirect request to scan service
-        const response = await firstValueFrom(
-            this.httpService.get<
-                ScanGetScansByUserId.Response,
-                ScanGetScansByUserId.Request
-            >(ScanGetScansByUserId.getUrl(userId))
-        );
-
-        return response.data;
-    }
-
-    async create(request: Request) {
-        // Redirect request (with image form data)
-        const response = await firstValueFrom(
-            this.httpService.post<ScanCreate.Response>(
-                ScanCreate.url,
-                request,
-                {
-                    headers: request.headers as any,
-                    responseType: 'json',
-                },
-            )
-        );
-
-        return response.data;
-    }
-
-    async update(scanId: string, updateScanDto: ScanUpdate.Request) {
-        // Redirect request to scan service
-        const response = await firstValueFrom(
-            this.httpService.patch<
-                ScanUpdate.Response,
-                ScanUpdate.Request
-            >(
-                ScanUpdate.getUrl(scanId),
-                updateScanDto
-            )
         );
 
         return response.data;
