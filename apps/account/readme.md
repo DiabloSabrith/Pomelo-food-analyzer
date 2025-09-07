@@ -14,8 +14,9 @@ Using LocalAuthGuard we check email+password and return access_token.
 - Password reset (also using jwt + revoke all tokens)
 - DB tables: users (all auth info), account (additional info about user), roles + permissions
 - Auto roles and permissions seeding
-- libs/auth - decorators @Auth, @Role, @Permission and etc for protecting endpoints
+- libs/auth - decorators @Auth, @Role, @Permission for protecting endpoints
 - Guest authorization. Pass `{fingerprint: 'browser fingerprint'}` to `/auth/guest` to create unique guestId (using it you can set limits for one guest that are hard to bypass as far as fingerprint stays the same.). 
+- `@GetGuestId()` decorator
 
 ### How to use it (Backend)?
 To use it you should proxy all routes in your microservice (api-gateway for example).
