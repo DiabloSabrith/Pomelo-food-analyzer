@@ -1,17 +1,7 @@
 'use client';
+// TODO Разбить на файлы
 
-import {
-    Children,
-    Context,
-    createContext,
-    createElement,
-    isValidElement,
-    ReactNode,
-    startTransition,
-    useContext,
-    useEffect,
-    useState,
-} from "react";
+import { Context, createContext, startTransition, useContext, useEffect, useState, } from "react";
 
 /**
  * A hook that returns the value of a context. If the value is null, it throws an error.
@@ -28,22 +18,6 @@ export function createStrictContext<T>() {
 }
 
 export type SetState<T> =  React.Dispatch<React.SetStateAction<T>>
-
-export function ComposeChildren({ children }: { children: ReactNode }) {
-    const array = Children.toArray(children);
-    const last = array.pop();
-    return (
-        <>
-            {array.reduceRight(
-                (child, element) =>
-                    isValidElement(element)
-                        ? createElement(element.type, element.props, child)
-                        : child,
-                last,
-            )}
-        </>
-    );
-}
 
 type Fn<T extends any[], R> = (...args: T) => R;
 

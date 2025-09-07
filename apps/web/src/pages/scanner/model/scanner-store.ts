@@ -1,16 +1,16 @@
+// This store can be used only in client component
+'use client'
+
 import { Scan, scanApi, ScanningStatues, ScanStatusChanged, ScanType } from "@/entities/scan";
 import { errorMessageByStatus } from "@/pages/scanner/model/messges";
 import { SSEService } from "@/shared/api/sse-service";
 import { action, makeAutoObservable, runInAction } from "mobx";
 
 class ScannerStore {
-
     photo: File | null = null;
     composition: string = '';
 
     scanningStatus: ScanningStatues = ScanningStatues.INITIAL;
-    // scanResult: Scan | null = scanResult;
-    // isScanResultOpen: boolean = true;
     scanResult: Scan | null = null;
     isScanResultOpen: boolean = false;
     scanId: string = '';
@@ -18,18 +18,14 @@ class ScannerStore {
 
     // public photoUploadProgress: number = 0;
 
+    // Mock data
+    // scanResult: Scan | null = scanResult;
+    // isScanResultOpen: boolean = true;
+
     constructor(
         private sseService: SSEService
     ) {
         makeAutoObservable(this);
-
-        // Observe scanId changes
-        // reaction(
-        //     () => this.scanId,
-        //     (newScanId: string) => {
-        //         this.subscribeScanStatusUpdates(newScanId);
-        //     }
-        // );
     }
 
     reset() {
