@@ -22,7 +22,7 @@ export class UserRepository {
     async findAll() {
         return this.prismaService.user.findMany({
             include: { account: true }
-        }) as Promise<User[]>;
+        }) as Promise<Omit<User, 'roles'>[]>;
     }
 
     async findOneById(id: string) {
