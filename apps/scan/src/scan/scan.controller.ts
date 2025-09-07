@@ -22,7 +22,9 @@ export class ScanController {
     }
 
     @Get('users/:userId/scans')
-    async getScansByUserId(@Param('userId') userId: string): Promise<ScanGetScansByUserId.Response> {
+    async getScansByUserId(
+        @Param('userId') userId: string,
+    ): Promise<ScanGetScansByUserId.Response> {
         return {
             scans: await this.scanService.findAllByUserId(userId)
         }
