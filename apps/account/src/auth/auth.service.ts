@@ -218,14 +218,14 @@ export class AuthService {
         res.cookie('access_token', accessToken, {
             httpOnly: true,
             secure  : true,
-            sameSite: 'lax',
+            sameSite: 'strict',
             expires : accessExpiresAt
         });
 
         res.cookie('refresh_token', refreshToken, {
             httpOnly: true,
             secure  : true,
-            sameSite: 'lax',
+            sameSite: 'strict',
             expires : refreshExpiresAt
         });
 
