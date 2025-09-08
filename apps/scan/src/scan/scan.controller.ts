@@ -38,17 +38,12 @@ export class ScanController {
     }
 
     @Post('scans')
-    @UseInterceptors(FileInterceptor('photo'))
+    @UseInterceptors(FileInterceptor('photo', {
+        limits: { fileSize: 10 * 1024 * 1024 }, // 10 MB
+    }))
     async create(
         @Body() createScanDto: ScanCreate.Request,
-        @UploadedFile(
-            // new ParseFilePipe({
-            //     validators: [
-            //         new MaxFileSizeValidator({maxSize: 10 * 1024 * 1024}),
-            //         new FileTypeValidator({fileType: 'image/*'}),
-            //     ],
-            // }),
-        )
+        @UploadedFile()
         photo: Express.Multer.File,
     ): Promise<ScanCreate.Response> {
         return {
