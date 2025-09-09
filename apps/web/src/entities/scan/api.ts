@@ -1,5 +1,5 @@
 import { api } from "@/shared/api/api-instanse";
-import { ScanCreate, ScanGetScan, ScanGetScansByUserId, ScanStatusChanged } from "@app/contracts";
+import { ScanCreate, ScanGetMyScans, ScanGetScan, ScanStatusChanged } from "@app/contracts";
 import type { Scan } from "@app/interfaces";
 import { ScanStatus, ScanType } from "@app/interfaces";
 
@@ -17,28 +17,35 @@ export const scanApi = {
         return result.data;
     },
 
-    getScanByUserId: async (userId: string) => {
+    /**
+     * Fetch scans for auth user or guest with infinity scroll or pagination
+     * @param params - tanstack infinity query params
+     */
+    getMyScansPaginated: async (params: ScanGetMyScans.Request) => {
         try{
-            const result = await api.get<ScanGetScansByUserId.Response>(
-                ScanGetScansByUserId.getPath(userId)
+            const result = await api.get<ScanGetMyScans.Response>(
+                ScanGetMyScans.path,
+                { params },
             );
             return result.data;
         } catch (error) {
             console.log(error);
-            return {scans: []};
+            return {
+                scans: [],
+                nextCursor: null,
+                hasMore: false
+            };
         }
     },
 
     createScan: async ({
         type,
-        userId,
         photo,
         composition,
     }: ScanCreate.Request) => {
         const formData = new FormData();
         if (photo) formData.append('photo', photo);
         if (composition) formData.append('composition', composition);
-        formData.append('userId', userId);
         formData.append('type', type);
 
         return api.post<ScanCreate.Response>(

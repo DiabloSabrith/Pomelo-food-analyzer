@@ -12,7 +12,10 @@ async function bootstrap() {
     const port = configService.get<number>('SCAN_PORT', 3002);
 
     app.use(cookieParser());
-    app.useGlobalPipes(new ValidationPipe({ transform: true }));
+    app.useGlobalPipes(new ValidationPipe({
+        transform: true,
+        transformOptions: { enableImplicitConversion: true }
+    }));
 
     // Connect Kafka
     // app.enableShutdownHooks(); // For correct disconnect from kafka

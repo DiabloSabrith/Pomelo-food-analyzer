@@ -2,7 +2,8 @@ import { Analysis, EnergyValue, Scan, ScanStatus, ScanType } from "@app/interfac
 
 export class ScanEntity implements Scan {
     id: string;
-    userId: string;
+    userId: string | null;
+    guestId: string | null;
 
     type: ScanType;
     status: ScanStatus;
@@ -21,7 +22,8 @@ export class ScanEntity implements Scan {
         if (scan.id) this.id = scan.id;
         this.type = scan.type || ScanType.FOOD;
         this.status = scan.status || ScanStatus.CREATED;
-        this.userId = scan.userId || '';
+        this.userId = scan.userId || null;
+        this.guestId = scan.guestId || null;
 
         this.name = scan.name || '';
         this.photoUrl = scan.photoUrl || '/images/no-scan-photo.png';
