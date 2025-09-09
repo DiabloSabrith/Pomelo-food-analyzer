@@ -24,15 +24,34 @@ export class ScanRepository {
         }) as Promise<Scan>;
     }
 
-    async findAllByUserId(userId: string) {
+    async paginateAllByUserOrGuestId({
+        limit,
+        cursor,
+        userId,
+        guestId
+    }: {
+        limit: number,
+        cursor?: string,
+        userId?: string,
+        guestId?: string
+    }) {
         return this.prismaService.scan.findMany({
             where: {
-                userId: userId
+                OR: [
+                    ...(userId ? [{ userId }] : []),
+                    ...(guestId ? [{ guestId }] : []),
+                ],
             },
             orderBy: {
-                createdAt: 'desc'
+                createdAt: 'desc',
             },
-            take: 15
+            take: limit + 1,
+            ...(cursor && {
+                cursor: {
+                    id: cursor,
+                },
+                skip: 1, // Skip cursor
+            }),
         }) as Promise<Scan[]>;
     }
 

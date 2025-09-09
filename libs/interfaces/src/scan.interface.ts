@@ -23,7 +23,8 @@ export type EnergyValue = {
 
 export interface Scan {
     id: string
-    userId: string;
+    userId: string | null;
+    guestId: string | null;
 
     type: ScanType;
     status: ScanStatus

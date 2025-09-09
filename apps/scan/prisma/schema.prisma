@@ -24,7 +24,20 @@ model Scan {
   energyValue Json?    @map("energy_value")
   analysis    Json?
   aiAnalysis  String?  @map("ai_analysis")
-  userId      String   @map("user_id")
+  userId      String?  @map("user_id")
+  guestId     String?  @map("guest_id")
   updatedAt   DateTime @updatedAt @map("updated_at")
   createdAt   DateTime @default(now()) @map("created_at")
+}
+
+/**
+ * Table to count scan count for guests.
+ * P.S. After registration we change guestId to userId, and can count it using scans.guest_id.
+ */
+model GuestScanCounter {
+  id        Int      @id @default(autoincrement())
+  guestId   String   @unique @map("guest_id")
+  scanCount Int      @default(0) @map("scan_count")
+  updatedAt DateTime @updatedAt @map("updated_at")
+  createdAt DateTime @default(now()) @map("created_at")
 }
