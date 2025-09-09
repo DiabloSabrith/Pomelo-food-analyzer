@@ -1,4 +1,4 @@
-import { HAS_PERMISSIONS_KEY } from "@app/auth/has-permissions.decorator";
+import { HAS_PERMISSIONS_KEY } from "@app/auth/decorators";
 import { User } from "@app/interfaces";
 import { Permissions } from "@app/interfaces/permissions.interface";
 import { CanActivate, ExecutionContext, Injectable } from '@nestjs/common';
