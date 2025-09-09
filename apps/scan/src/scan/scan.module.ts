@@ -19,6 +19,9 @@ export class ScanModule {
     configure(consumer: MiddlewareConsumer) {
         consumer
             .apply(UserMiddleware)
-            .forRoutes({ path: 'scans/my', method: RequestMethod.GET });
+            .forRoutes(
+                { path: 'scans/my', method: RequestMethod.GET },
+                { path: 'scans', method: RequestMethod.POST }
+            );
     }
 }
