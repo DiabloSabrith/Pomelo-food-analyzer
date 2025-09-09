@@ -1,4 +1,4 @@
-import { HAS_ROLES_KEY } from "@app/auth/has-roles.decorator";
+import { HAS_ROLES_KEY } from "@app/auth/decorators";
 import { User } from "@app/interfaces";
 import { Roles } from "@app/interfaces/role.interface";
 import { CanActivate, ExecutionContext, Injectable } from '@nestjs/common';

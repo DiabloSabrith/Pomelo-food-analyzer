@@ -1,4 +1,4 @@
-import { ProductAnalyzerAnalyzed, ScanCreate, ScanUpdate } from "@app/contracts";
+import { ProductAnalyzerAnalyzed, ScanCreate, ScanGetMyScans, ScanUpdate } from "@app/contracts";
 import {
     IngredientsRecognitionRecognized
 } from "@app/contracts/ingredients-recognition/ingredients-recognition.recognized";
@@ -9,6 +9,7 @@ import { ScanStatus } from "@app/interfaces";
 import { S3Service } from "@app/s3";
 import { Inject, Injectable, NotFoundException } from '@nestjs/common';
 import { ClientKafka } from "@nestjs/microservices";
+import { GuestScanCounterService } from "@scan/scan/guest-scan-counter.service";
 import { ScanEntity } from "@scan/scan/scan.entity";
 import { ScanRepository } from "@scan/scan/scan.repository";
 import { firstValueFrom } from "rxjs";
@@ -18,6 +19,7 @@ export class ScanService {
     constructor(
         private readonly scanRepository: ScanRepository,
         private readonly s3Service: S3Service,
+        private readonly guestScanCounterService: GuestScanCounterService,
         @Inject('KAFKA_SERVICE') private readonly kafkaService: ClientKafka,
     ) {
     }
@@ -34,8 +36,26 @@ export class ScanService {
         return scan;
     }
 
-    findAllByUserId(userId: string) {
-        return this.scanRepository.findAllByUserId(userId);
+    async paginateAllByUserOrGuestId(
+        {limit = 15, cursor}: ScanGetMyScans.Request,
+        {userId, guestId}: {userId?: string, guestId?: string}
+    ): Promise<ScanGetMyScans.Response> {
+        const scans = await this.scanRepository.paginateAllByUserOrGuestId({
+            limit,
+            cursor,
+            userId,
+            guestId
+        });
+
+        const hasMore = scans.length > limit;
+        const scansList = hasMore ? scans.slice(0, limit) : scans;
+        const nextCursor = hasMore ? scansList[scansList.length - 1].id : null;
+
+        return {
+            scans: scansList,
+            nextCursor,
+            hasMore,
+        };
     }
 
     async create(

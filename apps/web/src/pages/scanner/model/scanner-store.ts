@@ -65,7 +65,6 @@ class ScannerStore {
 
             const { data } = await scanApi.createScan({
                 photo : this.photo,
-                userId: 'admin',
                 type  : ScanType.FOOD
             });
 
@@ -97,7 +96,6 @@ class ScannerStore {
             });
 
             const { data } = await scanApi.createScan({
-                userId     : 'admin',
                 type       : ScanType.FOOD,
                 composition: this.composition,
             });
