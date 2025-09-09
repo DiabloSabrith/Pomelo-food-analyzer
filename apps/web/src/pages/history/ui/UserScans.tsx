@@ -9,16 +9,8 @@ import { Spinner } from "@heroui/react";
 import React, { FC, useState } from 'react';
 import { useInView } from "react-intersection-observer";
 
-const userId = 'admin';
-
 export const UserScans: FC = () => {
     const reachGoal = useReachGoalCallback();
-
-    // const { data, isPending } = useSuspenseQuery({
-    //     queryKey      : ['scans', 'by-user-id', userId],
-    //     queryFn       : async () => scanApi.getMyScansPaginated(),
-    //     refetchOnMount: true,
-    // });
 
     const {
               data,
@@ -29,7 +21,7 @@ export const UserScans: FC = () => {
               isPending,
               isError,
               error,
-          } = useInfiniteScans({ limit: 2 });
+          } = useInfiniteScans({ limit: 4 });
 
     const { ref } = useInView({
         threshold: 0,
@@ -61,7 +53,7 @@ export const UserScans: FC = () => {
                 scans={allScans}
                 onScanSelect={onScanSelect}
             />
-            
+
             {hasNextPage && (
                 <div
                     ref={ref}

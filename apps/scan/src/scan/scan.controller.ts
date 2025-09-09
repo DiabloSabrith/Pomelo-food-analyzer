@@ -58,9 +58,15 @@ export class ScanController {
     async create(
         @Body() createScanDto: ScanCreate.Request,
         @UploadedFile() photo: Express.Multer.File,
+        @GetUserId() userId?: string,
+        @GetGuestId() guestId?: string,
     ): Promise<ScanCreate.Response> {
         return {
-            scan: await this.scanService.create(createScanDto, photo)
+            scan: await this.scanService.create(createScanDto, {
+                photo,
+                userId,
+                guestId
+            })
         };
     }
 
