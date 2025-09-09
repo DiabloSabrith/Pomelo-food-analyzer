@@ -1,10 +1,11 @@
-import { ProductAnalyzerAnalyzed, ScanCreate, ScanGetScansByUserId, ScanUpdate } from "@app/contracts";
+import { GetGuestId, GetUserId } from "@app/auth";
+import { ProductAnalyzerAnalyzed, ScanCreate, ScanGetMyScans, ScanUpdate } from "@app/contracts";
 import {
     IngredientsRecognitionRecognized
 } from "@app/contracts/ingredients-recognition/ingredients-recognition.recognized";
 import { ScanGetScan } from "@app/contracts/scan/scan.get-scan";
 import { ScanGetScans } from "@app/contracts/scan/scan.get-scans";
-import { Body, Controller, Get, Param, Patch, Post, UploadedFile, UseInterceptors } from '@nestjs/common';
+import { Body, Controller, Get, Param, Patch, Post, Query, UploadedFile, UseInterceptors } from '@nestjs/common';
 import { EventPattern } from "@nestjs/microservices";
 import { FileInterceptor } from "@nestjs/platform-express";
 import { ScanService } from './scan.service';
@@ -21,14 +22,27 @@ export class ScanController {
         };
     }
 
-    @Get('users/:userId/scans')
-    async getScansByUserId(
-        @Param('userId') userId: string,
-    ): Promise<ScanGetScansByUserId.Response> {
-        return {
-            scans: await this.scanService.findAllByUserId(userId)
-        }
+    // @Get('users/:userId/scans')
+    // async getScansByUserId(
+    //     @Param('userId') userId: string,
+    // ): Promise<ScanGetScansByUserId.Response> {
+    //     return {
+    //         scans: await this.scanService.findAllByUserId(userId)
+    //     }
+    // }
+
+    @Get('scans/my')
+    async getMyScans(
+        @Query() dto: ScanGetMyScans.Request,
+        @GetUserId() userId?: string,
+        @GetGuestId() guestId?: string,
+    ): Promise<ScanGetMyScans.Response> {
+        return await this.scanService.paginateAllByUserOrGuestId(
+            dto,
+            { userId, guestId }
+        )
     }
+
 
     @Get('scans/:scanId')
     async findOne(@Param('scanId') scanId: string): Promise<ScanGetScan.Response> {

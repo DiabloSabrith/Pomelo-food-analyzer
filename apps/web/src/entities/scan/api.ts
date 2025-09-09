@@ -1,21 +1,28 @@
 import { api } from "@/shared/api/api-instanse";
-import { ScanCreate, ScanDelete, ScanGetMyScans, ScanGetScan, ScanStatusChanged, ScanUpdate } from "@app/contracts";
+import { ScanCreate, ScanGetMyScans, ScanGetScan, ScanStatusChanged } from "@app/contracts";
 import type { Scan } from "@app/interfaces";
 import { ScanStatus, ScanType } from "@app/interfaces";
 
-export { Scan, ScanStatus, ScanType, ScanStatusChanged };
+export { Scan as Scan, ScanStatus, ScanType, ScanStatusChanged };
 
-// Just aliases
+// Just alias
 export const ScanningStatues = ScanStatusChanged.Statuses;
 export type ScanningStatues = typeof ScanningStatues[keyof typeof ScanningStatues];
 
 export const scanApi = {
+    getScanById: async (scanId: string) => {
+        const result = await api.get<ScanGetScan.Response>(
+            ScanGetScan.getPath(scanId)
+        );
+        return result.data;
+    },
+
     /**
      * Fetch scans for auth user or guest with infinity scroll or pagination
      * @param params - tanstack infinity query params
      */
     getMyScansPaginated: async (params: ScanGetMyScans.Request) => {
-        try {
+        try{
             const result = await api.get<ScanGetMyScans.Response>(
                 ScanGetMyScans.path,
                 { params },
@@ -24,16 +31,13 @@ export const scanApi = {
         } catch (error) {
             console.log(error);
             return {
-                scans     : [],
+                scans: [],
                 nextCursor: null,
-                hasMore   : false
+                hasMore: false
             };
         }
     },
 
-    /**
-     * Create new scan from photo or composition.
-     */
     createScan: async ({
         type,
         photo,
@@ -48,34 +52,5 @@ export const scanApi = {
             ScanCreate.path,
             formData
         );
-    },
-
-    /**
-     * Get scan by id.
-     */
-    getScanById: async (scanId: string) => {
-        const result = await api.get<ScanGetScan.Response>(
-            ScanGetScan.getPath(scanId)
-        );
-        return result.data;
-    },
-
-    /**
-     * Update scan by id.
-     */
-    updateScan: async (scanId: string, dto: ScanUpdate.Request) => {
-        return api.patch<ScanUpdate.Response>(
-            ScanUpdate.getPath(scanId),
-            dto
-        );
-    },
-
-    /**
-     * Delete scan by id.
-     */
-    deleteScan: async (scanId: string) => {
-        return api.delete<ScanDelete.Response>(
-            ScanDelete.getPath(scanId),
-        );
-    },
+    }
 }

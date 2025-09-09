@@ -37,8 +37,8 @@ export class ScanService {
     }
 
     async paginateAllByUserOrGuestId(
-        { limit = 15, cursor }: ScanGetMyScans.Request,
-        { userId, guestId }: { userId?: string, guestId?: string }
+        {limit = 15, cursor}: ScanGetMyScans.Request,
+        {userId, guestId}: {userId?: string, guestId?: string}
     ): Promise<ScanGetMyScans.Response> {
         const scans = await this.scanRepository.paginateAllByUserOrGuestId({
             limit,
@@ -60,38 +60,25 @@ export class ScanService {
 
     async create(
         createScanDto: ScanCreate.Request,
-        params: {
-            photo: Express.Multer.File,
-            userId?: string,
-            guestId?: string
-        }
+        photo: Express.Multer.File
     ) {
         if (createScanDto.composition)
-            return this.createFromText(createScanDto, params);
+            return this.createFromText(createScanDto);
 
-        return this.createFromPhoto(createScanDto, params);
+        return this.createFromPhoto(createScanDto, photo);
     }
 
     private async createFromPhoto(
         createScanDto: ScanCreate.Request,
-        params: {
-            photo: Express.Multer.File,
-            userId?: string,
-            guestId?: string
-        },
+        photo: Express.Multer.File,
     ) {
-        const scanEntity = new ScanEntity({
-            ...createScanDto,
-            userId : params.userId,
-            guestId: params.guestId,
-        });
+        const scanEntity = new ScanEntity(
+            createScanDto
+        );
 
         // Upload file to S3 and set photo URL
-        const { url: photoUrl, filePath } = await this.s3Service.uploadFile(
-            params.photo,
-            "scans/"
-        );
-        scanEntity.setPhoto(photoUrl);
+        const { url: photoUrl, filePath } = await this.s3Service.uploadFile(photo, "scans/");
+        await scanEntity.setPhoto(photoUrl);
 
         // Save scan to db
         const result = await this.scanRepository.create(scanEntity);
@@ -106,9 +93,9 @@ export class ScanService {
             }));
 
             this.kafkaService.emit<void, ScanPhotoSubmitted.Payload>(ScanPhotoSubmitted.topic, {
-                scanId               : scanEntity.id,
-                type                 : scanEntity.type,
-                photoUrl             : scanEntity.photoUrl,
+                scanId  : scanEntity.id,
+                type    : scanEntity.type,
+                photoUrl: scanEntity.photoUrl,
                 isAiAnalysisAvailable: true,
             });
         }, 250);
@@ -118,13 +105,10 @@ export class ScanService {
 
     private async createFromText(
         createScanDto: ScanCreate.Request,
-        params: { userId?: string, guestId?: string },
     ) {
-        const scanEntity = new ScanEntity({
-            ...createScanDto,
-            userId : params.userId,
-            guestId: params.guestId,
-        });
+        const scanEntity = new ScanEntity(
+            createScanDto
+        );
 
         // Save scan to db
         const result = await this.scanRepository.create(scanEntity);
@@ -233,9 +217,9 @@ export class ScanService {
 
             // Send data to OCR microservice
             await firstValueFrom(this.kafkaService.emit<void, ScanPhotoSubmitted.Payload>(ScanPhotoSubmitted.topic, {
-                scanId               : scanEntity.id,
-                type                 : scanEntity.type,
-                photoUrl             : scanEntity.photoUrl,
+                scanId  : scanEntity.id,
+                type    : scanEntity.type,
+                photoUrl: scanEntity.photoUrl,
                 isAiAnalysisAvailable: true
             }));
         }
@@ -246,11 +230,9 @@ export class ScanService {
         return updatedScan;
     }
 
-    async remove(scanId: string) {
-        return {
-            scan: await this.scanRepository.delete(scanId)
-        };
-    }
+    // remove(id: number) {
+    //   return `This action removes a #${id} scan`;
+    // }
 
     // private updateUser(
     //     userEntity: UserEntity
