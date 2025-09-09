@@ -60,24 +60,37 @@ export class ScanService {
 
     async create(
         createScanDto: ScanCreate.Request,
-        photo: Express.Multer.File
+        params: {
+            photo: Express.Multer.File,
+            userId?: string,
+            guestId?: string
+        }
     ) {
         if (createScanDto.composition)
-            return this.createFromText(createScanDto);
+            return this.createFromText(createScanDto, params);
 
-        return this.createFromPhoto(createScanDto, photo);
+        return this.createFromPhoto(createScanDto, params);
     }
 
     private async createFromPhoto(
         createScanDto: ScanCreate.Request,
-        photo: Express.Multer.File,
+        params: {
+            photo: Express.Multer.File,
+            userId?: string,
+            guestId?: string
+        },
     ) {
-        const scanEntity = new ScanEntity(
-            createScanDto
-        );
+        const scanEntity = new ScanEntity({
+            ...createScanDto,
+            userId: params.userId,
+            guestId: params.guestId,
+        });
 
         // Upload file to S3 and set photo URL
-        const { url: photoUrl, filePath } = await this.s3Service.uploadFile(photo, "scans/");
+        const { url: photoUrl, filePath } = await this.s3Service.uploadFile(
+            params.photo,
+            "scans/"
+        );
         await scanEntity.setPhoto(photoUrl);
 
         // Save scan to db
@@ -105,10 +118,13 @@ export class ScanService {
 
     private async createFromText(
         createScanDto: ScanCreate.Request,
+        params: { userId?: string, guestId?: string },
     ) {
-        const scanEntity = new ScanEntity(
-            createScanDto
-        );
+        const scanEntity = new ScanEntity({
+            ...createScanDto,
+            userId: params.userId,
+            guestId: params.guestId,
+        });
 
         // Save scan to db
         const result = await this.scanRepository.create(scanEntity);
