@@ -102,6 +102,7 @@ export class UserEntity implements User {
     public getFullProfile(): FullUserProfile {
         return {
             ...this.getPublicProfile(),
+            email: this.email,
             permissions: this.getPermissions(),
         };
     }

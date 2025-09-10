@@ -32,5 +32,6 @@ export type PublicUser = Pick<
 }
 
 export type FullUserProfile = PublicUser & {
+    email: string
     permissions: string[];
 }
