@@ -1,3 +1,4 @@
+import { ROUTES } from "@/shared/consts";
 import { isServer } from "@/shared/lib/utils";
 import { AxiosError, AxiosInstance, InternalAxiosRequestConfig } from "axios";
 
@@ -14,7 +15,7 @@ interface QueueItem {
 /**
  * Jwt token auto refresh manager with request queue.
  */
-class AuthRefreshManager {
+class RefreshManager {
     private isRefreshing = false;
     private failedQueue: QueueItem[] = [];
 
@@ -34,11 +35,6 @@ class AuthRefreshManager {
         instance: AxiosInstance
     ): Promise<any> {
         const originalRequest = error.config as ExtendedAxiosRequestConfig;
-
-        // Don't do refresh on server
-        if (isServer) {
-            return Promise.reject(error);
-        }
 
         if (!originalRequest) {
             return Promise.reject(error);
@@ -83,8 +79,7 @@ class AuthRefreshManager {
 
             // Only redirect on client side
             if (!isServer) {
-                // redirect(ROUTES.AUTH_LOGIN)
-                // window.location.href = ROUTES.AUTH_LOGIN;
+                window.location.href = ROUTES.AUTH_LOGIN;
             }
 
             return Promise.reject(refreshError);
@@ -94,4 +89,4 @@ class AuthRefreshManager {
     }
 }
 
-export const refreshManager = new AuthRefreshManager();
+export const refreshManager = new RefreshManager();
