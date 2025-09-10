@@ -91,7 +91,7 @@ export class ScanService {
             params.photo,
             "scans/"
         );
-        await scanEntity.setPhoto(photoUrl);
+        scanEntity.setPhoto(photoUrl);
 
         // Save scan to db
         const result = await this.scanRepository.create(scanEntity);
