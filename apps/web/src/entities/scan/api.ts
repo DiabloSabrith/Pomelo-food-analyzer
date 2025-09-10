@@ -1,28 +1,21 @@
 import { api } from "@/shared/api/api-instanse";
-import { ScanCreate, ScanGetMyScans, ScanGetScan, ScanStatusChanged } from "@app/contracts";
+import { ScanCreate, ScanDelete, ScanGetMyScans, ScanGetScan, ScanStatusChanged, ScanUpdate } from "@app/contracts";
 import type { Scan } from "@app/interfaces";
 import { ScanStatus, ScanType } from "@app/interfaces";
 
-export { Scan as Scan, ScanStatus, ScanType, ScanStatusChanged };
+export { Scan, ScanStatus, ScanType, ScanStatusChanged };
 
 // Just alias
 export const ScanningStatues = ScanStatusChanged.Statuses;
 export type ScanningStatues = typeof ScanningStatues[keyof typeof ScanningStatues];
 
 export const scanApi = {
-    getScanById: async (scanId: string) => {
-        const result = await api.get<ScanGetScan.Response>(
-            ScanGetScan.getPath(scanId)
-        );
-        return result.data;
-    },
-
     /**
      * Fetch scans for auth user or guest with infinity scroll or pagination
      * @param params - tanstack infinity query params
      */
     getMyScansPaginated: async (params: ScanGetMyScans.Request) => {
-        try{
+        try {
             const result = await api.get<ScanGetMyScans.Response>(
                 ScanGetMyScans.path,
                 { params },
@@ -31,9 +24,9 @@ export const scanApi = {
         } catch (error) {
             console.log(error);
             return {
-                scans: [],
+                scans     : [],
                 nextCursor: null,
-                hasMore: false
+                hasMore   : false
             };
         }
     },
@@ -52,5 +45,25 @@ export const scanApi = {
             ScanCreate.path,
             formData
         );
-    }
+    },
+
+    getScanById: async (scanId: string) => {
+        const result = await api.get<ScanGetScan.Response>(
+            ScanGetScan.getPath(scanId)
+        );
+        return result.data;
+    },
+
+    updateScan: async (scanId: string, dto: ScanUpdate.Request) => {
+        return api.patch<ScanUpdate.Response>(
+            ScanUpdate.getPath(scanId),
+            dto
+        );
+    },
+
+    deleteScan: async (scanId: string) => {
+        return api.delete<ScanDelete.Response>(
+            ScanDelete.getPath(scanId),
+        );
+    },
 }
