@@ -5,7 +5,7 @@ import { ScanStatus, ScanType } from "@app/interfaces";
 
 export { Scan, ScanStatus, ScanType, ScanStatusChanged };
 
-// Just alias
+// Just aliases
 export const ScanningStatues = ScanStatusChanged.Statuses;
 export type ScanningStatues = typeof ScanningStatues[keyof typeof ScanningStatues];
 
@@ -31,6 +31,9 @@ export const scanApi = {
         }
     },
 
+    /**
+     * Create new scan from photo or composition.
+     */
     createScan: async ({
         type,
         photo,
@@ -47,6 +50,9 @@ export const scanApi = {
         );
     },
 
+    /**
+     * Get scan by id.
+     */
     getScanById: async (scanId: string) => {
         const result = await api.get<ScanGetScan.Response>(
             ScanGetScan.getPath(scanId)
@@ -54,6 +60,9 @@ export const scanApi = {
         return result.data;
     },
 
+    /**
+     * Update scan by id.
+     */
     updateScan: async (scanId: string, dto: ScanUpdate.Request) => {
         return api.patch<ScanUpdate.Response>(
             ScanUpdate.getPath(scanId),
@@ -61,6 +70,9 @@ export const scanApi = {
         );
     },
 
+    /**
+     * Delete scan by id.
+     */
     deleteScan: async (scanId: string) => {
         return api.delete<ScanDelete.Response>(
             ScanDelete.getPath(scanId),

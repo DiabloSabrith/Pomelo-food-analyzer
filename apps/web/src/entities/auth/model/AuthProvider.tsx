@@ -9,6 +9,7 @@ import { FC, PropsWithChildren } from "react";
 export const AuthProvider: FC<PropsWithChildren> = async ({
     children,
 }) => {
+    // Load initial data for AuthStore
     let currentUser = (await authApi.getCurrentUser())?.fullUserProfile ?? null;
 
     return (

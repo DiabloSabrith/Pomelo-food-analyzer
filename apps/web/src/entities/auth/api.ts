@@ -20,11 +20,12 @@ export const authApi = {
      */
     getCurrentUser: async () => {
         try {
-            const result = await api.post<AccountCurrentUser.Response>(
+            const result = await api.get<AccountCurrentUser.Response>(
                 AccountCurrentUser.path
             );
             return result.data;
         } catch (error) {
+            console.log(error)
             return null;
         }
     },
