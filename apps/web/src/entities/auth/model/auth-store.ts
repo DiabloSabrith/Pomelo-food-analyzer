@@ -1,10 +1,11 @@
 import { authApi } from "@/entities/auth";
 import { queryClient } from "@/shared/api/query-client";
+import { isServer } from "@/shared/lib/utils";
 import { FullUserProfile } from "@app/interfaces";
 import { makeAutoObservable, runInAction } from "mobx";
 
 /**
- * In Pomelo we have auth users and guests.
+ * In Pomelo, we have auth users and guests.
  * But we need to detect guests strictly, so they can't so easily bypass our limits for guests.
  * So we use fingerprintJS to create guestId on the server.
  * In case if user deletes cookie with guestId, we can easily restore guestId by browser's fingerprint.
@@ -29,7 +30,7 @@ export class AuthStore {
     }
 
     isGuest() {
-        return !this.user && !!this.guestId;
+        return !this.user;
     }
 
     setUser(user: FullUserProfile | null) {
@@ -41,10 +42,7 @@ export class AuthStore {
      * Fetch guestId using browser fingerprint
      */
     async loadGuestId() {
-        if (typeof window === "undefined" || this.isAuth() || this.guestId) {
-            console.log('condition')
-            return;
-        }
+        if (isServer || this.isAuth() || this.guestId) return;
 
         this.error = null;
 
@@ -59,6 +57,7 @@ export class AuthStore {
 
             // Get guestId from the server by the fingerprint
             const {guestId} = await authApi.authGuest({fingerprint});
+            console.log(await authApi.getCurrentUser())
 
             runInAction(() => {
                 this.guestId = guestId;

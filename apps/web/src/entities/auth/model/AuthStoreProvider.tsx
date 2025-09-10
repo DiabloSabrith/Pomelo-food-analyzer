@@ -17,6 +17,7 @@ export const AuthStoreProvider: FC<Props> = ({
 }) => {
     const storeRef = useRef<AuthStore | null>(null);
 
+    // Create store with initial data from server
     if (!storeRef.current) {
         storeRef.current = new AuthStore(currentUser);
     }

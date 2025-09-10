@@ -1,7 +1,7 @@
 import { ExtendedAxiosRequestConfig, refreshManager } from "@/shared/api/auth-refresh-manager";
 import { isServer } from "@/shared/lib/utils";
 import { microserviceUrls } from "@shared/config/src/microservice-urls";
-import axios, { AxiosError, AxiosInstance } from "axios";
+import axios, { AxiosError, AxiosInstance, InternalAxiosRequestConfig } from "axios";
 
 // Inside docker use api-gateway:3000 instead of localhost:3000
 export const API_BASE_URL = isServer
@@ -45,3 +45,17 @@ if (process.env.NODE_ENV === 'development') {
         error => Promise.reject(error)
     );
 }
+
+// Request interceptor for adding user's cookies on server side
+api.interceptors.request.use(
+    async (config: InternalAxiosRequestConfig) => {
+        if (!isServer) return config;
+
+        const { cookies } = await import('next/headers'); // Import only in server components.
+        const cookieString = (await cookies()).toString();
+        if (cookieString) config.headers.Cookie = cookieString;
+
+        return config;
+    },
+    error => Promise.reject(error)
+);
