@@ -1,4 +1,3 @@
-import { ROUTES } from "@/shared/consts";
 import { isServer } from "@/shared/lib/utils";
 import { AxiosError, AxiosInstance, InternalAxiosRequestConfig } from "axios";
 
@@ -79,7 +78,8 @@ class AuthRefreshManager {
 
             // Only redirect on client side
             if (!isServer) {
-                window.location.href = ROUTES.AUTH_LOGIN;
+                // redirect(ROUTES.AUTH_LOGIN)
+                // window.location.href = ROUTES.AUTH_LOGIN;
             }
 
             return Promise.reject(refreshError);
