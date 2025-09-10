@@ -16,10 +16,10 @@ export class ScanRepository {
         }) as Promise<Scan[]>;
     }
 
-    async findOne(id: string) {
+    async findOne(scanId: string) {
         return this.prismaService.scan.findUnique({
             where: {
-                id
+                id: scanId
             }
         }) as Promise<Scan>;
     }
@@ -68,9 +68,9 @@ export class ScanRepository {
         }) as Promise<Scan>;
     }
 
-    async delete(data: ScanEntity) {
+    async delete(scanId: string) {
         return this.prismaService.scan.delete({
-            where: {id: data.id},
-        });
+            where: {id: scanId},
+        }) as Promise<Scan>;
     }
 }

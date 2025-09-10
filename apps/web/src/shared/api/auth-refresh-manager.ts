@@ -15,7 +15,7 @@ interface QueueItem {
 /**
  * Jwt token auto refresh manager with request queue.
  */
-class RefreshManager {
+class AuthRefreshManager {
     private isRefreshing = false;
     private failedQueue: QueueItem[] = [];
 
@@ -89,4 +89,4 @@ class RefreshManager {
     }
 }
 
-export const refreshManager = new RefreshManager();
+export const refreshManager = new AuthRefreshManager();

@@ -37,8 +37,8 @@ export class ScanService {
     }
 
     async paginateAllByUserOrGuestId(
-        {limit = 15, cursor}: ScanGetMyScans.Request,
-        {userId, guestId}: {userId?: string, guestId?: string}
+        { limit = 15, cursor }: ScanGetMyScans.Request,
+        { userId, guestId }: { userId?: string, guestId?: string }
     ): Promise<ScanGetMyScans.Response> {
         const scans = await this.scanRepository.paginateAllByUserOrGuestId({
             limit,
@@ -82,7 +82,7 @@ export class ScanService {
     ) {
         const scanEntity = new ScanEntity({
             ...createScanDto,
-            userId: params.userId,
+            userId : params.userId,
             guestId: params.guestId,
         });
 
@@ -106,9 +106,9 @@ export class ScanService {
             }));
 
             this.kafkaService.emit<void, ScanPhotoSubmitted.Payload>(ScanPhotoSubmitted.topic, {
-                scanId  : scanEntity.id,
-                type    : scanEntity.type,
-                photoUrl: scanEntity.photoUrl,
+                scanId               : scanEntity.id,
+                type                 : scanEntity.type,
+                photoUrl             : scanEntity.photoUrl,
                 isAiAnalysisAvailable: true,
             });
         }, 250);
@@ -122,7 +122,7 @@ export class ScanService {
     ) {
         const scanEntity = new ScanEntity({
             ...createScanDto,
-            userId: params.userId,
+            userId : params.userId,
             guestId: params.guestId,
         });
 
@@ -233,9 +233,9 @@ export class ScanService {
 
             // Send data to OCR microservice
             await firstValueFrom(this.kafkaService.emit<void, ScanPhotoSubmitted.Payload>(ScanPhotoSubmitted.topic, {
-                scanId  : scanEntity.id,
-                type    : scanEntity.type,
-                photoUrl: scanEntity.photoUrl,
+                scanId               : scanEntity.id,
+                type                 : scanEntity.type,
+                photoUrl             : scanEntity.photoUrl,
                 isAiAnalysisAvailable: true
             }));
         }
@@ -246,9 +246,11 @@ export class ScanService {
         return updatedScan;
     }
 
-    // remove(id: number) {
-    //   return `This action removes a #${id} scan`;
-    // }
+    async remove(scanId: string) {
+        return {
+            scan: await this.scanRepository.delete(scanId)
+        };
+    }
 
     // private updateUser(
     //     userEntity: UserEntity

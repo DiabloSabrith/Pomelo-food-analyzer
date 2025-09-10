@@ -1,11 +1,22 @@
 import { GetGuestId, GetUserId } from "@app/auth";
-import { ProductAnalyzerAnalyzed, ScanCreate, ScanGetMyScans, ScanUpdate } from "@app/contracts";
+import { ProductAnalyzerAnalyzed, ScanCreate, ScanDelete, ScanGetMyScans, ScanUpdate } from "@app/contracts";
 import {
     IngredientsRecognitionRecognized
 } from "@app/contracts/ingredients-recognition/ingredients-recognition.recognized";
 import { ScanGetScan } from "@app/contracts/scan/scan.get-scan";
 import { ScanGetScans } from "@app/contracts/scan/scan.get-scans";
-import { Body, Controller, Get, Param, Patch, Post, Query, UploadedFile, UseInterceptors } from '@nestjs/common';
+import {
+    Body,
+    Controller,
+    Delete,
+    Get,
+    Param,
+    Patch,
+    Post,
+    Query,
+    UploadedFile,
+    UseInterceptors
+} from '@nestjs/common';
 import { EventPattern } from "@nestjs/microservices";
 import { FileInterceptor } from "@nestjs/platform-express";
 import { ScanService } from './scan.service';
@@ -80,6 +91,11 @@ export class ScanController {
         };
     }
 
+    @Delete(':scanId')
+    async remove(@Param('scanId') scanId: string): Promise<ScanDelete.Response> {
+      return this.scanService.remove(scanId);
+    }
+
     @EventPattern(IngredientsRecognitionRecognized.topic)
     async handleCompositionRecognized(data: IngredientsRecognitionRecognized.Payload) {
         await this.scanService.handleCompositionRecognized(data);
@@ -94,11 +110,4 @@ export class ScanController {
             console.warn("Error during analysis:", error);
         }
     }
-
-
-    //
-    // @Delete(':id')
-    // remove(@Param('id') id: string) {
-    //   return this.scanService.remove(+id);
-    // }
 }
