@@ -3,7 +3,7 @@ import { JwtAuthGuard } from "@account/auth/guards/jwt-auth.guard";
 import { JwtRefreshGuard } from "@account/auth/guards/jwt-refresh.guard";
 import { LocalAuthGuard } from "@account/auth/guards/local-auth.guard";
 import { getDeviceInfo } from "@account/auth/helpers/get-device-info";
-import { AuthGuard, GetUser } from "@app/auth";
+import { AuthGuard, GetGuestId, GetUser } from "@app/auth";
 import {
     AccountAuthGuest,
     AccountLogin,
@@ -77,7 +77,15 @@ export class AuthController {
         @Body() dto: AccountAuthGuest.Request,
         @Req() req: Request,
         @Res({passthrough: true}) res: Response,
+        @GetGuestId() guestId?: string,
     ): Promise<AccountAuthGuest.Response> {
+        // There's already guest id
+        if (guestId) return {
+            guestId,
+            success: true
+        }
+
+        // Create new guest session
         return this.authService.loginAsGuest({
             ...dto,
             ...getDeviceInfo(req),
