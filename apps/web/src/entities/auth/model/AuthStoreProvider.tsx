@@ -25,6 +25,7 @@ export const AuthStoreProvider: FC<Props> = ({
     // After mount try to load guestId
     useEffect(() => {
         storeRef.current?.loadGuestId();
+        storeRef.current?.refetchUser();
     }, []);
 
     return (
