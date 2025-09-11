@@ -479,6 +479,7 @@ export const scanResult = {
         "additivesDangerIndex": 90
     },
     "userId"     : "admin",
+    "guestId"    : null,
     "updatedAt"  : "2025-05-19T19:15:01.265Z",
     "createdAt"  : "2025-05-19T19:15:01.265Z"
 } satisfies Scan;

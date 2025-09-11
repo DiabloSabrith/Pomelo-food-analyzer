@@ -35,6 +35,11 @@ class AuthRefreshManager {
     ): Promise<any> {
         const originalRequest = error.config as ExtendedAxiosRequestConfig;
 
+        // Don't do refresh on server
+        if (isServer) {
+            return Promise.reject(error);
+        }
+
         if (!originalRequest) {
             return Promise.reject(error);
         }
