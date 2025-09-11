@@ -57,7 +57,6 @@ export class AuthStore {
 
             // Get guestId from the server by the fingerprint
             const {guestId} = await authApi.authGuest({fingerprint});
-            console.log(await authApi.getCurrentUser())
 
             runInAction(() => {
                 this.guestId = guestId;
