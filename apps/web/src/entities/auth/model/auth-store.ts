@@ -41,12 +41,19 @@ export class AuthStore {
     /**
      * Refetch user on the client side.
      * Used when server got 401 Unauthorized error.
+     * Only sets loading state if user was null (prevents hydration mismatch)
      */
     async refetchUser() {
+        runInAction(() => {
+            if (!this.user) this.isLoading = true;
+            this.error = null;
+        });
+
         const currentUser = await authApi.getCurrentUser();
 
         runInAction(() => {
             this.user = currentUser?.fullUserProfile ?? null;
+            this.isLoading = false;
         });
     }
 
