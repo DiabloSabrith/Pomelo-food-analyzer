@@ -18,6 +18,7 @@ export class AuthStore {
     fingerprint: string | null = null;
     guestId: string | null = null;
 
+    isLoading: boolean = false;
     error: string | null = null;
 
     constructor(initialUser: FullUserProfile | null) {
@@ -35,6 +36,18 @@ export class AuthStore {
 
     setUser(user: FullUserProfile | null) {
         this.user = user;
+    }
+
+    /**
+     * Refetch user on the client side.
+     * Used when server got 401 Unauthorized error.
+     */
+    async refetchUser() {
+        const currentUser = await authApi.getCurrentUser();
+
+        runInAction(() => {
+            this.user = currentUser?.fullUserProfile ?? null;
+        });
     }
 
     /**
@@ -81,13 +94,5 @@ export class AuthStore {
 
     hasPermission(permission: string) {
         return this.user?.permissions?.includes(permission) ?? false;
-    }
-
-    async refetchUser() {
-        const currentUser = await authApi.getCurrentUser();
-
-        runInAction(() => {
-            this.user = currentUser?.fullUserProfile ?? null;
-        });
     }
 }
