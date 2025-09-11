@@ -4,7 +4,7 @@ import { FC, PropsWithChildren } from "react";
 
 /**
  * Server component to fetch current auth user
- * adn pass it to AuthStoreProvider.
+ * and pass it to AuthStoreProvider.
  */
 export const AuthProvider: FC<PropsWithChildren> = async ({
     children,
