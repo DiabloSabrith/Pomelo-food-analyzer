@@ -1,4 +1,4 @@
-import { ExtendedAxiosRequestConfig, refreshManager } from "@/shared/api/auth-refresh-manager";
+import { refreshManager } from "@/shared/api/auth-refresh-manager";
 import { isServer } from "@/shared/lib/utils";
 import { microserviceUrls } from "@shared/config/src/microservice-urls";
 import axios, { AxiosError, AxiosInstance, InternalAxiosRequestConfig } from "axios";
@@ -21,7 +21,7 @@ export const api: AxiosInstance = axios.create({
 
 // Response interceptor for token refresh
 api.interceptors.response.use(
-    response => response,
+    async response => response,
     async (error: AxiosError) => {
         // Only handle 401 Unauthorized errors
         if (error.response?.status === 401) {
@@ -31,20 +31,6 @@ api.interceptors.response.use(
         return Promise.reject(error);
     }
 );
-
-// Request interceptor for logging in development
-if (process.env.NODE_ENV === 'development') {
-    api.interceptors.request.use(
-        config => {
-            const extendedConfig = config as ExtendedAxiosRequestConfig;
-            if (extendedConfig._queued) {
-                console.log('[API] Queued request:', config.method?.toUpperCase(), config.url);
-            }
-            return config;
-        },
-        error => Promise.reject(error)
-    );
-}
 
 // Request interceptor for adding user's cookies on server side
 api.interceptors.request.use(
