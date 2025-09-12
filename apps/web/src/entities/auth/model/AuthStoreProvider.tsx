@@ -1,4 +1,5 @@
 "use client";
+import { authApi } from "@/entities/auth";
 import { AuthStore } from "@/entities/auth/model/auth-store";
 import { AuthStoreContext } from "@/entities/auth/model/auth-store-context";
 import { FullUserProfile } from "@app/interfaces";
@@ -6,6 +7,7 @@ import { FC, PropsWithChildren, useEffect, useRef } from "react";
 
 type Props = PropsWithChildren<{
     currentUser: FullUserProfile | null;
+    shouldRefreshUser: boolean; // True if server got 401 error, and we need to do /refresh
 }>;
 
 /**
@@ -14,18 +16,27 @@ type Props = PropsWithChildren<{
 export const AuthStoreProvider: FC<Props> = ({
     children,
     currentUser,
+    shouldRefreshUser
 }) => {
     const storeRef = useRef<AuthStore | null>(null);
 
-    // Create store with initial data from server
+    // Create store with initial data from the server
     if (!storeRef.current) {
         storeRef.current = new AuthStore(currentUser);
     }
 
-    // After mount try to load guestId
     useEffect(() => {
+        // After mount try to load guestId
         storeRef.current?.loadGuestId();
-        storeRef.current?.refetchUser();
+
+        // If server got 401 error,
+        // refresh tokens and refetch user on client
+        if (shouldRefreshUser) {
+            (async () => {
+                await authApi.refresh();
+                storeRef.current?.refetchUser();
+            })()
+        }
     }, []);
 
     return (
