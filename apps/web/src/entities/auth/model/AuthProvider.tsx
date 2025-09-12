@@ -1,5 +1,7 @@
 import { authApi } from "@/entities/auth";
 import { AuthStoreProvider } from "@/entities/auth/model/AuthStoreProvider";
+import { FullUserProfile } from "@app/interfaces";
+import { isAxiosError } from "axios";
 import { FC, PropsWithChildren } from "react";
 
 /**
@@ -10,10 +12,19 @@ export const AuthProvider: FC<PropsWithChildren> = async ({
     children,
 }) => {
     // Load initial data for AuthStore
-    let currentUser = (await authApi.getCurrentUser())?.fullUserProfile ?? null;
+    let currentUser: FullUserProfile | null;
+    let shouldRefetchUser = false;
+    try {
+        currentUser = (await authApi.getCurrentUser())?.fullUserProfile;
+    } catch (error) {
+        // Need to run /auth/refresh
+        if (isAxiosError(error) && error.response?.status === 401) shouldRefetchUser = true;
+
+        currentUser = null;
+    }
 
     return (
-        <AuthStoreProvider currentUser={currentUser}>
+        <AuthStoreProvider currentUser={currentUser} shouldRefreshUser={shouldRefetchUser}>
             {children}
         </AuthStoreProvider>
     );
