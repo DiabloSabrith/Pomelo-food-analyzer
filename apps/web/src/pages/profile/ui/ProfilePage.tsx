@@ -4,8 +4,12 @@ import { NextPage } from 'next';
 import { redirect } from "next/navigation";
 
 export const ProfilePage: NextPage = async ({}) => {
-    const user = await authApi.getCurrentUser()
-    if (!user) return redirect(ROUTES.AUTH_LOGIN);
+    try {
+        const user = await authApi.getCurrentUser()
+        // if (!user)
+    } catch (error) {
+        return redirect(ROUTES.AUTH_LOGIN);
+    }
 
     return (
         <div className="flex flex-col gap-10 justify-center items-center h-screen">

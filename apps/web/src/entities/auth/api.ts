@@ -19,14 +19,10 @@ export const authApi = {
      * Get current authenticated user profile or null.
      */
     getCurrentUser: async () => {
-        try {
-            const result = await api.get<AccountCurrentUser.Response>(
-                AccountCurrentUser.path
-            );
-            return result.data;
-        } catch (error) {
-            return null;
-        }
+        const result = await api.get<AccountCurrentUser.Response>(
+            AccountCurrentUser.path
+        );
+        return result.data;
     },
 
     // ===== Authentification ===== //
@@ -80,10 +76,14 @@ export const authApi = {
      * Refresh access token.
      */
     refresh: async () => {
-        const result = await api.get<AccountRefresh.Response>(
-            AccountRefresh.path
-        );
-        return result.data;
+        try {
+            const result = await api.post<AccountRefresh.Response>(
+                AccountRefresh.path
+            );
+            return result.data;
+        } catch (error) {
+            return null;
+        }
     },
 
     /**

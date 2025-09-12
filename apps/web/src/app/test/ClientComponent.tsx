@@ -9,11 +9,8 @@ export const ClientComponent: FC = observer(() => {
     const authStore = useAuthStore();
     const clientId = useClientId();
 
-    // Fix hydration error
-    // Fix CORS error?!
     return (
         <div className="">
-            Loading: {authStore.isLoading.toString()} <br/>
             User id: {authStore.user?.id} <br/>
             Guest id: {authStore.guestId} <br/>
             Yandex metrika client id: {clientId} <br/>

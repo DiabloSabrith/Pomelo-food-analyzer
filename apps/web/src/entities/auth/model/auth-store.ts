@@ -45,14 +45,19 @@ export class AuthStore {
      */
     async refetchUser() {
         runInAction(() => {
-            if (!this.user) this.isLoading = true;
+            this.isLoading = true;
             this.error = null;
         });
 
-        const currentUser = await authApi.getCurrentUser();
+        let currentUser;
+        try {
+            currentUser = (await authApi.getCurrentUser())?.fullUserProfile ?? null;
+        } catch (error) {
+            currentUser = null
+        }
 
         runInAction(() => {
-            this.user = currentUser?.fullUserProfile ?? null;
+            this.user = currentUser;
             this.isLoading = false;
         });
     }
