@@ -24,7 +24,7 @@ export const AuthProvider: FC<PropsWithChildren> = async ({
     }
 
     return (
-        <AuthStoreProvider currentUser={currentUser} shouldRefreshUser={shouldRefetchUser}>
+        <AuthStoreProvider currentUser={currentUser} shouldRefetchUser={shouldRefetchUser}>
             {children}
         </AuthStoreProvider>
     );
