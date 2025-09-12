@@ -6,7 +6,6 @@ import { redirect } from "next/navigation";
 export const ProfilePage: NextPage = async ({}) => {
     try {
         const user = await authApi.getCurrentUser()
-        // if (!user)
     } catch (error) {
         return redirect(ROUTES.AUTH_LOGIN);
     }
