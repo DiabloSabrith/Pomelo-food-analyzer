@@ -1,38 +1,54 @@
-import Image from "next/image";
 import { CircleBackButton } from "@/shared/ui/back-button/ui/CircleBackButton";
+import Image from "next/image";
+import { twJoin } from "tailwind-merge";
 
 interface AuthLayoutProps {
     title: string;
-    description: string;
+    description?: string;
     children: React.ReactNode;
-    altText: string;
     backUrl?: string;
+    isScrollable?: boolean;
 }
 
-export const AuthLayout = ({ title, description, children, altText, backUrl }: AuthLayoutProps) => {
+export const AuthLayout = ({ 
+    title, 
+    description, 
+    children, 
+    backUrl,
+    isScrollable = false 
+}: AuthLayoutProps) => {
+
     return (
-        <div className="bg-white h-screen flex flex-col">
+        <div className={twJoin(
+            "bg-white flex flex-col pt-24 h-screen"
+        )}>
             <div className="absolute top-0 left-0 w-full h-screen bg-gradient-to-br from-accent-green via-emerald-500 to-accent-lightgreen">
                 <Image
                     src="/images/fresh.png"
-                    alt={altText}
+                    alt=""
                     fill
                     className="object-cover"
                     priority
                 />
+
                 <CircleBackButton backUrl={backUrl} />
             </div>
             
-            <div className="flex-1 min-h-24"></div>
+            <div className="flex-1"></div>
             
-            <div className="px-6 py-8 bg-white rounded-t-4xl relative z-10 shadow-2xl">
+            <div className={twJoin(
+                "px-6 py-8 bg-white rounded-t-4xl relative z-10 shadow-2xl",
+                isScrollable && "overflow-y-scroll"
+            )}>
                 <div className="w-full max-w-md mx-auto">
                     <h1 className="text-gray-900 text-3xl font-semibold text-center mb-4 font-sans">
                         {title}
                     </h1>
-                    <p className="text-gray-600 text-center text-sm mb-8 text-pretty leading-tight">
-                        {description}
-                    </p>
+                    {description && (
+                        <p className="text-gray-600 text-center text-sm mb-8 text-pretty leading-tight">
+                            {description}
+                        </p>
+                    )}
                     {children}
                 </div>
             </div>

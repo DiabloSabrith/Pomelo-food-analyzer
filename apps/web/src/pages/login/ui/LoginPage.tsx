@@ -1,5 +1,5 @@
-import { NextPage } from 'next';
 import { AuthLayout } from '@/widgets/auth-layout';
+import { NextPage } from 'next';
 import { LoginForm } from './LoginForm';
 
 export const LoginPage: NextPage = () => {
@@ -7,7 +7,6 @@ export const LoginPage: NextPage = () => {
         <AuthLayout 
             title="Войдите в аккаунт"
             description="Чтобы настроить сканнер, например, добавить предупреждения о сахаре или аллергенах"
-            altText="Authentication"
         >
             <LoginForm />
         </AuthLayout>

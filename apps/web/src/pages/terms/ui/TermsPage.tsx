@@ -1,11 +1,11 @@
+import { AuthLayout } from '@/widgets/auth-layout';
 import { NextPage } from 'next';
-import { ScrollableAuthLayout } from '@/widgets/auth-layout';
 
 export const TermsPage: NextPage = () => {
     return (
-        <ScrollableAuthLayout 
+        <AuthLayout 
             title="Условия использования" 
-            altText="Terms"
+            isScrollable
         >
             <div className="space-y-4 text-gray-700 text-sm leading-relaxed">
                 <section>
@@ -58,6 +58,6 @@ export const TermsPage: NextPage = () => {
                     </p>
                 </section>
             </div>
-        </ScrollableAuthLayout>
+        </AuthLayout>
     );
 };
