@@ -49,13 +49,7 @@ export const RegisterForm = () => {
     };
 
     return (
-        <div className="w-full max-w-md mx-auto">
-            <h1 className="text-gray-900 text-3xl font-semibold text-center mb-4 font-sans">
-                Создайте аккаунт
-            </h1>
-            <p className="text-gray-600 text-center text-sm mb-8 text-pretty leading-tight">
-                чтобы сохранять результаты сканирований и настраивать диету
-            </p>
+        <>
             <Form
                 className="flex flex-col gap-4 w-full"
                 onSubmit={handleSubmit}
@@ -173,6 +167,6 @@ export const RegisterForm = () => {
                     </Link>
                 </p>
             </div>
-        </div>
+        </>
     );
 };
