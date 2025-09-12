@@ -43,13 +43,7 @@ export const LoginForm = () => {
     }
 
     return (
-        <div className="w-full max-w-md mx-auto">
-            <h1 className="text-gray-900 text-3xl font-semibold text-center mb-4 font-sans">
-                Войдите в аккаунт
-            </h1>
-            <p className="text-gray-600 text-center text-sm mb-8 text-pretty leading-tight">
-                Чтобы настроить сканнер, например, добавить предупреждения о сахаре или аллергенах
-            </p>
+        <>
             <Form
                 className="flex flex-col gap-4 w-full"
                 onSubmit={handleSubmit}
@@ -158,6 +152,6 @@ export const LoginForm = () => {
                     </Link>
                 </p>
             </div>
-        </div>
+        </>
     );
 };
