@@ -1,0 +1,48 @@
+PRODUCT_INFO_SCHEMA = {
+    "type": "object",
+    "strict": "true",
+    "properties": {
+        "name": {
+            "type": "string",
+            "description": "Полное название пищевого продукта."
+        },
+        "composition": {
+            "type": "string",
+            "description": "Список ингредиентов продукта, перечисленных через запятую.",
+            "example": "мука пшеничная, сахар, вода питьевая, масло подсолнечное, соль"
+        },
+        "energyValue": {
+            "type": "object",
+            "description": "Объект, содержащий данные об энергетической ценности продукта (КБЖУ).",
+            "properties": {
+                "weight": {
+                    "type": "string",
+                    "description": "Вес продукта, на который приводятся данные КБЖУ (например, '100г').",
+                    "example": "100г"
+                },
+                "kcal": {
+                    "type": "number",
+                    "description": "Энергетическая ценность в килокалориях (ккал).",
+                    "minimum": 0
+                },
+                "protein": {
+                    "type": "number",
+                    "description": "Количество белков в граммах (г).",
+                    "minimum": 0
+                },
+                "fat": {
+                    "type": "number",
+                    "description": "Количество жиров в граммах (г).",
+                    "minimum": 0
+                },
+                "carbohydrates": {
+                    "type": "number",
+                    "description": "Количество углеводов в граммах (г).",
+                    "minimum": 0
+                }
+            },
+            "required": ["weight", "kcal", "protein", "fat", "carbohydrates"]
+        }
+    },
+    "required": ["name", "composition", "energyValue"]
+}
