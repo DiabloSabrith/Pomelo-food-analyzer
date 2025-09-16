@@ -35,6 +35,12 @@ For development mode you should disable docker WSL2 in Docker desktop settings
 (**Use the WSL 2 based engine**)
 for correct file sharing and hot reload working.
 
+If you face error `next not found` in web microservice, try `npm install` inside web container.
+```
+docker compose run --rm web sh
+```
+
+
 ### Microservices
 All microservices are located in the `./apps` directory.
 - [web](./apps/web/readme.md) (NextJS)
