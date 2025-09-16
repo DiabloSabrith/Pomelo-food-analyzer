@@ -18,11 +18,16 @@ export class AuthStore {
     fingerprint: string | null = null;
     guestId: string | null = null;
 
-    isLoading: boolean = false;
+    isLoading: boolean = true;
     error: string | null = null;
 
-    constructor(initialUser: FullUserProfile | null) {
+    constructor(
+        initialUser: FullUserProfile | null,
+        initialLoading: boolean = false,
+    ) {
+        console.log('initiallaoding', initialLoading)
         this.user = initialUser; // Load user on server side component
+        this.isLoading = initialLoading;
         makeAutoObservable(this);
     }
 
@@ -36,6 +41,10 @@ export class AuthStore {
 
     setUser(user: FullUserProfile | null) {
         this.user = user;
+    }
+
+    setIsLoading(isLoading: boolean) {
+        this.isLoading = isLoading;
     }
 
     /**
