@@ -1,6 +1,6 @@
 PRODUCT_INFO_SCHEMA = {
     "type": "object",
-    "strict": "true",
+    "strict": True,
     "properties": {
         "name": {
             "type": "string",

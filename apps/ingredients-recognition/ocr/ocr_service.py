@@ -41,8 +41,8 @@ class OCRService:
                     }
                 ],
                 response_format={
-                    "type":"json_schema",
-                    "json_schema":PRODUCT_INFO_SCHEMA
+                    "type": "json_schema",
+                    "json_schema": PRODUCT_INFO_SCHEMA
                 }
             )
 
