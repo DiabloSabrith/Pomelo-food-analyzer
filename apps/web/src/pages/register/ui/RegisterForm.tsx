@@ -1,6 +1,6 @@
 'use client';
 
-import { authApi } from '@/entities/auth';
+import { authApi, useAuthStore } from '@/entities/auth';
 import { ROUTES } from "@/shared/consts/routes";
 import { GreenButton } from "@/shared/ui/buttons/GreenButton";
 import { Button } from "@heroui/button";
@@ -16,6 +16,7 @@ export const RegisterForm = () => {
     const [isLoading, setIsLoading] = useState(false);
     const [agreedToTerms, setAgreedToTerms] = useState(false);
     const router = useRouter();
+    const authStore = useAuthStore();
 
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
@@ -40,6 +41,7 @@ export const RegisterForm = () => {
                 email: data.email as string,
                 password: data.password as string,
             });
+            await authStore.refetchUser();
             router.push(ROUTES.AUTH_LOGIN);
         } catch (error) {
             console.error("Registration failed", error);

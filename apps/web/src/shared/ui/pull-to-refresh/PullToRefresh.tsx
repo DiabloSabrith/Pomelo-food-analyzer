@@ -1,4 +1,3 @@
-// components/pull-to-refresh.tsx
 'use client'
 
 import { useQueryClient } from '@tanstack/react-query'

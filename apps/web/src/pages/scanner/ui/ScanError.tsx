@@ -1,5 +1,5 @@
 import { BgBlur } from "@/shared/ui/BgBlur";
-import { ErrorCard } from "@/shared/ui/Error/ErrorCard";
+import { ErrorCard } from "@/shared/ui/error/ErrorCard";
 import { useReachGoalEffect } from "@/shared/yandex-metrika/lib";
 import { Button } from "@heroui/button";
 import React, { FC } from 'react';
