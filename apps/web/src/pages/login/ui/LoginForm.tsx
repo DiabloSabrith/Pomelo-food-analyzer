@@ -1,6 +1,6 @@
 'use client';
 
-import { authApi } from "@/entities/auth";
+import { authApi, useAuthStore } from "@/entities/auth";
 import { ROUTES } from "@/shared/consts/routes";
 import { GreenButton } from "@/shared/ui/buttons/GreenButton";
 import { Button } from "@heroui/button";
@@ -21,6 +21,7 @@ export const LoginForm = () => {
     const [isLoading, setIsLoading] = useState(false);
     const [errors, setErrors] = useState<ValidationErrors>({});
     const router = useRouter();
+    const authStore = useAuthStore();
 
     // Client-side validation functions
     const validateEmail = (email: string): string | undefined => {
@@ -67,6 +68,7 @@ export const LoginForm = () => {
 
         try {
             await authApi.login({ email, password });
+            await authStore.refetchUser();
             router.push(ROUTES.HOME);
         } catch (error) {
             console.error("Login failed", error);
