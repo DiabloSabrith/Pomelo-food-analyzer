@@ -15,7 +15,6 @@ class OCRService:
         Обрабатывает изображение с упаковкой продукта и возвращает JSON с названием, составом и пищевой ценностью.
         """
 
-
         try:
             response = await self.client.chat.completions.create(
                 model="google/gemini-2.5-flash-lite",
