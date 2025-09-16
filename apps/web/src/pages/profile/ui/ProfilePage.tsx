@@ -1,11 +1,11 @@
-import { authApi } from "@/entities/auth";
+import { authApi, useAuthStore } from "@/entities/auth";
 import { ROUTES } from "@/shared/consts";
 import { NextPage } from 'next';
 import { redirect } from "next/navigation";
 
 export const ProfilePage: NextPage = async ({}) => {
     try {
-        const user = await authApi.getCurrentUser()
+        const user = await authApi.getCurrentUser();
     } catch (error) {
         return redirect(ROUTES.AUTH_LOGIN);
     }
