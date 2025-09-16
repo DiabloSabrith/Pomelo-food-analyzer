@@ -2,6 +2,7 @@ import os
 import openai
 import json
 from .prompts import *
+from .schemas import PRODUCT_INFO_SCHEMA
 
 class OCRService:
     def __init__(self):
@@ -13,6 +14,7 @@ class OCRService:
         """
         Обрабатывает изображение с упаковкой продукта и возвращает JSON с названием, составом и пищевой ценностью.
         """
+
         try:
             response = await self.client.chat.completions.create(
                 model="google/gemini-2.5-flash-lite",
@@ -37,7 +39,11 @@ class OCRService:
                             }
                         ]
                     }
-                ]
+                ],
+                response_format={
+                    "type": "json_schema",
+                    "json_schema": PRODUCT_INFO_SCHEMA
+                }
             )
 
             if is_ai_analysis_available:
