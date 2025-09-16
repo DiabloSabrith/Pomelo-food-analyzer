@@ -19,7 +19,7 @@ export const AuthStoreProvider: FC<Props> = ({
 
     // Create store with initial data from the server
     if (!storeRef.current) {
-        storeRef.current = new AuthStore(currentUser);
+        storeRef.current = new AuthStore(currentUser, shouldRefetchUser);
     }
 
     useEffect(() => {

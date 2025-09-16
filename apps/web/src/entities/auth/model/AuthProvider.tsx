@@ -14,6 +14,8 @@ export const AuthProvider: FC<PropsWithChildren> = async ({
     // Load initial data for AuthStore
     let currentUser: FullUserProfile | null = (await authApi.getCurrentUser())?.fullUserProfile ?? null;
 
+    console.log(currentUser)
+
     return (
         <AuthStoreProvider currentUser={currentUser}>
             {children}
