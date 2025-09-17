@@ -23,8 +23,6 @@ export const AuthProvider: FC<PropsWithChildren> = async ({
         currentUser = null;
     }
 
-    console.log(currentUser)
-
     return (
         <AuthStoreProvider currentUser={currentUser} shouldRefetchUser={shouldRefetchUser}>
             {children}
