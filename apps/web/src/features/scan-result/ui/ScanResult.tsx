@@ -23,7 +23,7 @@ export const ScanResult: FC<ScanResultProps> = memo(({
 }) => {
     const [snap, setSnap] = useState<number | string | null>(snapPoints[0]);
     const analysis = scan?.analysis;
-    const aiAnalysis = scan?.aiAnalysis as string;
+    const aiAnalysis = scan?.aiAnalysis ?? null;
 
     return (
         <Drawer.Root
