@@ -31,12 +31,12 @@ export const AuthStoreProvider: FC<Props> = ({
 
         // If server got 401 error,
         // refresh tokens and refetch user on client
-        if (shouldRefetchUser) {
-            (async () => {
-                await authApi.refresh();
-                storeRef.current?.refetchUser();
-            })()
-        }
+        // if (shouldRefetchUser) {
+        //     (async () => {
+        //         await authApi.refresh();
+        //         storeRef.current?.refetchUser();
+        //     })()
+        // }
     }, []);
 
     return (

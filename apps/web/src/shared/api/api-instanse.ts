@@ -37,9 +37,18 @@ api.interceptors.request.use(
     async (config: InternalAxiosRequestConfig) => {
         if (!isServer) return config;
 
-        const { cookies } = await import('next/headers'); // Import only in server components.
-        const cookieString = (await cookies()).toString();
-        if (cookieString) config.headers.Cookie = cookieString;
+        // cookies() not work 'cause there's no changes in server components after set-cookie in middleware
+        // const { cookies } = await import('next/headers');
+        // const cookieString = (await cookies()).toString();
+        // if (cookieString) config.headers.Cookie = cookieString;
+
+        // Import only in server components.
+        const headers = await (await import('next/headers')).headers();
+        // Get set-cookie (if middleware did /refresh) or cookie header from the request
+        const cookieHeader = headers.get('set-cookie') || headers.get('cookie');
+
+        // Add cookies to server side requests
+        if (cookieHeader) config.headers.Cookie = cookieHeader;
 
         return config;
     },

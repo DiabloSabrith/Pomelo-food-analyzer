@@ -25,7 +25,6 @@ export class AuthStore {
         initialUser: FullUserProfile | null,
         initialLoading: boolean = false,
     ) {
-        console.log('initiallaoding', initialLoading)
         this.user = initialUser; // Load user on server side component
         this.isLoading = initialLoading;
         makeAutoObservable(this);
