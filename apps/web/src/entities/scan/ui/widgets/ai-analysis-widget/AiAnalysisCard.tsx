@@ -24,7 +24,7 @@ export const AiAnalysisCard: FC<AIAnalysisCardProps> = ({ title, children }) => 
                 </h2>
             </div>
             
-            <div className="flex gap-2 mt-2 no-scrollbar">
+            <div className="mt-2">
                 {children}
             </div>
         </div>
