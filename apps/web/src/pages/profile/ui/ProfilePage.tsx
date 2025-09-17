@@ -6,12 +6,8 @@ import { redirect } from "next/navigation";
 
 export const ProfilePage: NextPage = async ({}) => {
     try {
-        console.log('we need cookies before')
         const user = await authApi.getCurrentUser();
-        console.log(user)
-
     } catch (error) {
-        console.log( error)
         console.log('NOT AUTHENTICATED!!!')
         // return redirect(ROUTES.AUTH_LOGIN);
     }
