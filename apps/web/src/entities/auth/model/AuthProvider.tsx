@@ -12,19 +12,10 @@ export const AuthProvider: FC<PropsWithChildren> = async ({
     children,
 }) => {
     // Load initial data for AuthStore
-    let currentUser: FullUserProfile | null;
-    let shouldRefetchUser = false;
-    try {
-        currentUser = (await authApi.getCurrentUser())?.fullUserProfile;
-    } catch (error) {
-        // Need to run /auth/refresh
-        if (isAxiosError(error) && error.response?.status === 401) shouldRefetchUser = true;
-
-        currentUser = null;
-    }
+    let currentUser: FullUserProfile | null = (await authApi.getCurrentUser())?.fullUserProfile ?? null;
 
     return (
-        <AuthStoreProvider currentUser={currentUser} shouldRefetchUser={shouldRefetchUser}>
+        <AuthStoreProvider currentUser={currentUser}>
             {children}
         </AuthStoreProvider>
     );

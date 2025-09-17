@@ -14,6 +14,7 @@ export function composeMiddlewares(
         const next = composeMiddlewares(functions, index + 1);
         return current(next);
     }
+
     // Base middleware, that will be called at the end of the chain
     return () => NextResponse.next();
 }

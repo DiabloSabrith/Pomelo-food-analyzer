@@ -19,10 +19,14 @@ export const authApi = {
      * Get current authenticated user profile or null.
      */
     getCurrentUser: async () => {
-        const result = await api.get<AccountCurrentUser.Response>(
-            AccountCurrentUser.path
-        );
-        return result.data;
+        try {
+            const result = await api.get<AccountCurrentUser.Response>(
+                AccountCurrentUser.path
+            );
+            return result.data;
+        } catch (error) {
+            return null;
+        }
     },
 
     // ===== Authentification ===== //
