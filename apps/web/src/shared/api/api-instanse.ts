@@ -42,6 +42,7 @@ api.interceptors.request.use(
         // const cookieString = (await cookies()).toString();
         // if (cookieString) config.headers.Cookie = cookieString;
 
+        // TODO: Вынести в отдельный модуль, чтобы не импортить next/headers динамически в каждом запросе
         // Import only in server components.
         const headers = await (await import('next/headers')).headers();
         // Get set-cookie (if middleware did /refresh) or cookie header from the request
