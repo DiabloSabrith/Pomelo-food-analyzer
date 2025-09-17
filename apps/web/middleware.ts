@@ -1,11 +1,12 @@
 import { composeMiddlewares, withTokenRefresh, type MiddlewareFactory } from "@/app/_/middlewares";
 
 export const config = {
-    // matcher: ["/((?!_next|api|static|favicon.ico).*)"], // защищаем всё, кроме API, статики и favicon
-    matcher: ["/profile"],
+    matcher: [
+        '/((?!api|_next/static|_next/image|.*\\..*).*)',
+    ],
 };
 
-const middlewares: MiddlewareFactory[] = [
+const middlewares = [
     withTokenRefresh,
 ];
 
