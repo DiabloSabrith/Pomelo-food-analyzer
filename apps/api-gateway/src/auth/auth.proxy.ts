@@ -1,6 +1,7 @@
 import { microserviceUrls } from "@app/config";
 
 export const AUTH_PROXY = [
+    { path: '/auth/validate', target: microserviceUrls.account },
     { path: '/auth/register', target: microserviceUrls.account },
     { path: '/auth/login', target: microserviceUrls.account },
     { path: '/auth/google', target: microserviceUrls.account },
