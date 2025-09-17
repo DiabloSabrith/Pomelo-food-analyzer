@@ -1,16 +1,10 @@
 'use client';
 
-import { ADI, Allergens, AIAnalysis, Composition, Ingredients, ProductTags, Scan, ScanType } from "@/entities/scan";
+import { ADI, Allergens, AiAnalysis, Composition, Ingredients, ProductTags, Scan, ScanType } from "@/entities/scan";
 import { FC, memo, useState } from 'react';
 import { FaXmark } from "react-icons/fa6";
 import { twJoin } from "tailwind-merge";
 import { Drawer } from 'vaul';
-import { useAuthStore } from "@/entities/auth";
-import { GreenButton } from "@/shared/ui/buttons";
-import { useRouter } from "next/navigation";
-import { ROUTES } from "@/shared/consts";
-import aiStar from '../assets/ai_star.svg'
-import { FaAngleRight } from "react-icons/fa6";
 
 const defaultSnapPoints = [0.5, 1];
 
@@ -28,13 +22,8 @@ export const ScanResult: FC<ScanResultProps> = memo(({
     snapPoints = defaultSnapPoints,
 }) => {
     const [snap, setSnap] = useState<number | string | null>(snapPoints[0]);
-    const [isAnalysisVisible, setIsAnalysisVisible] = useState(false);
     const analysis = scan?.analysis;
     const aiAnalysis = scan?.aiAnalysis as string;
-
-    const { user } = useAuthStore();
-
-    const router = useRouter();
     
 
     return (
@@ -121,39 +110,7 @@ export const ScanResult: FC<ScanResultProps> = memo(({
 
                             {/* AI Analysis */}
                             <section className="mt-4">
-                                <AIAnalysis title={user === null ? "Войдите в аккаунт" : "AI Анализ"}>
-                                    {user == null ? (
-                                        <>
-                                            <p>И получите доступ к ИИ Анализу бесплатно!</p>
-                                            <GreenButton className="self-center mx-auto w-full mt-4" onPress={() => router.push(ROUTES.AUTH_LOGIN)}>
-                                                Войти
-                                            </GreenButton>
-                                        </>
-                                    ) : (
-                                        <div
-                                            role="button"
-                                            className="flex items-start w-full cursor-pointer"
-                                            onClick={() => setIsAnalysisVisible(!isAnalysisVisible)}>
-                                            
-                                            <FaAngleRight className={twJoin(
-                                                "flex-shrink-0 transition-transform duration-300 mr-2 mt-1",
-                                                isAnalysisVisible ? "rotate-90" : "",
-                                                "text-gray-500",
-                                            )}/>
-
-                                            <div className="flex-1 min-w-0"> 
-                                                <div className={twJoin(
-                                                    "transition-all duration-300 ease-in-out overflow-hidden",
-                                                    isAnalysisVisible ? "max-h-96 opacity-100" : "max-h-6 opacity-75"
-                                                )}>
-                                                    <p>
-                                                        {aiAnalysis}
-                                                    </p>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    )}
-                                </AIAnalysis>
+                                <AiAnalysis aiAnalysis={aiAnalysis} />
                             </section>
 
                             {/* List of ingredients with description */}
