@@ -1,6 +1,6 @@
 'use client';
 
-import { ADI, Allergens, AiAnalysis, Composition, Ingredients, ProductTags, Scan, ScanType } from "@/entities/scan";
+import { ADI, Allergens, AiAnalysisWidget, Composition, Ingredients, ProductTags, Scan, ScanType } from "@/entities/scan";
 import { FC, memo, useState } from 'react';
 import { FaXmark } from "react-icons/fa6";
 import { twJoin } from "tailwind-merge";
@@ -24,7 +24,6 @@ export const ScanResult: FC<ScanResultProps> = memo(({
     const [snap, setSnap] = useState<number | string | null>(snapPoints[0]);
     const analysis = scan?.analysis;
     const aiAnalysis = scan?.aiAnalysis as string;
-    
 
     return (
         <Drawer.Root
@@ -110,7 +109,7 @@ export const ScanResult: FC<ScanResultProps> = memo(({
 
                             {/* AI Analysis */}
                             <section className="mt-4">
-                                <AiAnalysis aiAnalysis={aiAnalysis} />
+                                <AiAnalysisWidget aiAnalysis={aiAnalysis} />
                             </section>
 
                             {/* List of ingredients with description */}
