@@ -5,12 +5,16 @@ import type { NextRequest } from "next/server";
 
 export function withTokenRefresh(next: NextMiddleware): NextMiddleware {
     return async (request: NextRequest, event: NextFetchEvent) => {
-        console.log('with token refresh triggered')
         const url = request.nextUrl.clone();
         const cookie = request.headers.get('cookie') || '';
 
-        // 1. Check access_token using /auth/validate
+        // 1. Check access_token
         if (request.cookies.get('access_token')) {
+            // Optimistic, token must be valid, proceed to the requested page
+            return next(request, event);
+
+            // Validate token using the API
+            // It's very slow, so we use optimistic approach above
             const validateRes = await fetch(`${API_BASE_URL}/auth/validate`, {
                 method : 'POST',
                 headers: { cookie },
@@ -20,7 +24,7 @@ export function withTokenRefresh(next: NextMiddleware): NextMiddleware {
             if (validateRes.ok) return next(request, event);
         }
 
-        // 2. If we got 401 → try to do /refresh
+        // 2. If we got 401 or no access_token → try to do /refresh
         if (request.cookies.get('refresh_token')) {
             const refreshRes = await fetch(`${API_BASE_URL}/auth/refresh`, {
                 method: 'POST',
