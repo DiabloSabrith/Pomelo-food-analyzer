@@ -32,7 +32,7 @@ export const ScannerTypeSelector: FC<{
                 popoverContent: "w-32"
             }}
             onSelectionChange={(keys) => {
-                const newType = Array.from(keys)[0] as ScanType;
+                const newType = [...keys][0] as ScanType;
                 if (newType) {
                     setScannerType(newType);
                 }
