@@ -48,7 +48,6 @@ export class ScanController {
         @GetUserId() userId?: string,
         @GetGuestId() guestId?: string,
     ): Promise<ScanGetMyScans.Response> {
-        console.log(userId, guestId)
         return await this.scanService.paginateAllByUserOrGuestId(
             dto,
             { userId, guestId }
