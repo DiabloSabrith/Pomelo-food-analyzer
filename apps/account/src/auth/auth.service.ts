@@ -136,7 +136,6 @@ export class AuthService {
             token,
             getJwtRefreshConfig(this.configService).secret
         );
-        console.log(token, hashedToken)
 
         const existRefreshToken = await this.refreshTokenRepository.findTokenByHashedToken(hashedToken,);
         if (!existRefreshToken || existRefreshToken.userId !== userId)
