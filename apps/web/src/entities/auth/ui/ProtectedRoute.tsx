@@ -26,7 +26,7 @@ export const ProtectedRoute: FC<ProtectedRouteProps> = async ({
 
     // User must be authorized
     if (authOnly && !user) {
-        // Save callback URL from header to redirect here after login
+        // Save current URL from header to redirect here after login
         const headerList = await headers();
         const redirectUrl = encodeURIComponent(headerList.get("x-url") ?? '');
 

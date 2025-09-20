@@ -1,7 +1,6 @@
 import { SignInWithGoogle } from "@/entities/auth";
 import { ROUTES } from "@/shared/consts";
 import { AuthLayout } from '@/widgets/auth-layout';
-import { Button } from "@heroui/button";
 import { Link } from "@heroui/link";
 import { NextPage } from 'next';
 import { LoginForm } from './LoginForm';
@@ -22,17 +21,15 @@ export const LoginPage: NextPage = () => {
 
             <SignInWithGoogle />
 
-            <div className="text-center mt-8">
-                <p className="text-gray-600 text-sm">
-                    Нет аккаунта?{" "}
-                    <Link
-                        href={ROUTES.AUTH_REGISTER}
-                        className="text-accent-green font-medium transition-colors duration-200 hover:underline"
-                    >
-                        Зарегистрироваться
-                    </Link>
-                </p>
-            </div>
+            <p className="mt-8 text-center text-gray-600 text-sm">
+                Нет аккаунта?{" "}
+                <Link
+                    href={ROUTES.AUTH_REGISTER}
+                    className="text-accent-green font-medium transition-colors duration-200 hover:underline"
+                >
+                    Зарегистрироваться
+                </Link>
+            </p>
         </AuthLayout>
     );
 };

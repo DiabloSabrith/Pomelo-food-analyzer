@@ -39,20 +39,20 @@ export const LoginForm = () => {
 
     const validateForm = (email: string, password: string): ValidationErrors => {
         const errors: ValidationErrors = {};
-        
+
         const emailError = validateEmail(email);
         if (emailError) errors.email = emailError;
-        
+
         const passwordError = validatePassword(password);
         if (passwordError) errors.password = passwordError;
-        
+
         return errors;
     };
 
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
         setErrors({}); // Clear previous errors
-        
+
         setIsLoading(true);
         const formData = new FormData(e.currentTarget);
         const email = formData.get('email') as string;
@@ -72,11 +72,11 @@ export const LoginForm = () => {
             router.push(ROUTES.HOME);
         } catch (error) {
             console.error("Login failed", error);
-            
+
             // Handle backend validation errors
             if (error instanceof AxiosError && error.response?.data) {
                 const backendErrors = error.response.data;
-                
+
                 if (backendErrors.message) {
                     if (Array.isArray(backendErrors.message)) {
                         // Handle class-validator errors array
@@ -107,79 +107,75 @@ export const LoginForm = () => {
     }
 
     return (
-        <>
-            <Form
-                className="flex flex-col gap-4 w-full"
-                onSubmit={handleSubmit}
-            >
-                {/* General error message */}
-                {errors.general && (
-                    <div className="p-3 bg-red-50 border border-red-200 rounded-lg text-red-700 text-sm w-full">
-                        {errors.general}
-                    </div>
-                )}
-
-                <div className="space-y-4 w-full">
-                    <Input
-                        isRequired
-                        variant="bordered"
-                        size="lg"
-                        radius="lg"
-                        name="email"
-                        placeholder="Введите ваш email"
-                        type="email"
-                        disabled={isLoading}
-                        isInvalid={!!errors.email}
-                        errorMessage={errors.email}
-                        validationBehavior="native"
-                        classNames={{
-                            inputWrapper: `bg-gray-50 border ${errors.email ? 'border-red-300' : 'border-gray-200'} hover:border-gray-300 focus-within:border-accent-green focus-within:bg-white shadow-sm hover:shadow-md transition-all duration-200`,
-                            input: "text-gray-800 placeholder:text-gray-500",
-                            errorMessage: "text-red-500 text-xs mt-1"
-                        }}
-                    />
-
-                    <Input
-                        isRequired
-                        variant="bordered"
-                        size="lg"
-                        radius="lg"
-                        name="password"
-                        placeholder="Пароль"
-                        type="password"
-                        disabled={isLoading}
-                        isInvalid={!!errors.password}
-                        errorMessage={errors.password}
-                        validationBehavior="native"
-                        classNames={{
-                            inputWrapper: `bg-gray-50 border ${errors.password ? 'border-red-300' : 'border-gray-200'} hover:border-gray-300 focus-within:border-accent-green focus-within:bg-white shadow-sm hover:shadow-md transition-all duration-200`,
-                            input: "text-gray-800 placeholder:text-gray-500",
-                            errorMessage: "text-red-500 text-xs mt-1"
-                        }}
-                    />
+        <Form
+            className="flex flex-col gap-4 w-full"
+            onSubmit={handleSubmit}
+        >
+            {/* General error message */}
+            {errors.general && (
+                <div className="p-3 bg-red-50 border border-red-200 rounded-lg text-red-700 text-sm w-full">
+                    {errors.general}
                 </div>
+            )}
 
-                <div className="flex justify-end my-4 w-full">
-                    <Link 
-                        href={ROUTES.AUTH_RESET_PASSWORD}
-                        className="text-gray-600 hover:text-accent-green text-sm transition-colors duration-200"
-                    >
-                        Восстановить пароль
-                    </Link>
-                </div>
-
-                <GreenButton
-                    type="submit"
+            <div className="space-y-4 w-full">
+                <Input
+                    isRequired
+                    variant="bordered"
                     size="lg"
                     radius="lg"
-                    className="w-full h-12 font-semibold text-white text-base uppercase tracking-wide shadow-lg hover:shadow-xl transition-all duration-200"
+                    name="email"
+                    placeholder="Введите ваш email"
+                    type="email"
                     disabled={isLoading}
+                    isInvalid={!!errors.email}
+                    errorMessage={errors.email}
+                    validationBehavior="native"
+                    classNames={{
+                        inputWrapper: `bg-gray-50 border ${errors.email ? 'border-red-300' : 'border-gray-200'} hover:border-gray-300 focus-within:border-accent-green focus-within:bg-white shadow-sm hover:shadow-md transition-all duration-200`,
+                        input       : "text-gray-800 placeholder:text-gray-500",
+                        errorMessage: "text-red-500 text-xs mt-1"
+                    }}
+                />
+
+                <Input
+                    isRequired
+                    variant="bordered"
+                    size="lg"
+                    radius="lg"
+                    name="password"
+                    placeholder="Пароль"
+                    type="password"
+                    disabled={isLoading}
+                    isInvalid={!!errors.password}
+                    errorMessage={errors.password}
+                    validationBehavior="native"
+                    classNames={{
+                        inputWrapper: `bg-gray-50 border ${errors.password ? 'border-red-300' : 'border-gray-200'} hover:border-gray-300 focus-within:border-accent-green focus-within:bg-white shadow-sm hover:shadow-md transition-all duration-200`,
+                        input       : "text-gray-800 placeholder:text-gray-500",
+                        errorMessage: "text-red-500 text-xs mt-1"
+                    }}
+                />
+            </div>
+
+            <div className="flex justify-end my-4 w-full">
+                <Link
+                    href={ROUTES.AUTH_RESET_PASSWORD}
+                    className="text-gray-600 hover:text-accent-green text-sm transition-colors duration-200"
                 >
-                    {isLoading ? "Вход..." : "Войти"}
-                </GreenButton>
-            </Form>
+                    Восстановить пароль
+                </Link>
+            </div>
 
-
-        </>
+            <GreenButton
+                type="submit"
+                size="lg"
+                radius="lg"
+                className="w-full h-12 font-semibold text-white text-base uppercase tracking-wide shadow-lg hover:shadow-xl transition-all duration-200"
+                isLoading={isLoading}
+            >
+                Войти
+            </GreenButton>
+        </Form>
     );
 };
