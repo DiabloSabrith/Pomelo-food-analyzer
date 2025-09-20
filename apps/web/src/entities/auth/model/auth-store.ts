@@ -23,8 +23,11 @@ export class AuthStore {
 
     constructor(
         initialUser: FullUserProfile | null,
+        initialGuestId: string | null
     ) {
-        this.user = initialUser; // Load user on server side component
+        // Load user and guestId on server side component
+        this.user = initialUser;
+        this.guestId = initialGuestId;
         makeAutoObservable(this);
     }
 
@@ -73,7 +76,7 @@ export class AuthStore {
      * Fetch guestId using browser fingerprint
      */
     async loadGuestId() {
-        if (isServer || this.isAuth() || this.guestId) return;
+        if (isServer || this.guestId) return;
 
         this.error = null;
 
