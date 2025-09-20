@@ -6,6 +6,7 @@ import { FC, PropsWithChildren, useEffect, useRef } from "react";
 
 type Props = PropsWithChildren<{
     currentUser: FullUserProfile | null;
+    guestId: string | null;
 }>;
 
 /**
@@ -14,12 +15,13 @@ type Props = PropsWithChildren<{
 export const AuthStoreProvider: FC<Props> = ({
     children,
     currentUser,
+    guestId,
 }) => {
     const storeRef = useRef<AuthStore | null>(null);
 
     // Create store with initial data from the server
     if (!storeRef.current) {
-        storeRef.current = new AuthStore(currentUser);
+        storeRef.current = new AuthStore(currentUser, guestId);
     }
 
     useEffect(() => {
