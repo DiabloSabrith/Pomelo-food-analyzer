@@ -51,7 +51,10 @@ export const LoginForm = () => {
                         errorMessage={errors?.email}
                         isInvalid={!!errors?.email}
 
-                        startContent={<FaRegEnvelope size={18} className={errors?.password ? "text-accent-coral animate-shake" : "text-accent-green"} />}
+                        startContent={<FaRegEnvelope
+                            size={18}
+                            className={errors?.password ? "text-accent-coral animate-shake" : "text-accent-green"}
+                        />}
                         variant="bordered"
                         size="lg"
                         radius="lg"
@@ -68,7 +71,10 @@ export const LoginForm = () => {
                         errorMessage={errors?.password}
                         isInvalid={!!errors?.password}
 
-                        startContent={<FaLock size={18} className={errors?.password ? "text-accent-coral animate-shake" : "text-accent-green"} />}
+                        startContent={<FaLock
+                            size={18}
+                            className={errors?.password ? "text-accent-coral animate-shake" : "text-accent-green"}
+                        />}
                         variant="bordered"
                         size="lg"
                         radius="lg"

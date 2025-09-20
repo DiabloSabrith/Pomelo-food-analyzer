@@ -140,4 +140,23 @@ export class AuthStore {
         }
     }
 
+    /**
+     * Send request for register. SetUser if success.
+     * @param email
+     * @param password
+     */
+    async register({ email, password }: { email: string; password: string }) {
+        this.setIsLoading(true);
+
+        try {
+            const result = await authApi.register({ email, password });
+            this.setUser(result.user);
+            return { success: true };
+        } catch (error) {
+            throw error;
+        } finally {
+            this.setIsLoading(false);
+        }
+    }
+
 }

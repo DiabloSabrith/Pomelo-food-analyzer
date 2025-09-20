@@ -1,139 +1,145 @@
 'use client';
 
-import { authApi, useAuthStore } from '@/entities/auth';
+import { useRegisterForm } from "@/pages/register/lib/use-register-form";
 import { ROUTES } from "@/shared/consts/routes";
 import { GreenButton } from "@/shared/ui/buttons/GreenButton";
-import { Button } from "@heroui/button";
+import { Alert } from "@heroui/alert";
 import { Checkbox } from "@heroui/checkbox";
 import { Form } from "@heroui/form";
 import { Input } from "@heroui/input";
 import { Link } from "@heroui/link";
-import { useState } from "react";
-import { useRouter } from 'next/navigation';
-import { FaGoogle } from "react-icons/fa";
+import { FaLock, FaRegEnvelope } from "react-icons/fa6";
 
 export const RegisterForm = () => {
-    const [isLoading, setIsLoading] = useState(false);
-    const [agreedToTerms, setAgreedToTerms] = useState(false);
-    const router = useRouter();
-    const authStore = useAuthStore();
+    const {
+              email,
+              setEmail,
+              password,
+              setPassword,
+              confirmPassword,
+              setConfirmPassword,
+              acceptedTerms,
+              setAcceptedTerms,
 
-    const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-        e.preventDefault();
-
-        if (!agreedToTerms) {
-            alert('Необходимо принять условия использования');
-            return;
-        }
-
-        setIsLoading(true);
-        const formData = new FormData(e.currentTarget);
-        const data = Object.fromEntries(formData.entries());
-
-        if (data.password !== data.passwordConfirmation) {
-            console.error("Passwords do not match");
-            setIsLoading(false);
-            return;
-        }
-
-        try {
-            await authApi.register({
-                email   : data.email as string,
-                password: data.password as string,
-            });
-            await authStore.refetchUser();
-            router.push(ROUTES.AUTH_LOGIN);
-        } catch (error) {
-            console.error("Registration failed", error);
-        } finally {
-            setIsLoading(false);
-        }
-    };
+              isLoading,
+              errors,
+              handleSubmit,
+          } = useRegisterForm();
 
     return (
-        <Form
-            className="flex flex-col gap-4 w-full"
-            onSubmit={handleSubmit}
-        >
-            <div className="space-y-4 w-full">
-                <Input
-                    isRequired
-                    variant="bordered"
-                    size="lg"
+        <>
+            {/* General error message */}
+            {errors?.general && (
+                <Alert
                     radius="lg"
-                    name="email"
-                    placeholder="Введите ваш email"
-                    type="email"
-                    disabled={isLoading}
-                    classNames={{
-                        inputWrapper: "bg-gray-50 border border-gray-200 hover:border-gray-300 focus-within:border-accent-green focus-within:bg-white shadow-sm hover:shadow-md transition-all duration-200",
-                        input       : "text-gray-800 placeholder:text-gray-500"
-                    }}
+                    className="mb-4"
+                    color="danger"
+                    description={errors?.general}
                 />
+            )}
 
-                <Input
-                    isRequired
-                    variant="bordered"
-                    size="lg"
-                    radius="lg"
-                    name="password"
-                    placeholder="Пароль (минимум 6 символов)"
-                    type="password"
-                    disabled={isLoading}
-                    classNames={{
-                        inputWrapper: "bg-gray-50 border border-gray-200 hover:border-gray-300 focus-within:border-accent-green focus-within:bg-white shadow-sm hover:shadow-md transition-all duration-200",
-                        input       : "text-gray-800 placeholder:text-gray-500"
-                    }}
-                />
+            <Form
+                className="flex flex-col gap-4 w-full"
+                onSubmit={handleSubmit}
+                validationBehavior="aria"
+                validationErrors={errors}
+            >
+                <div className="space-y-4 w-full">
+                    <Input
+                        autoFocus
+                        placeholder="Введите ваш email"
+                        type="email"
+                        name="email"
 
-                <Input
-                    isRequired
-                    variant="bordered"
-                    size="lg"
-                    radius="lg"
-                    name="passwordConfirmation"
-                    placeholder="Подтвердите пароль"
-                    type="password"
-                    disabled={isLoading}
-                    classNames={{
-                        inputWrapper: "bg-gray-50 border border-gray-200 hover:border-gray-300 focus-within:border-accent-green focus-within:bg-white shadow-sm hover:shadow-md transition-all duration-200",
-                        input       : "text-gray-800 placeholder:text-gray-500"
-                    }}
-                />
-            </div>
+                        value={email}
+                        onValueChange={setEmail}
+                        isRequired
+                        errorMessage={errors?.email}
+                        isInvalid={!!errors?.email}
 
-            <div className="flex items-center mt-6 w-full">
-                <Checkbox
-                    size="sm"
-                    isSelected={agreedToTerms}
-                    onValueChange={setAgreedToTerms}
-                    classNames={{
-                        wrapper: "before:border-gray-300",
-                        icon   : "text-white",
-                        label  : "text-gray-700 text-sm"
-                    }}
-                >
-                    Согласен с{" "}
+                        startContent={<FaRegEnvelope
+                            size={18}
+                            className={errors?.password ? "text-accent-coral animate-shake" : "text-accent-green"}
+                        />}
+                        variant="bordered"
+                        size="lg"
+                        radius="lg"
+                    />
+
+                    <Input
+                        placeholder="Пароль"
+                        type="password"
+                        name="password"
+
+                        value={password}
+                        onValueChange={setPassword}
+                        isRequired
+                        errorMessage={errors?.password}
+                        isInvalid={!!errors?.password}
+
+                        startContent={<FaLock
+                            size={18}
+                            className={errors?.password ? "text-accent-coral animate-shake" : "text-accent-green"}
+                        />}
+                        variant="bordered"
+                        size="lg"
+                        radius="lg"
+                    />
+
+                    <Input
+                        placeholder="Повторите пароль"
+                        type="password"
+                        name="confirm_password"
+
+                        value={confirmPassword}
+                        onValueChange={setConfirmPassword}
+                        isRequired
+                        errorMessage={errors?.confirmPassword}
+                        isInvalid={!!errors?.confirmPassword}
+
+                        startContent={<FaLock
+                            size={18}
+                            className={errors?.confirmPassword ? "text-accent-coral animate-shake" : "text-accent-green"}
+                        />}
+                        variant="bordered"
+                        size="lg"
+                        radius="lg"
+                    />
+                </div>
+
+                <div className="flex items-center gap-1 mt-6 w-full">
+                    <Checkbox
+                        name="accepted_terms"
+                        isSelected={acceptedTerms}
+                        onValueChange={setAcceptedTerms}
+                        isRequired
+                        isInvalid={!!errors?.acceptedTerms}
+                        size="lg"
+                        classNames={{label: 'text-md'}}
+                    >
+                        Согласен с
+                    </Checkbox>
+
                     <Link
+                        target="_blank"
                         href={ROUTES.AUTH_TERMS}
-                        className="text-accent-green hover:text-accent-coral transition-colors duration-200"
+                        className="text-accent-green hover:underline"
+                        onPointerDown={(e) => e.stopPropagation()}
                     >
                         условиями
                     </Link>
-                </Checkbox>
-            </div>
+                </div>
 
-            <div className="pt-6 w-full">
                 <GreenButton
                     type="submit"
                     size="lg"
                     radius="lg"
-                    className="w-full h-12 font-semibold text-white text-base uppercase tracking-wide shadow-lg hover:shadow-xl transition-all duration-200"
-                    disabled={isLoading}
+                    className="w-full font-semibold tracking-wide"
+                    isLoading={isLoading}
                 >
-                    {isLoading ? "Создание..." : "Создать аккаунт"}
+                    Создать аккаунт
                 </GreenButton>
-            </div>
-        </Form>
+            </Form>
+        </>
     );
 };
