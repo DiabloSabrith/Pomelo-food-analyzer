@@ -7,7 +7,7 @@ import { LoginForm } from './LoginForm';
 
 export const LoginPage: NextPage = () => {
     return (
-        <AuthLayout 
+        <AuthLayout
             title="Войдите в аккаунт"
             description="Чтобы настроить сканнер, например, добавить предупреждения о сахаре или аллергенах"
         >

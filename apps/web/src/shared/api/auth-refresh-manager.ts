@@ -44,8 +44,9 @@ class AuthRefreshManager {
             return Promise.reject(error);
         }
 
-        // Skip retry for refresh endpoint itself
-        if (originalRequest.url?.includes('/auth/refresh')) {
+        // Skip retry for login endpoint to avoid infinite loop
+        const blacklist = ['/auth/refresh', '/auth/login', '/auth/register', '/auth/google'];
+        if (blacklist.some(endpoint => originalRequest.url?.includes(endpoint))) {
             return Promise.reject(error);
         }
 

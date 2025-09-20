@@ -215,6 +215,7 @@ export class AuthService {
             expiresAt   : refreshExpiresAt,
             ...deviceInfo
         });
+
         res.cookie('access_token', accessToken, {
             httpOnly: true,
             secure  : true,
@@ -231,7 +232,7 @@ export class AuthService {
 
         return {
             success: true,
-            user: new UserEntity(user).getPublicProfile()
+            user: new UserEntity(user).getFullProfile()
         }
     }
 
