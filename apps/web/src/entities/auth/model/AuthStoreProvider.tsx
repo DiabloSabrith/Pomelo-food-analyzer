@@ -1,5 +1,5 @@
 "use client";
-import { AuthStore } from "@/entities/auth/model/auth-store";
+import { AuthStore } from "./auth-store";
 import { AuthStoreContext } from "@/entities/auth/model/auth-store-context";
 import { FullUserProfile } from "@app/interfaces";
 import { FC, PropsWithChildren, useEffect, useRef } from "react";

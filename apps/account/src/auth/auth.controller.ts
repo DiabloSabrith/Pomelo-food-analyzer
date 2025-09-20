@@ -17,7 +17,7 @@ import { AccountConfirm } from "@app/contracts/account/account.confirm";
 import { AccountSendEmailConfirmation } from "@app/contracts/account/account.send-email-confirmation";
 import { AccountValidate } from "@app/contracts/account/account.validate";
 import { User } from "@app/interfaces";
-import { Body, Controller, Get, Post, Query, Req, Res, UseGuards } from '@nestjs/common';
+import { Body, Controller, Get, Post, Query, Req, Res, UnauthorizedException, UseGuards } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { Request, Response } from "express";
 import { AuthService } from './auth.service';
@@ -65,11 +65,18 @@ export class AuthController {
     async googleAuthRedirect(
         @Req() req,
         @Res({passthrough: true}) res: Response,
+        @Query('callbackUrl') callbackUrl: string,
     ) {
-        return this.authService.login({
+        console.log(callbackUrl)
+        const result = await this.authService.login({
             user: req.user,
             ...getDeviceInfo(req),
         }, res);
+
+        if (!result.success) throw new UnauthorizedException('Не удалось войти с помощью Google. Повторите попытку позже');
+
+        // Redirect to application
+        return res.redirect(this.configService.getOrThrow('WEB_URL'));
     }
 
     @Post('guest')

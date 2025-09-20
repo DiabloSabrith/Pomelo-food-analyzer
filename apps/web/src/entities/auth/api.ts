@@ -64,16 +64,6 @@ export const authApi = {
         return result.data;
     },
 
-    /**
-     * Authenticate with Google OAuth.
-     */
-    googleAuth: async () => {
-        const result = await api.get<AccountGoogleAuth.Response>(
-            AccountGoogleAuth.path
-        );
-        return result.data;
-    },
-
     // ===== Manage Sessions ===== //
 
     /**
