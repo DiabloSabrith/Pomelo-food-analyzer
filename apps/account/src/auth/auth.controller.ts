@@ -17,7 +17,17 @@ import { AccountConfirm } from "@app/contracts/account/account.confirm";
 import { AccountSendEmailConfirmation } from "@app/contracts/account/account.send-email-confirmation";
 import { AccountValidate } from "@app/contracts/account/account.validate";
 import { User } from "@app/interfaces";
-import { Body, Controller, Get, Post, Query, Req, Res, UnauthorizedException, UseGuards } from '@nestjs/common';
+import {
+    Body,
+    Controller,
+    Get,
+    Post,
+    Query,
+    Req,
+    Res,
+    UnauthorizedException,
+    UseGuards,
+} from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { Request, Response } from "express";
 import { AuthService } from './auth.service';

@@ -40,11 +40,15 @@ export class AuthStore {
     }
 
     setUser(user: FullUserProfile | null) {
-        this.user = user;
+        runInAction(() => {
+            this.user = user;
+        });
     }
 
     setIsLoading(isLoading: boolean) {
-        this.isLoading = isLoading;
+        runInAction(() => {
+            this.isLoading = isLoading;
+        });
     }
 
     /**
@@ -116,4 +120,24 @@ export class AuthStore {
     hasPermission(permission: string) {
         return this.user?.permissions?.includes(permission) ?? false;
     }
+
+    /**
+     * Send request for login. SetUser if success.
+     * @param email
+     * @param password
+     */
+    async login({ email, password }: { email: string; password: string }) {
+        this.setIsLoading(true);
+
+        try {
+            const result = await authApi.login({ email, password });
+            this.setUser(result.user);
+            return { success: true };
+        } catch (error) {
+            throw error;
+        } finally {
+            this.setIsLoading(false);
+        }
+    }
+
 }
