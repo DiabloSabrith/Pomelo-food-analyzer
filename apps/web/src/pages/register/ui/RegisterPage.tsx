@@ -4,7 +4,6 @@ import { AuthLayout } from '@/widgets/auth-layout';
 import { Button } from "@heroui/button";
 import { Link } from "@heroui/link";
 import { NextPage } from 'next';
-import { FaGoogle } from "react-icons/fa";
 import { RegisterForm } from './RegisterForm';
 
 export const RegisterPage: NextPage = () => {
