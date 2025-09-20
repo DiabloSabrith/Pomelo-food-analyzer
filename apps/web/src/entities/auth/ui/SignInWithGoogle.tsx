@@ -4,13 +4,20 @@ import { API_BASE_URL } from "@/shared/api/api-instanse";
 import { AccountGoogleAuth } from "@app/contracts";
 import { Button } from "@heroui/button";
 import Image from "next/image";
+import { useSearchParams } from "next/navigation";
 import { FC } from 'react';
 import googleIcon from '../assets/google-logo.svg'
 
 export const SignInWithGoogle: FC = () => {
+    const searchParams = useSearchParams();
+    const redirectUrl = searchParams?.get('redirect_url');
 
     const handleGoogleLogin = () => {
-        window.location.href = API_BASE_URL + AccountGoogleAuth.path;
+        // Add redirect_url to redirect here after login
+        const url = new URL(API_BASE_URL + AccountGoogleAuth.path);
+        if (redirectUrl) url.searchParams.set('redirect_url', redirectUrl);
+
+        window.location.href = url.toString();
     };
 
     return (

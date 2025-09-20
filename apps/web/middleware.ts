@@ -1,4 +1,4 @@
-import { composeMiddlewares, withTokenRefresh, type MiddlewareFactory } from "@/app/_/middlewares";
+import { composeMiddlewares, withTokenRefresh, type MiddlewareFactory, withUrl } from "@/app/_/middlewares";
 
 export const config = {
     matcher: [
@@ -7,6 +7,7 @@ export const config = {
 };
 
 const middlewares = [
+    withUrl,
     withTokenRefresh,
 ];
 
