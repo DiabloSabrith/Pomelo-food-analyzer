@@ -65,9 +65,7 @@ export class AuthController {
     async googleAuthRedirect(
         @Req() req,
         @Res({passthrough: true}) res: Response,
-        @Query('callbackUrl') callbackUrl: string,
     ) {
-        console.log(callbackUrl)
         const result = await this.authService.login({
             user: req.user,
             ...getDeviceInfo(req),
@@ -76,7 +74,10 @@ export class AuthController {
         if (!result.success) throw new UnauthorizedException('Не удалось войти с помощью Google. Повторите попытку позже');
 
         // Redirect to application
-        return res.redirect(this.configService.getOrThrow('WEB_URL'));
+        return res.redirect(
+            req.user.state.redirectUrl || // Url, where use intended to go
+            this.configService.getOrThrow('WEB_URL') // Default url
+        );
     }
 
     @Post('guest')
