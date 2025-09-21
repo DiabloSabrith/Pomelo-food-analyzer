@@ -1,4 +1,4 @@
-import { NextMiddleware, NextResponse } from "next/server";
+import { NextFetchEvent, NextMiddleware, NextRequest, NextResponse } from "next/server";
 
 export type MiddlewareFactory = (next: NextMiddleware) => NextMiddleware;
 
@@ -16,5 +16,5 @@ export function composeMiddlewares(
     }
 
     // Base middleware, that will be called at the end of the chain
-    return () => NextResponse.next();
+    return (request: NextRequest, _event: NextFetchEvent) => NextResponse.next({ request });
 }

@@ -283,7 +283,7 @@ export class AuthService {
         res: Response
     ) {
         // Delete the old refresh_token
-        // await this.refreshTokenRepository.revokeTokenById(oldToken.id);
+        await this.refreshTokenRepository.revokeTokenById(oldToken.id);
 
         // Find user for authentication
         const existUser = await this.userRepository.findOneById(user.id);
