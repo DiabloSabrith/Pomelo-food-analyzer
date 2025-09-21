@@ -165,8 +165,12 @@ export class AuthService {
         {
             email,
             password,
+            guestId,
             ...deviceInfo
-        }: AccountRegister.Request & DeviceInfo,
+        }:
+            AccountRegister.Request &
+            {guestId?: string} &
+            DeviceInfo,
         res: Response,
     ): Promise<AccountRegister.Response> {
         const exists = await this.userRepository.findOneByEmail(email);
@@ -177,6 +181,7 @@ export class AuthService {
             password  : '',
             provider  : 'email',
             providerId: email,
+            originGuestId: guestId,
             createdAt : new Date(),
             updatedAt : new Date(),
         }).setPassword(password);

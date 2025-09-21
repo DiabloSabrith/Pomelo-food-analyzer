@@ -105,29 +105,29 @@ export const RegisterForm = () => {
                         size="lg"
                         radius="lg"
                     />
-                </div>
 
-                <div className="flex items-center gap-1 mt-6 w-full">
-                    <Checkbox
-                        name="accepted_terms"
-                        isSelected={acceptedTerms}
-                        onValueChange={setAcceptedTerms}
-                        isRequired
-                        isInvalid={!!errors?.acceptedTerms}
-                        size="lg"
-                        classNames={{label: 'text-md'}}
-                    >
-                        Согласен с
-                    </Checkbox>
+                    <div className="flex items-center gap-1 my-2 w-full">
+                        <Checkbox
+                            name="accepted_terms"
+                            isSelected={acceptedTerms}
+                            onValueChange={setAcceptedTerms}
+                            isRequired
+                            isInvalid={!!errors?.acceptedTerms}
+                            size="lg"
+                            classNames={{label: 'text-md'}}
+                        >
+                            Согласен с
+                        </Checkbox>
 
-                    <Link
-                        target="_blank"
-                        href={ROUTES.AUTH_TERMS}
-                        className="text-accent-green hover:underline"
-                        onPointerDown={(e) => e.stopPropagation()}
-                    >
-                        условиями
-                    </Link>
+                        <Link
+                            target="_blank"
+                            href={ROUTES.AUTH_TERMS}
+                            className="text-accent-green hover:underline"
+                            onPointerDown={(e) => e.stopPropagation()}
+                        >
+                            условиями
+                        </Link>
+                    </div>
                 </div>
 
                 <GreenButton
