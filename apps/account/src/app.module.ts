@@ -1,6 +1,7 @@
 import { DatabaseModule } from "@account/database/database.module";
 import { ConfigModule } from "@app/config/config.module";
 import { HealthModule } from "@app/health";
+import { KafkaModule } from "@app/kafka";
 import { MailModule } from "@app/mail";
 import { MetricsModule } from "@app/metrics";
 import { HttpModule } from "@nestjs/axios";
@@ -13,6 +14,7 @@ import { UserModule } from './user/user.module';
 
 @Module({
     imports: [
+        KafkaModule.register('account'),
         HealthModule.register('account'),
         MailModule.forRoot(),
         ScheduleModule.forRoot(),
