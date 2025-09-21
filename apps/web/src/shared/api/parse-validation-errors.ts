@@ -28,7 +28,7 @@ export function parseValidationErrors(error: any): Record<string, string> {
                     const firstError = Object.values(item.constraints)[0];
                     if (firstError) {
                         // Capitalize first letter
-                        result[item.property] = firstError.charAt(0).toUpperCase() + firstError.slice(1);
+                        result[item.property] = capitalize(firstError);
                     }
                 }
 

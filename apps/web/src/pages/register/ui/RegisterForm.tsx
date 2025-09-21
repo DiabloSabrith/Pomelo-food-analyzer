@@ -59,7 +59,7 @@ export const RegisterForm = () => {
 
                         startContent={<FaRegEnvelope
                             size={18}
-                            className={errors?.password ? "text-accent-coral animate-shake" : "text-accent-green"}
+                            className={errors?.email ? "text-accent-coral animate-shake" : "text-accent-green"}
                         />}
                         variant="bordered"
                         size="lg"
