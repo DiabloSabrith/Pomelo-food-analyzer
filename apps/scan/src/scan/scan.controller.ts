@@ -1,5 +1,12 @@
 import { GetGuestId, GetUserId } from "@app/auth";
-import { ProductAnalyzerAnalyzed, ScanCreate, ScanDelete, ScanGetMyScans, ScanUpdate } from "@app/contracts";
+import {
+    AccountUserCreated,
+    ProductAnalyzerAnalyzed,
+    ScanCreate,
+    ScanDelete,
+    ScanGetMyScans,
+    ScanUpdate
+} from "@app/contracts";
 import {
     IngredientsRecognitionRecognized
 } from "@app/contracts/ingredients-recognition/ingredients-recognition.recognized";
@@ -114,5 +121,11 @@ export class ScanController {
             // TODO 5 retries
             console.warn("Error during analysis:", error);
         }
+    }
+
+    @EventPattern(AccountUserCreated.topic)
+    async handleUserCreated(data: AccountUserCreated.Payload) {
+        console.log(data);
+        // await this.scanService.handleCompositionRecognized(data);
     }
 }
