@@ -11,6 +11,8 @@ export interface User {
 
     roles: Role[];
 
+    originGuestId: string;
+
     provider: string;
     providerId: string;
     tokenVersion: number;

@@ -6,7 +6,7 @@ export const Unavailable: FC = () => {
     return (
         <AiAnalysisCard title="AI Анализ недоступен">
             <div className="flex flex-col text-center">
-                <p className="mt-2">
+                <p>
                     Оформите подписку Pomelo Plus, <br/>
                     чтобы получить доступ к рекомендациям от ИИ
                 </p>

@@ -22,7 +22,6 @@ export const scanApi = {
             );
             return result.data;
         } catch (error) {
-            console.log(error);
             return {
                 scans     : [],
                 nextCursor: null,

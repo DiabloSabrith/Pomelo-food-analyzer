@@ -1,0 +1,1 @@
+export {generateLoginMetadata} from './login-metadata'

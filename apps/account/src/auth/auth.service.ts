@@ -165,8 +165,12 @@ export class AuthService {
         {
             email,
             password,
+            guestId,
             ...deviceInfo
-        }: AccountRegister.Request & DeviceInfo,
+        }:
+            AccountRegister.Request &
+            {guestId?: string} &
+            DeviceInfo,
         res: Response,
     ): Promise<AccountRegister.Response> {
         const exists = await this.userRepository.findOneByEmail(email);
@@ -177,6 +181,7 @@ export class AuthService {
             password  : '',
             provider  : 'email',
             providerId: email,
+            originGuestId: guestId,
             createdAt : new Date(),
             updatedAt : new Date(),
         }).setPassword(password);
@@ -215,6 +220,7 @@ export class AuthService {
             expiresAt   : refreshExpiresAt,
             ...deviceInfo
         });
+
         res.cookie('access_token', accessToken, {
             httpOnly: true,
             secure  : true,
@@ -231,7 +237,7 @@ export class AuthService {
 
         return {
             success: true,
-            user: new UserEntity(user).getPublicProfile()
+            user: new UserEntity(user).getFullProfile()
         }
     }
 

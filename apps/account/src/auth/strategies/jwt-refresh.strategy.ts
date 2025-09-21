@@ -31,7 +31,7 @@ export class JwtRefreshStrategy extends PassportStrategy(Strategy, 'jwt-refresh'
         const userWithRefreshToken = await this.authService.validateUserByRefreshToken(
             refreshToken,
             payload.sub,
-        )
+        );
 
         if (!userWithRefreshToken) throw new UnauthorizedException('Invalid refresh token');
 

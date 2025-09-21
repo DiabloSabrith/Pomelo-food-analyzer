@@ -6,6 +6,7 @@ import {
 import { ScanGetScan } from "@app/contracts/scan/scan.get-scan";
 import { ScanGetScans } from "@app/contracts/scan/scan.get-scans";
 import {
+    BadRequestException,
     Body,
     Controller,
     Delete,
@@ -13,7 +14,7 @@ import {
     Param,
     Patch,
     Post,
-    Query,
+    Query, UnauthorizedException,
     UploadedFile,
     UseInterceptors
 } from '@nestjs/common';
@@ -48,7 +49,8 @@ export class ScanController {
         @GetUserId() userId?: string,
         @GetGuestId() guestId?: string,
     ): Promise<ScanGetMyScans.Response> {
-        console.log(userId, guestId)
+        if (!userId && !guestId) throw new BadRequestException('Пройдите процесс аутентификации. Передайте в cookie guestId или userId');
+
         return await this.scanService.paginateAllByUserOrGuestId(
             dto,
             { userId, guestId }
@@ -73,6 +75,8 @@ export class ScanController {
         @GetUserId() userId?: string,
         @GetGuestId() guestId?: string,
     ): Promise<ScanCreate.Response> {
+        if (!userId && !guestId) throw new BadRequestException('Пройдите процесс аутентификации. Передайте в cookie guestId или userId');
+
         return {
             scan: await this.scanService.create(createScanDto, {
                 photo,

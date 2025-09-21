@@ -21,8 +21,13 @@ export class AuthStore {
     isLoading: boolean = false;
     error: string | null = null;
 
-    constructor(initialUser: FullUserProfile | null) {
-        this.user = initialUser; // Load user on server side component
+    constructor(
+        initialUser: FullUserProfile | null,
+        initialGuestId: string | null
+    ) {
+        // Load user and guestId on server side component
+        this.user = initialUser;
+        this.guestId = initialGuestId;
         makeAutoObservable(this);
     }
 
@@ -35,7 +40,15 @@ export class AuthStore {
     }
 
     setUser(user: FullUserProfile | null) {
-        this.user = user;
+        runInAction(() => {
+            this.user = user;
+        });
+    }
+
+    setIsLoading(isLoading: boolean) {
+        runInAction(() => {
+            this.isLoading = isLoading;
+        });
     }
 
     /**
@@ -67,7 +80,7 @@ export class AuthStore {
      * Fetch guestId using browser fingerprint
      */
     async loadGuestId() {
-        if (isServer || this.isAuth() || this.guestId) return;
+        if (isServer || this.guestId) return;
 
         this.error = null;
 
@@ -107,4 +120,43 @@ export class AuthStore {
     hasPermission(permission: string) {
         return this.user?.permissions?.includes(permission) ?? false;
     }
+
+    /**
+     * Send request for login. SetUser if success.
+     * @param email
+     * @param password
+     */
+    async login({ email, password }: { email: string; password: string }) {
+        this.setIsLoading(true);
+
+        try {
+            const result = await authApi.login({ email, password });
+            this.setUser(result.user);
+            return { success: true };
+        } catch (error) {
+            throw error;
+        } finally {
+            this.setIsLoading(false);
+        }
+    }
+
+    /**
+     * Send request for register. SetUser if success.
+     * @param email
+     * @param password
+     */
+    async register({ email, password }: { email: string; password: string }) {
+        this.setIsLoading(true);
+
+        try {
+            const result = await authApi.register({ email, password });
+            this.setUser(result.user);
+            return { success: true };
+        } catch (error) {
+            throw error;
+        } finally {
+            this.setIsLoading(false);
+        }
+    }
+
 }
