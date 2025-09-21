@@ -1,7 +1,7 @@
 import { authApi, useAuthStore } from "@/entities/auth";
 import { parseValidationErrors } from "@/shared/api/parse-validation-errors";
 import { ROUTES } from "@/shared/consts";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import React, { useState } from "react";
 import { z } from "zod";
 
@@ -29,6 +29,7 @@ type Errors = {
 export const useRegisterForm = () => {
     const authStore = useAuthStore();
     const router = useRouter();
+    const redirectUrl = useSearchParams()?.get("redirect_url") ?? ROUTES.HOME;
 
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
@@ -71,7 +72,7 @@ export const useRegisterForm = () => {
 
         try {
             await authStore.register({ email, password });
-            router.push(ROUTES.HOME);
+            router.push(redirectUrl);
         } catch (error: any) {
             // Handle server-side validation errors
             if (error.response?.data?.message) {

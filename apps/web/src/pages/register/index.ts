@@ -1,2 +1,2 @@
-export { RegisterPage } from "./ui/RegisterPage";
-export { generateRegisterMetadata } from "./model/register-metadata";
+export * from './ui';
+export * from './model';

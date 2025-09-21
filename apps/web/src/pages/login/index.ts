@@ -1,2 +1,2 @@
-export {LoginPage} from "./ui/LoginPage";
-export {generateLoginMetadata} from "./model/login-metadata";
+export * from './ui';
+export * from './model'
