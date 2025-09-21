@@ -1,21 +1,30 @@
 import { RefreshToken, RefreshTokenEntity } from "@account/auth/entities/refresh-token.entity";
 import { DeviceInfo } from "@account/auth/helpers/get-device-info";
-import { JwtEmailConfirmPayload } from "@account/auth/interfaces/jwt-email-confirm.interface";
-import { JwtPasswordResetInterface } from "@account/auth/interfaces/jwt-password-reset.interface";
-import { JwtPayload } from "@account/auth/interfaces/jwt-payload.interface";
-import { JwtRefreshPayload } from "@account/auth/interfaces/jwt-refresh-payload.interface";
-import { OAuthPayload } from "@account/auth/interfaces/oauth-payload.interface";
-import { GuestRepository } from "@account/auth/repositories/guest.repository";
-import { RefreshTokenRepository } from "@account/auth/repositories/refresh-token.repository";
-import { getEmailConfirmationConfig } from "@account/configs/email-confirmation.config";
-import { getJwtPasswordResetConfig } from "@account/configs/jwt-password-reset.config";
-import { getJwtRefreshConfig } from "@account/configs/jwt-refresh.config";
-import { getJwtConfig } from "@account/configs/jwt.config";
+import {
+    JwtRefreshPayload,
+    OAuthPayload,
+    JwtPayload,
+    JwtPasswordResetInterface,
+    JwtEmailConfirmPayload
+} from "@account/auth/interfaces";
+import { GuestRepository, RefreshTokenRepository } from "@account/auth/repositories";
+import {
+    getJwtConfig,
+    getEmailConfirmationConfig,
+    getJwtPasswordResetConfig,
+    getJwtRefreshConfig
+} from "@account/configs";
+import { EventsService } from "@account/events/events.service";
 import { AccountEntity } from "@account/user/entities/account.entity";
 import { UserEntity } from "@account/user/entities/user.entity";
 import { UserRepository } from "@account/user/repositories/user.repository";
-import { AccountAuthGuest, AccountLogin, AccountRegister, AccountSendResetPassword } from "@app/contracts";
-import { AccountSendEmailConfirmation } from "@app/contracts/account/account.send-email-confirmation";
+import {
+    AccountAuthGuest,
+    AccountLogin,
+    AccountRegister,
+    AccountSendResetPassword,
+    AccountSendEmailConfirmation
+} from "@app/contracts";
 import { User } from "@app/interfaces";
 import { MailService } from "@app/mail";
 import {
@@ -39,6 +48,7 @@ export class AuthService {
         private readonly configService: ConfigService,
         private readonly jwtService: JwtService,
         private readonly mailService: MailService,
+        private readonly eventsService: EventsService,
     ) {
     }
 
@@ -107,16 +117,16 @@ export class AuthService {
                 // Create new user
                 user = await this.userRepository.create(new UserEntity({
                     email,
-                    password  : '',
-                    account: new AccountEntity({
-                        name: name || undefined,
+                    password        : '',
+                    account         : new AccountEntity({
+                        name  : name || undefined,
                         avatar: avatar || undefined,
                     }),
-                    provider  : provider,
-                    providerId: providerId,
+                    provider        : provider,
+                    providerId      : providerId,
                     emailConfirmedAt: new Date(),
-                    createdAt : new Date(),
-                    updatedAt : new Date(),
+                    createdAt       : new Date(),
+                    updatedAt       : new Date(),
                 }));
             }
         }
@@ -169,7 +179,7 @@ export class AuthService {
             ...deviceInfo
         }:
             AccountRegister.Request &
-            {guestId?: string} &
+            { guestId?: string } &
             DeviceInfo,
         res: Response,
     ): Promise<AccountRegister.Response> {
@@ -178,17 +188,19 @@ export class AuthService {
 
         const userEntity = await new UserEntity({
             email,
-            password  : '',
-            provider  : 'email',
-            providerId: email,
+            password     : '',
+            provider     : 'email',
+            providerId   : email,
             originGuestId: guestId,
-            createdAt : new Date(),
-            updatedAt : new Date(),
+            createdAt    : new Date(),
+            updatedAt    : new Date(),
         }).setPassword(password);
 
         const newUser = await this.userRepository.create(userEntity);
 
         await this.sendEmailConfirmation(newUser);
+
+        this.eventsService.emitUserCreatedEvent(newUser.id, newUser.originGuestId);
 
         return this.login({
             ...deviceInfo,
@@ -216,8 +228,8 @@ export class AuthService {
         // Save refresh token in DB
         await this.saveRefreshToken({
             refreshToken,
-            userId      : user.id,
-            expiresAt   : refreshExpiresAt,
+            userId   : user.id,
+            expiresAt: refreshExpiresAt,
             ...deviceInfo
         });
 
@@ -237,7 +249,7 @@ export class AuthService {
 
         return {
             success: true,
-            user: new UserEntity(user).getFullProfile()
+            user   : new UserEntity(user).getFullProfile()
         }
     }
 
@@ -259,7 +271,7 @@ export class AuthService {
             httpOnly: true,
             secure  : true,
             sameSite: 'strict',
-            maxAge: 1000 * 60 * 60 * 24 * 365 * 10
+            maxAge  : 1000 * 60 * 60 * 24 * 365 * 10
         });
 
         return {
@@ -296,9 +308,9 @@ export class AuthService {
         }, res);
     }
 
-    async sendEmailConfirmation(user: User): Promise<AccountSendEmailConfirmation.Response>  {
-        if(user.emailConfirmedAt) throw new BadRequestException('Почта уже подтверждена')
-        
+    async sendEmailConfirmation(user: User): Promise<AccountSendEmailConfirmation.Response> {
+        if (user.emailConfirmedAt) throw new BadRequestException('Почта уже подтверждена')
+
         const config = getEmailConfirmationConfig(this.configService)
         const payload: JwtEmailConfirmPayload = { sub: user.id };
         const token = this.jwtService.sign(payload, {
@@ -341,9 +353,9 @@ export class AuthService {
         }
     }
 
-    async sendResetPassword(email: string): Promise<AccountSendResetPassword.Response>  {
+    async sendResetPassword(email: string): Promise<AccountSendResetPassword.Response> {
         const user = await this.userRepository.findOneByEmail(email);
-        if(!user) throw new BadRequestException('Пользователь с таким email не найден')
+        if (!user) throw new BadRequestException('Пользователь с таким email не найден')
 
         const config = getJwtPasswordResetConfig(this.configService)
         const payload: JwtPasswordResetInterface = { sub: user.id };
@@ -385,7 +397,7 @@ export class AuthService {
         await this.userRepository.update(userEntity);
 
         await this.revokeAllRefreshTokens(userEntity.id);
-        
+
         return 'Пароль успешно изменен';
     }
 
@@ -418,8 +430,8 @@ export class AuthService {
     } {
         // Access token
         const payload: JwtPayload = {
-            sub: user.id,
-            email: user.email,
+            sub    : user.id,
+            email  : user.email,
             version: user.tokenVersion
         };
 
@@ -432,8 +444,8 @@ export class AuthService {
 
         // Refresh token
         const refreshPayload: JwtRefreshPayload = {
-            sub: user.id,
-            email: user.email,
+            sub    : user.id,
+            email  : user.email,
             version: user.tokenVersion
         };
         const refreshToken = this.jwtService.sign(refreshPayload, {
