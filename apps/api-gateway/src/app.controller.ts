@@ -31,7 +31,7 @@ export class AppController {
 
     @Get('/kafka-status')
     kafkaStatus() {
-        return firstValueFrom( this.kafkaService.status);
+        return firstValueFrom(this.kafkaService.status);
     }
 
     // @Get("pytest")
