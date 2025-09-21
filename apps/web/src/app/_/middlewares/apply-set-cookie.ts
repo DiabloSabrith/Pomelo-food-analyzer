@@ -8,7 +8,7 @@ import { ResponseCookies, RequestCookies } from 'next/dist/server/web/spec-exten
  * It's a !workaround! for the fact that Next.js middlewares don't automatically apply Set-Cookie headers in server components.
  * See https://github.com/vercel/next.js/discussions/50374
  */
-export function applySetCookie(req: NextRequest, res: NextResponse) {
+export function applySetCookie(req: NextRequest, res: NextResponse | Response) {
     // 1. Parse Set-Cookie header from the response
     const setCookies = new ResponseCookies(res.headers);
 

@@ -5,7 +5,7 @@ import { AuthGuard } from '@nestjs/passport';
 export class GoogleAuthGuard extends AuthGuard('google') {
     getAuthenticateOptions(context: ExecutionContext) {
         const req = context.switchToHttp().getRequest();
-        const redirectUrl = req.query.redirect_url || '/';
+        const redirectUrl = req.query.redirect_url;
 
         return {
             // Pass additional data to the OAuth provider via state parameter

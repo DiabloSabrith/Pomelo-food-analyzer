@@ -37,12 +37,15 @@ export function withTokenRefresh(next: NextMiddleware): NextMiddleware {
             // We got new tokens, they are in the "set-cookie" header
             const newCookie = refreshRes.headers.get('set-cookie');
 
+            // Proceed to the next middleware
+            let response = (await next(request, event)) || NextResponse.next();
+
             // Pass new cookies to client
-            const response = NextResponse.next();
             if (newCookie) response.headers.set('set-cookie', newCookie);
 
             // Apply those cookies to the request
             applySetCookie(request, response);
+
             return response;
         }
 

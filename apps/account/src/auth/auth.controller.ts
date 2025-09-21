@@ -87,7 +87,7 @@ export class AuthController {
 
         // Redirect to application
         return res.redirect(
-            req.user.state.redirectUrl || // Url, where use intended to go
+            req.user.state.redirectUrl || // Url, where user intended to go
             this.configService.getOrThrow('WEB_URL') // Default url
         );
     }

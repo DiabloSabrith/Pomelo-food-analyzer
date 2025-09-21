@@ -29,7 +29,6 @@ export const ProtectedRoute: FC<ProtectedRouteProps> = async ({
         // Save current URL from header to redirect here after login
         const headerList = await headers();
         const redirectUrl = encodeURIComponent(headerList.get("x-url") ?? '');
-
         return redirect(`${ROUTES.AUTH_LOGIN}?redirect_url=${redirectUrl}`);
     }
 

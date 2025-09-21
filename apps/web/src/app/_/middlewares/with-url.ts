@@ -6,10 +6,7 @@ import type { NextRequest } from "next/server";
  */
 export function withUrl(next: NextMiddleware): NextMiddleware {
     return async (request: NextRequest, event: NextFetchEvent) => {
-        const url = request.nextUrl.clone().toString();
-        const headers = new Headers(request.headers);
-        headers.set("x-url", url);
-        return NextResponse.next({ headers });
+        request.headers.set("x-url", request.nextUrl.toString());
+        return next(request, event);
     }
 }
-
