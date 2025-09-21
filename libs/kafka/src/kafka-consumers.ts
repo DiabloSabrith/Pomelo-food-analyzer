@@ -3,6 +3,7 @@ import { KafkaOptions, MicroserviceOptions, Transport } from "@nestjs/microservi
 
 interface KafkaConsumers {
     apiGatewayService: MicroserviceOptions;
+    account: MicroserviceOptions;
     scanService: MicroserviceOptions;
     productAnalyzerService: MicroserviceOptions;
 }
@@ -53,6 +54,7 @@ const createKafkaMicroserviceOptions = (serviceName: string): KafkaOptions => ({
 
 export const kafkaConsumers: KafkaConsumers = {
     apiGatewayService: createKafkaMicroserviceOptions('api-gateway'),
+    account: createKafkaMicroserviceOptions('account'),
     scanService: createKafkaMicroserviceOptions('scan'),
     productAnalyzerService: createKafkaMicroserviceOptions('product-analyzer')
 };

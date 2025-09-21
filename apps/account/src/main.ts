@@ -1,6 +1,8 @@
+import { kafkaConsumers } from "@app/kafka";
 import { BadRequestException, ValidationPipe } from "@nestjs/common";
 import { ConfigService } from "@nestjs/config";
 import { NestFactory } from '@nestjs/core';
+import { MicroserviceOptions } from "@nestjs/microservices";
 import { ValidationError } from "class-validator";
 import cookieParser from "cookie-parser";
 import { AppModule } from './app.module';
@@ -20,6 +22,13 @@ async function bootstrap() {
     }));
     app.use(cookieParser());
 
+    // Connect Kafka
+    app.connectMicroservice<MicroserviceOptions>(
+        kafkaConsumers.account,
+        { inheritAppConfig: true } // To enable interceptors for microservice
+    );
+
+    await app.startAllMicroservices();
     await app.listen(port);
 
     console.log("Application is running on: http://localhost:" + port);
