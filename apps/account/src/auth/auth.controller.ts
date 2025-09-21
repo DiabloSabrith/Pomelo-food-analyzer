@@ -45,9 +45,11 @@ export class AuthController {
         @Body() dto: AccountRegister.Request,
         @Req() req: Request,
         @Res({passthrough: true}) res: Response,
+        @GetGuestId() guestId?: string,
     ): Promise<AccountRegister.Response> {
         return this.authService.register({
             ...dto,
+            guestId,
             ...getDeviceInfo(req),
         }, res);
     }
