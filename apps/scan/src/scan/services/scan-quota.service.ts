@@ -36,8 +36,6 @@ export class ScanQuotaService {
 
         const remaining = Math.max(0, total - used);
 
-
-
         return {
             quota: {
                 total,
