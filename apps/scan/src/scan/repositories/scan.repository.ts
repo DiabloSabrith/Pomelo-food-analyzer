@@ -83,4 +83,10 @@ export class ScanRepository {
             },
         });
     }
+
+    async getUserScansCount(userId: string): Promise<number> {
+        return this.prismaService.scan.count({
+            where: { userId }
+        });
+    }
 }

@@ -35,9 +35,9 @@ model Scan {
  * P.S. After registration we change guestId to userId, and can count it using scans.guest_id.
  */
 model GuestScanCounter {
-  id        Int      @id @default(autoincrement())
-  guestId   String   @unique @map("guest_id")
-  scanCount Int      @default(0) @map("scan_count")
-  updatedAt DateTime @updatedAt @map("updated_at")
-  createdAt DateTime @default(now()) @map("created_at")
+  id         Int      @id @default(autoincrement())
+  guestId    String   @unique @map("guest_id")
+  scansCount Int      @default(0) @map("scans_count")
+  updatedAt  DateTime @updatedAt @map("updated_at")
+  createdAt  DateTime @default(now()) @map("created_at")
 }
