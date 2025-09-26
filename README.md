@@ -1,5 +1,9 @@
 ## Pomelo - анализ состава продуктов
 
+### Prerequisites
+Setup WSL 2 (for example Ubuntu) and install Docker. In setting select WSL 2 integration with Ubuntu.
+WSL 2 + Docker setup guide: https://dev.to/kristarking/setting-up-docker-on-windows-with-wsl2-3cje
+
 ### Installation
 
 1. Clone repository
