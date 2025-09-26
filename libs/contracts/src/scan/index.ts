@@ -8,3 +8,5 @@ export * from './scan.get-scans-by-user-id';
 export * from './scan-composition.changed';
 export * from './scan.photo-submitted';
 export * from './scan.status-changed';
+
+export * from './scan.get-quota';
