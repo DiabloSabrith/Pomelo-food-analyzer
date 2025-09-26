@@ -1,19 +1,15 @@
 import { UserMiddleware } from "@app/auth";
 import { S3Module } from "@app/s3";
 import { MiddlewareConsumer, Module, RequestMethod } from '@nestjs/common';
-import { ScanRepository } from "@scan/scan/scan.repository";
-import { GuestScanCounterService } from './guest-scan-counter.service';
-import { ScanController } from './scan.controller';
-import { ScanService } from './scan.service';
+import { ScanEventsController, ScanHttpController } from "@scan/scan/controllers";
+import { ScanRepository } from "@scan/scan/repositories";
+import { GuestScanCounterService, ScanQuotaService, ScanService } from "@scan/scan/services";
 
 @Module({
-    imports: [
-        S3Module,
-
-    ],
-    controllers: [ScanController],
-    providers: [ScanService, ScanRepository, GuestScanCounterService],
-    exports: [ScanService],
+    imports    : [S3Module],
+    controllers: [ScanHttpController, ScanEventsController],
+    providers  : [ScanService, ScanRepository, GuestScanCounterService, ScanQuotaService],
+    exports    : [ScanService],
 })
 export class ScanModule {
     configure(consumer: MiddlewareConsumer) {

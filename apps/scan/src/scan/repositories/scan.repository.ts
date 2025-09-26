@@ -73,4 +73,11 @@ export class ScanRepository {
             where: {id: scanId},
         }) as Promise<Scan>;
     }
+
+    async transfer(data: ScanEntity) {
+        return this.prismaService.scan.update({
+            where: {id: data.id},
+            data: data as SafeScanEntity
+        }) as Promise<Scan>;
+    }
 }

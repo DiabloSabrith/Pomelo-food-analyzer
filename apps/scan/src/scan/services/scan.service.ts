@@ -9,9 +9,9 @@ import { ScanStatus } from "@app/interfaces";
 import { S3Service } from "@app/s3";
 import { Inject, Injectable, NotFoundException } from '@nestjs/common';
 import { ClientKafka } from "@nestjs/microservices";
-import { GuestScanCounterService } from "@scan/scan/guest-scan-counter.service";
+import { GuestScanCounterService } from "@scan/scan/services";
 import { ScanEntity } from "@scan/scan/scan.entity";
-import { ScanRepository } from "@scan/scan/scan.repository";
+import { ScanRepository } from "@scan/scan/repositories";
 import { firstValueFrom } from "rxjs";
 
 @Injectable()
@@ -66,12 +66,17 @@ export class ScanService {
             guestId?: string
         }
     ) {
+        // Create from text of composition
         if (createScanDto.composition)
             return this.createFromText(createScanDto, params);
 
+        // Create from photo
         return this.createFromPhoto(createScanDto, params);
     }
 
+    /**
+     * Create new scan from photo.
+     */
     private async createFromPhoto(
         createScanDto: ScanCreate.Request,
         params: {
@@ -116,6 +121,9 @@ export class ScanService {
         return result;
     }
 
+    /**
+     * Create new scan from text of composition (manual scanner mode).
+     */
     private async createFromText(
         createScanDto: ScanCreate.Request,
         params: { userId?: string, guestId?: string },
@@ -148,6 +156,11 @@ export class ScanService {
         return result;
     }
 
+    /**
+     * Handle event when composition has been recognized from photo.
+     * Save composition and AiAnalysis.
+     * Initiate product analysis.
+     */
     async handleCompositionRecognized(data: IngredientsRecognitionRecognized.Payload) {
         const scan = await this.scanRepository.findOne(data.scanId);
         if (!scan) throw new NotFoundException(`Скан с id=${data.scanId} не найден`);
@@ -174,6 +187,9 @@ export class ScanService {
         });
     }
 
+    /**
+     * Handle event when product has been analyzed.
+     */
     async handleAnalyzed(data: ProductAnalyzerAnalyzed.Payload) {
         const scan = await this.scanRepository.findOne(data.scanId);
         if (!scan) throw new NotFoundException(`Скан с id=${data.scanId} не найден`);
@@ -191,6 +207,11 @@ export class ScanService {
         });
     }
 
+    /**
+     * Update scan data.
+     * - If composition changed, then reanalyze them
+     * - If type is updated, then we must rerun text recognition on image based on new scan.type.
+     */
     async update(scanId: string, updateScanDto: ScanUpdate.Request) {
         const scan = await this.scanRepository.findOne(scanId);
         if (!scan) throw new NotFoundException(`Скан с id=${scanId} не найден`);
@@ -201,8 +222,7 @@ export class ScanService {
             .setComposition(updateScanDto.composition)
         ;
 
-        // If composition changed,
-        // then reanalyze them
+        // If composition changed, then reanalyze them
         if (updateScanDto.composition) {
             scanEntity.setStatus(ScanStatus.RECOGNIZED);
 
@@ -246,18 +266,12 @@ export class ScanService {
         return updatedScan;
     }
 
+    /**
+     * Delete scan by id.
+     */
     async remove(scanId: string) {
         return {
             scan: await this.scanRepository.delete(scanId)
         };
     }
-
-    // private updateUser(
-    //     userEntity: UserEntity
-    // ) {
-    //     return Promise.all([
-    //         this.userEventEmitter.handle(userEntity),
-    //         this.userRepository.updateUser(userEntity)
-    //     ]);
-    // }
 }
