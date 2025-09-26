@@ -23,12 +23,12 @@ import {
 import { FileInterceptor } from "@nestjs/platform-express";
 import { ScanService } from '../services';
 
-@Controller()
+@Controller('scans')
 export class ScanController {
     constructor(private readonly scanService: ScanService) {
     }
 
-    @Get('scans')
+    @Get()
     async findAll(): Promise<ScanGetScans.Response> {
         return {
             scans: await this.scanService.findAll()
@@ -44,7 +44,7 @@ export class ScanController {
     //     }
     // }
 
-    @Get('scans/my')
+    @Get('my')
     async getMyScans(
         @Query() dto: ScanGetMyScans.Request,
         @GetUserId() userId?: string,
@@ -59,14 +59,14 @@ export class ScanController {
     }
 
 
-    @Get('scans/:scanId')
+    @Get(':scanId')
     async findOne(@Param('scanId') scanId: string): Promise<ScanGetScan.Response> {
         return {
             scan: await this.scanService.findOne(scanId)
         };
     }
 
-    @Post('scans')
+    @Post()
     @UseInterceptors(FileInterceptor('photo', {
         limits: { fileSize: 10 * 1024 * 1024 }, // 10 MB
     }))
@@ -87,7 +87,7 @@ export class ScanController {
         };
     }
 
-    @Patch('scans/:scanId')
+    @Patch(':scanId')
     async update(
         @Param('scanId') scanId: string,
         @Body() updateScanDto: ScanUpdate.Request

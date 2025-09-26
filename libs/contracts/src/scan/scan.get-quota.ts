@@ -1,13 +1,20 @@
-import { Quota } from "@app/interfaces";
+import { microserviceUrls } from "@app/config/microservice-urls";
 
 export namespace ScanGetQuota {
-    export const path = '/quota';
+    export const path = '/scans/quota';
+    export const url = microserviceUrls.scan + path;
 
     export class Request {
 
     }
 
     export class Response {
-        quota: Quota;
+        quota: {
+            total: number;
+            used: number;
+            remaining: number;
+        };
+        aiAnalysisAvailable: boolean;
+        canViewAllIngredients: boolean;
     }
 }

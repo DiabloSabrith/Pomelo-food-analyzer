@@ -9,7 +9,6 @@ import { ScanStatus } from "@app/interfaces";
 import { S3Service } from "@app/s3";
 import { Inject, Injectable, NotFoundException } from '@nestjs/common';
 import { ClientKafka } from "@nestjs/microservices";
-import { GuestScanCounterService } from "@scan/scan/services";
 import { ScanEntity } from "@scan/scan/scan.entity";
 import { ScanRepository } from "@scan/scan/repositories";
 import { firstValueFrom } from "rxjs";
@@ -19,7 +18,6 @@ export class ScanService {
     constructor(
         private readonly scanRepository: ScanRepository,
         private readonly s3Service: S3Service,
-        private readonly guestScanCounterService: GuestScanCounterService,
         @Inject('KAFKA_SERVICE') private readonly kafkaService: ClientKafka,
     ) {
     }

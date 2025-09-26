@@ -39,11 +39,6 @@ export class AuthController {
     ) {
     }
 
-    @Get('test')
-    async test() {
-        this.eventsService.emitUserCreatedEvent('user', 'guest');
-    }
-
     @Post('register')
     async register(
         @Body() dto: AccountRegister.Request,
