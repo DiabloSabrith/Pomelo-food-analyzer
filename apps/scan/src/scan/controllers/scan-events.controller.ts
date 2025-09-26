@@ -1,31 +1,26 @@
-import { AccountUserCreated, ProductAnalyzerAnalyzed, ScanStatusChanged, } from "@app/contracts";
+import { AccountUserCreated, ProductAnalyzerAnalyzed, } from "@app/contracts";
 import { IngredientsRecognitionRecognized } from "@app/contracts";
 import { Controller, } from '@nestjs/common';
 import { EventPattern } from "@nestjs/microservices";
-import { ScanCrudService, ScanEventsService } from '../services';
+import { ScanQuotaService, ScanService } from '../services';
 
 @Controller()
 export class ScanEventsController {
     constructor(
-        private readonly scanEventsService: ScanEventsService,
-        private readonly scanCrudService: ScanCrudService,
+        private readonly scanService: ScanService,
+        private readonly scanQuotaService: ScanQuotaService,
     ) {
-    }
-
-    @EventPattern(ScanStatusChanged.topic)
-    handleOrderStatusChanged(data: ScanStatusChanged.Payload) {
-        this.scanEventsService.handleScanStatusChanged(data);
     }
 
     @EventPattern(IngredientsRecognitionRecognized.topic)
     async handleCompositionRecognized(data: IngredientsRecognitionRecognized.Payload) {
-        await this.scanEventsService.handleCompositionRecognized(data);
+        await this.scanService.handleCompositionRecognized(data);
     }
 
     @EventPattern(ProductAnalyzerAnalyzed.topic)
     async handleAnalyzed(data: ProductAnalyzerAnalyzed.Payload) {
         try {
-            await this.scanEventsService.handleAnalyzed(data);
+            await this.scanService.handleAnalyzed(data);
         } catch (error) {
             // TODO 5 retries
             console.warn("Error during analysis:", error);
@@ -34,9 +29,6 @@ export class ScanEventsController {
 
     @EventPattern(AccountUserCreated.topic)
     async handleUserCreated(data: AccountUserCreated.Payload) {
-        await this.scanCrudService.transferGuestScansToUser({
-            userId: data.userId,
-            guestId: data.guestId,
-        });
+        await this.scanQuotaService.transferGuestScansToUser(data.guestId, data.userId);
     }
 }

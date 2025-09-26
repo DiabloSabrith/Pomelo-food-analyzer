@@ -1,4 +1,5 @@
 import { Injectable } from '@nestjs/common';
+import { ScanRepository } from "@scan/scan/repositories";
 
 interface QuotaCheckResult {
     canCreate: boolean;
@@ -9,18 +10,13 @@ interface QuotaCheckResult {
 @Injectable()
 export class ScanQuotaService {
     constructor(
-
+        private readonly scanRepository: ScanRepository,
     ) {}
 
-
-    async transferGuestScansToUser(guestId: string, userId: string): Promise<number> {
-        const guestScans = await this.scanRepository.find({ where: { ownerId: null, isGuest: true } });
-        const transferred = guestScans.length;
-        await this.scanRepository.update(
-            { id: guestScans.map(s => s.id) },
-            { ownerId: userId, isGuest: false }
-        );
-        return transferred;
+    async transferGuestScansToUser(guestId: string, userId: string) {
+        console.log(guestId, userId)
+        const {count} = await this.scanRepository.updateGuestToUser(guestId, userId);
+        console.log(`Transferred ${count} scans from guest ${guestId} to user ${userId}`)
     }
 
 

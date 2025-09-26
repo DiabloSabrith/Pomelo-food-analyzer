@@ -1,4 +1,4 @@
-import { GetGuestId, GetUserId, UserOrGuestGuard } from "@app/auth";
+import { GetGuestId, GetUserId } from "@app/auth";
 import {
     ScanCreate,
     ScanDelete,
@@ -6,6 +6,7 @@ import {
     ScanUpdate
 } from "@app/contracts";
 import { ScanGetScan } from "@app/contracts/scan/scan.get-scan";
+import { ScanGetScans } from "@app/contracts/scan/scan.get-scans";
 import {
     BadRequestException,
     Body,
@@ -15,31 +16,24 @@ import {
     Param,
     Patch,
     Post,
-    Query, UnauthorizedException,
+    Query,
     UploadedFile,
-    UseGuards,
     UseInterceptors
 } from '@nestjs/common';
 import { FileInterceptor } from "@nestjs/platform-express";
-import { QuotaService } from "@scan/quota/services";
-import { ScanCreationService, ScanCrudService, ScanUpdateService } from '../services';
+import { ScanService } from '../services';
 
-@Controller('scans')
+@Controller()
 export class ScanController {
-    constructor(
-        private readonly scanCrudService: ScanCrudService,
-        private readonly scanCreationService: ScanCreationService,
-        private readonly scanUpdateService: ScanUpdateService,
-        private readonly quotaService: QuotaService,
-    ) {
+    constructor(private readonly scanService: ScanService) {
     }
 
-    // @Get()
-    // async findAll(): Promise<ScanGetScans.Response> {
-    //     return {
-    //         scans: await this.scanCrudService.findAll()
-    //     };
-    // }
+    @Get('scans')
+    async findAll(): Promise<ScanGetScans.Response> {
+        return {
+            scans: await this.scanService.findAll()
+        };
+    }
 
     // @Get('users/:userId/scans')
     // async getScansByUserId(
@@ -50,43 +44,29 @@ export class ScanController {
     //     }
     // }
 
-    @Get('my')
-    @UseGuards(UserOrGuestGuard)
+    @Get('scans/my')
     async getMyScans(
         @Query() dto: ScanGetMyScans.Request,
         @GetUserId() userId?: string,
         @GetGuestId() guestId?: string,
     ): Promise<ScanGetMyScans.Response> {
-        if (!userId && !guestId) {
-            throw new BadRequestException('Пройдите процесс аутентификации. Передайте в cookie guestId или userId');
-        }
+        if (!userId && !guestId) throw new BadRequestException('Пройдите процесс аутентификации. Передайте в cookie guestId или userId');
 
-        const quotaEntity = await this.quotaService.getOrCreateQuota({ userId, guestId });
-
-        return await this.scanCrudService.paginateAllByUserOrGuestId(
+        return await this.scanService.paginateAllByUserOrGuestId(
             dto,
-            { userId, guestId },
-            quotaEntity
+            { userId, guestId }
         )
     }
 
 
-    @Get(':scanId')
-    @UseGuards(UserOrGuestGuard)
-    async findOne(
-        @Param('scanId') scanId: string,
-        @GetUserId() userId?: string,
-        @GetGuestId() guestId?: string,
-    ): Promise<ScanGetScan.Response> {
-        const quotaEntity = await this.quotaService.getOrCreateQuota({ userId, guestId });
-
+    @Get('scans/:scanId')
+    async findOne(@Param('scanId') scanId: string): Promise<ScanGetScan.Response> {
         return {
-            scan: await this.scanCrudService.findOne(scanId, quotaEntity)
+            scan: await this.scanService.findOne(scanId)
         };
     }
 
-    @Post()
-    @UseGuards(UserOrGuestGuard)
+    @Post('scans')
     @UseInterceptors(FileInterceptor('photo', {
         limits: { fileSize: 10 * 1024 * 1024 }, // 10 MB
     }))
@@ -96,10 +76,10 @@ export class ScanController {
         @GetUserId() userId?: string,
         @GetGuestId() guestId?: string,
     ): Promise<ScanCreate.Response> {
-        if (!userId && !guestId) throw new UnauthorizedException('Пройдите процесс аутентификации. Передайте в cookie guestId или userId');
+        if (!userId && !guestId) throw new BadRequestException('Пройдите процесс аутентификации. Передайте в cookie guestId или userId');
 
         return {
-            scan: await this.scanCreationService.create(createScanDto, {
+            scan: await this.scanService.create(createScanDto, {
                 photo,
                 userId,
                 guestId
@@ -107,18 +87,18 @@ export class ScanController {
         };
     }
 
-    @Patch(':scanId')
+    @Patch('scans/:scanId')
     async update(
         @Param('scanId') scanId: string,
         @Body() updateScanDto: ScanUpdate.Request
     ): Promise<ScanUpdate.Response> {
         return {
-            scan: await this.scanUpdateService.update(scanId, updateScanDto)
+            scan: await this.scanService.update(scanId, updateScanDto)
         };
     }
 
     @Delete(':scanId')
     async remove(@Param('scanId') scanId: string): Promise<ScanDelete.Response> {
-        return this.scanCrudService.remove(scanId);
+        return this.scanService.remove(scanId);
     }
 }
