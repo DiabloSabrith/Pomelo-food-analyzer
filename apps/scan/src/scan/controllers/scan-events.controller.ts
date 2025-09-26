@@ -2,11 +2,14 @@ import { AccountUserCreated, ProductAnalyzerAnalyzed, } from "@app/contracts";
 import { IngredientsRecognitionRecognized } from "@app/contracts";
 import { Controller, } from '@nestjs/common';
 import { EventPattern } from "@nestjs/microservices";
-import { ScanService } from '../services';
+import { ScanQuotaService, ScanService } from '../services';
 
 @Controller()
 export class ScanEventsController {
-    constructor(private readonly scanService: ScanService) {
+    constructor(
+        private readonly scanService: ScanService,
+        private readonly scanQuotaService: ScanQuotaService,
+    ) {
     }
 
     @EventPattern(IngredientsRecognitionRecognized.topic)
@@ -26,7 +29,6 @@ export class ScanEventsController {
 
     @EventPattern(AccountUserCreated.topic)
     async handleUserCreated(data: AccountUserCreated.Payload) {
-        console.log(data);
-        // await this.scanService.handleCompositionRecognized(data);
+        await this.scanQuotaService.transferGuestScansToUser(data.guestId, data.userId);
     }
 }

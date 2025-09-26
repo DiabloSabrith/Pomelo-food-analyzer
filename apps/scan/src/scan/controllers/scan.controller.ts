@@ -24,7 +24,7 @@ import { FileInterceptor } from "@nestjs/platform-express";
 import { ScanService } from '../services';
 
 @Controller()
-export class ScanHttpController {
+export class ScanController {
     constructor(private readonly scanService: ScanService) {
     }
 
