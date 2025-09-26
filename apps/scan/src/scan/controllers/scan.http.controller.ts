@@ -1,15 +1,10 @@
 import { GetGuestId, GetUserId } from "@app/auth";
 import {
-    AccountUserCreated,
-    ProductAnalyzerAnalyzed,
     ScanCreate,
     ScanDelete,
     ScanGetMyScans,
     ScanUpdate
 } from "@app/contracts";
-import {
-    IngredientsRecognitionRecognized
-} from "@app/contracts/ingredients-recognition/ingredients-recognition.recognized";
 import { ScanGetScan } from "@app/contracts/scan/scan.get-scan";
 import { ScanGetScans } from "@app/contracts/scan/scan.get-scans";
 import {
@@ -21,16 +16,15 @@ import {
     Param,
     Patch,
     Post,
-    Query, UnauthorizedException,
+    Query,
     UploadedFile,
     UseInterceptors
 } from '@nestjs/common';
-import { EventPattern } from "@nestjs/microservices";
 import { FileInterceptor } from "@nestjs/platform-express";
-import { ScanService } from './scan.service';
+import { ScanService } from '../services';
 
 @Controller()
-export class ScanController {
+export class ScanHttpController {
     constructor(private readonly scanService: ScanService) {
     }
 
@@ -105,27 +99,6 @@ export class ScanController {
 
     @Delete(':scanId')
     async remove(@Param('scanId') scanId: string): Promise<ScanDelete.Response> {
-      return this.scanService.remove(scanId);
-    }
-
-    @EventPattern(IngredientsRecognitionRecognized.topic)
-    async handleCompositionRecognized(data: IngredientsRecognitionRecognized.Payload) {
-        await this.scanService.handleCompositionRecognized(data);
-    }
-
-    @EventPattern(ProductAnalyzerAnalyzed.topic)
-    async handleAnalyzed(data: ProductAnalyzerAnalyzed.Payload) {
-        try {
-            await this.scanService.handleAnalyzed(data);
-        } catch (error) {
-            // TODO 5 retries
-            console.warn("Error during analysis:", error);
-        }
-    }
-
-    @EventPattern(AccountUserCreated.topic)
-    async handleUserCreated(data: AccountUserCreated.Payload) {
-        console.log(data);
-        // await this.scanService.handleCompositionRecognized(data);
+        return this.scanService.remove(scanId);
     }
 }

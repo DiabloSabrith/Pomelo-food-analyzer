@@ -1,9 +1,7 @@
 import { Scan } from "@app/interfaces";
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from "@scan/database/prisma.service";
-import { ScanEntity } from "@scan/scan/entities";
-import {Prisma} from "../../../prisma/generated/client";
-
+import { ScanEntity } from "@scan/scan/scan.entity";
 
 type SafeScanEntity = ScanEntity & {analysis: object, energyValue: object};
 
@@ -47,7 +45,7 @@ export class ScanRepository {
             orderBy: {
                 createdAt: 'desc',
             },
-            take: limit + 1, // Add 1 to check if there are more items
+            take: limit + 1,
             ...(cursor && {
                 cursor: {
                     id: cursor,
@@ -57,17 +55,16 @@ export class ScanRepository {
         }) as Promise<Scan[]>;
     }
 
-    async create(data: ScanEntity, tx?: Prisma.TransactionClient) {
-        const db = tx || this.prismaService;
-        return db.scan.create({
+    async create(data: ScanEntity) {
+        return this.prismaService.scan.create({
             data: data as SafeScanEntity
         }) as Promise<Scan>;
     }
 
-    async update(data: Partial<ScanEntity>) {
+    async update(data: ScanEntity) {
         return this.prismaService.scan.update({
             where: {id: data.id},
-            data: data as Partial<SafeScanEntity>
+            data: data as SafeScanEntity
         }) as Promise<Scan>;
     }
 
@@ -77,19 +74,10 @@ export class ScanRepository {
         }) as Promise<Scan>;
     }
 
-    async updateGuestToUser(guestId: string, userId: string): Promise<{ count: number }> {
-        return this.prismaService.scan.updateMany({
-            where: { guestId },
-            data: {
-                guestId: null,
-                userId,
-            },
-        });
-    }
-
-    async getUserScansCount(userId: string): Promise<number> {
-        return this.prismaService.scan.count({
-            where: { userId }
-        });
+    async transfer(data: ScanEntity) {
+        return this.prismaService.scan.update({
+            where: {id: data.id},
+            data: data as SafeScanEntity
+        }) as Promise<Scan>;
     }
 }
