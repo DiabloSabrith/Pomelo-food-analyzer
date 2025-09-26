@@ -1,2 +1,2 @@
-export {ScanEventsController} from './scan-events.controller';
-export {ScanController} from './scan.controller';
+export {ScanHttpController} from './scan.http.controller';
+export {ScanEventsController} from './scan.events.controller';
