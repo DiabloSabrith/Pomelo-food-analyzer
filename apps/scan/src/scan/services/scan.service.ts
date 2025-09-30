@@ -71,7 +71,7 @@ export class ScanService {
 
         // Check user or guest quota
         if (!canCreateScan) throw new ForbiddenException(
-            'Превышен лимит на создание сканов. Оформите подписку или попробуйте позже.'
+            'Превышен лимит на создание сканов. Оформите подписку или попробуйте позже'
         );
 
         let result: Scan;
