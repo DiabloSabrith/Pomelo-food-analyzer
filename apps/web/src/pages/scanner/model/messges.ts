@@ -1,7 +1,22 @@
 import { ScanningStatues } from "@/entities/scan";
+import { ScanError } from "@/pages/scanner/model/types";
 
-export const errorMessageByStatus = {
-    [ScanningStatues.FAILED]: 'Произошла непредвиденная ошибка. Повторите попытку позже',
-    [ScanningStatues.ANALYSIS_FAILED]: 'Не удалось проанализировать состав. Повторите попытку позже',
-    [ScanningStatues.RECOGNITION_FAILED]: 'Не удалось извлечь состав продукта. Попробуйте другую фотографию или повторите попытку позже',
+type FailedStatuses =
+    | typeof ScanningStatues.FAILED
+    | typeof ScanningStatues.RECOGNITION_FAILED
+    | typeof ScanningStatues.ANALYSIS_FAILED;
+
+export const errorMessageByStatus: Record<FailedStatuses, ScanError> = {
+    [ScanningStatues.FAILED]: {
+        title: 'Ошибка сканирования',
+        message: 'Попробуйте еще раз или выберите другой способ ввода состава продукта',
+    },
+    [ScanningStatues.RECOGNITION_FAILED]: {
+        title: 'Ошибка распознавания',
+        message: 'Не удалось распознать текст на фото. Попробуйте сделать другое фото',
+    },
+    [ScanningStatues.ANALYSIS_FAILED]: {
+        title: 'Ошибка анализа',
+        message: 'Не удалось проанализировать состав. Повторите попытку позже',
+    },
 };
