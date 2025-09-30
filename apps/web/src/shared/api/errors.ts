@@ -106,7 +106,7 @@ export function getErrorFromResponse(error: any): AppError {
             };
         case 403:
             return {
-                title: "Нет доступа",
+                title: "Недоступно",
                 message: backendMessage || "Вы не можете выполнить это действие",
                 statusCode: status,
                 raw: data,
@@ -115,6 +115,13 @@ export function getErrorFromResponse(error: any): AppError {
             return {
                 title: "Ошибка сервера",
                 message: backendMessage || "На сервере произошла какая-то ошибка. Попробуйте позже",
+                statusCode: status,
+                raw: data,
+            };
+        case 502:
+            return {
+                title: "Сервис временно недоступен",
+                message: "Не удалось получить ответ от сервера. Пожалуйста, попробуйте позже",
                 statusCode: status,
                 raw: data,
             };
@@ -127,8 +134,8 @@ export function getErrorFromResponse(error: any): AppError {
             };
         default:
             return {
-                title: "Неизвестная ошибка",
-                message: backendMessage || "Произошла ошибка. Попробуйте позже",
+                title: "Что-то пошло не так",
+                message: backendMessage || "Произошла неизвестная ошибка. Попробуйте позже",
                 statusCode: status,
                 raw: data,
             };

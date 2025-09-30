@@ -5,7 +5,7 @@ import { ManualScanner, ManualScannerDepsContext } from "@/features/manual-scann
 import { ClearComposition } from "@/features/manual-scanner/ui/ClearComposition";
 import { PhotoScanner, PhotoScannerDepsContext, RetakePhoto } from "@/features/photo-scanner";
 import { SelectPhotoFromGallery } from "@/features/photo-scanner/ui/SelectPhotoFromGallery";
-import { useScannerButtonDeps } from "@/features/scan-button/deps";
+import { useScannerButtonContext } from "@/features/scan-button/context/ScannerButtonContext";
 import { ScanResult } from "@/features/scan-result";
 import { ScannerMode, ScannerModeSwitch } from "@/features/scanner-mode-switch";
 import { ScanError } from "@/pages/scanner/ui/ScanError";
@@ -20,7 +20,7 @@ export const Scanner: FC = observer(() => {
     const {
               registerClickHandler: registerScannerButtonClickHandler,
               setButtonType       : setScannerButtonType
-          } = useScannerButtonDeps();
+          } = useScannerButtonContext();
 
     const [scannerMode, setScannerMode] = useState<ScannerMode>('photo');
     const defaultScannerButtonType = scannerMode == 'photo' ? 'capture-photo' : 'enter-text';
@@ -78,6 +78,7 @@ export const Scanner: FC = observer(() => {
             />
 
             <div className="size-full relative">
+
                 {scannerMode == 'photo' && <PhotoScanner/>}
 
                 {scannerMode == 'manual' && <ManualScanner/>}
@@ -86,7 +87,7 @@ export const Scanner: FC = observer(() => {
                 {scannerStore.error && <ScanError
                     title={scannerStore.error.title}
                     message={scannerStore.error.message}
-                    buttonText={scannerStore.error.buttonText || 'Вернуться назад'}
+                    buttonTitle={scannerStore.error.buttonText || 'Вернуться назад'}
                     onPress={scannerStore.error.onPress ?? (() => {
                         setScannerButtonType(defaultScannerButtonType);
                         scannerStore.reset();
@@ -97,7 +98,6 @@ export const Scanner: FC = observer(() => {
                 <AnalysisLoader
                     scanningStatus={scannerStore.scanningStatus}
                 />
-
 
                 <ScanResult
                     scan={scannerStore.scanResult}
