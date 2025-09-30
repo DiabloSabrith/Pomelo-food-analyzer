@@ -83,10 +83,14 @@ export abstract class AbstractAnalyzerStrategy implements IAnalyzerStrategy {
             ingredientEntities.push(ingredientEntity);
         });
 
-        // Remove duplicates by id
-        return ingredientEntities.filter((obj1, i, arr) =>
-            arr.findIndex(obj2 => (obj2.code === obj1.code)) === i
-        );
+        return ingredientEntities
+            // Remove duplicates by id
+            .filter((obj1, i, arr) =>
+                arr.findIndex(obj2 => (obj2.code === obj1.code)) === i
+            )
+            // Sort by danger
+            .sort((a, b) => b.danger - a.danger)
+        ;
     }
 
     /**
