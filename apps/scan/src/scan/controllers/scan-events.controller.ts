@@ -29,6 +29,9 @@ export class ScanEventsController {
 
     @EventPattern(AccountUserCreated.topic)
     async handleUserCreated(data: AccountUserCreated.Payload) {
-        await this.scanQuotaService.transferGuestScansToUser(data.guestId, data.userId);
+        await this.scanQuotaService.transferGuestScansToUser({
+            userId: data.userId,
+            guestId: data.guestId,
+        });
     }
 }
