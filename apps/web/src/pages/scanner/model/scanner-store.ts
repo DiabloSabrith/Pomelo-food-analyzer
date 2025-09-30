@@ -3,6 +3,7 @@
 
 import { Scan, scanApi, ScanningStatues, ScanStatusChanged, ScanType } from "@/entities/scan";
 import { errorMessageByStatus } from "@/pages/scanner/model/messges";
+import { getErrorFromResponse } from "@/shared/api/errors";
 import { SSEService } from "@/shared/api/sse-service";
 import { action, makeAutoObservable, runInAction } from "mobx";
 
@@ -106,10 +107,12 @@ class ScannerStore {
             });
 
             this.subscribeToScanStatusUpdates();
-        } catch (error) {
-            console.log(`Ошибка: ${(error as Error).message}`);
+        } catch (err: any) {
             runInAction(() => {
-                this.error = (error as Error).message;
+                let error = getErrorFromResponse(err);
+                console.log(error);
+
+                this.error = 'Ошибочка';
                 this.scanningStatus = ScanningStatues.INITIAL;
             });
         }
