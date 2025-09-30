@@ -2,7 +2,7 @@ import { ScanGetQuota } from "@app/contracts";
 import { Injectable } from '@nestjs/common';
 import { GuestScansCounterRepository, ScanRepository } from "@scan/scan/repositories";
 
-const MAX_GUEST_SCANS = 1;
+const MAX_GUEST_SCANS = 3;
 const USER_SCANS_PER_DAY = 3;
 
 type UserOrGuest = {
