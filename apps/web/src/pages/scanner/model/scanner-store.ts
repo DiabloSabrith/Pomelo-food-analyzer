@@ -1,13 +1,10 @@
 // This store can be used only in client component
 'use client'
 
-import { refetchQuota } from "@/entities/quota";
 import { Scan, scanApi, ScanningStatues, ScanStatusChanged, ScanType } from "@/entities/scan";
 import { errorMessageByStatus } from "@/pages/scanner/model/messges";
-import { ScanError } from "@/pages/scanner/model/types";
 import { getErrorFromResponse } from "@/shared/api/errors";
 import { SSEService } from "@/shared/api/sse-service";
-import { ROUTES } from "@/shared/consts";
 import { action, makeAutoObservable, runInAction } from "mobx";
 
 class ScannerStore {
@@ -18,7 +15,7 @@ class ScannerStore {
     scanResult: Scan | null = null;
     isScanResultOpen: boolean = false;
     scanId: string = '';
-    error: ScanError | null = null;
+    error: string = '';
 
     // public photoUploadProgress: number = 0;
 
@@ -32,18 +29,16 @@ class ScannerStore {
         makeAutoObservable(this);
     }
 
-    async reset() {
+    reset() {
         runInAction(() => {
             this.photo = null;
             this.composition = '';
             this.scanningStatus = ScanningStatues.INITIAL;
             this.scanResult = null;
             this.scanId = '';
-            this.error = null;
+            this.error = '';
             this.sseService.unsubscribe();
         });
-
-        await refetchQuota();
     }
 
     setPhoto(photo: File | null) {
@@ -66,7 +61,7 @@ class ScannerStore {
 
             runInAction(() => {
                 this.scanningStatus = ScanningStatues.UPLOADING;
-                this.error = null;
+                this.error = '';
             });
 
             const { data } = await scanApi.createScan({
@@ -80,17 +75,10 @@ class ScannerStore {
             });
 
             this.subscribeToScanStatusUpdates();
-        } catch (err) {
+        } catch (error) {
+            console.log(`Ошибка: ${(error as Error).message}`);
             runInAction(() => {
-                const error = getErrorFromResponse(err);
-                this.error = error;
-
-                // Add button to buy subscription if 403 error
-                if (error.statusCode === 403) {
-                    this.error.buttonText = 'Купить подписку';
-                    this.error.href = ROUTES.SUBSCRIPTION;
-                }
-
+                this.error = (error as Error).message || 'Неизвестная ошибка';
                 this.scanningStatus = ScanningStatues.INITIAL;
             });
         }
@@ -105,7 +93,7 @@ class ScannerStore {
 
             runInAction(() => {
                 this.scanningStatus = ScanningStatues.UPLOADING;
-                this.error = null;
+                this.error = '';
             });
 
             const { data } = await scanApi.createScan({
@@ -121,15 +109,10 @@ class ScannerStore {
             this.subscribeToScanStatusUpdates();
         } catch (err: any) {
             runInAction(() => {
-                const error = getErrorFromResponse(err);
-                this.error = error;
+                let error = getErrorFromResponse(err);
+                console.log(error);
 
-                // Add button to buy subscription if 403 error
-                if (error.statusCode === 403) {
-                    this.error.buttonText = 'Купить подписку';
-                    this.error.href = ROUTES.SUBSCRIPTION;
-                }
-
+                this.error = 'Ошибочка';
                 this.scanningStatus = ScanningStatues.INITIAL;
             });
         }
@@ -171,7 +154,7 @@ class ScannerStore {
         });
     }
 
-    public closeScanResult = async () => {
+    public closeScanResult = () => {
         runInAction(() => {
             this.isScanResultOpen = false;
             this.photo = null;
@@ -179,9 +162,6 @@ class ScannerStore {
             this.scanningStatus = ScanningStatues.INITIAL;
             this.scanId = '';
         });
-
-        // User used quota, update it
-        await refetchQuota();
     }
 
     public dispose() {
