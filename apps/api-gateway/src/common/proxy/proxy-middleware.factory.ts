@@ -1,4 +1,6 @@
+import { ServiceUnavailableException } from "@nestjs/common";
 import { createProxyMiddleware, fixRequestBody } from 'http-proxy-middleware';
+import { IncomingMessage, ServerResponse } from 'http';
 
 export function proxyMiddlewareFactory(target: string) {
     return createProxyMiddleware({
@@ -17,6 +19,18 @@ export function proxyMiddlewareFactory(target: string) {
          **/
         on: {
             proxyReq: fixRequestBody,
+
+            // Send 502 error if can't proxy request to microservice
+            error: (err: Error, req: IncomingMessage, res: ServerResponse) => {
+                if (!res.headersSent) {
+                    res.writeHead(502, { 'Content-Type': 'application/json' });
+                    res.end(JSON.stringify({
+                        statusCode: 502,
+                        error: err,
+                        message: "Сервис временно недоступен. Пожалуйста, попробуйте позже"
+                    }));
+                }
+            },
         },
     });
 }

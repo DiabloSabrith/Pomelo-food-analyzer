@@ -83,14 +83,16 @@ export const Scanner: FC = observer(() => {
 
                 {scannerMode == 'manual' && <ManualScanner/>}
 
+                {/* TODO: Надо бы отрефакторить */}
                 {scannerStore.error && <ScanError
-                    title="Что-то пошло не так"
-                    message={scannerStore.error}
-                    buttonTitle="Вернуться назад"
-                    onPress={() => {
+                    title={scannerStore.error.title}
+                    message={scannerStore.error.message}
+                    buttonTitle={scannerStore.error.buttonText || 'Вернуться назад'}
+                    onPress={scannerStore.error.onPress ?? (() => {
                         setScannerButtonType(defaultScannerButtonType);
                         scannerStore.reset();
-                    }}
+                    })}
+                    href={scannerStore.error.href}
                 />}
 
                 <AnalysisLoader

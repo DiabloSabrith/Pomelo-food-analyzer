@@ -3,8 +3,10 @@
 
 import { Scan, scanApi, ScanningStatues, ScanStatusChanged, ScanType } from "@/entities/scan";
 import { errorMessageByStatus } from "@/pages/scanner/model/messges";
+import { ScanError } from "@/pages/scanner/model/types";
 import { getErrorFromResponse } from "@/shared/api/errors";
 import { SSEService } from "@/shared/api/sse-service";
+import { ROUTES } from "@/shared/consts";
 import { action, makeAutoObservable, runInAction } from "mobx";
 
 class ScannerStore {
@@ -15,7 +17,7 @@ class ScannerStore {
     scanResult: Scan | null = null;
     isScanResultOpen: boolean = false;
     scanId: string = '';
-    error: string = '';
+    error: ScanError | null = null;
 
     // public photoUploadProgress: number = 0;
 
@@ -36,7 +38,7 @@ class ScannerStore {
             this.scanningStatus = ScanningStatues.INITIAL;
             this.scanResult = null;
             this.scanId = '';
-            this.error = '';
+            this.error = null;
             this.sseService.unsubscribe();
         });
     }
@@ -61,7 +63,7 @@ class ScannerStore {
 
             runInAction(() => {
                 this.scanningStatus = ScanningStatues.UPLOADING;
-                this.error = '';
+                this.error = null;
             });
 
             const { data } = await scanApi.createScan({
@@ -75,10 +77,18 @@ class ScannerStore {
             });
 
             this.subscribeToScanStatusUpdates();
-        } catch (error) {
-            console.log(`Ошибка: ${(error as Error).message}`);
+        } catch (err) {
             runInAction(() => {
-                this.error = (error as Error).message || 'Неизвестная ошибка';
+                const error = getErrorFromResponse(err);
+                this.error = error;
+
+                // Add button to buy subscription if 403 error
+                if (error.statusCode === 403) {
+                    this.error.buttonText = 'Купить подписку';
+                    this.error.href = ROUTES.SUBSCRIPTION;
+                }
+                console.log(this.error.href)
+
                 this.scanningStatus = ScanningStatues.INITIAL;
             });
         }
@@ -93,7 +103,7 @@ class ScannerStore {
 
             runInAction(() => {
                 this.scanningStatus = ScanningStatues.UPLOADING;
-                this.error = '';
+                this.error = null;
             });
 
             const { data } = await scanApi.createScan({
@@ -109,10 +119,15 @@ class ScannerStore {
             this.subscribeToScanStatusUpdates();
         } catch (err: any) {
             runInAction(() => {
-                let error = getErrorFromResponse(err);
-                console.log(error);
+                const error = getErrorFromResponse(err);
+                this.error = error;
 
-                this.error = 'Ошибочка';
+                // Add button to buy subscription if 403 error
+                if (error.statusCode === 403) {
+                    this.error.buttonText = 'Купить подписку';
+                    this.error.href = ROUTES.SUBSCRIPTION;
+                }
+
                 this.scanningStatus = ScanningStatues.INITIAL;
             });
         }
