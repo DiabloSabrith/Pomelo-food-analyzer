@@ -14,7 +14,7 @@ export class GuestScansCounterRepository {
         return result?.scansCount ?? 0;
     }
 
-    async incrementGuestScanCount(guestId: string): Promise<void> {
+    async incrementGuestScansCount(guestId: string): Promise<void> {
         const counter = await this.prismaService.guestScanCounter.upsert({
             where: { guestId },
             create: { guestId, scansCount: 1 },
