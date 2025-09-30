@@ -24,7 +24,7 @@ export const Scanner: FC = observer(() => {
 
     const [scannerMode, setScannerMode] = useState<ScannerMode>('photo');
     const defaultScannerButtonType = scannerMode == 'photo' ? 'capture-photo' : 'enter-text';
-
+    console.log(scannerStore.error)
     // Reach goal when we've got a scan result.
     useEffect(() => {
         if(scannerStore.isScanResultOpen) reachGoal('analysis-success');
