@@ -5,18 +5,20 @@ import {
 import { ScanCompositionChanged } from "@app/contracts/scan/scan-composition.changed";
 import { ScanPhotoSubmitted } from "@app/contracts/scan/scan.photo-submitted";
 import { ScanStatusChanged } from "@app/contracts/scan/scan.status-changed";
-import { ScanStatus } from "@app/interfaces";
+import { Scan, ScanStatus } from "@app/interfaces";
 import { S3Service } from "@app/s3";
-import { Inject, Injectable, NotFoundException } from '@nestjs/common';
+import { ForbiddenException, Inject, Injectable, NotFoundException } from '@nestjs/common';
 import { ClientKafka } from "@nestjs/microservices";
 import { ScanEntity } from "@scan/scan/scan.entity";
 import { ScanRepository } from "@scan/scan/repositories";
+import { ScanQuotaService } from "@scan/scan/services/scan-quota.service";
 import { firstValueFrom } from "rxjs";
 
 @Injectable()
 export class ScanService {
     constructor(
         private readonly scanRepository: ScanRepository,
+        private readonly scanQuotaService: ScanQuotaService,
         private readonly s3Service: S3Service,
         @Inject('KAFKA_SERVICE') private readonly kafkaService: ClientKafka,
     ) {
@@ -64,12 +66,25 @@ export class ScanService {
             guestId?: string
         }
     ) {
-        // Create from text of composition
-        if (createScanDto.composition)
-            return this.createFromText(createScanDto, params);
+        const authData = { userId: params.userId, guestId: params.guestId };
+        const canCreateScan = await this.scanQuotaService.canCreateScan(authData);
 
+        // Check user or guest quota
+        if (!canCreateScan) throw new ForbiddenException(
+            'Превышен лимит на создание сканов. Оформите подписку или попробуйте позже.'
+        );
+
+        let result: Scan;
+
+        // Create from text of composition
+        if (createScanDto.composition) result = await this.createFromText(createScanDto, params);
         // Create from photo
-        return this.createFromPhoto(createScanDto, params);
+        else result = await this.createFromPhoto(createScanDto, params);
+
+        // Increment quota usage
+        await this.scanQuotaService.useScanQuota(authData);
+
+        return result;
     }
 
     /**
