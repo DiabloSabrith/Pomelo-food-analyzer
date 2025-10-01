@@ -1,5 +1,5 @@
 import { ScanGetQuota } from "@app/contracts";
-import { Injectable, UnauthorizedException } from '@nestjs/common';
+import { ForbiddenException, Injectable, UnauthorizedException } from '@nestjs/common';
 import { QuotaEntity } from "@scan/scan/entities";
 import { QuotaRepository, ScanRepository } from "@scan/scan/repositories";
 
@@ -10,6 +10,8 @@ type UserOrGuest = {
     guestId?: string;
     userId?: string;
 }
+
+// TODO - maybe make a QuotaModule?
 
 @Injectable()
 export class QuotaService {
@@ -59,6 +61,21 @@ export class QuotaService {
         }
 
         throw new UnauthorizedException('Пройдите процесс авторизации');
+    }
+
+    async checkQuota({guestId, userId}: UserOrGuest) {
+        const quotaEntity = await this.getOrCreateQuota({
+            userId,
+            guestId
+        });
+        const canCreateScan = quotaEntity.haveEnoughQouta();
+
+        // Check user or guest quota
+        if (!canCreateScan) throw new ForbiddenException(
+            'Превышен лимит на создание сканов. Оформите подписку или попробуйте позже'
+        );
+
+        return quotaEntity;
     }
 
     // DEPRECATED???
