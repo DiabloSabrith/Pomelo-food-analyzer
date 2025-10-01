@@ -59,7 +59,7 @@ export class QuotaEntity implements Quota {
     }
 
     // Use one scan (decrement balance)
-    useQuota(): void {
+    spendQuota(): void {
         if (!this.haveEnoughQouta()) {
             throw new ForbiddenException('Превышен лимит на создание сканов. Оформите подписку или попробуйте позже');
         }

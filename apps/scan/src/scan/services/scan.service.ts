@@ -10,7 +10,7 @@ import { S3Service } from "@app/s3";
 import { ForbiddenException, Inject, Injectable, NotFoundException } from '@nestjs/common';
 import { ClientKafka } from "@nestjs/microservices";
 import { ScanEntity } from "@scan/scan/entities";
-import { ScanRepository } from "@scan/scan/repositories";
+import { QuotaRepository, ScanRepository } from "@scan/scan/repositories";
 import { QuotaService } from "@scan/scan/services/quota.service";
 import { firstValueFrom } from "rxjs";
 
@@ -18,7 +18,8 @@ import { firstValueFrom } from "rxjs";
 export class ScanService {
     constructor(
         private readonly scanRepository: ScanRepository,
-        private readonly scanQuotaService: QuotaService,
+        private readonly quotaService: QuotaService,
+        private readonly quotaRepository: QuotaRepository,
         private readonly s3Service: S3Service,
         @Inject('KAFKA_SERVICE') private readonly kafkaService: ClientKafka,
     ) {
@@ -66,25 +67,11 @@ export class ScanService {
             guestId?: string
         }
     ) {
-        const authData = { userId: params.userId, guestId: params.guestId };
-        const canCreateScan = await this.scanQuotaService.canCreateScan(authData);
-
-        // Check user or guest quota
-        if (!canCreateScan) throw new ForbiddenException(
-            'Превышен лимит на создание сканов. Оформите подписку или попробуйте позже'
-        );
-
-        let result: Scan;
-
         // Create from text of composition
-        if (createScanDto.composition) result = await this.createFromText(createScanDto, params);
+        if (createScanDto.composition) return this.createFromText(createScanDto, params);
+
         // Create from photo
-        else result = await this.createFromPhoto(createScanDto, params);
-
-        // Increment quota usage
-        await this.scanQuotaService.useScanQuota(authData);
-
-        return result;
+        else return this.createFromPhoto(createScanDto, params);
     }
 
     /**
@@ -98,6 +85,8 @@ export class ScanService {
             guestId?: string
         },
     ) {
+        const quotaEntity = await this.quotaService.checkQuota({userId: params.userId, guestId: params.guestId});
+
         const scanEntity = new ScanEntity({
             ...createScanDto,
             userId : params.userId,
@@ -114,6 +103,10 @@ export class ScanService {
         // Save scan to db
         const result = await this.scanRepository.create(scanEntity);
         scanEntity.id = result.id;
+
+        // Decrease quota remaining balance
+        quotaEntity.spendQuota();
+        await this.quotaRepository.update(quotaEntity);
 
         // Use setTimeout to delay the emission of the event
         // To client will be able to subscribe to SSE scan status updates.
@@ -141,6 +134,8 @@ export class ScanService {
         createScanDto: ScanCreate.Request,
         params: { userId?: string, guestId?: string },
     ) {
+        const quotaEntity = await this.quotaService.checkQuota({userId: params.userId, guestId: params.guestId});
+
         const scanEntity = new ScanEntity({
             ...createScanDto,
             userId : params.userId,
@@ -150,6 +145,10 @@ export class ScanService {
         // Save scan to db
         const result = await this.scanRepository.create(scanEntity);
         scanEntity.id = result.id;
+
+        // Decrease quota remaining balance
+        quotaEntity.spendQuota();
+        await this.quotaRepository.update(quotaEntity);
 
         // Use setTimeout to delay the emission of the event
         // To client will be able to subscribe to SSE scan status updates.
