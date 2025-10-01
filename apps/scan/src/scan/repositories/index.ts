@@ -1,2 +1,2 @@
 export {ScanRepository} from './scan.repository'
-export {GuestScansCounterRepository} from './guest-scans-counter.repository';
+export {QuotaRepository} from './quota.repository';
