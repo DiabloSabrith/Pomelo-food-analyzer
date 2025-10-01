@@ -1,0 +1,75 @@
+import { Quota } from "@app/interfaces/quota.interface";
+import { BadRequestException, ForbiddenException } from '@nestjs/common';
+
+const GUEST_DAILY_REFILL = 0;
+const USER_DAILY_REFILL = 3;
+const SUBSCRIBER_DAILY_REFILL = 100;
+
+export class QuotaEntity implements Quota {
+    id: string;
+    userId: string | null;
+    guestId: string | null;
+
+    // Quota details
+    balance: number;
+    dailyRefill: number;
+
+    // Permissions
+    aiAnalysisAvailable: boolean;
+
+    createdAt?: Date | string;
+    updatedAt?: Date | string;
+
+    constructor(quota: Partial<Quota>) {
+        if (quota.id) this.id = quota.id;
+        this.userId = quota.userId || null;
+        this.guestId = quota.guestId || null;
+        this.balance = quota.balance ?? 0;
+        this.dailyRefill = quota.dailyRefill ?? 0;
+        this.aiAnalysisAvailable = quota.aiAnalysisAvailable ?? false;
+
+        this.createdAt = quota.createdAt || undefined
+        this.updatedAt = quota.updatedAt || undefined;
+    }
+
+    initAsGuest() {
+        this.balance = GUEST_DAILY_REFILL;
+        this.dailyRefill = GUEST_DAILY_REFILL;
+        this.aiAnalysisAvailable = false;
+    }
+
+    initAsUser() {
+        this.balance = USER_DAILY_REFILL;
+        this.dailyRefill = USER_DAILY_REFILL;
+        this.aiAnalysisAvailable = false;
+    }
+
+    initAsSubscriber() {
+        this.balance = SUBSCRIBER_DAILY_REFILL;
+        this.dailyRefill = SUBSCRIBER_DAILY_REFILL;
+        this.aiAnalysisAvailable = true;
+    }
+
+    // Check if user can create a scan
+    canCreateScan(): boolean {
+        return this.balance > 0;
+    }
+
+    // Use one scan (decrement balance)
+    useScan(): void {
+        if (!this.canCreateScan()) {
+            throw new ForbiddenException('Превышен лимит на создание сканов. Оформите подписку или попробуйте позже');
+        }
+        this.balance -= 1;
+    }
+
+    // Refund one scan (increment balance)
+    refundScan(): void {
+        this.balance += 1;
+    }
+
+    // Add balance
+    addBalance(balance: number) {
+        this.balance += balance;
+    }
+}
