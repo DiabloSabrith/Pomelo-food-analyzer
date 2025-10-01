@@ -2,13 +2,13 @@ import { AccountUserCreated, ProductAnalyzerAnalyzed, } from "@app/contracts";
 import { IngredientsRecognitionRecognized } from "@app/contracts";
 import { Controller, } from '@nestjs/common';
 import { EventPattern } from "@nestjs/microservices";
-import { ScanQuotaService, ScanService } from '../services';
+import { QuotaService, ScanService } from '../services';
 
 @Controller()
 export class ScanEventsController {
     constructor(
         private readonly scanService: ScanService,
-        private readonly scanQuotaService: ScanQuotaService,
+        private readonly scanQuotaService: QuotaService,
     ) {
     }
 

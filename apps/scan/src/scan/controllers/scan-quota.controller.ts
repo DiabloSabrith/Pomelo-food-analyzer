@@ -5,13 +5,13 @@ import {
     Controller,
     Get,
 } from '@nestjs/common';
-import { ScanQuotaService, ScanService } from '../services';
+import { QuotaService, ScanService } from '../services';
 
 @Controller('scans')
 export class ScanQuotaController {
     constructor(
         private readonly scanService: ScanService,
-        private readonly scanQuotaService: ScanQuotaService,
+        private readonly scanQuotaService: QuotaService,
     ) {
     }
 
