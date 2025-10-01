@@ -1,7 +1,7 @@
 import { Quota } from "@app/interfaces/quota.interface";
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from "@scan/database/prisma.service";
-import { QuotaEntity } from "@scan/scan/entities/QuotaEntity";
+import { QuotaEntity } from "@scan/scan/entities";
 
 type PrismaTransaction = Omit<PrismaService, '$connect' | '$disconnect' | '$on' | '$transaction' | '$use'>;
 
