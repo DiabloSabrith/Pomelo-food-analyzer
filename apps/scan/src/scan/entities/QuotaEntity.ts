@@ -36,18 +36,21 @@ export class QuotaEntity implements Quota {
         this.balance = GUEST_DAILY_REFILL;
         this.dailyRefill = GUEST_DAILY_REFILL;
         this.aiAnalysisAvailable = false;
+        return this;
     }
 
     initAsUser() {
         this.balance = USER_DAILY_REFILL;
         this.dailyRefill = USER_DAILY_REFILL;
         this.aiAnalysisAvailable = false;
+        return this;
     }
 
     initAsSubscriber() {
         this.balance = SUBSCRIBER_DAILY_REFILL;
         this.dailyRefill = SUBSCRIBER_DAILY_REFILL;
         this.aiAnalysisAvailable = true;
+        return this;
     }
 
     // Check if user can create a scan
