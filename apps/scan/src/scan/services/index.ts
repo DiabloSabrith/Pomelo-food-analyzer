@@ -1,2 +1,2 @@
 export {ScanService} from './scan.service';
-export {ScanQuotaService} from './scan-quota.service';
+export {QuotaService} from './quota.service';

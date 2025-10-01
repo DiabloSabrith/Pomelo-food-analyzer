@@ -9,7 +9,6 @@ export interface Quota {
 
     // Permissions
     aiAnalysisAvailable: boolean;
-    showAllIngredients: boolean;
 
     updatedAt?: Date | string;
     createdAt?: Date | string;
