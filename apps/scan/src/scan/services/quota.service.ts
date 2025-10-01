@@ -1,6 +1,7 @@
 import { ScanGetQuota } from "@app/contracts";
-import { Injectable } from '@nestjs/common';
-import { GuestScansCounterRepository, ScanRepository } from "@scan/scan/repositories";
+import { Injectable, UnauthorizedException } from '@nestjs/common';
+import { QuotaEntity } from "@scan/scan/entities/QuotaEntity";
+import { QuotaRepository, ScanRepository } from "@scan/scan/repositories";
 
 const MAX_GUEST_SCANS = 3;
 const USER_SCANS_PER_DAY = 3;
@@ -11,10 +12,10 @@ type UserOrGuest = {
 }
 
 @Injectable()
-export class ScanQuotaService {
+export class QuotaService {
     constructor(
         private readonly scanRepository: ScanRepository,
-        private readonly guestScanCounterRepository: GuestScansCounterRepository,
+        private readonly quotaRepository: QuotaRepository,
     ) {
     }
 
@@ -28,6 +29,39 @@ export class ScanQuotaService {
         console.log(`Transferred ${count} scans from guest ${guestId} to user ${userId}`)
     }
 
+    /**
+     * Return quotaEntity from db by UserId|GuestId or create a new one if not exists.
+     */
+    async getOrCreateQuota({guestId, userId}: UserOrGuest) {
+        // Auth user has priority
+        if (userId) {
+            let quota = await this.quotaRepository.findByUserId(userId);
+
+            if (!quota) {
+                // Default quota for new user
+                quota = await this.quotaRepository.create(
+                    new QuotaEntity({userId}).initAsUser()
+                );
+            }
+
+            return new QuotaEntity(quota);
+        }
+
+        if (guestId) {
+            let quota = await this.quotaRepository.findByGuestId(guestId);
+            if (!quota) {
+                // Default quota for new guest
+                quota = await this.quotaRepository.create(
+                    new QuotaEntity({guestId}).initAsGuest()
+                );
+            }
+            return new QuotaEntity(quota);
+        }
+
+        throw new UnauthorizedException('Пройдите процесс авторизации');
+    }
+
+    // DEPRECATED???
     /**
      * Return object with quota limits and permissions.
      */
@@ -43,8 +77,8 @@ export class ScanQuotaService {
 
         // Calculate quota used
         let used = total;
-        if (data.userId) used = await this.scanRepository.getUserScansCount(data.userId);
-        else if (data.guestId) used = await this.guestScanCounterRepository.getGuestScansCount(data.guestId);
+        // if (data.userId) used = await this.scanRepository.getUserScansCount(data.userId);
+        // else if (data.guestId) used = await this.guestScanCounterRepository.getGuestScansCount(data.guestId);
 
         const remaining = Math.max(0, total - used);
 
@@ -81,7 +115,7 @@ export class ScanQuotaService {
     }
 
     private async useGuestScanQuota(guestId: string) {
-        await this.guestScanCounterRepository.incrementGuestScansCount(guestId);
+        // await this.quotaRepository.incrementGuestScansCount(guestId);
     }
 
     // sanitizeScanForUser(scan: Scan, userId: string): Partial<Scan> {
