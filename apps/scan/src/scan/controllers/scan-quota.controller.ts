@@ -15,14 +15,14 @@ export class ScanQuotaController {
     ) {
     }
 
-    @Get('quota')
-    async getUserQuota(
-        @GetGuestId() guestId?: string,
-        @GetUserId() userId?: string,
-    ): Promise<ScanGetQuota.Response> {
-        return this.scanQuotaService.getQuota({
-            userId,
-            guestId
-        });
-    }
+    // @Get('quota')
+    // async getUserQuota(
+    //     @GetGuestId() guestId?: string,
+    //     @GetUserId() userId?: string,
+    // ): Promise<ScanGetQuota.Response> {
+    //     return this.scanQuotaService.getQuota({
+    //         userId,
+    //         guestId
+    //     });
+    // }
 }
