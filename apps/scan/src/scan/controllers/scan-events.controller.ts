@@ -2,7 +2,6 @@ import { AccountUserCreated, ProductAnalyzerAnalyzed, } from "@app/contracts";
 import { IngredientsRecognitionRecognized } from "@app/contracts";
 import { Controller, } from '@nestjs/common';
 import { EventPattern } from "@nestjs/microservices";
-import { QuotaService } from "@scan/quota";
 import { ScanCrudService, ScanEventsService } from '../services';
 
 @Controller()
