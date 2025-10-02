@@ -1,5 +1,6 @@
 import { ScanGetQuota } from "@app/contracts";
-import { ForbiddenException, Injectable, UnauthorizedException } from '@nestjs/common';
+import { ForbiddenException, Injectable, Logger, UnauthorizedException } from '@nestjs/common';
+import { Cron } from "@nestjs/schedule";
 import { QuotaEntity } from "@scan/scan/entities";
 import { QuotaRepository, ScanRepository } from "@scan/scan/repositories";
 
@@ -15,6 +16,8 @@ type UserOrGuest = {
 
 @Injectable()
 export class QuotaService {
+    private readonly logger = new Logger(QuotaService.name);
+
     constructor(
         private readonly scanRepository: ScanRepository,
         private readonly quotaRepository: QuotaRepository,
@@ -134,5 +137,20 @@ export class QuotaService {
     //
     private async hasActiveSubscription(userId: string): Promise<boolean> {
         return false;
+    }
+
+    @Cron('* * * * *', {
+    // @Cron('0 0 * * *', {
+        name: 'daily-quota-refill',
+        timeZone: 'Europe/Moscow',
+    })
+    async handleDailyQuotaRefill() {
+        try {
+            const updatedCount = await this.quotaRepository.refillAllQuotas();
+
+            this.logger.log(`Successfully refilled quotas for ${updatedCount} records`);
+        } catch (error) {
+            this.logger.error('Failed to refill quotas', error);
+        }
     }
 }
