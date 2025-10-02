@@ -63,12 +63,16 @@ export class QuotaService {
         throw new UnauthorizedException('Пройдите процесс авторизации');
     }
 
-    async checkQuota({guestId, userId}: UserOrGuest) {
+    /**
+     * Throw error if no quota available
+     * or return user's\guest's quotaEntity.
+     */
+    async assertQuota({guestId, userId}: UserOrGuest) {
         const quotaEntity = await this.getOrCreateQuota({
             userId,
             guestId
         });
-        const canCreateScan = quotaEntity.haveEnoughQouta();
+        const canCreateScan = quotaEntity.haveEnoughQuota();
 
         // Check user or guest quota
         if (!canCreateScan) throw new ForbiddenException(

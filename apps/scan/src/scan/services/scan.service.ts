@@ -9,6 +9,7 @@ import { Scan, ScanStatus } from "@app/interfaces";
 import { S3Service } from "@app/s3";
 import { ForbiddenException, Inject, Injectable, NotFoundException } from '@nestjs/common';
 import { ClientKafka } from "@nestjs/microservices";
+import { PrismaService } from "@scan/database/prisma.service";
 import { ScanEntity } from "@scan/scan/entities";
 import { QuotaRepository, ScanRepository } from "@scan/scan/repositories";
 import { QuotaService } from "@scan/scan/services/quota.service";
@@ -21,6 +22,7 @@ export class ScanService {
         private readonly quotaService: QuotaService,
         private readonly quotaRepository: QuotaRepository,
         private readonly s3Service: S3Service,
+        private readonly prismaService: PrismaService,
         @Inject('KAFKA_SERVICE') private readonly kafkaService: ClientKafka,
     ) {
     }
@@ -85,7 +87,7 @@ export class ScanService {
             guestId?: string
         },
     ) {
-        const quotaEntity = await this.quotaService.checkQuota({userId: params.userId, guestId: params.guestId});
+        const quotaEntity = await this.quotaService.assertQuota({userId: params.userId, guestId: params.guestId});
 
         const scanEntity = new ScanEntity({
             ...createScanDto,
@@ -100,13 +102,19 @@ export class ScanService {
         );
         scanEntity.setPhoto(photoUrl);
 
-        // Save scan to db
-        const result = await this.scanRepository.create(scanEntity);
-        scanEntity.id = result.id;
+        // Join queries to one transaction
+        const result = await this.prismaService.$transaction(async (tx) => {
+            // Save scan to db
+            const result = await this.scanRepository.create(scanEntity);
+            scanEntity.id = result.id;
 
-        // Decrease quota remaining balance
-        quotaEntity.spendQuota();
-        await this.quotaRepository.update(quotaEntity);
+            // Decrease quota remaining balance
+            await this.quotaRepository.update(
+                quotaEntity.spendQuota()
+            );
+
+            return result;
+        });
 
         // Use setTimeout to delay the emission of the event
         // To client will be able to subscribe to SSE scan status updates.
@@ -134,7 +142,7 @@ export class ScanService {
         createScanDto: ScanCreate.Request,
         params: { userId?: string, guestId?: string },
     ) {
-        const quotaEntity = await this.quotaService.checkQuota({userId: params.userId, guestId: params.guestId});
+        const quotaEntity = await this.quotaService.assertQuota({userId: params.userId, guestId: params.guestId});
 
         const scanEntity = new ScanEntity({
             ...createScanDto,
@@ -142,13 +150,20 @@ export class ScanService {
             guestId: params.guestId,
         });
 
-        // Save scan to db
-        const result = await this.scanRepository.create(scanEntity);
-        scanEntity.id = result.id;
+        // Join queries to one transaction
+        const result = await this.prismaService.$transaction(async (tx) => {
+            // Save scan to db
+            const result = await this.scanRepository.create(scanEntity, tx);
+            scanEntity.id = result.id;
 
-        // Decrease quota remaining balance
-        quotaEntity.spendQuota();
-        await this.quotaRepository.update(quotaEntity);
+            // Decrease quota remaining balance
+            await this.quotaRepository.update(
+                quotaEntity.spendQuota(),
+                tx
+            );
+
+            return result;
+        });
 
         // Use setTimeout to delay the emission of the event
         // To client will be able to subscribe to SSE scan status updates.
