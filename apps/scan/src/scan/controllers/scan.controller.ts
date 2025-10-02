@@ -21,17 +21,21 @@ import {
     UseInterceptors
 } from '@nestjs/common';
 import { FileInterceptor } from "@nestjs/platform-express";
-import { ScanService } from '../services';
+import { ScanCreationService, ScanCrudService, ScanUpdateService } from '../services';
 
 @Controller('scans')
 export class ScanController {
-    constructor(private readonly scanService: ScanService) {
+    constructor(
+        private readonly scanCrudService: ScanCrudService,
+        private readonly scanCreationService: ScanCreationService,
+        private readonly scanUpdateService: ScanUpdateService,
+    ) {
     }
 
     @Get()
     async findAll(): Promise<ScanGetScans.Response> {
         return {
-            scans: await this.scanService.findAll()
+            scans: await this.scanCrudService.findAll()
         };
     }
 
@@ -52,7 +56,7 @@ export class ScanController {
     ): Promise<ScanGetMyScans.Response> {
         if (!userId && !guestId) throw new BadRequestException('Пройдите процесс аутентификации. Передайте в cookie guestId или userId');
 
-        return await this.scanService.paginateAllByUserOrGuestId(
+        return await this.scanCrudService.paginateAllByUserOrGuestId(
             dto,
             { userId, guestId }
         )
@@ -62,7 +66,7 @@ export class ScanController {
     @Get(':scanId')
     async findOne(@Param('scanId') scanId: string): Promise<ScanGetScan.Response> {
         return {
-            scan: await this.scanService.findOne(scanId)
+            scan: await this.scanCrudService.findOne(scanId)
         };
     }
 
@@ -79,7 +83,7 @@ export class ScanController {
         if (!userId && !guestId) throw new BadRequestException('Пройдите процесс аутентификации. Передайте в cookie guestId или userId');
 
         return {
-            scan: await this.scanService.create(createScanDto, {
+            scan: await this.scanCreationService.create(createScanDto, {
                 photo,
                 userId,
                 guestId
@@ -93,12 +97,12 @@ export class ScanController {
         @Body() updateScanDto: ScanUpdate.Request
     ): Promise<ScanUpdate.Response> {
         return {
-            scan: await this.scanService.update(scanId, updateScanDto)
+            scan: await this.scanUpdateService.update(scanId, updateScanDto)
         };
     }
 
     @Delete(':scanId')
     async remove(@Param('scanId') scanId: string): Promise<ScanDelete.Response> {
-        return this.scanService.remove(scanId);
+        return this.scanCrudService.remove(scanId);
     }
 }

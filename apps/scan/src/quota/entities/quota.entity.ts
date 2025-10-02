@@ -1,5 +1,5 @@
 import { Quota } from "@app/interfaces/quota.interface";
-import { BadRequestException, ForbiddenException } from '@nestjs/common';
+import { ForbiddenException } from '@nestjs/common';
 
 const GUEST_DAILY_REFILL = 0;
 const USER_DAILY_REFILL = 3;

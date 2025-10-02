@@ -1,7 +1,7 @@
 import { Quota } from "@app/interfaces/quota.interface";
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from "@scan/database/prisma.service";
-import { QuotaEntity } from "@scan/scan/entities";
+import { QuotaEntity } from "@scan/quota";
 import { Prisma } from "../../../prisma/generated/client";
 
 @Injectable()
