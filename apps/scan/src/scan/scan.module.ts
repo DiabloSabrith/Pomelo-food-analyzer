@@ -1,13 +1,16 @@
 import { UserMiddleware } from "@app/auth";
 import { S3Module } from "@app/s3";
 import { forwardRef, MiddlewareConsumer, Module, RequestMethod } from '@nestjs/common';
-import { QuotaModule } from "@scan/quota";
+import { QuotaModule } from "@scan/quota/quota.module";
 import { ScanController, ScanEventsController } from "@scan/scan/controllers";
 import { ScanRepository } from "@scan/scan/repositories";
 import { ScanCreationService, ScanCrudService, ScanEventsService, ScanUpdateService } from "@scan/scan/services";
 
 @Module({
-    imports    : [S3Module, forwardRef(() => QuotaModule)],
+    imports    : [
+        S3Module,
+        forwardRef(() => QuotaModule)
+    ],
     controllers: [ScanController, ScanEventsController],
     providers  : [
         ScanCrudService,

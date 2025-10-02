@@ -1,10 +1,7 @@
 import {
     Controller,
-    forwardRef,
-    Inject,
 } from '@nestjs/common';
 import { QuotaService } from '../services';
-import { ScanUpdateService } from '@scan/scan/services';
 
 @Controller('quota')
 export class QuotaController {
