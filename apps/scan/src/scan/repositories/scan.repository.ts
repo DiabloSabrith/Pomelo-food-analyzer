@@ -2,6 +2,8 @@ import { Scan } from "@app/interfaces";
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from "@scan/database/prisma.service";
 import { ScanEntity } from "@scan/scan/entities";
+import {Prisma} from "../../../prisma/generated/client";
+
 
 type SafeScanEntity = ScanEntity & {analysis: object, energyValue: object};
 
@@ -55,8 +57,9 @@ export class ScanRepository {
         }) as Promise<Scan[]>;
     }
 
-    async create(data: ScanEntity) {
-        return this.prismaService.scan.create({
+    async create(data: ScanEntity, tx?: Prisma.TransactionClient) {
+        const db = tx || this.prismaService;
+        return db.scan.create({
             data: data as SafeScanEntity
         }) as Promise<Scan>;
     }

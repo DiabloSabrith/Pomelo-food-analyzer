@@ -54,25 +54,29 @@ export class QuotaEntity implements Quota {
     }
 
     // Check if user have enough quota to make an action.
-    haveEnoughQouta(): boolean {
+    haveEnoughQuota(): boolean {
         return this.balance > 0;
     }
 
     // Use one scan (decrement balance)
-    spendQuota(): void {
-        if (!this.haveEnoughQouta()) {
+    spendQuota() {
+        if (!this.haveEnoughQuota()) {
             throw new ForbiddenException('Превышен лимит на создание сканов. Оформите подписку или попробуйте позже');
         }
         this.balance -= 1;
+
+        return this;
     }
 
     // Refund one scan (increment balance)
-    refundScan(): void {
+    refundScan() {
         this.balance += 1;
+        return this;
     }
 
     // Add balance
     addBalance(balance: number) {
         this.balance += balance;
+        return this;
     }
 }
