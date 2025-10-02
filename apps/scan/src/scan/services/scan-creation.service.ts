@@ -6,10 +6,9 @@ import { S3Service } from "@app/s3";
 import { Inject, Injectable, forwardRef } from '@nestjs/common';
 import { ClientKafka } from "@nestjs/microservices";
 import { PrismaService } from "@scan/database/prisma.service";
-import { QuotaRepository } from "@scan/quota/repositories";
-import { QuotaService } from "@scan/quota/services";
 import { ScanEntity } from "@scan/scan/entities";
 import { ScanRepository } from "@scan/scan/repositories";
+import { QuotaService, QuotaRepository } from "@scan/quota";
 import { firstValueFrom } from "rxjs";
 
 @Injectable()

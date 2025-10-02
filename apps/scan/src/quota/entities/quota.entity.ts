@@ -16,7 +16,6 @@ export class QuotaEntity implements Quota {
 
     // Permissions
     aiAnalysisAvailable: boolean;
-    showAllIngredients: boolean;
 
     createdAt?: Date | string;
     updatedAt?: Date | string;
@@ -27,9 +26,7 @@ export class QuotaEntity implements Quota {
         this.guestId = quota.guestId || null;
         this.balance = quota.balance ?? 0;
         this.dailyRefill = quota.dailyRefill ?? 0;
-
         this.aiAnalysisAvailable = quota.aiAnalysisAvailable ?? false;
-        this.showAllIngredients = quota.showAllIngredients ?? false;
 
         this.createdAt = quota.createdAt || undefined
         this.updatedAt = quota.updatedAt || undefined;
@@ -39,7 +36,6 @@ export class QuotaEntity implements Quota {
         this.balance = USER_DAILY_REFILL; // Start Balance
         this.dailyRefill = GUEST_DAILY_REFILL;
         this.aiAnalysisAvailable = false;
-        this.showAllIngredients = false;
         return this;
     }
 
@@ -47,7 +43,6 @@ export class QuotaEntity implements Quota {
         this.balance = USER_DAILY_REFILL;
         this.dailyRefill = USER_DAILY_REFILL;
         this.aiAnalysisAvailable = false;
-        this.showAllIngredients = true;
         return this;
     }
 
@@ -55,7 +50,6 @@ export class QuotaEntity implements Quota {
         this.balance = SUBSCRIBER_DAILY_REFILL;
         this.dailyRefill = SUBSCRIBER_DAILY_REFILL;
         this.aiAnalysisAvailable = true;
-        this.showAllIngredients = true;
         return this;
     }
 
