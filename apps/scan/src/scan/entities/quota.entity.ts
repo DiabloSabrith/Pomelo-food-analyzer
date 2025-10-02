@@ -33,7 +33,7 @@ export class QuotaEntity implements Quota {
     }
 
     initAsGuest() {
-        this.balance = GUEST_DAILY_REFILL;
+        this.balance = USER_DAILY_REFILL; // Start Balance
         this.dailyRefill = GUEST_DAILY_REFILL;
         this.aiAnalysisAvailable = false;
         return this;

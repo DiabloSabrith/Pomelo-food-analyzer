@@ -30,9 +30,7 @@ model Scan {
   createdAt   DateTime @default(now()) @map("created_at")
 }
 
-/**
- * Table to count scan count for guests and users.
- */
+// Table to count scan count for guests and users.
 model Quota {
   id String @id @default(uuid())
 
@@ -54,5 +52,4 @@ model Quota {
 
   @@index([userId])
   @@index([guestId])
-  @@map("quotas")
 }
