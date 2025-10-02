@@ -19,6 +19,8 @@
 @theme inline {
     --color-background: var(--background);
     --color-foreground: var(--foreground);
+    // 
+    --color-background-ai-feature: linear-gradient(to bottom, transparent 0%, var(--color-accent-green) 20%);
 }
 
 body {
