@@ -3,6 +3,7 @@ import { KafkaModule } from "@app/kafka";
 import { MetricsModule } from "@app/metrics";
 import { HttpModule } from "@nestjs/axios";
 import { Module } from '@nestjs/common';
+import { ScheduleModule } from "@nestjs/schedule";
 import { DatabaseModule } from "@scan/database/database.module";
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
@@ -13,6 +14,7 @@ import { ScanModule } from './scan/scan.module';
         KafkaModule.register('scan'),
         HealthModule.register('scan'),
         HttpModule.register({ global: true }),
+        ScheduleModule.forRoot(),
         DatabaseModule,
         MetricsModule,
         ScanModule,
