@@ -3,11 +3,8 @@ import { ScanCompositionChanged } from "@app/contracts/scan/scan-composition.cha
 import { ScanPhotoSubmitted } from "@app/contracts/scan/scan.photo-submitted";
 import { ScanStatusChanged } from "@app/contracts/scan/scan.status-changed";
 import { ScanStatus } from "@app/interfaces";
-import { S3Service } from "@app/s3";
-import { forwardRef, Inject, Injectable, NotFoundException } from '@nestjs/common';
+import { Inject, Injectable, NotFoundException } from '@nestjs/common';
 import { ClientKafka } from "@nestjs/microservices";
-import { PrismaService } from "@scan/database/prisma.service";
-import { QuotaRepository, QuotaService } from "@scan/quota";
 import { ScanEntity } from "@scan/scan/entities";
 import { ScanRepository } from "@scan/scan/repositories";
 import { firstValueFrom } from "rxjs";
@@ -16,12 +13,6 @@ import { firstValueFrom } from "rxjs";
 export class ScanUpdateService {
     constructor(
         private readonly scanRepository: ScanRepository,
-        @Inject(forwardRef(() => QuotaService))
-        private readonly quotaService: QuotaService,
-        @Inject(forwardRef(() => QuotaRepository))
-        private readonly quotaRepository: QuotaRepository,
-        private readonly s3Service: S3Service,
-        private readonly prismaService: PrismaService,
         @Inject('KAFKA_SERVICE') private readonly kafkaService: ClientKafka,
     ) {
     }
