@@ -1,7 +1,8 @@
 import { UserOrGuest } from "@app/auth";
-import { ForbiddenException, Injectable, Logger, UnauthorizedException } from '@nestjs/common';
+import { ForbiddenException, forwardRef, Inject, Injectable, Logger, UnauthorizedException } from '@nestjs/common';
 import { Cron } from "@nestjs/schedule";
-import { QuotaRepository } from "@scan/quota/repositories";
+import { QuotaRepository } from "@scan/quota";
+import { ScanRepository } from "@scan/scan/repositories";
 import { QuotaEntity } from "../entities";
 
 @Injectable()
@@ -9,9 +10,13 @@ export class QuotaService {
     private readonly logger = new Logger(QuotaService.name);
 
     constructor(
+        @Inject(forwardRef(() => ScanRepository))
+        // private readonly scanRepository: ScanRepository,
         private readonly quotaRepository: QuotaRepository,
     ) {
     }
+
+
 
     /**
      * Return quotaEntity from db by UserId|GuestId or create a new one if not exists.
@@ -42,8 +47,7 @@ export class QuotaService {
             return new QuotaEntity(quota);
         }
 
-        // If not auth provided, consider it's guest
-        return new QuotaEntity({}).initAsGuest();
+        throw new UnauthorizedException('Пройдите процесс авторизации');
     }
 
     /**
@@ -84,6 +88,7 @@ export class QuotaService {
     async handleDailyQuotaRefill() {
         try {
             const updatedCount = await this.quotaRepository.refillAllQuotas();
+
             this.logger.log(`Successfully refilled quotas for ${updatedCount} records`);
         } catch (error) {
             this.logger.error('Failed to refill quotas', error);

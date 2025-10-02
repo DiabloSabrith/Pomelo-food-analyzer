@@ -2,34 +2,36 @@ import { AccountUserCreated, ProductAnalyzerAnalyzed, } from "@app/contracts";
 import { IngredientsRecognitionRecognized } from "@app/contracts";
 import { Controller, } from '@nestjs/common';
 import { EventPattern } from "@nestjs/microservices";
-import { QuotaService, ScanService } from '../services';
+import { QuotaService } from "@scan/quota";
+import { ScanCrudService, ScanEventsService } from '../services';
 
 @Controller()
 export class ScanEventsController {
     constructor(
-        private readonly scanService: ScanService,
-        private readonly scanQuotaService: QuotaService,
+        private readonly scanEventsService: ScanEventsService,
+        private readonly scanCrudService: ScanCrudService,
     ) {
     }
 
     @EventPattern(IngredientsRecognitionRecognized.topic)
     async handleCompositionRecognized(data: IngredientsRecognitionRecognized.Payload) {
-        await this.scanService.handleCompositionRecognized(data);
+        await this.scanEventsService.handleCompositionRecognized(data);
     }
 
     @EventPattern(ProductAnalyzerAnalyzed.topic)
     async handleAnalyzed(data: ProductAnalyzerAnalyzed.Payload) {
         try {
-            await this.scanService.handleAnalyzed(data);
+            await this.scanEventsService.handleAnalyzed(data);
         } catch (error) {
             // TODO 5 retries
             console.warn("Error during analysis:", error);
         }
     }
 
+
     @EventPattern(AccountUserCreated.topic)
     async handleUserCreated(data: AccountUserCreated.Payload) {
-        await this.scanQuotaService.transferGuestScansToUser({
+        await this.scanCrudService.transferGuestScansToUser({
             userId: data.userId,
             guestId: data.guestId,
         });

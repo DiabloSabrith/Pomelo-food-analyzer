@@ -1,20 +1,22 @@
-import { AccountUserCreated, ScanStatusChanged } from "@app/contracts";
+import { AccountUserCreated } from "@app/contracts";
 import {
     Controller,
 } from '@nestjs/common';
 import { EventPattern } from "@nestjs/microservices";
-import { QuotaEventsService } from "@scan/quota/services/quota-events.service";
 import { QuotaService } from '../services';
 
 @Controller()
 export class QuotaEventsController {
     constructor(
-        private readonly quotaEventsService: QuotaEventsService,
+        private readonly quotaService: QuotaService,
     ) {
     }
 
-    @EventPattern(ScanStatusChanged.topic)
-    handleOrderStatusChanged(data: ScanStatusChanged.Payload) {
-        this.quotaEventsService.handleScanStatusChanged(data);
-    }
+    // @EventPattern(AccountUserCreated.topic)
+    // async handleUserCreated(data: AccountUserCreated.Payload) {
+    //     await this.quotaService.transferGuestScansToUser({
+    //         userId: data.userId,
+    //         guestId: data.guestId,
+    //     });
+    // }
 }
