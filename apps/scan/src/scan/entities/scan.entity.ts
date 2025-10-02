@@ -1,5 +1,10 @@
 import { Analysis, EnergyValue, Scan, ScanStatus, ScanType } from "@app/interfaces";
-import { QuotaEntity } from "@scan/quota/entities";
+
+export enum UserType {
+    GUEST = 'GUEST',
+    USER = 'USER',
+    SUBSCRIBER = 'SUBSCRIBER'
+}
 
 export class ScanEntity implements Scan {
     id: string;
@@ -85,28 +90,43 @@ export class ScanEntity implements Scan {
         return this;
     }
 
+    // ===== Methods to get scan data for different user types ===== //
+
     /**
-     * Apply quota permissions to the scan entity.
-     * Hide or limit certain fields based on the quota settings.
+     * Returns scan object for guest users
+     * - Removes aiAnalysis field
+     * - Limits ingredients to first 6 items
      */
-    public applyQuotaPermissions(quota: QuotaEntity): Scan {
+    public toGuestView(): Partial<Scan> {
         const result: Scan = { ...this };
+        result.aiAnalysis = null;
 
-        // Hide AI analysis if not available in quota
-        if (!quota.aiAnalysisAvailable) {
-            result.aiAnalysis = null;
-        }
-
-        // Apply permissions for food scans
+        // Limit ingredients to first 6 items
         if (result.analysis && result.analysis.type === ScanType.FOOD) {
-            // Limited ingredients list
-            if (!quota.showAllIngredients) result.analysis = {
+            result.analysis = {
                 ...result.analysis,
-                ingredients: result.analysis.ingredients.slice(0, 6),
+                ingredients: result.analysis.ingredients.slice(0, 6)
             };
         }
 
         return result;
     }
 
+    /**
+     * Returns scan object for registered users
+     * - Removes aiAnalysis field
+     * - Shows all ingredients
+     */
+    public toUserView(): Partial<Scan> {
+        const result: Scan = { ...this };
+        result.aiAnalysis = null;
+        return result;
+    }
+
+    /**
+     * Returns full scan object for subscribers
+     */
+    public toSubscriberView(): Scan {
+        return { ...this };
+    }
 }
