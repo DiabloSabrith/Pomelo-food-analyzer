@@ -1,11 +1,7 @@
-import { ScanGetQuota } from "@app/contracts";
 import { ForbiddenException, Injectable, Logger, UnauthorizedException } from '@nestjs/common';
 import { Cron } from "@nestjs/schedule";
 import { QuotaEntity } from "@scan/scan/entities";
 import { QuotaRepository, ScanRepository } from "@scan/scan/repositories";
-
-const MAX_GUEST_SCANS = 3;
-const USER_SCANS_PER_DAY = 3;
 
 type UserOrGuest = {
     guestId?: string;
@@ -27,7 +23,7 @@ export class QuotaService {
     /**
      * Remove guestId from all scans and assign them to the specified userId.
      */
-    async transferGuestScansToUser({guestId, userId}: UserOrGuest) {
+    async transferGuestScansToUser({ guestId, userId }: UserOrGuest) {
         if (!guestId || !userId) return;
 
         const { count } = await this.scanRepository.updateGuestToUser(guestId, userId);
@@ -37,7 +33,7 @@ export class QuotaService {
     /**
      * Return quotaEntity from db by UserId|GuestId or create a new one if not exists.
      */
-    async getOrCreateQuota({guestId, userId}: UserOrGuest) {
+    async getOrCreateQuota({ guestId, userId }: UserOrGuest) {
         // Auth user has priority
         if (userId) {
             let quota = await this.quotaRepository.findByUserId(userId);
@@ -45,7 +41,7 @@ export class QuotaService {
             if (!quota) {
                 // Default quota for new user
                 quota = await this.quotaRepository.create(
-                    new QuotaEntity({userId}).initAsUser()
+                    new QuotaEntity({ userId }).initAsUser()
                 );
             }
 
@@ -57,7 +53,7 @@ export class QuotaService {
             if (!quota) {
                 // Default quota for new guest
                 quota = await this.quotaRepository.create(
-                    new QuotaEntity({guestId}).initAsGuest()
+                    new QuotaEntity({ guestId }).initAsGuest()
                 );
             }
             return new QuotaEntity(quota);
@@ -70,7 +66,7 @@ export class QuotaService {
      * Throw error if no quota available
      * or return user's\guest's quotaEntity.
      */
-    async assertQuota({guestId, userId}: UserOrGuest) {
+    async assertQuota({ guestId, userId }: UserOrGuest) {
         const quotaEntity = await this.getOrCreateQuota({
             userId,
             guestId
@@ -78,9 +74,17 @@ export class QuotaService {
         const canCreateScan = quotaEntity.haveEnoughQuota();
 
         // Check user or guest quota
-        if (!canCreateScan) throw new ForbiddenException(
-            'Превышен лимит на создание сканов. Оформите подписку или попробуйте позже'
-        );
+        if (!canCreateScan) {
+            // Ask guest to register
+            if (!userId) throw new ForbiddenException(
+                'Войдите в аккаунт, чтобы продолжить сканирование'
+            );
+
+            // Ask user to subscribe
+            else throw new ForbiddenException(
+                `У вас закончились сканы. Новые сканы появятся завтра. Или вы можете оформить подписку Pomelo Plus и получить безлимитный доступ! `
+            );
+        }
 
         return quotaEntity;
     }
@@ -140,8 +144,8 @@ export class QuotaService {
     }
 
     @Cron('* * * * *', {
-    // @Cron('0 0 * * *', {
-        name: 'daily-quota-refill',
+        // @Cron('0 0 * * *', {
+        name    : 'daily-quota-refill',
         timeZone: 'Europe/Moscow',
     })
     async handleDailyQuotaRefill() {
