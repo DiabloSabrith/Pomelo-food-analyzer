@@ -46,6 +46,7 @@ model Quota {
 
   // Permissions
   aiAnalysisAvailable Boolean @default(false) @map("ai_analysis_available")
+  showAllIngredients  Boolean @default(false) @map("show_all_ingredients")
 
   updatedAt DateTime @updatedAt @map("updated_at")
   createdAt DateTime @default(now()) @map("created_at")

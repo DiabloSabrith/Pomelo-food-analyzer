@@ -21,6 +21,7 @@ export class UserMiddleware implements NestMiddleware {
                   req.headers['authorization']?.split(' ')[1];
 
         if (token) {
+            // console.time('UserMiddleware');
             try {
                 // Send request to Account microservice to validate token
                 const { data } = await firstValueFrom(
@@ -38,6 +39,7 @@ export class UserMiddleware implements NestMiddleware {
             } catch (error) {
                 req.user = undefined;
             }
+            // console.timeEnd('UserMiddleware');
         } else {
             req.user = undefined;
         }

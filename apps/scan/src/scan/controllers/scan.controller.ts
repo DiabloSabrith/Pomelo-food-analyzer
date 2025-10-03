@@ -21,6 +21,7 @@ import {
     UseInterceptors
 } from '@nestjs/common';
 import { FileInterceptor } from "@nestjs/platform-express";
+import { QuotaService } from "@scan/quota/services";
 import { ScanCreationService, ScanCrudService, ScanUpdateService } from '../services';
 
 @Controller('scans')
@@ -29,15 +30,16 @@ export class ScanController {
         private readonly scanCrudService: ScanCrudService,
         private readonly scanCreationService: ScanCreationService,
         private readonly scanUpdateService: ScanUpdateService,
+        private readonly quotaService: QuotaService,
     ) {
     }
 
-    @Get()
-    async findAll(): Promise<ScanGetScans.Response> {
-        return {
-            scans: await this.scanCrudService.findAll()
-        };
-    }
+    // @Get()
+    // async findAll(): Promise<ScanGetScans.Response> {
+    //     return {
+    //         scans: await this.scanCrudService.findAll()
+    //     };
+    // }
 
     // @Get('users/:userId/scans')
     // async getScansByUserId(
@@ -54,19 +56,30 @@ export class ScanController {
         @GetUserId() userId?: string,
         @GetGuestId() guestId?: string,
     ): Promise<ScanGetMyScans.Response> {
-        if (!userId && !guestId) throw new BadRequestException('Пройдите процесс аутентификации. Передайте в cookie guestId или userId');
+        if (!userId && !guestId) {
+            throw new BadRequestException('Пройдите процесс аутентификации. Передайте в cookie guestId или userId');
+        }
+
+        const quotaEntity = await this.quotaService.getOrCreateQuota({ userId, guestId });
 
         return await this.scanCrudService.paginateAllByUserOrGuestId(
             dto,
-            { userId, guestId }
+            { userId, guestId },
+            quotaEntity
         )
     }
 
 
     @Get(':scanId')
-    async findOne(@Param('scanId') scanId: string): Promise<ScanGetScan.Response> {
+    async findOne(
+        @Param('scanId') scanId: string,
+        @GetUserId() userId?: string,
+        @GetGuestId() guestId?: string,
+    ): Promise<ScanGetScan.Response> {
+        const quotaEntity = await this.quotaService.getOrCreateQuota({ userId, guestId });
+
         return {
-            scan: await this.scanCrudService.findOne(scanId)
+            scan: await this.scanCrudService.findOne(scanId, quotaEntity)
         };
     }
 
