@@ -42,7 +42,8 @@ export class QuotaService {
             return new QuotaEntity(quota);
         }
 
-        throw new UnauthorizedException('Пройдите процесс авторизации');
+        // If not auth provided, consider it's guest
+        return new QuotaEntity({}).initAsGuest();
     }
 
     /**
