@@ -47,7 +47,7 @@ export class ScanRepository {
             orderBy: {
                 createdAt: 'desc',
             },
-            take: limit + 1,
+            take: limit + 1, // Add 1 to check if there are more items
             ...(cursor && {
                 cursor: {
                     id: cursor,

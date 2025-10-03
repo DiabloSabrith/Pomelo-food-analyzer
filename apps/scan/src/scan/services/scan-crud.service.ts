@@ -1,6 +1,8 @@
 import { UserOrGuest } from "@app/auth";
 import { ScanGetMyScans } from "@app/contracts";
 import { Injectable, NotFoundException } from '@nestjs/common';
+import { QuotaEntity } from "@scan/quota/entities";
+import { ScanEntity } from "@scan/scan/entities";
 import { ScanRepository } from "@scan/scan/repositories";
 
 @Injectable()
@@ -14,17 +16,19 @@ export class ScanCrudService {
         return this.scanRepository.findAll();
     }
 
-    async findOne(scanId: string) {
-        const scan = await this.scanRepository.findOne(scanId);
-        if (!scan)
-            throw new NotFoundException(`Скан с id=${scanId} не найден`);
+    async findOne(scanId: string, quotaEntity: QuotaEntity) {
+        const scan = await this.scanRepository.findOne(scanId)
 
-        return scan;
+        if (!scan) throw new NotFoundException(`Скан с id=${scanId} не найден`);
+
+        return new ScanEntity(scan)
+            .applyQuotaPermissions(quotaEntity);
     }
 
     async paginateAllByUserOrGuestId(
         { limit = 15, cursor }: ScanGetMyScans.Request,
-        { userId, guestId }: { userId?: string, guestId?: string }
+        { userId, guestId }: UserOrGuest,
+        quotaEntity: QuotaEntity
     ): Promise<ScanGetMyScans.Response> {
         const scans = await this.scanRepository.paginateAllByUserOrGuestId({
             limit,
@@ -34,7 +38,9 @@ export class ScanCrudService {
         });
 
         const hasMore = scans.length > limit;
-        const scansList = hasMore ? scans.slice(0, limit) : scans;
+        let scansList = scans
+            .slice(0, limit) // One element is redundant for hasMore check
+            .map(scan => new ScanEntity(scan).applyQuotaPermissions(quotaEntity));
         const nextCursor = hasMore ? scansList[scansList.length - 1].id : null;
 
         return {
