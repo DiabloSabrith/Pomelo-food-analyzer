@@ -94,7 +94,7 @@ export class ScanController {
         @GetGuestId() guestId?: string,
     ): Promise<ScanCreate.Response> {
         if (!userId && !guestId) throw new BadRequestException('Пройдите процесс аутентификации. Передайте в cookie guestId или userId');
-
+        console.log(userId, guestId, 'here')
         return {
             scan: await this.scanCreationService.create(createScanDto, {
                 photo,

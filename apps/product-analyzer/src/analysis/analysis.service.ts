@@ -32,6 +32,7 @@ export class AnalysisService {
 
     async analyzeComposition(data: ScanCompositionChanged.Payload) {
         try {
+            // throw new Error('test')
             // Emit the ANALYZING status
             this.emitStatus(data.scanId, ScanStatusChanged.Statuses.ANALYZING);
 

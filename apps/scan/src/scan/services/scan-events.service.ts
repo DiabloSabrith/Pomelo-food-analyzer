@@ -23,7 +23,6 @@ export class ScanEventsService {
      * (P.S Some statuses are handled in other handlers)
      */
     async handleScanStatusChanged(data: ScanStatusChanged.Payload) {
-        console.log(data.status)
         // Map kafka scan processing status -> db scan status
         const mappedStatus: ScanStatus = {
             [ScanStatusChanged.Statuses.RECOGNITION_FAILED]: ScanStatus.RECOGNITION_FAILED,
@@ -34,14 +33,11 @@ export class ScanEventsService {
         // No status to update in db
         if (!mappedStatus) return;
 
-        const scan = await this.scanRepository.findOne(data.scanId);
+        const scan = await this.scanRepository.update({
+            id: data.scanId,
+            status: mappedStatus
+        });
         if (!scan) throw new NotFoundException(`Скан с id=${data.scanId} не найден`);
-
-        const scanEntity = new ScanEntity(scan);
-        scanEntity.setStatus(mappedStatus);
-        console.log(mappedStatus);
-
-        await this.scanRepository.update(scanEntity);
     }
 
 
