@@ -1,4 +1,4 @@
-import { AccountUserCreated, ProductAnalyzerAnalyzed, } from "@app/contracts";
+import { AccountUserCreated, ProductAnalyzerAnalyzed, ScanStatusChanged, } from "@app/contracts";
 import { IngredientsRecognitionRecognized } from "@app/contracts";
 import { Controller, } from '@nestjs/common';
 import { EventPattern } from "@nestjs/microservices";
@@ -10,6 +10,11 @@ export class ScanEventsController {
         private readonly scanEventsService: ScanEventsService,
         private readonly scanCrudService: ScanCrudService,
     ) {
+    }
+
+    @EventPattern(ScanStatusChanged.topic)
+    handleOrderStatusChanged(data: ScanStatusChanged.Payload) {
+        this.scanEventsService.handleScanStatusChanged(data);
     }
 
     @EventPattern(IngredientsRecognitionRecognized.topic)
@@ -26,7 +31,6 @@ export class ScanEventsController {
             console.warn("Error during analysis:", error);
         }
     }
-
 
     @EventPattern(AccountUserCreated.topic)
     async handleUserCreated(data: AccountUserCreated.Payload) {
