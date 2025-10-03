@@ -27,8 +27,8 @@ export class ScanModule {
             .apply(UserMiddleware)
             .forRoutes(
                 { path: 'scans/my', method: RequestMethod.GET },
+                { path: 'scans/*', method: RequestMethod.GET },
                 { path: 'scans', method: RequestMethod.POST },
-                { path: 'scans/quota', method: RequestMethod.GET },
             );
     }
 }

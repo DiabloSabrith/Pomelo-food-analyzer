@@ -27,7 +27,7 @@ export class QuotaRepository {
         const prisma = tx || this.prismaService;
         return prisma.quota.create({
             data: quotaEntity
-        });
+        }) as Promise<Quota>;
     }
 
     async update(quotaEntity: QuotaEntity, tx?: Prisma.TransactionClient) {
@@ -35,24 +35,22 @@ export class QuotaRepository {
         return prisma.quota.update({
             where: { id: quotaEntity.id },
             data : quotaEntity
-        });
+        }) as Promise<Quota>;
     }
 
-    async delete(id: string, tx?: Prisma.TransactionClient): Promise<void> {
+    async delete(id: string, tx?: Prisma.TransactionClient) {
         const prisma = tx || this.prismaService;
         await prisma.quota.delete({
             where: { id }
         });
     }
 
-    async refillAllQuotas(): Promise<number> {
-        const result = await this.prismaService.$executeRaw`
+    async refillAllQuotas() {
+        return this.prismaService.$executeRaw`
             UPDATE "Quota"
             SET 
                 balance = daily_refill, 
                 updated_at = NOW()
         `;
-
-        return result;
     }
 }
