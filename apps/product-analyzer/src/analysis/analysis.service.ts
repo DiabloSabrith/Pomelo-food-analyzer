@@ -64,7 +64,6 @@ export class AnalysisService {
             }, 50);
 
             console.warn("Error during analysis:", error);
-            throw new Error(error);
         }
     }
 

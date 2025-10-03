@@ -17,7 +17,6 @@ export class KafkaModule {
                 },
                 producer: {
                     allowAutoTopicCreation: true,
-
                     // createPartitioner: Partitioners.LegacyPartitioner
                 },
                 consumer: {
