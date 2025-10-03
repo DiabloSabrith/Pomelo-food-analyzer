@@ -64,10 +64,10 @@ export class ScanRepository {
         }) as Promise<Scan>;
     }
 
-    async update(data: ScanEntity) {
+    async update(data: Partial<ScanEntity>) {
         return this.prismaService.scan.update({
             where: {id: data.id},
-            data: data as SafeScanEntity
+            data: data as Partial<SafeScanEntity>
         }) as Promise<Scan>;
     }
 
