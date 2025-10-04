@@ -14,8 +14,3 @@ export const useRefetchQuota = () => {
     }, []);
 };
 
-export const refetchQuota = () => {
-    return queryClient.refetchQueries({
-        queryKey: quotaQueries.getQuota().queryKey,
-    });
-};
