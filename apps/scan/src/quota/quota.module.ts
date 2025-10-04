@@ -1,10 +1,9 @@
 import { UserMiddleware } from "@app/auth";
 import { forwardRef, MiddlewareConsumer, Module, RequestMethod } from '@nestjs/common';
-import { QuotaEventsController } from "@scan/quota/controllers/quota-events.controller";
+import { QuotaController, QuotaEventsController } from "@scan/quota/controllers";
 import { QuotaEventsService } from "@scan/quota/services/quota-events.service";
 import { QuotaService } from './services';
 import { QuotaRepository } from './repositories';
-import { QuotaController } from './controllers';
 import { ScanModule } from '@scan/scan/scan.module';
 
 @Module({
