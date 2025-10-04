@@ -1,5 +1,7 @@
+import { GetGuestId, GetUserId } from "@app/auth";
+import { ScanGetQuota } from "@app/contracts";
 import {
-    Controller,
+    Controller, Get,
 } from '@nestjs/common';
 import { QuotaService } from '../services';
 
@@ -10,14 +12,16 @@ export class QuotaController {
     ) {
     }
 
-    // @Get('quota')
-    // async getUserQuota(
-    //     @GetGuestId() guestId?: string,
-    //     @GetUserId() userId?: string,
-    // ): Promise<ScanGetQuota.Response> {
-    //     return this.quotaService.getQuota({
-    //         userId,
-    //         guestId
-    //     });
-    // }
+    @Get()
+    async getUserQuota(
+        @GetGuestId() guestId?: string,
+        @GetUserId() userId?: string,
+    ): Promise<ScanGetQuota.Response> {
+        return {
+            quota: await this.quotaService.getOrCreateQuota({
+                userId,
+                guestId
+            })
+        }
+    }
 }
