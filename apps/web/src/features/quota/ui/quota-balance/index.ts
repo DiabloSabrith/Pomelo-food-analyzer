@@ -1,1 +1,1 @@
-export {QuotaBalance} from './QuotaBalance';
+export {QuotaBalance} from './QuotaBalance'

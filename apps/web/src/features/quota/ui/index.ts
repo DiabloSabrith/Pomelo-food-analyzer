@@ -1,2 +1,2 @@
-export {QuotaBalance} from './QuotaBalance';
+export {QuotaBalance} from './quota-balance';
 export {QuotaLoader} from './QuotaLoader'

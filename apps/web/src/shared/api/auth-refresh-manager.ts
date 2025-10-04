@@ -43,6 +43,7 @@ class AuthRefreshManager {
         if (!originalRequest) {
             return Promise.reject(error);
         }
+        console.log('shoud refetch')
 
         // Skip retry for login endpoint to avoid infinite loop
         const blacklist = ['/auth/refresh', '/auth/login', '/auth/register', '/auth/google'];

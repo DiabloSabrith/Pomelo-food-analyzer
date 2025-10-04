@@ -1,6 +1,7 @@
 // This store can be used only in client component
 'use client'
 
+import { refetchQuota } from "@/entities/quota";
 import { Scan, scanApi, ScanningStatues, ScanStatusChanged, ScanType } from "@/entities/scan";
 import { errorMessageByStatus } from "@/pages/scanner/model/messges";
 import { ScanError } from "@/pages/scanner/model/types";
@@ -31,7 +32,7 @@ class ScannerStore {
         makeAutoObservable(this);
     }
 
-    reset() {
+    async reset() {
         runInAction(() => {
             this.photo = null;
             this.composition = '';
@@ -41,6 +42,8 @@ class ScannerStore {
             this.error = null;
             this.sseService.unsubscribe();
         });
+
+        await refetchQuota();
     }
 
     setPhoto(photo: File | null) {
@@ -87,7 +90,6 @@ class ScannerStore {
                     this.error.buttonText = 'Купить подписку';
                     this.error.href = ROUTES.SUBSCRIPTION;
                 }
-                console.log(this.error.href)
 
                 this.scanningStatus = ScanningStatues.INITIAL;
             });
@@ -162,7 +164,6 @@ class ScannerStore {
     }
 
     private getScanResult = async () => {
-        console.log(123)
         const result = await scanApi.getScanById(this.scanId);
         runInAction(() => {
             this.scanResult = result.scan;
@@ -170,7 +171,7 @@ class ScannerStore {
         });
     }
 
-    public closeScanResult = () => {
+    public closeScanResult = async () => {
         runInAction(() => {
             this.isScanResultOpen = false;
             this.photo = null;
@@ -178,6 +179,9 @@ class ScannerStore {
             this.scanningStatus = ScanningStatues.INITIAL;
             this.scanId = '';
         });
+
+        // User used quota, update it
+        await refetchQuota();
     }
 
     public dispose() {

@@ -23,7 +23,7 @@ export class QuotaModule {
         consumer
             .apply(UserMiddleware)
             .forRoutes(
-                { path: 'quota', method: RequestMethod.POST },
+                { path: 'quota', method: RequestMethod.GET },
             );
     }
 }
