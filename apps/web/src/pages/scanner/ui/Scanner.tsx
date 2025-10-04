@@ -1,11 +1,11 @@
 'use client';
 
-import { QuotaBalance } from "@/features/quota";
 import { AnalysisLoader } from "@/features/analysis-loader";
 import { ManualScanner, ManualScannerDepsContext } from "@/features/manual-scanner";
 import { ClearComposition } from "@/features/manual-scanner/ui/ClearComposition";
 import { PhotoScanner, PhotoScannerDepsContext, RetakePhoto } from "@/features/photo-scanner";
 import { SelectPhotoFromGallery } from "@/features/photo-scanner/ui/SelectPhotoFromGallery";
+import { InsufficientQuota } from "@/features/quota/ui/quota-balance/InsufficientQuota";
 import { useScannerButtonContext } from "@/features/scan-button/context/ScannerButtonContext";
 import { ScanResult } from "@/features/scan-result";
 import { ScannerMode, ScannerModeSwitch } from "@/features/scanner-mode-switch";
@@ -87,7 +87,7 @@ export const Scanner: FC = observer(() => {
                 {scannerStore.error && <ScanError
                     title={scannerStore.error.title}
                     message={scannerStore.error.message}
-                    buttonTitle={scannerStore.error.buttonText || 'Вернуться назад'}
+                    buttonText={scannerStore.error.buttonText || 'Вернуться назад'}
                     onPress={scannerStore.error.onPress ?? (() => {
                         setScannerButtonType(defaultScannerButtonType);
                         scannerStore.reset();
@@ -95,11 +95,11 @@ export const Scanner: FC = observer(() => {
                     href={scannerStore.error.href}
                 />}
 
-                <QuotaBalance />
-
                 <AnalysisLoader
                     scanningStatus={scannerStore.scanningStatus}
                 />
+
+                <InsufficientQuota />
 
                 <ScanResult
                     scan={scannerStore.scanResult}
