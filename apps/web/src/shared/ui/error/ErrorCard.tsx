@@ -1,21 +1,28 @@
+import { Button } from "@heroui/button";
 import { Card, CardBody } from "@heroui/card";
 import Image from "next/image";
+import Link from "next/link";
 import React, { FC, ReactNode } from 'react';
 
 import warningIcon from './warning.png';
 
 type ErrorModalProps = {
+    icon?: ReactNode;
     title: string;
     message: string;
-    button?: ReactNode;
-    icon?: ReactNode;
+
+    buttonText?: string;
+    onPress?: () => void;
+    href?: string;
 }
 
 export const ErrorCard: FC<ErrorModalProps> = ({
     icon,
     title,
     message,
-    button
+    buttonText,
+    onPress,
+    href
 }) => {
     return (
         <Card className="mx-4 w-full py-3 px-2 max-w-xs rounded-3xl">
@@ -35,6 +42,17 @@ export const ErrorCard: FC<ErrorModalProps> = ({
                     {message}
                 </p>
             </CardBody>
+
+            {buttonText &&
+                <Button
+                    className="mt-2 rounded-2xl bg-accent-green text-white shadow-sm"
+                    onPress={onPress}
+                    href={href}
+                    as={href ? Link : 'button'}
+                >
+                    {buttonText}
+                </Button>
+            }
         </Card>
     );
 }
