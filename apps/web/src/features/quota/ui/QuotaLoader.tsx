@@ -1,4 +1,3 @@
-'use client';
 import { useAuthStore } from "@/entities/auth";
 import { useQuota, useRefetchQuota } from "@/entities/quota";
 import { FC, PropsWithChildren, useEffect, useRef } from "react";

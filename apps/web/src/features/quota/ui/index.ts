@@ -1,3 +1,2 @@
-export {QuotaBalance} from './quota-balance';
-export {QuotaLoader} from './QuotaLoader';
-export {QuotaGuard} from './quota-guard';
+export {QuotaBalance} from './QuotaBalance';
+export {QuotaLoader} from './QuotaLoader'
