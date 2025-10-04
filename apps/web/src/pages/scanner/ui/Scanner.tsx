@@ -1,5 +1,6 @@
 'use client';
 
+import { QuotaBalance } from "@/features/quota";
 import { AnalysisLoader } from "@/features/analysis-loader";
 import { ManualScanner, ManualScannerDepsContext } from "@/features/manual-scanner";
 import { ClearComposition } from "@/features/manual-scanner/ui/ClearComposition";
@@ -24,7 +25,7 @@ export const Scanner: FC = observer(() => {
 
     const [scannerMode, setScannerMode] = useState<ScannerMode>('photo');
     const defaultScannerButtonType = scannerMode == 'photo' ? 'capture-photo' : 'enter-text';
-    console.log(scannerStore.error)
+
     // Reach goal when we've got a scan result.
     useEffect(() => {
         if(scannerStore.isScanResultOpen) reachGoal('analysis-success');
@@ -78,7 +79,6 @@ export const Scanner: FC = observer(() => {
             />
 
             <div className="size-full relative">
-
                 {scannerMode == 'photo' && <PhotoScanner/>}
 
                 {scannerMode == 'manual' && <ManualScanner/>}
@@ -94,6 +94,8 @@ export const Scanner: FC = observer(() => {
                     })}
                     href={scannerStore.error.href}
                 />}
+
+                <QuotaBalance />
 
                 <AnalysisLoader
                     scanningStatus={scannerStore.scanningStatus}
