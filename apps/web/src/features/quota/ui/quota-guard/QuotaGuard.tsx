@@ -2,30 +2,31 @@
 import { useQuota } from "@/entities/quota";
 import { GuestInsufficientQuota } from "@/features/quota/ui/quota-guard/GuestInsufficientQuota";
 import { UserInsufficientQuota } from "@/features/quota/ui/quota-guard/UserInsufficientQuota";
-import { useScannerButtonContext } from "@/features/scan-button/context/ScannerButtonContext";
+import { useScannerButtonDeps } from "@/features/scan-button/deps";
 import { AcrobaticLoader } from "@/shared/ui/loaders/AcrobaticLoader";
-import { FC, PropsWithChildren } from 'react';
+import { PageLoader } from "@/shared/ui/loaders/PageLoader";
+import { FC, PropsWithChildren, useEffect } from 'react';
 
 export const QuotaGuard: FC<PropsWithChildren> = ({ children }) => {
     const { data } = useQuota();
-    const {
-              registerClickHandler: registerScannerButtonClickHandler,
-              setButtonType       : setScannerButtonType
-          } = useScannerButtonContext();
+    const { setButtonType: setScannerButtonType } = useScannerButtonDeps();
 
-    if (!data) return <AcrobaticLoader />;
+    const balance = data?.quota.balance ?? 0;
+
+    // Disable the scan button if quota is insufficient
+    useEffect(() => {
+        if (balance <= 0) setScannerButtonType('disabled');
+    }, [balance]);
+
+    if (!data) return  <PageLoader />;
 
     // If quota is sufficient, show the children
-    if (data.quota.balance > 0) return children;
-
-    setScannerButtonType('loading');
-
-    console.log(data.quota)
+    if (balance > 0) return children;
 
     // Message for users with account
-    if (data.quota.userId) return <UserInsufficientQuota />
+    if (data.quota.userId) return <UserInsufficientQuota/>
 
     // Message for guest users
-    return <GuestInsufficientQuota />
+    return <GuestInsufficientQuota/>
 }
 
