@@ -10,7 +10,6 @@ export const HomePage: NextPage = ({}) => {
             <Header/>
             <Hero/>
             <Info/>
-            {/* <div className='h-2'></div> */}
         </>
     );
 };
