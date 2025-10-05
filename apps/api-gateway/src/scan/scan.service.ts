@@ -26,8 +26,8 @@ export class ScanService {
 
     async streamScanStatus(scanId: string) {
         // Check if the scan exists
-        const scan = await this.getOne(scanId);
-        if (!scan) throw new NotFoundException("Scan not found");
+        // const scan = await this.getOne(scanId);
+        // if (!scan) throw new NotFoundException("Scan not found");
 
         // Create subject to stream scan status updates
         const subject: ScanStatusChangedEventSubject = new Subject();

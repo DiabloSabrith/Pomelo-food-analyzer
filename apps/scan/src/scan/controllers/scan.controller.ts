@@ -1,4 +1,4 @@
-import { GetGuestId, GetUserId } from "@app/auth";
+import { GetGuestId, GetUserId, UserOrGuestGuard } from "@app/auth";
 import {
     ScanCreate,
     ScanDelete,
@@ -17,6 +17,7 @@ import {
     Post,
     Query, UnauthorizedException,
     UploadedFile,
+    UseGuards,
     UseInterceptors
 } from '@nestjs/common';
 import { FileInterceptor } from "@nestjs/platform-express";
@@ -50,6 +51,7 @@ export class ScanController {
     // }
 
     @Get('my')
+    @UseGuards(UserOrGuestGuard)
     async getMyScans(
         @Query() dto: ScanGetMyScans.Request,
         @GetUserId() userId?: string,
@@ -70,6 +72,7 @@ export class ScanController {
 
 
     @Get(':scanId')
+    @UseGuards(UserOrGuestGuard)
     async findOne(
         @Param('scanId') scanId: string,
         @GetUserId() userId?: string,
@@ -83,6 +86,7 @@ export class ScanController {
     }
 
     @Post()
+    @UseGuards(UserOrGuestGuard)
     @UseInterceptors(FileInterceptor('photo', {
         limits: { fileSize: 10 * 1024 * 1024 }, // 10 MB
     }))
