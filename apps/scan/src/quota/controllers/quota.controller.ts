@@ -1,11 +1,12 @@
-import { GetGuestId, GetUserId } from "@app/auth";
+import { GetGuestId, GetUserId, UserOrGuestGuard } from "@app/auth";
 import { ScanGetQuota } from "@app/contracts";
 import {
-    Controller, Get,
+    Controller, Get, UseGuards,
 } from '@nestjs/common';
 import { QuotaService } from '../services';
 
 @Controller('quota')
+@UseGuards(UserOrGuestGuard)
 export class QuotaController {
     constructor(
         private readonly quotaService: QuotaService,
