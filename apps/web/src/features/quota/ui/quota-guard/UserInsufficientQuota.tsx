@@ -9,13 +9,13 @@ export const UserInsufficientQuota: FC = () => {
     useReachGoalEffect('user-insufficient-quota');
 
     return (
-        <BgBlur>
+        <div className="absolute inset-0 bg-primary-dark flex-center">
             <ErrorCard
                 title="На сегодня всё"
                 message="У вас закончился лимит сканирований на сегодня. Приходите завтра или оформите подписку, чтобы сканировать продукты без ограничений!"
                 buttonText="Что входит в подписку"
                 href={ROUTES.SUBSCRIPTION}
             />
-        </BgBlur>
+        </div>
     );
 }
