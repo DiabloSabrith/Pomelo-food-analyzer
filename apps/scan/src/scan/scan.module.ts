@@ -1,6 +1,5 @@
-import { UserMiddleware } from "@app/auth";
 import { S3Module } from "@app/s3";
-import { forwardRef, MiddlewareConsumer, Module, RequestMethod } from '@nestjs/common';
+import { forwardRef, Module } from '@nestjs/common';
 import { QuotaModule } from "@scan/quota/quota.module";
 import { ScanController, ScanEventsController } from "@scan/scan/controllers";
 import { ScanRepository } from "@scan/scan/repositories";
@@ -22,13 +21,4 @@ import { ScanCreationService, ScanCrudService, ScanEventsService, ScanUpdateServ
     exports    : [ScanRepository],
 })
 export class ScanModule {
-    configure(consumer: MiddlewareConsumer) {
-        consumer
-            .apply(UserMiddleware)
-            .forRoutes(
-                { path: 'scans/my', method: RequestMethod.GET },
-                { path: 'scans/*', method: RequestMethod.GET },
-                { path: 'scans', method: RequestMethod.POST },
-            );
-    }
 }

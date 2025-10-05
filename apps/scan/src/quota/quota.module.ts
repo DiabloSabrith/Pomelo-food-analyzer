@@ -1,5 +1,4 @@
-import { UserMiddleware } from "@app/auth";
-import { forwardRef, MiddlewareConsumer, Module, RequestMethod } from '@nestjs/common';
+import { forwardRef, Module } from '@nestjs/common';
 import { QuotaController, QuotaEventsController } from "@scan/quota/controllers";
 import { QuotaEventsService } from "@scan/quota/services/quota-events.service";
 import { QuotaService } from './services';
@@ -19,15 +18,4 @@ import { ScanModule } from '@scan/scan/scan.module';
   exports: [QuotaService, QuotaRepository],
 })
 export class QuotaModule {
-    configure(consumer: MiddlewareConsumer) {
-        consumer
-            .apply(UserMiddleware)
-            .forRoutes(
-                { path: 'quota', method: RequestMethod.GET },
-            );
-    }
 }
-
-
-
-
