@@ -9,13 +9,13 @@ export const GuestInsufficientQuota: FC = () => {
     useReachGoalEffect('guest-insufficient-quota');
 
     return (
-        <div className="absolute inset-0 bg-primary-dark flex-center">
+        <BgBlur>
             <ErrorCard
                 title="Войдите в аккаунт"
                 message="Чтобы продолжить сканировать товары, нужно создать аккаунт. Это бесплатно ;)"
                 buttonText="Создать аккаунт"
                 href={ROUTES.AUTH_REGISTER}
             />
-        </div>
+        </BgBlur>
     );
 }
