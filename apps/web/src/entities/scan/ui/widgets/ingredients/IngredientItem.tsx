@@ -1,15 +1,13 @@
+'use client';
+
 import { IngredientDanger } from "@/entities/scan";
 import { Ingredient } from "@app/interfaces";
 import { Chip } from "@heroui/chip";
 import { Link } from "@heroui/link";
-import React, { FC, memo, useLayoutEffect, useState } from 'react';
+import React, { FC, memo, useLayoutEffect, useState } from "react";
 import { FaAngleRight } from "react-icons/fa6";
 import { RiPoliceBadgeFill } from "react-icons/ri";
 import { twJoin } from "tailwind-merge";
-
-type IngredientsProps = {
-    ingredients: Ingredient[];
-}
 
 export const IngredientItem: FC<{
     ingredient: Ingredient;
@@ -125,7 +123,8 @@ export const IngredientItem: FC<{
                         </section>
 
                         {/* Health Benefit */}
-                        <section className="rounded-2xl py-1 px-2 mx-2 bg-gradient-to-br from-white to-accent-lightgreen/10">
+                        <section
+                            className="rounded-2xl py-1 px-2 mx-2 bg-gradient-to-br from-white to-accent-lightgreen/10">
                             <h3 className="font-semibold text-base text-accent-green">Польза</h3>
                             <p className="text-base text-justify">
                                 {ingredient.healthBenefit}
@@ -164,39 +163,5 @@ export const IngredientItem: FC<{
                 </div>
             }
         </li>
-    );
-});
-
-export const Ingredients: FC<IngredientsProps> = memo(({
-    ingredients
-}) => {
-    const [activeIngredient, setActiveIngredient] = useState<string>('');
-
-    return (
-        // <div className="bg-[#8BC249]/12 rounded-3xl p-4 shadow-medium">
-        <div className="bg-white rounded-3xl py-4 shadow-medium">
-            <h2 className="font-semibold text-lg px-4">
-                {ingredients.length ? 'Добавки' : 'Добавки не обнаружены'}
-            </h2>
-
-            <ul className="flex flex-col mt-2 divide-y-1 divide-gray-700/20">
-                {ingredients
-                    .map(ingredient => (
-                        <IngredientItem
-                            isOpen={activeIngredient === ingredient.code}
-                            ingredient={ingredient}
-                            key={ingredient.code}
-                            onClick={() => setActiveIngredient(prev => prev === ingredient.code ? '' : ingredient.code)}
-                        />
-                    ))
-                }
-
-                {ingredients.length === 0 && (
-                    <li className="text-base px-4">
-                        Повторите попытку позже, или проверьте состав продукта самостоятельно.
-                    </li>
-                )}
-            </ul>
-        </div>
     );
 });

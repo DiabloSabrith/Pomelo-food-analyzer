@@ -5,6 +5,6 @@ export {ADI} from './widgets/ADI';
 export {Allergens} from './widgets/Allergens';
 export {AiAnalysisWidget} from './widgets/ai-analysis-widget/';
 export {ProductTags} from './widgets/ProductTags';
-export {Ingredients} from './widgets/Ingredients';
+export {Ingredients} from './widgets/ingredients';
 export {IngredientDanger} from './widgets/IngredientDanger';
 export {Composition} from './widgets/Composition';
