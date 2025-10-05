@@ -1,12 +1,25 @@
 'use client';
 
-import { ScannerButtonContext } from "@/features/scan-button/context/ScannerButtonContext";
+import { createStrictContext, SetState, useStrictContext } from "@/shared/lib/react";
 import React, { useRef, useState } from 'react';
 
 export type ScannerButtonType =
     'capture-photo' | 'scan-photo' |
     'enter-text' | 'scan-text' |
-    'loading' | 'cancel';
+    'loading' | 'cancel' | 'disabled';
+
+export type ScannerButtonContextType = {
+    buttonType: ScannerButtonType,
+    setButtonType: SetState<ScannerButtonType>
+    handleClick: () => void;
+    registerClickHandler: (fn: () => void) => void;
+};
+
+export const ScannerButtonDepsContext = createStrictContext<ScannerButtonContextType>();
+
+export const useScannerButtonDeps = () => {
+    return useStrictContext(ScannerButtonDepsContext);
+};
 
 /**
  * Provides handleClick and registerClickHandler functions.
@@ -31,15 +44,14 @@ export const ScannerButtonProvider: React.FC<{ children?: React.ReactNode }> = (
         onClickRef.current?.();
     };
 
-
     return (
-        <ScannerButtonContext.Provider value={{
+        <ScannerButtonDepsContext.Provider value={{
             buttonType,
             setButtonType,
             handleClick,
             registerClickHandler,
         }}>
             {children}
-        </ScannerButtonContext.Provider>
+        </ScannerButtonDepsContext.Provider>
     );
 };

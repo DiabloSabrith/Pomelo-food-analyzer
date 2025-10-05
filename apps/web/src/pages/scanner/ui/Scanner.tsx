@@ -5,7 +5,7 @@ import { ManualScanner, ManualScannerDepsContext } from "@/features/manual-scann
 import { ClearComposition } from "@/features/manual-scanner/ui/ClearComposition";
 import { PhotoScanner, PhotoScannerDepsContext, RetakePhoto } from "@/features/photo-scanner";
 import { SelectPhotoFromGallery } from "@/features/photo-scanner/ui/SelectPhotoFromGallery";
-import { useScannerButtonContext } from "@/features/scan-button/context/ScannerButtonContext";
+import { useScannerButtonDeps } from "@/features/scan-button/deps";
 import { ScanResult } from "@/features/scan-result";
 import { ScannerMode, ScannerModeSwitch } from "@/features/scanner-mode-switch";
 import { ScanError } from "@/pages/scanner/ui/ScanError";
@@ -20,7 +20,7 @@ export const Scanner: FC = observer(() => {
     const {
               registerClickHandler: registerScannerButtonClickHandler,
               setButtonType       : setScannerButtonType
-          } = useScannerButtonContext();
+          } = useScannerButtonDeps();
 
     const [scannerMode, setScannerMode] = useState<ScannerMode>('photo');
     const defaultScannerButtonType = scannerMode == 'photo' ? 'capture-photo' : 'enter-text';
