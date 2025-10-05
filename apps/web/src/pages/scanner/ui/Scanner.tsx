@@ -5,7 +5,6 @@ import { ManualScanner, ManualScannerDepsContext } from "@/features/manual-scann
 import { ClearComposition } from "@/features/manual-scanner/ui/ClearComposition";
 import { PhotoScanner, PhotoScannerDepsContext, RetakePhoto } from "@/features/photo-scanner";
 import { SelectPhotoFromGallery } from "@/features/photo-scanner/ui/SelectPhotoFromGallery";
-import { InsufficientQuota } from "@/features/quota/ui/quota-balance/InsufficientQuota";
 import { useScannerButtonContext } from "@/features/scan-button/context/ScannerButtonContext";
 import { ScanResult } from "@/features/scan-result";
 import { ScannerMode, ScannerModeSwitch } from "@/features/scanner-mode-switch";
@@ -99,7 +98,6 @@ export const Scanner: FC = observer(() => {
                     scanningStatus={scannerStore.scanningStatus}
                 />
 
-                <InsufficientQuota />
 
                 <ScanResult
                     scan={scannerStore.scanResult}
