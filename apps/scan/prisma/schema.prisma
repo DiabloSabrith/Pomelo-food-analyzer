@@ -30,7 +30,7 @@ model Scan {
   createdAt   DateTime @default(now()) @map("created_at")
 }
 
-// Table to count scan count for guests and users.
+// Quotas for users and guests
 model Quota {
   id String @id @default(uuid())
 
