@@ -67,7 +67,7 @@ export const Torch: FC<TorchProps> = ({
             isIconOnly
             aria-label="Toggle flash"
             className={twJoin(
-                "fixed top-7 right-4 size-12 bg-white shadow-xl z-10 ",
+                "fixed top-4 right-4 size-12 bg-white shadow-xl z-10 ",
                 isFlashEnabled
                     ? "text-lime-500"
                     : "text-slate-800"
