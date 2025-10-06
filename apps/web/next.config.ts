@@ -12,7 +12,11 @@ const nextConfig: NextConfig = {
     // ],
     experimental: {
         optimizePackageImports: ['react-icons'],
+        ppr: 'incremental'
     },
+    // turbopack: {
+    //     root: '../../'
+    // }
     // webpack(config) {
     //     // Добавляем корень монорепозитория в пути разрешения модулей
     //     config.resolve.modules.push(path.resolve(__dirname, '../..'));
