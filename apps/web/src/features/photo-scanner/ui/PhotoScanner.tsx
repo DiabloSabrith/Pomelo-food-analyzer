@@ -18,11 +18,11 @@ export const PhotoScanner: FC = () => {
 
             <PhotoPreview/>
 
-            <div className="fixed top-7 h-12 flex-center left-4">
+            <div className="fixed top-4 h-12 flex-center left-4">
                 <ScannerTypeSelector scannerType={scannerType} setScannerType={setScannerType}/>
             </div>
 
-            <div className="fixed top-7 h-12 w-full flex-center">
+            <div className="fixed top-4 h-12 flex-center left-1/2 -translate-x-1/2">
                 <QuotaBalance/>
             </div>
 

@@ -36,16 +36,20 @@ export const ScannerButton: FC<{ isActive: boolean }> = ({
             )}
             onClick={onClickHandler}
             disabled={isDisabled}
+            aria-label="Сканировать состав"
         >
 
             {/* Solid white blob */}
             <div className="bg-white rounded-full absolute inset-0"></div>
 
             {/* Inactive state - link with camera icon */}
-            <FaCamera className={twJoin(
-                "size-10 z-30 transition-opacity ease-in duration-200",
-                isActive ? "opacity-0" : "opacity-100"
-            )}/>
+            <FaCamera
+                aria-hidden
+                className={twJoin(
+                    "size-10 z-30 transition-opacity ease-in duration-200",
+                    isActive ? "opacity-0" : "opacity-100"
+                )}
+            />
 
             {/* Active Button */}
             <div className={twJoin(
