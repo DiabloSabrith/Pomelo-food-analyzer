@@ -99,6 +99,7 @@ export class AuthService {
         email,
         name,
         avatar,
+        guestId,
     }: OAuthPayload): Promise<User> {
         // Try to find user by provider
         let user = await this.userRepository.findOneByProvider(provider, providerId);
@@ -118,6 +119,7 @@ export class AuthService {
                 user = await this.userRepository.create(new UserEntity({
                     email,
                     password        : '',
+                    originGuestId   : guestId,
                     account         : new AccountEntity({
                         name  : name || undefined,
                         avatar: avatar || undefined,

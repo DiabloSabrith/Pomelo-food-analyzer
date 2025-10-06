@@ -4,4 +4,5 @@ export type OAuthPayload = {
     email: string;
     name: string | null;
     avatar: string | null;
+    guestId: string | undefined;
 }

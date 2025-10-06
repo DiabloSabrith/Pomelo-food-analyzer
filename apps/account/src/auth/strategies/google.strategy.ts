@@ -38,6 +38,7 @@ export class GoogleStrategy extends PassportStrategy(Strategy, 'google') {
             email: emails?.[0].value ?? 'no_email',
             name: displayName,
             avatar: photos?.[0].value ?? '',
+            guestId: req.cookies['guest_id'],
         });
 
         // Pass data from /auth/google to /auth/google/callback
