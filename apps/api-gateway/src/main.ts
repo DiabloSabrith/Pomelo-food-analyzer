@@ -12,12 +12,13 @@ async function bootstrap() {
 
     const configService = app.get(ConfigService);
     const port = configService.get<number>('API_GATEWAY_PORT', 3000);
+    const webUrl = configService.get<string>('WEB_URL', 'http://localhost:8000');
 
     app.useGlobalPipes(new ValidationPipe({ transform: true }));
     app.useGlobalFilters(new AxiosHttpExceptionFilter());
     app.use(cookieParser());
     app.enableCors({
-        origin: ['http://localhost:8000', 'https://pomelo.colorbit.ru', '*'],
+        origin: ['http://localhost:8000', 'https://pomelo.colorbit.ru', webUrl],
         credentials: true,
     });
 
