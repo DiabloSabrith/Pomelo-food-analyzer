@@ -16,13 +16,4 @@ export class ScanModule {
             .apply(proxyMiddlewareFactory(microserviceUrls.scan))
             .forRoutes(...SCAN_PROXY);
     }
-
-    // configure(consumer: MiddlewareConsumer) {
-    //     consumer
-    //         .apply(...SCAN_PROXY.map(route => proxyMiddlewareFactory(route.target)))
-    //         .forRoutes(...SCAN_PROXY.map(route => ({
-    //             path: route.path,
-    //             method: RequestMethod.ALL
-    //         })));
-    // }
 }
