@@ -24,8 +24,6 @@ export const Tooltip: FC<TooltipProps> = memo(({
         };
     }, []);
 
-
-
     return (
         <HeroUITooltip
             content={content}

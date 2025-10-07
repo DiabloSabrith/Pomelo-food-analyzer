@@ -1,8 +1,6 @@
-import { GoogleAuthGuard } from "@account/auth/guards/google-auth.guard";
-import { JwtAuthGuard } from "@account/auth/guards/jwt-auth.guard";
-import { JwtRefreshGuard } from "@account/auth/guards/jwt-refresh.guard";
-import { LocalAuthGuard } from "@account/auth/guards/local-auth.guard";
+import { JwtRefreshGuard, LocalAuthGuard, JwtAuthGuard, GoogleAuthGuard } from "@account/auth/guards";
 import { getDeviceInfo } from "@account/auth/helpers/get-device-info";
+import { EventsService } from "@account/events/events.service";
 import { AuthGuard, GetGuestId, GetUser } from "@app/auth";
 import {
     AccountAuthGuest,
@@ -11,11 +9,11 @@ import {
     AccountRefresh,
     AccountRegister,
     AccountResetPassword,
-    AccountSendResetPassword
+    AccountSendResetPassword,
+    AccountSendEmailConfirmation,
+    AccountConfirm,
+    AccountValidate
 } from "@app/contracts";
-import { AccountConfirm } from "@app/contracts/account/account.confirm";
-import { AccountSendEmailConfirmation } from "@app/contracts/account/account.send-email-confirmation";
-import { AccountValidate } from "@app/contracts/account/account.validate";
 import { User } from "@app/interfaces";
 import {
     Body,
@@ -37,6 +35,7 @@ export class AuthController {
     constructor(
         private readonly authService: AuthService,
         private readonly configService: ConfigService,
+        private readonly eventsService: EventsService,
     ) {
     }
 
@@ -44,7 +43,7 @@ export class AuthController {
     async register(
         @Body() dto: AccountRegister.Request,
         @Req() req: Request,
-        @Res({passthrough: true}) res: Response,
+        @Res({ passthrough: true }) res: Response,
         @GetGuestId() guestId?: string,
     ): Promise<AccountRegister.Response> {
         return this.authService.register({
@@ -58,7 +57,7 @@ export class AuthController {
     @UseGuards(LocalAuthGuard)
     async login(
         @Req() req,
-        @Res({passthrough: true}) res: Response,
+        @Res({ passthrough: true }) res: Response,
     ): Promise<AccountLogin.Response> {
         return this.authService.login({
             user: req.user,
@@ -76,7 +75,7 @@ export class AuthController {
     @UseGuards(GoogleAuthGuard)
     async googleAuthRedirect(
         @Req() req,
-        @Res({passthrough: true}) res: Response,
+        @Res({ passthrough: true }) res: Response,
     ) {
         const result = await this.authService.login({
             user: req.user,
@@ -96,7 +95,7 @@ export class AuthController {
     async loginAsGuest(
         @Body() dto: AccountAuthGuest.Request,
         @Req() req: Request,
-        @Res({passthrough: true}) res: Response,
+        @Res({ passthrough: true }) res: Response,
         @GetGuestId() guestId?: string,
     ): Promise<AccountAuthGuest.Response> {
         // There's already guest id
@@ -116,10 +115,10 @@ export class AuthController {
     @UseGuards(JwtRefreshGuard)
     async refresh(
         @Req() req,
-        @Res({passthrough: true}) res: Response,
+        @Res({ passthrough: true }) res: Response,
     ): Promise<AccountRefresh.Response> {
         return this.authService.refresh({
-            user: req.user,
+            user    : req.user,
             oldToken: req.user.refreshToken,
             ...getDeviceInfo(req)
         }, res);
@@ -128,7 +127,7 @@ export class AuthController {
     @Get('send-email-confirmation')
     @UseGuards(AuthGuard)
     async sendEmailConfirmation(@GetUser() user: User): Promise<AccountSendEmailConfirmation.Response> {
-       return this.authService.sendEmailConfirmation(user);
+        return this.authService.sendEmailConfirmation(user);
     }
 
     @Get('confirm')
@@ -140,7 +139,7 @@ export class AuthController {
 
     @UseGuards(JwtAuthGuard)
     @Get('logout')
-    async logout(@Res({passthrough: true}) res: Response): Promise<AccountLogout.Response> {
+    async logout(@Res({ passthrough: true }) res: Response): Promise<AccountLogout.Response> {
         return this.authService.logout(res);
     }
 
@@ -173,7 +172,7 @@ export class AuthController {
      */
     @UseGuards(JwtAuthGuard)
     @Post('validate')
-    async validate (@GetUser() user: User): Promise<AccountValidate.Response> {
+    async validate(@GetUser() user: User): Promise<AccountValidate.Response> {
         return { user };
     }
 }

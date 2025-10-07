@@ -1,3 +1,2 @@
-export {ScannerButton} from './ui/ScannerButton';
-export {ScannerButtonProvider} from './providers/ScannerButtonProvider';
-// export {ScanButtonDepsContext} from './deps';
+export * from './ui';
+export {ScannerButtonProvider} from './deps';

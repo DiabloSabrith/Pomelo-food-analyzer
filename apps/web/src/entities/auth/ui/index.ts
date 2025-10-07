@@ -1,2 +1,2 @@
 export {SignInWithGoogle} from './SignInWithGoogle'
-export {ProtectedRoute} from './ProtectedRoute'
+export {default as ProtectedRoute} from './ProtectedRoute'

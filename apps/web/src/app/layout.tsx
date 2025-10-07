@@ -32,6 +32,9 @@ export const metadata: Metadata = {
     keywords   : ['анализ состава продуктов', 'анализ состава', 'анализ состава еды', 'анализ состава продуктов питания', 'анализ состава еды онлайн', 'анализ состава еды приложение', 'анализ состава еды сайт', 'анализ состава еды бесплатно', 'анализ состава еды бесплатно онлайн', 'анализ добавок', 'Е добавки', ' Е добавки'],
 };
 
+// Enable PPR to prerender static parts of dynamic pages
+export const experimental_ppr = true;
+
 export default function RootLayout({
     children,
 }: { children: ReactNode }) {

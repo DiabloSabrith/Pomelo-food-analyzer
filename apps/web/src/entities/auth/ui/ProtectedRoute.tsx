@@ -2,10 +2,11 @@
 
 import { authApi } from "@/entities/auth";
 import { ROUTES } from "@/shared/consts";
+import { PageLoader } from "@/shared/ui/loaders/PageLoader";
 import { Permissions, Roles } from "@app/interfaces";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
-import { FC, PropsWithChildren } from "react";
+import { FC, PropsWithChildren, Suspense } from "react";
 
 type ProtectedRouteProps = PropsWithChildren<{
     authOnly?: boolean;
@@ -14,7 +15,7 @@ type ProtectedRouteProps = PropsWithChildren<{
     allowedPermissions?: Permissions[];
 }>;
 
-export const ProtectedRoute: FC<ProtectedRouteProps> = async ({
+const ProtectedRoute: FC<ProtectedRouteProps> = async ({
     children,
     authOnly,
     guestOnly,
@@ -43,3 +44,9 @@ export const ProtectedRoute: FC<ProtectedRouteProps> = async ({
 
     return children;
 }
+
+export default async (props: ProtectedRouteProps) => (
+    <Suspense fallback={<PageLoader />}>
+        <ProtectedRoute {...props} />
+    </Suspense>
+)

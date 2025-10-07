@@ -2,14 +2,14 @@
 import { authApi } from "@/entities/auth";
 import { AuthStoreProvider } from "@/entities/auth/model/AuthStoreProvider";
 import { FullUserProfile } from "@app/interfaces";
-import { FC, PropsWithChildren } from "react";
+import { FC, PropsWithChildren, Suspense } from "react";
 import { cookies } from "next/headers";
 
 /**
  * Server component to fetch current auth user
  * and pass it to AuthStoreProvider.
  */
-export const AuthProvider: FC<PropsWithChildren> = async ({
+const AuthProvider: FC<PropsWithChildren> = async ({
     children,
 }) => {
     // Load initial data for AuthStore
@@ -22,3 +22,16 @@ export const AuthProvider: FC<PropsWithChildren> = async ({
         </AuthStoreProvider>
     );
 }
+
+// Fallback for PPR
+export default async ({ children }: PropsWithChildren) => (
+    <Suspense fallback={
+        <AuthStoreProvider currentUser={null} guestId={null}>
+            {children}
+        </AuthStoreProvider>
+    }>
+        <AuthProvider>
+            {children}
+        </AuthProvider>
+    </Suspense>
+)

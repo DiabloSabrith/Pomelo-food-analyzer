@@ -7,6 +7,7 @@ import { catchError, firstValueFrom, timeout } from "rxjs";
 export class KafkaController implements OnModuleInit {
     private readonly services = [
         'api-gateway',
+        'account',
         'scan',
         'product-analyzer',
         'ingredients-recognition'

@@ -1,5 +1,5 @@
 import { authApi, useAuthStore } from "@/entities/auth";
-import { parseValidationErrors } from "@/shared/api/parse-validation-errors";
+import { getErrorFromResponse, parseValidationErrors } from "@/shared/api/errors";
 import { ROUTES } from "@/shared/consts";
 import { useRouter, useSearchParams } from "next/navigation";
 import React, { useState } from "react";
@@ -62,16 +62,13 @@ export const useLoginForm = () => {
         try {
             await authStore.login({ email, password });
             router.push(redirectUrl);
-        } catch (error: any) {
-            // Handle server-side validation errors
-            if (error.response?.data?.message) {
-                const errorMessages = parseValidationErrors(error.response?.data);
-                setErrors(errorMessages);
-            } else {
-                setErrors({
-                    general: error.message || "Не удалось обработать запрос. Попробуйте позже"
-                });
-            }
+        } catch (err: any) {
+            const error = getErrorFromResponse(err);
+            setErrors({
+                // Show general message only if no field-specific errors
+                general: !error.details ? error.message : '',
+                ...error.details
+            });
         } finally {
             setIsLoading(false);
         }
