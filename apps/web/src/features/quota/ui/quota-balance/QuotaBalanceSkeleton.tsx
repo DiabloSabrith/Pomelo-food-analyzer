@@ -4,7 +4,7 @@ export const QuotaBalanceSkeleton: FC = () => {
 
     return (
         <div className="">
-loaindg
+loading
         </div>
     );
 }

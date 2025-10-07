@@ -17,7 +17,6 @@ export function withUrl(next: NextMiddleware): NextMiddleware {
         const pathname = request.nextUrl.pathname;
         const search = request.nextUrl.search;
         const realUrl = `${protocol}://${host}${pathname}${search}`;
-        console.log(realUrl)
         request.headers.set("x-url", realUrl);
 
         return next(request, event);
