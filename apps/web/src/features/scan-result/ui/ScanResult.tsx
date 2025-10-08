@@ -1,7 +1,16 @@
 'use client';
 
 import { useQuota } from "@/entities/quota";
-import { ADI, Allergens, AiAnalysisWidget, Composition, Ingredients, ProductTags, Scan, ScanType } from "@/entities/scan";
+import {
+    ADI,
+    AiAnalysisWidget,
+    Allergens,
+    Composition,
+    Ingredients,
+    ProductTags,
+    Scan,
+    ScanType
+} from "@/entities/scan";
 import { FC, memo, useState } from 'react';
 import { FaXmark } from "react-icons/fa6";
 import { twJoin } from "tailwind-merge";
@@ -27,7 +36,7 @@ export const ScanResult: FC<ScanResultProps> = memo(({
     const aiAnalysis = scan?.aiAnalysis ?? null;
 
     // Quota permissions
-    const {data} = useQuota();
+    const { data } = useQuota();
     const showAllIngredients = Boolean(data?.quota.showAllIngredients);
     const aiAnalysisAvailable = Boolean(data?.quota.aiAnalysisAvailable);
 
@@ -114,12 +123,12 @@ export const ScanResult: FC<ScanResultProps> = memo(({
                             </section>
 
                             {/* AI Analysis */}
-                            <section className="mt-4">
+                            {aiAnalysis && <section className="mt-4">
                                 <AiAnalysisWidget
                                     aiAnalysis={aiAnalysis}
                                     aiAnalysisAvailable={aiAnalysisAvailable}
                                 />
-                            </section>
+                            </section>}
 
                             {/* List of ingredients with description */}
                             <section className="mt-4">
@@ -131,7 +140,7 @@ export const ScanResult: FC<ScanResultProps> = memo(({
 
                             {/* Composition */}
                             <section className="mt-4 px-2">
-                                <Composition composition={scan.composition} />
+                                <Composition composition={scan.composition}/>
                             </section>
 
                             {/* Disclaimer */}
