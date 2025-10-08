@@ -23,7 +23,9 @@ export const QuotaGuard: FC<PropsWithChildren> = ({ children }) => {
     // Loading state
     if (isLoading) return <PageLoader />;
 
-    if (!data) return <ErrorCard title="Произошла какая-то ошибка" message="Не удалось загрузить часть данных" />
+    if (!data) return <div className="flex-center inset-0 absolute">
+        <ErrorCard title="Произошла какая-то ошибка" message="Не удалось загрузить данные. Попробуйте перезагрузить страницу" />
+    </div>
 
     // If quota is sufficient, show the children
     if (data.quota.balance > 0) return children;
