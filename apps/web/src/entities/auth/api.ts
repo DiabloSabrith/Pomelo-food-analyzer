@@ -19,10 +19,14 @@ export const authApi = {
      * Get current authenticated user profile or null.
      */
     getCurrentUser: async () => {
-        const result = await api.get<AccountCurrentUser.Response>(
-            AccountCurrentUser.path
-        );
-        return result.data;
+        try {
+            const result = await api.get<AccountCurrentUser.Response>(
+                AccountCurrentUser.path
+            );
+            return result.data;
+        } catch (error) {
+            return null;
+        }
     },
 
     // ===== Authentification ===== //
@@ -56,16 +60,6 @@ export const authApi = {
         const result = await api.post<AccountRegister.Response>(
             AccountRegister.path,
             dto
-        );
-        return result.data;
-    },
-
-    /**
-     * Authenticate with Google OAuth.
-     */
-    googleAuth: async () => {
-        const result = await api.get<AccountGoogleAuth.Response>(
-            AccountGoogleAuth.path
         );
         return result.data;
     },

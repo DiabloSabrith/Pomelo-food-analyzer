@@ -11,7 +11,7 @@ export const Header: FC = () => {
             "fixed top-3 left-3 right-3 h-18",
             "bg-white shadow-medium rounded-3xl",
             "flex items-center",
-            "px-2"
+            "px-2 z-2"
         )}>
             <Link href={ROUTES.HOME} className="flex items-center">
                 <Logo className="size-16"/>

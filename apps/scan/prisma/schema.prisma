@@ -30,14 +30,27 @@ model Scan {
   createdAt   DateTime @default(now()) @map("created_at")
 }
 
-/**
- * Table to count scan count for guests.
- * P.S. After registration we change guestId to userId, and can count it using scans.guest_id.
- */
-model GuestScanCounter {
-  id        Int      @id @default(autoincrement())
-  guestId   String   @unique @map("guest_id")
-  scanCount Int      @default(0) @map("scan_count")
+// Quotas for users and guests
+model Quota {
+  id String @id @default(uuid())
+
+  // Identify quota by guest or user id (only one of them is set)
+  userId  String? @unique @map("user_id")
+  guestId String? @unique @map("guest_id")
+
+  // Available scans count
+  balance Int @default(0)
+
+  // Guest - 0, user - 3, subscriber - N
+  dailyRefill Int @default(0) @map("daily_refill")
+
+  // Permissions
+  aiAnalysisAvailable Boolean @default(false) @map("ai_analysis_available")
+  showAllIngredients  Boolean @default(false) @map("show_all_ingredients")
+
   updatedAt DateTime @updatedAt @map("updated_at")
   createdAt DateTime @default(now()) @map("created_at")
+
+  @@index([userId])
+  @@index([guestId])
 }

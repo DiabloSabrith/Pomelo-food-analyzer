@@ -1,7 +1,8 @@
-import { microserviceUrls } from "@app/config";
+import { RequestMethod } from "@nestjs/common";
 
 export const SCAN_PROXY = [
-    { path: '/scans', target: microserviceUrls.scan },
-    { path: '/scans/:scanId', target: microserviceUrls.scan },
-    { path: '/users/:userId/scans', target: microserviceUrls.scan },
+    { path: '/scans', method: RequestMethod.ALL },
+    { path: '/scans/:scanId', method: RequestMethod.ALL },
+    { path: '/users/:userId/scans', method: RequestMethod.ALL },
+    { path: '/quota', method: RequestMethod.ALL },
 ];

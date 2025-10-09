@@ -1,9 +1,6 @@
-import { GuestRepository } from "@account/auth/repositories/guest.repository";
-import { RefreshTokenRepository } from "@account/auth/repositories/refresh-token.repository";
-import { GoogleStrategy } from "@account/auth/strategies/google.strategy";
-import { JwtRefreshStrategy } from "@account/auth/strategies/jwt-refresh.strategy";
-import { JwtStrategy } from "@account/auth/strategies/jwt.strategy";
-import { LocalStrategy } from "@account/auth/strategies/local.strategy";
+import { RefreshTokenRepository, GuestRepository } from "@account/auth/repositories";
+import { JwtRefreshStrategy, JwtStrategy, LocalStrategy, GoogleStrategy } from "@account/auth/strategies";
+import { EventsModule } from "@account/events/events.module";
 import { UserModule } from "@account/user/user.module";
 import { Module } from '@nestjs/common';
 import { JwtModule } from "@nestjs/jwt";
@@ -12,12 +9,13 @@ import { AuthController } from './auth.controller';
 import { AuthService } from './auth.service';
 
 @Module({
-    imports: [
+    imports    : [
         JwtModule.register({}),
+        EventsModule,
         PassportModule,
         UserModule,
     ],
-    providers: [
+    providers  : [
         AuthService,
         RefreshTokenRepository,
         GuestRepository,
@@ -27,6 +25,7 @@ import { AuthService } from './auth.service';
         GoogleStrategy,
     ],
     controllers: [AuthController],
-    exports: [AuthService],
+    exports    : [AuthService],
 })
-export class AuthModule {}
+export class AuthModule {
+}

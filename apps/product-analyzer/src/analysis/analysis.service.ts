@@ -32,6 +32,7 @@ export class AnalysisService {
 
     async analyzeComposition(data: ScanCompositionChanged.Payload) {
         try {
+            // throw new Error('test')
             // Emit the ANALYZING status
             this.emitStatus(data.scanId, ScanStatusChanged.Statuses.ANALYZING);
 
@@ -64,7 +65,6 @@ export class AnalysisService {
             }, 50);
 
             console.warn("Error during analysis:", error);
-            throw new Error(error);
         }
     }
 

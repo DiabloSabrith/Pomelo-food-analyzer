@@ -13,7 +13,6 @@ import manualScannerIcon from "../assets/manual-scanner-green.png";
 
 export const ManualScanner: FC = observer(() => {
 
-    const {} = useManualScannerDeps();
 
     useScannerButton();
 

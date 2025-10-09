@@ -1,2 +1,1 @@
-export {AuthStore} from './auth-store'
-export {AuthProvider} from './AuthProvider'
+export {default as AuthProvider} from './AuthProvider';

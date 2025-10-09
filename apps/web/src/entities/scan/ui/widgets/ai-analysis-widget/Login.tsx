@@ -13,7 +13,7 @@ export const Login: FC = () => {
                 <p>И получите доступ к ИИ Анализу бесплатно!</p>
 
                 <GreenButton className="w-full mt-4" onPress={() => router.push(ROUTES.AUTH_LOGIN)}>
-                    Войти
+                    Создать аккаунт
                 </GreenButton>
             </div>
         </AiAnalysisCard>

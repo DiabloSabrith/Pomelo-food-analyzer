@@ -16,7 +16,7 @@ export const navItems: NavLinkItem[] = [
         component: () => <FaListUl className="size-6" />
     },
     {
-        title: "Сканнер",
+        title: "Сканер",
         link : ROUTES.SCANNER,
         component: ({isActive}) => <ScannerButton isActive={isActive}/>
     },

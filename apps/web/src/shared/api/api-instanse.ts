@@ -37,7 +37,8 @@ api.interceptors.request.use(
     async (config: InternalAxiosRequestConfig) => {
         if (!isServer) return config;
 
-        const { cookies } = await import('next/headers'); // Import only in server components.
+        // TODO: Вынести в отдельный модуль, чтобы не импортить next/headers динамически в каждом запросе
+        const { cookies } = await import('next/headers');
         const cookieString = (await cookies()).toString();
         if (cookieString) config.headers.Cookie = cookieString;
 

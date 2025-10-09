@@ -6,14 +6,16 @@ import { useAuthStore } from "@/entities/auth";
 
 type AIAnalysisProps = PropsWithChildren<{
     aiAnalysis: string | null;
+    aiAnalysisAvailable: boolean;
 }>;
 
-export const AiAnalysisWidget: FC<AIAnalysisProps> = ({ aiAnalysis }) => {
+export const AiAnalysisWidget: FC<AIAnalysisProps> = ({ aiAnalysis, aiAnalysisAvailable }) => {
     const { user } = useAuthStore();
 
     if (!user) return <Login />
 
-    if (!aiAnalysis) return <Unavailable />
+    if (!aiAnalysis || !aiAnalysisAvailable)
+        return <Unavailable />
 
     return <AiAnalysis text={aiAnalysis} />
 };

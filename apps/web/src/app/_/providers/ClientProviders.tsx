@@ -1,4 +1,5 @@
 'use client'
+import { QuotaLoader } from "@/features/quota";
 import { queryClient } from "@/shared/api/query-client";
 import { ComposeChildren } from "@/shared/lib/react";
 import { HeroUIProvider } from "@heroui/system";
@@ -16,6 +17,7 @@ export const ClientProviders: FC<PropsWithChildren> = ({
             <ComposeChildren>
                 <QueryClientProvider client={queryClient}/>
                 <HeroUIProvider navigate={router.push} children={<></>}/>
+                <QuotaLoader />
                 {children}
             </ComposeChildren>
         </>

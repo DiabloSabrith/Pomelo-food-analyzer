@@ -3,6 +3,7 @@ import { getGoogleAuthConfig } from "@account/configs/google-auth.config";
 import { Injectable } from '@nestjs/common';
 import { ConfigService } from "@nestjs/config";
 import { PassportStrategy } from '@nestjs/passport';
+import { Request } from "express";
 import { Profile } from "passport";
 import { Strategy, VerifyCallback } from 'passport-google-oauth2';
 
@@ -18,10 +19,12 @@ export class GoogleStrategy extends PassportStrategy(Strategy, 'google') {
             clientSecret: config.clientSecret,
             callbackURL : config.callbackURL,
             scope       : ['profile', 'email'],
+            passReqToCallback: true,
         });
     }
 
     async validate(
+        req: Request,
         _accessToken: string,
         _refreshToken: string,
         profile: Profile,
@@ -35,8 +38,16 @@ export class GoogleStrategy extends PassportStrategy(Strategy, 'google') {
             email: emails?.[0].value ?? 'no_email',
             name: displayName,
             avatar: photos?.[0].value ?? '',
-        })
+            guestId: req.cookies['guest_id'],
+        });
 
-        done(null, user);
+        // Pass data from /auth/google to /auth/google/callback
+        // There's redirectUrl from GoogleAuthGuard.
+        const state = req.query.state ? JSON.parse(req.query.state as string) : null;
+
+        done(null, {
+            ...user,
+            state,
+        });
     }
 }
