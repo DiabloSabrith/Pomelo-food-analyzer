@@ -14,10 +14,8 @@ export const AiAnalysisWidget: FC<AIAnalysisProps> = ({ aiAnalysis, aiAnalysisAv
 
     if (!user) return <Login />
 
-    // TODO: temporary hide Ai Analysis
     if (!aiAnalysis || !aiAnalysisAvailable)
-        return null;
-        // return <Unavailable />
+        return <Unavailable />
 
     return <AiAnalysis text={aiAnalysis} />
 };

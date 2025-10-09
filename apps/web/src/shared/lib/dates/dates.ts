@@ -1,5 +1,5 @@
 // Today date
-import { formatDate } from "@/shared/lib/dates";
+import { formatDate } from "@/shared/lib/dates/format-date";
 
 const today = new Date();
 today.setHours(0, 0, 0, 0);
@@ -20,6 +20,10 @@ yesterday.setDate(yesterday.getDate() - 1);
 
 // Yesterday string in format d-m-yyyy
 const yesterdayString = formatDate(yesterday, 'd-m-Y');
+
+// Midnight (start of next day)
+const midnight = new Date();
+midnight.setHours(24, 0, 0, 0);
 
 // Current year
 const currentYear = new Date().getFullYear();
@@ -46,6 +50,7 @@ export {
     tomorrowString,
     yesterday,
     yesterdayString,
+    midnight,
     currentYear,
 
     addDays,
