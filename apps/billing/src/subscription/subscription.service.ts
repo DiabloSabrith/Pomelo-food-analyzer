@@ -2,10 +2,14 @@ import { Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '@billing/database/prisma.service';
 import { SubscriptionCreate } from '@app/contracts';
 import { Subscription } from '@app/interfaces';
+import { EventsService } from '@billing/events/events.service';
 
 @Injectable()
 export class SubscriptionService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly eventsService: EventsService,
+  ) {}
 
   // Create a new subscription for the given userId. Business logic lives here.
   async createSubscription(userId: string, dto?: SubscriptionCreate.Request): Promise<Subscription> {
@@ -22,7 +26,7 @@ export class SubscriptionService {
     const expiresAt = new Date(now);
     expiresAt.setMonth(now.getMonth() + 1); // Default to 1 month
 
-    return this.prisma.subscription.create({
+    const subscription = await this.prisma.subscription.create({
       data: {
         userId,
         isActive: true,
@@ -32,6 +36,15 @@ export class SubscriptionService {
         price: 0.0,
       },
     });
+
+    // Emit subscription purchased event
+    this.eventsService.emitSubscriptionPurchasedEvent(
+      subscription.userId,
+      subscription.id,
+      subscription.expiresAt,
+    );
+
+    return subscription;
   }
 
   async getActiveSubscription(userId: string): Promise<Subscription> {
@@ -55,10 +68,20 @@ export class SubscriptionService {
       throw new NotFoundException('Активная подписка не найдена');
     }
 
-    return this.prisma.subscription.update({
+    const deactivatedAt = new Date();
+
+    const updated = await this.prisma.subscription.update({
       where: { id: subscription.id },
-      data: { isActive: false, deactivatedAt: new Date() },
+      data: { isActive: false, deactivatedAt },
     });
+
+    // Emit subscription deactivated event
+    this.eventsService.emitSubscriptionDeactivatedEvent(
+      updated.userId,
+      updated.id,
+      deactivatedAt,
+    );
+
   }
 
   async renewSubscription(userId: string): Promise<Subscription> {
