@@ -18,5 +18,8 @@ export const microserviceUrls = {
     productAnalyzer: `${process.env.PRODUCT_ANALYZER_GATEWAY_HOST || 'localhost'}:${process.env.PRODUCT_ANALYZER_PORT || '3030'}`,
 
     // Url of Ingredients-recognition microservice inside docker network
-    ingredientsRecognition: `${process.env.INGREDIENTS_RECOGNITION_GATEWAY_HOST || 'localhost'}:${process.env.INGREDIENTS_RECOGNITION_PORT || '3002'}`,
+    ingredientsRecognition: `${process.env.INGREDIENTS_RECOGNITION_GATEWAY_HOST || 'localhost'}:${process.env.INGREDIENTS_RECOGNITION_PORT || '3040'}`,
+
+    // Url of Billing microservice inside docker network
+    billing: `${process.env.BILLING_HOST || 'localhost'}:${process.env.BILLING_PORT || '3050'}`,
 }
