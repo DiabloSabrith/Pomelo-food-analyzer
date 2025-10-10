@@ -8,6 +8,7 @@ import { HttpModule } from "@nestjs/axios";
 import { Module } from '@nestjs/common';
 import { ScheduleModule } from "@nestjs/schedule";
 import { AppController } from './app.controller';
+import { SubscriptionModule } from './subscription/subscription.module';
 
 @Module({
     imports: [
@@ -21,6 +22,7 @@ import { AppController } from './app.controller';
         DatabaseModule,
         MetricsModule,
         ConfigModule,
+        SubscriptionModule,
 
     ],
     controllers: [AppController],
