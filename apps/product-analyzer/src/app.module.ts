@@ -9,7 +9,6 @@ import { DatabaseModule } from "@product-analyzer/database/database.module";
 import { IngredientModule } from "@product-analyzer/ingredient/ingredient.module";
 import { AnalysisModule } from './analysis/analysis.module';
 import { AppController } from './app.controller';
-import { AppService } from './app.service';
 
 @Module({
     imports: [
@@ -25,6 +24,5 @@ import { AppService } from './app.service';
         IngredientModule,
     ],
     controllers: [AppController],
-    providers: [AppService],
 })
 export class AppModule {}

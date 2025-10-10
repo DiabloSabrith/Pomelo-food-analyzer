@@ -10,7 +10,8 @@ export class KafkaController implements OnModuleInit {
         'account',
         'scan',
         'product-analyzer',
-        'ingredients-recognition'
+        'ingredients-recognition',
+        'billing'
     ];
 
     constructor(

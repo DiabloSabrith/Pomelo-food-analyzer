@@ -1,0 +1,1 @@
+export {bootstrapMicroservice} from './bootstrap-microservice';
