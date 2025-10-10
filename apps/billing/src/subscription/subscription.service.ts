@@ -1,6 +1,6 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '@billing/database/prisma.service';
-import { SubscriptionCreate } from '@app/contracts';
+import { BillingCreateSubscription } from '@app/contracts';
 import { Subscription } from '@app/interfaces';
 import { EventsService } from '@billing/events/events.service';
 
@@ -12,7 +12,7 @@ export class SubscriptionService {
   ) {}
 
   // Create a new subscription for the given userId. Business logic lives here.
-  async createSubscription(userId: string, dto?: SubscriptionCreate.Request): Promise<Subscription> {
+  async createSubscription(userId: string, dto?: BillingCreateSubscription.Request): Promise<Subscription> {
     // Simple model: if an active subscription exists, return it
     const existing = await this.prisma.subscription.findFirst({
       where: { userId, isActive: true },
