@@ -2,10 +2,10 @@ import { Body, Controller, Get, HttpCode, Patch, Post, UseGuards } from '@nestjs
 import { SubscriptionService } from './subscription.service';
 import { AuthGuard, GetUserId } from '@app/auth';
 import {
-  SubscriptionCreate,
-  SubscriptionGetMy,
-  SubscriptionDeactivate,
-  SubscriptionRenew,
+  BillingCreateSubscription,
+  BillingGetMySubscription,
+  BillingDeactivateSubscription,
+  BillingRenewSubscription,
 } from '@app/contracts';
 
 @Controller('subscriptions')
@@ -17,30 +17,32 @@ export class SubscriptionController {
   @Post()
   @HttpCode(200)
   async createSubscription(
-    @Body() dto: SubscriptionCreate.Request,
+    @Body() dto: BillingCreateSubscription.Request,
     @GetUserId() userId: string,
-  ): Promise<SubscriptionCreate.Response> {
+  ): Promise<BillingCreateSubscription.Response> {
     const subscription = await this.subscriptionService.createSubscription(userId, dto);
 
     return { subscription };
   }
 
   // Get current subscription of the user
-  @Get('my')
-  async getMySubscription(@GetUserId() userId: string): Promise<SubscriptionGetMy.Response> {
+  @Get('me')
+  async getMySubscription(@GetUserId() userId: string): Promise<BillingGetMySubscription.Response> {
     const subscription = await this.subscriptionService.getActiveSubscription(userId);
 
     return { subscription };
   }
 
+  // Deactivate user's active subscription
   @Patch('deactivate')
-  async deactivateSubscription(@GetUserId() userId: string): Promise<SubscriptionDeactivate.Response> {
+  async deactivateSubscription(@GetUserId() userId: string): Promise<BillingDeactivateSubscription.Response> {
     const subscription = await this.subscriptionService.deactivateSubscription(userId);
     return { subscription };
   }
 
+  // Renew user's active subscription
   @Patch('renew')
-  async renewSubscription(@GetUserId() userId: string): Promise<SubscriptionRenew.Response> {
+  async renewSubscription(@GetUserId() userId: string): Promise<BillingRenewSubscription.Response> {
     const subscription = await this.subscriptionService.renewSubscription(userId);
     return { subscription };
   }
