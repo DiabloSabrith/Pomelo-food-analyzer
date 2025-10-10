@@ -5,7 +5,6 @@ import {
   BillingCreateSubscription,
   BillingGetMySubscription,
   BillingDeactivateSubscription,
-  BillingRenewSubscription,
 } from '@app/contracts';
 
 @Controller('subscriptions')
@@ -20,13 +19,13 @@ export class SubscriptionController {
     @Body() dto: BillingCreateSubscription.Request,
     @GetUserId() userId: string,
   ): Promise<BillingCreateSubscription.Response> {
-    const subscription = await this.subscriptionService.createSubscription(userId, dto);
+    const subscription = await this.subscriptionService.createSubscription(userId);
 
     return { subscription };
   }
 
   // Get current subscription of the user
-  @Get('me')
+  @Get('my')
   async getMySubscription(@GetUserId() userId: string): Promise<BillingGetMySubscription.Response> {
     const subscription = await this.subscriptionService.getActiveSubscription(userId);
 
@@ -37,13 +36,6 @@ export class SubscriptionController {
   @Patch('deactivate')
   async deactivateSubscription(@GetUserId() userId: string): Promise<BillingDeactivateSubscription.Response> {
     const subscription = await this.subscriptionService.deactivateSubscription(userId);
-    return { subscription };
-  }
-
-  // Renew user's active subscription
-  @Patch('renew')
-  async renewSubscription(@GetUserId() userId: string): Promise<BillingRenewSubscription.Response> {
-    const subscription = await this.subscriptionService.renewSubscription(userId);
     return { subscription };
   }
 }
