@@ -7,11 +7,7 @@ import { useCallback } from "react";
  * Hook to manually refetch quota data.
  */
 export const useRefetchQuota = () => {
-    return useCallback(() => {
-        return queryClient.refetchQueries({
-            queryKey: quotaQueries.getQuota().queryKey,
-        });
-    }, []);
+    return useCallback(refetchQuota, []);
 };
 
 export const refetchQuota = () => {
