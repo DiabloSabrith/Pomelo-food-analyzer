@@ -11,6 +11,7 @@ const ConfigSchema = z.object({
     SCAN_DB_NAME            : z.string(),
     PRODUCT_ANALYZER_DB_NAME: z.string(),
     ACCOUNT_DB_NAME         : z.string(),
+    BILLING_DB_NAME         : z.string(),
 
     // S3 settings
     S3_ENDPOINT   : z.url(),
@@ -35,6 +36,8 @@ const ConfigSchema = z.object({
     PRODUCT_ANALYZER_PORT       : z.coerce.number().int().min(1).max(65535),
     INGREDIENTS_RECOGNITION_HOST: z.url(),
     INGREDIENTS_RECOGNITION_PORT: z.coerce.number().int().min(1).max(65535),
+    BILLING_HOST                : z.url(),
+    BILLING_PORT                : z.coerce.number().int().min(1).max(65535),
 
     // Kafka
     KAFKA_BROKER: z.string(),

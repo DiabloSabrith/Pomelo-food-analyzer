@@ -41,14 +41,14 @@ export async function bootstrapMicroservice(options: BootstrapOptions) {
     const webUrl = configService.get<string>('WEB_URL', 'http://localhost:8000');
 
     // ===== CORS =====
-    if (options.useCors)
+    if (useCors)
         app.enableCors({
             origin     : ['http://localhost:8000', 'https://pomelo.colorbit.ru', webUrl],
             credentials: true,
         });
 
     // ===== Class-validator =====
-    if (options.useValidationPipe)
+    if (useValidationPipe)
         app.useGlobalPipes(new ValidationPipe({
             transform       : true, // Automatically transform payloads to DTO classes
             transformOptions: { enableImplicitConversion: true }, // Transform types without @Type decorator
@@ -60,7 +60,7 @@ export async function bootstrapMicroservice(options: BootstrapOptions) {
         }));
 
     // ===== Cookie parser ======
-    if (options.useCookieParser)
+    if (useCookieParser)
         app.use(cookieParser());
 
     // ===== Custom setup (user-defined) =====

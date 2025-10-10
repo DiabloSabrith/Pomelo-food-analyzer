@@ -2,19 +2,17 @@ import { PingContract } from "@app/kafka";
 import { MailService } from "@app/mail";
 import { Controller, Get } from '@nestjs/common';
 import { MessagePattern } from "@nestjs/microservices";
-import { AppService } from './app.service';
 
 @Controller()
 export class AppController {
     constructor(
-        private readonly appService: AppService,
         private readonly mailService: MailService,
     ) {
     }
 
     @Get()
     getHello(): string {
-        return this.appService.getHello();
+        return `Hi! It's Account microservice`;
     }
 
     @MessagePattern(PingContract.getTopic('account'))
