@@ -1,7 +1,7 @@
 import { AcrobaticLoader } from "@/shared/ui/loaders/AcrobaticLoader";
-import { FC } from 'react';
+import { FC, memo } from 'react';
 
-export const PageLoader: FC = () => {
+export const PageLoader: FC = memo(() => {
 
     return (
         <div
@@ -26,4 +26,4 @@ export const PageLoader: FC = () => {
             </p>
         </div>
     );
-}
+});

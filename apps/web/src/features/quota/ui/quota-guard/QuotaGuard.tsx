@@ -24,15 +24,20 @@ export const QuotaGuard: FC<PropsWithChildren> = ({ children }) => {
     if (isLoading) return <PageLoader />;
 
     if (!data) return <div className="flex-center inset-0 absolute">
-        <ErrorCard title="Произошла какая-то ошибка" message="Не удалось загрузить данные. Попробуйте перезагрузить страницу" />
+        <ErrorCard
+            title="Произошла какая-то ошибка"
+            message="Не удалось загрузить данные. Попробуйте перезагрузить страницу"
+            buttonText="Попробовать ещё раз"
+            onPress={() => location.reload()}
+        />
     </div>
 
     // If quota is sufficient, show the children
     if (data.quota.balance > 0) return children;
 
     // Message for users with account
-    if (data.quota.userId) return <UserInsufficientQuota />;
+    if (data.quota.userId) return <UserInsufficientQuota/>;
 
     // Message for guest users
-    return <GuestInsufficientQuota />;
+    return <GuestInsufficientQuota/>;
 }
