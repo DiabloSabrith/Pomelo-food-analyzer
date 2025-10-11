@@ -6,7 +6,7 @@ export const quotaQueries = {
         queryKey: ['quota'],
         queryFn: quotaApi.getQuota,
         staleTime: 1000 * 60 * 5, // 5 minutes
-        retry: false, // Don't retry on 401
+        retry: 3,
     }),
 };
 
