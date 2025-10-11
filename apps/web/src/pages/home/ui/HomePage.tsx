@@ -6,10 +6,10 @@ import { Header } from '@/shared/ui/layout/Header';
 
 export const HomePage: NextPage = ({}) => {
     return (
-        <>
+        <div>
             <Header/>
             <Hero/>
             <Info/>
-        </>
+        </div>
     );
 };

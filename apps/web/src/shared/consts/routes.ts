@@ -4,6 +4,13 @@ export const ROUTES = {
     HISTORY      : '/history',
     SCANNER      : '/scanner',
     PROFILE      : '/profile',
+    MENU         : '/menu',
+
+    SUBSCRIPTION   : '/subscription',
+
+    DIET_SETTINGS  : '/diet/settings',
+    GLOSSARY       : '/glossary',
+
 
     SUBSCRIPTION   : '/subscription',
 

@@ -1,5 +1,6 @@
 import { ScannerButton } from "@/features/scan-button";
 import { ROUTES } from "@/shared/consts";
+import { History } from "lucide-react";
 import { ReactNode } from "react";
 import { FaListUl, FaUser } from "react-icons/fa6";
 
@@ -13,7 +14,7 @@ export const navItems: NavLinkItem[] = [
     {
         title: "История",
         link : ROUTES.HISTORY,
-        component: () => <FaListUl className="size-6" />
+        component: () => <History className="size-6" />
     },
     {
         title: "Сканер",
@@ -22,7 +23,7 @@ export const navItems: NavLinkItem[] = [
     },
     {
         title: "Профиль",
-        link : ROUTES.PROFILE,
-        component: () => <FaUser className="size-6" />
+        link : ROUTES.MENU,
+        component: () => <FaListUl className="size-6" />
     }
 ];
