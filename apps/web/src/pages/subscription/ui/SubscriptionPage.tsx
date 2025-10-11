@@ -1,8 +1,6 @@
-'use client'
-import { GreenButton } from "@/shared/ui/buttons";
+import { BuySubscriptionButton } from "@/features/buy-subscription";
 import { Fullscreen } from "@/shared/ui/fullscreen";
 import { CloseButton } from "@/shared/ui/back-button";
-import { Button } from "@heroui/button";
 import { Card, CardBody } from "@heroui/card";
 import { Chip } from "@heroui/chip";
 import { NextPage } from 'next';
@@ -14,7 +12,7 @@ export const SubscriptionPage: NextPage = ({}) => {
     return (
         <Fullscreen>
             <div className="relative flex flex-col items-center justify-between min-h-svh bg-gradient-to-b from-black via-zinc-950 to-zinc-900 text-white overflow-y-auto">
-                <CloseButton className="fixed top-6 left-6 z-10 bg-black/10" />
+                <CloseButton className="absolute top-6 left-6 z-10 bg-black/10" />
 
                 {/* Highlight  */}
                 <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(0,255,120,0.2),transparent_70%)] pointer-events-none" />
@@ -90,14 +88,8 @@ export const SubscriptionPage: NextPage = ({}) => {
                 </div>
 
                 {/* Fixed button */}
-                <div className="fixed bottom-0 left-0 w-full px-6 pb-6 bg-gradient-to-t from-black via-black/70 to-transparent backdrop-blur-sm">
-                    <Button
-                       fullWidth
-                       size="lg"
-                       className="bg-gradient-to-r from-green-400 to-emerald-500 text-black font-semibold text-base shadow-[0_0_25px_rgba(0,255,150,0.25)]"
-                    >
-                        Получить Pomelo Plus бесплатно
-                    </Button>
+                <div className="absolute bottom-0 left-0 w-full px-6 pb-6 bg-gradient-to-t from-black via-black/70 to-transparent backdrop-blur-sm">
+                    <BuySubscriptionButton />
                     <p className="text-[10px] text-center text-pretty text-white/50 mt-3">
                         После завершения бета-теста подписка отключится автоматически.
                     </p>
