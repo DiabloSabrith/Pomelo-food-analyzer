@@ -46,14 +46,10 @@ export class SubscriptionService {
         return subscription;
     }
 
-    async getActiveSubscription(userId: string): Promise<Subscription> {
+    async getActiveSubscription(userId: string): Promise<Subscription | null> {
         const subscription = await this.prisma.subscription.findFirst({
             where: { userId, isActive: true },
         });
-
-        if (!subscription) {
-            throw new NotFoundException('Активная подписка не найдена');
-        }
 
         return subscription;
     }

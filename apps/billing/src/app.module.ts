@@ -22,8 +22,8 @@ import { SubscriptionModule } from './subscription/subscription.module';
         DatabaseModule,
         MetricsModule,
         ConfigModule,
-        SubscriptionModule,
 
+        SubscriptionModule,
     ],
     controllers: [AppController],
 })

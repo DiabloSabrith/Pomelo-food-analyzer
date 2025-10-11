@@ -1,3 +1,4 @@
+import { BillingModule } from "@api-gateway/billing/billing.module";
 import { ConfigModule } from "@app/config/config.module";
 import { HealthModule } from "@app/health";
 import { KafkaModule } from "@app/kafka";
@@ -21,6 +22,7 @@ import { AccountModule } from './account/account.module';
         ScanModule,
         StorageModule,
         AccountModule,
+        BillingModule,
     ],
     controllers: [AppController],
 })
