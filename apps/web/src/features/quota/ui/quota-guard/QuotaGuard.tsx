@@ -4,7 +4,6 @@ import { GuestInsufficientQuota } from "@/features/quota/ui/quota-guard/GuestIns
 import { UserInsufficientQuota } from "@/features/quota/ui/quota-guard/UserInsufficientQuota";
 import { useScannerButtonDeps } from "@/features/scan-button/deps";
 import { ErrorCard } from "@/shared/ui/error/ErrorCard";
-import { PageLoader } from "@/shared/ui/loaders/PageLoader";
 import { FC, PropsWithChildren, useEffect } from 'react';
 
 export const QuotaGuard: FC<PropsWithChildren> = ({ children }) => {
@@ -20,8 +19,8 @@ export const QuotaGuard: FC<PropsWithChildren> = ({ children }) => {
         }
     }, [balance, setScannerButtonType]);
 
-    // Loading state
-    if (isLoading) return <PageLoader />;
+    // Loading state - just show the children (which should include a loader)
+    if (isLoading) return children;
 
     if (!data) return <div className="flex-center inset-0 absolute">
         <ErrorCard
