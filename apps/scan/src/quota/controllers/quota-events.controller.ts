@@ -1,4 +1,9 @@
-import { AccountUserCreated, ScanStatusChanged } from "@app/contracts";
+import {
+    AccountUserCreated,
+    BillingSubscriptionDeactivated,
+    BillingSubscriptionPurchased,
+    ScanStatusChanged
+} from "@app/contracts";
 import {
     Controller,
 } from '@nestjs/common';
@@ -16,5 +21,15 @@ export class QuotaEventsController {
     @EventPattern(ScanStatusChanged.topic)
     handleOrderStatusChanged(data: ScanStatusChanged.Payload) {
         this.quotaEventsService.handleScanStatusChanged(data);
+    }
+
+    @EventPattern(BillingSubscriptionPurchased.topic)
+    handleBuySubscription(data: BillingSubscriptionPurchased.Payload) {
+        this.quotaEventsService.handleBuySubscription(data);
+    }
+
+    @EventPattern(BillingSubscriptionDeactivated.topic)
+    handleDeactivateSubscription(data: BillingSubscriptionPurchased.Payload) {
+        this.quotaEventsService.handleDeactivateSubscription(data);
     }
 }
