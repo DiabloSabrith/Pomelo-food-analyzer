@@ -1,6 +1,5 @@
 import { ROUTES } from "@/shared/consts";
 import { GreenButton } from "@/shared/ui/buttons/GreenButton";
-import { FaArrowDown } from "react-icons/fa";
 import { Link } from "@heroui/link";
 import { NextPage } from 'next';
 import React from "react";
