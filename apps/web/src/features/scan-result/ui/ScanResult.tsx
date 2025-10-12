@@ -36,9 +36,9 @@ export const ScanResult: FC<ScanResultProps> = memo(({
     const aiAnalysis = scan?.aiAnalysis ?? null;
 
     // Quota permissions
-    const { data } = useQuota();
-    const showAllIngredients = Boolean(data?.quota.showAllIngredients);
-    const aiAnalysisAvailable = Boolean(data?.quota.aiAnalysisAvailable);
+    const { data: quota } = useQuota();
+    const showAllIngredients = Boolean(quota?.showAllIngredients);
+    const aiAnalysisAvailable = Boolean(quota?.aiAnalysisAvailable);
 
     return (
         <Drawer.Root

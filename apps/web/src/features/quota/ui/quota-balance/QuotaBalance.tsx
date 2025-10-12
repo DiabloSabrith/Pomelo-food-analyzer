@@ -3,29 +3,37 @@
 import { useQuota } from "@/entities/quota";
 import { Popover, PopoverContent, PopoverTrigger, Skeleton } from "@heroui/react";
 import React, { FC } from 'react';
+import { IoInfinite } from "react-icons/io5";
 import { twJoin } from "tailwind-merge";
 import { Tariff } from "./tariffs";
 
 export const QuotaBalance: FC = () => {
-    const { data, isLoading } = useQuota();
-    
+    const { data: quota, isLoading } = useQuota();
+
     return (
-        <Popover placement="bottom" size="lg" isTriggerDisabled={!data} offset={20}>
+        <Popover placement="bottom" size="lg" isTriggerDisabled={!quota} offset={20}>
             <PopoverTrigger>
                 <div className="cursor-pointer">
-                    {data && <div className={twJoin(
+                    {quota && <div className={twJoin(
                         "px-3 py-1 h-7.5 rounded-full bg-black/40 backdrop-blur-sm text-sm w-max",
-                        data.quota.balance === 0 ? "text-accent-coral" : "text-white"
+                        "flex items-start gap-1.5",
+                        quota.balance === 0 ? "text-accent-coral" : "text-white"
                     )}>
-                        Сканов осталось: {data.quota.balance}
+                        <span>Сканов осталось:</span>
+                        {
+                            quota.balance > 50
+                                ? <IoInfinite size={20}/>
+                                : <span>{quota.balance}</span>
+                        }
                     </div>}
 
                     {isLoading && <Skeleton className="h-7 w-40 rounded-full bg-black/50"/>}
                 </div>
             </PopoverTrigger>
-            <PopoverContent className="w-xs bg-black/50 starting:backdrop-blur-none delay-200 duration-500 tarnsition-all backdrop-blur-sm text-white rounded-2xl">
-                {data
-                    ? <Tariff quota={data.quota}/>
+            <PopoverContent
+                className="w-xs bg-black/50 starting:backdrop-blur-none delay-200 duration-500 tarnsition-all backdrop-blur-sm text-white rounded-2xl">
+                {quota
+                    ? <Tariff quota={quota}/>
                     : <p className="text-accent-coral text-cetner">
                         Не удалось загрузить данные. <br/>
                         Попробуйте перезагрузить страницу

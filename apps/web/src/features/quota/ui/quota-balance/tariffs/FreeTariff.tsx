@@ -36,7 +36,7 @@ export const FreeTariff: FC<FreeTariffProps> = ({ quota }) => {
                 </div>
                 <div className="flex items-start gap-3 text-sm text-gray-300">
                     <IoCheckmarkCircle className="text-accent-green mt-0.5 flex-shrink-0" size={18} />
-                    <span>Нейро-анализ состава ✨</span>
+                    <span>Нейро-анализ состава</span>
                 </div>
                 <div className="flex items-start gap-3 text-sm text-gray-300">
                     <IoCheckmarkCircle className="text-accent-green mt-0.5 flex-shrink-0" size={18} />
