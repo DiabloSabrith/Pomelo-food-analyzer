@@ -1,7 +1,7 @@
 import { ScannerButton } from "@/features/scan-button";
 import { ROUTES } from "@/shared/consts";
-import { History } from "lucide-react";
 import { ReactNode } from "react";
+import { FaHistory } from "react-icons/fa";
 import { FaListUl, FaUser } from "react-icons/fa6";
 
 export type NavLinkItem = {
@@ -14,7 +14,7 @@ export const navItems: NavLinkItem[] = [
     {
         title: "История",
         link : ROUTES.HISTORY,
-        component: () => <History className="size-6" />
+        component: () => <FaHistory className="size-6" />
     },
     {
         title: "Сканер",
