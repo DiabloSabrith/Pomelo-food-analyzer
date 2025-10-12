@@ -10,7 +10,7 @@ export const QuotaBalance: FC = () => {
     const { data, isLoading } = useQuota();
     
     return (
-        <Popover placement="bottom" size="lg" isTriggerDisabled={!data}>
+        <Popover placement="bottom" size="lg" isTriggerDisabled={!data} offset={20}>
             <PopoverTrigger>
                 <div className="cursor-pointer">
                     {data && <div className={twJoin(
@@ -23,8 +23,14 @@ export const QuotaBalance: FC = () => {
                     {isLoading && <Skeleton className="h-7 w-40 rounded-full bg-black/50"/>}
                 </div>
             </PopoverTrigger>
-            <PopoverContent className="w-xs mt-4 bg-black/50 backdrop-blur-sm text-white rounded-2xl">
-                {data ? <Tariff quota={data.quota}/> : <p className="text-accent-coral text-cetner">Не удалось загрузить данные. <br/> Попробуйте перезагрузить страницу</p>}
+            <PopoverContent className="w-xs bg-black/50 starting:backdrop-blur-none delay-200 duration-500 tarnsition-all backdrop-blur-sm text-white rounded-2xl">
+                {data
+                    ? <Tariff quota={data.quota}/>
+                    : <p className="text-accent-coral text-cetner">
+                        Не удалось загрузить данные. <br/>
+                        Попробуйте перезагрузить страницу
+                    </p>
+                }
             </PopoverContent>
         </Popover>
     );
