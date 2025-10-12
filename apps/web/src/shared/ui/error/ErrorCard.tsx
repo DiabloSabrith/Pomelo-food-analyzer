@@ -25,7 +25,7 @@ export const ErrorCard: FC<ErrorModalProps> = ({
     href
 }) => {
     return (
-        <Card className="mx-4 w-full py-3 px-2 max-w-xs rounded-3xl">
+        <Card className="w-full py-2 px-2 max-w-xs rounded-3xl">
             <CardBody className="flex items-center leading-6">
                 <Image
                     src={warningIcon}

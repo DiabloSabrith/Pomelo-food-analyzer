@@ -7,10 +7,10 @@ import { ErrorCard } from "@/shared/ui/error/ErrorCard";
 import { FC, PropsWithChildren, useEffect } from 'react';
 
 export const QuotaGuard: FC<PropsWithChildren> = ({ children }) => {
-    const { data, isLoading } = useQuota();
+    const { data: quota, isLoading } = useQuota();
     const { setButtonType: setScannerButtonType } = useScannerButtonDeps();
 
-    const balance = data?.quota.balance;
+    const balance = quota?.balance;
 
     // Disable the scan button if quota is insufficient
     useEffect(() => {
@@ -22,7 +22,7 @@ export const QuotaGuard: FC<PropsWithChildren> = ({ children }) => {
     // Loading state - just show the children (which should include a loader)
     if (isLoading) return children;
 
-    if (!data) return <div className="flex-center inset-0 absolute">
+    if (!quota) return <div className="flex-center inset-0 absolute">
         <ErrorCard
             title="Произошла какая-то ошибка"
             message="Не удалось загрузить данные. Попробуйте перезагрузить страницу"
@@ -32,10 +32,10 @@ export const QuotaGuard: FC<PropsWithChildren> = ({ children }) => {
     </div>
 
     // If quota is sufficient, show the children
-    if (data.quota.balance > 0) return children;
+    if (quota.balance > 0) return children;
 
     // Message for users with account
-    if (data.quota.userId) return <UserInsufficientQuota/>;
+    if (quota.userId) return <UserInsufficientQuota/>;
 
     // Message for guest users
     return <GuestInsufficientQuota/>;
