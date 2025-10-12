@@ -24,17 +24,12 @@ export const MenuPage = observer(() => {
         authStore.logout()
     }
 
-    
-
     return (
         <div className="min-h-screen p-6 pb-24">
             
             <div className="mx-auto max-w-3xl">
                 {/* User Header */}
-                <motion.div
-                    initial={{ opacity: 0, y: -20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5 }}
+                <motion.div variants={container} initial="hidden" animate="show"
                     className="mb-8 flex items-center justify-between rounded-2xl bg-white p-6 shadow-sm sm:flex-row flex-col"
                     >
                     
@@ -71,17 +66,17 @@ export const MenuPage = observer(() => {
 
                                         <div className="flex items-start justify-between w-full sm:w-auto">
                                             <PlugInBackButton />
-                                            <Image className="sm:size-16 size-30 rounded-full sm:hidden block " src={authStore.user?.avatar || noUserImage} alt="avatar"/>
+                                            <Image className="sm:size-16 size-30 rounded-full sm:hidden block " src={authStore.user?.account.avatar || noUserImage} alt="avatar"/>
                                             <div className="w-12 sm:hidden block"></div>
                                         </div>
                                         <div className="flex flex-col sm:items-start items-center ">
-                                            <h1 className="text-2xl font-bold text-primary-dark text-center text-left">{authStore.user?.name || authStore.user?.username}</h1>
+                                            <h1 className="text-2xl font-bold text-primary-dark text-center text-left">{authStore.user?.account.name || ""}</h1>
                                             <p className="text-muted-foreground text-center text-left">{authStore.user?.email}</p>
                                             <p className="text-accent-green cursor-pointer" onClick={handleLogout}>Выйти</p>
                                         </div>
                                     </div>
 
-                                    <Image className="sm:size-16 size-25 rounded-full sm:block hidden " src={authStore.user?.avatar || noUserImage} alt="avatar"/>
+                                    <Image className="sm:size-16 size-25 rounded-full sm:block hidden " src={authStore.user?.account.avatar || noUserImage} alt="avatar"/>
                                     
                                 </div>
                                 
