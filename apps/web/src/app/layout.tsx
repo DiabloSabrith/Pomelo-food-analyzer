@@ -3,6 +3,7 @@ import { AppProvider } from "@/app/_/providers/AppProvider";
 import { initializeMobx } from "@/shared/lib/mobx";
 import { YandexMetrikaLoader } from "@/shared/yandex-metrika";
 import { Layout } from "@/widgets/layout";
+import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 import type { Metadata } from 'next';
 import './_/styles/globals.scss';
 import { Inter, Nunito } from "next/font/google";

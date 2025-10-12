@@ -10,6 +10,7 @@ export const AcrobaticLoader: FC = memo(() => {
             width="128px"
             height="256px"
             xmlns="http://www.w3.org/2000/svg"
+            style={{ willChange: 'auto' }}
         >
             <defs>
                 <linearGradient id="acrobatic-loader-grad1" x1="0" y1="0" x2="0" y2="1">
@@ -32,3 +33,5 @@ export const AcrobaticLoader: FC = memo(() => {
         </svg>
     );
 });
+
+AcrobaticLoader.displayName = 'AcrobaticLoader';

@@ -13,7 +13,7 @@ export const UserInsufficientQuota: FC = () => {
             <ErrorCard
                 title="На сегодня всё"
                 message="У вас закончился лимит сканирований на сегодня. Приходите завтра или оформите подписку, чтобы сканировать продукты без ограничений!"
-                buttonText="Что входит в подписку"
+                buttonText="Оформить Pomelo Plus"
                 href={ROUTES.SUBSCRIPTION}
             />
         </div>

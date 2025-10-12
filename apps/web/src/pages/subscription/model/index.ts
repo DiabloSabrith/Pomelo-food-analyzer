@@ -1,0 +1,1 @@
+export {generateSubscriptionMetadata} from './subscription-metadata';

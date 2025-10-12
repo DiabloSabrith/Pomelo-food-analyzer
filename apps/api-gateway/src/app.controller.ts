@@ -1,18 +1,18 @@
 import { PingContract } from "@app/kafka";
 import { Controller, Get, Inject } from '@nestjs/common';
-import { ConfigService } from "@nestjs/config";
 import { ClientKafka, MessagePattern } from "@nestjs/microservices";
 import { firstValueFrom } from "rxjs";
-import { AppService } from './app.service';
 
 @Controller()
 export class AppController {
     constructor(
-        private readonly apiGatewayService: AppService,
         @Inject('KAFKA_SERVICE') private readonly kafkaService: ClientKafka,
-        private readonly configService: ConfigService,
-        // private readonly kafkaService: ClientKafka,
     ) {
+    }
+
+    @Get()
+    getHello() {
+        return `Hi! It's Api-gateway microservice`;
     }
 
     @MessagePattern(PingContract.getTopic('api-gateway'))
@@ -22,11 +22,6 @@ export class AppController {
             service    : data.serviceName,
             requestTime: Date.now() - data.startTime + 'ms'
         };
-    }
-
-    @Get()
-    getHello() {
-        return this.apiGatewayService.getHello();
     }
 
     @Get('/kafka-status')

@@ -1,4 +1,4 @@
-import { ScanStatusChanged } from "@app/contracts";
+import { BillingSubscriptionDeactivated, BillingSubscriptionPurchased, ScanStatusChanged } from "@app/contracts";
 import { Injectable } from '@nestjs/common';
 import { QuotaEntity } from "@scan/quota/entities";
 import { QuotaRepository } from "@scan/quota/repositories";
@@ -41,6 +41,36 @@ export class QuotaEventsService {
 
         // Refund balance
         const quotaEntity = new QuotaEntity(quota).refundScan();
+        await this.quotaRepository.update(quotaEntity);
+    }
+
+    /**
+     * Handle event when user buys a subscription,
+     * setting quota to the subscription's quota.
+     */
+    async handleBuySubscription(data: BillingSubscriptionPurchased.Payload) {
+        // Find quota in db
+        const quota = await this.quotaService.getOrCreateQuota({
+            userId: data.userId
+        });
+
+        // Change quota to the subscription's quota
+        const quotaEntity = new QuotaEntity(quota).initAsSubscriber();
+        await this.quotaRepository.update(quotaEntity);
+    }
+
+    /**
+     * Handle event when user's subscription deactivated,
+     * setting quota to the user's quota.
+     */
+    async handleDeactivateSubscription(data: BillingSubscriptionDeactivated.Payload) {
+        // Find quota in db
+        const quota = await this.quotaService.getOrCreateQuota({
+            userId: data.userId
+        });
+
+        // Change quota to the subscription's quota
+        const quotaEntity = new QuotaEntity(quota).initAsUser();
         await this.quotaRepository.update(quotaEntity);
     }
 }

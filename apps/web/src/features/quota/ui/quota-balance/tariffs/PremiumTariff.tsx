@@ -24,7 +24,8 @@ export const PremiumTariff: FC<PremiumTariffProps> = ({ quota }) => {
             </div>
 
             <div
-                className="bg-gradient-to-br from-yellow-500/10 via-orange-500/10 to-pink-500/10 rounded-2xl p-4 mb-4 border border-yellow-500/20">
+                className="bg-gradient-to-br from-yellow-500/10 via-orange-500/10 to-pink-500/10 rounded-2xl p-4 mb-4 border border-yellow-500/20"
+            >
                 <div className="space-y-3">
                     <div className="flex items-start gap-3 text-sm">
                         <IoInfinite className="text-yellow-400 mt-0.5 flex-shrink-0" size={20}/>

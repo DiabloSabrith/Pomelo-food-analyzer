@@ -21,17 +21,35 @@
     "strictBindCallApply": false,
     "noFallthroughCasesInSwitch": false,
     "paths": {
+      "@api-gateway/*": [
+        "apps/api-gateway/src/*"
+      ],
       "@account/*": [
         "apps/account/src/*"
       ],
-      "@api-gateway/*": [
-        "apps/api-gateway/src/*"
+      "@product-analyzer/*": [
+        "apps/product-analyzer/src/*"
+      ],
+      "@scan/*": [
+        "apps/scan/src/*"
+      ],
+      "@billing/*": [
+        "apps/billing/src/*"
+      ],
+      "@web/*": [
+        "apps/web/src/*"
       ],
       "@app/auth": [
         "libs/auth/src"
       ],
       "@app/auth/*": [
         "libs/auth/src/*"
+      ],
+      "@app/bootstrap": [
+        "libs/bootstrap/src"
+      ],
+      "@app/bootstrap/*": [
+        "libs/bootstrap/src/*"
       ],
       "@app/cache": [
         "libs/cache/src"
@@ -98,15 +116,6 @@
       ],
       "@app/utils/*": [
         "libs/utils/src/*"
-      ],
-      "@product-analyzer/*": [
-        "apps/product-analyzer/src/*"
-      ],
-      "@scan/*": [
-        "apps/scan/src/*"
-      ],
-      "@web/*": [
-        "apps/web/src/*"
       ]
     }
   }
