@@ -1,3 +1,4 @@
+import { ROUTES } from "@/shared/consts";
 import { FaBook } from "react-icons/fa6";
 import { FaCircleQuestion } from "react-icons/fa6";
 import { FaPizzaSlice } from "react-icons/fa6";
@@ -27,7 +28,7 @@ export const widgets = [
       description: "",
       icon: FaBellConcierge,
       color: "accent-green",
-      link: "#",
+      link: ROUTES.DIET_SETTINGS,
     },
     {
       id: 4,
@@ -35,7 +36,7 @@ export const widgets = [
       description: "Список всех добавок",
       icon: FaBook,
       color: "accent-green",
-      link: "#",
+      link: ROUTES.GLOSSARY,
     },
     {
         id: 5,
@@ -43,7 +44,7 @@ export const widgets = [
         description: "",
         icon: FaCircleQuestion,
         color: "accent-green",
-        link: "#",
+        link: ROUTES.HELP,
     }
   ]
 
