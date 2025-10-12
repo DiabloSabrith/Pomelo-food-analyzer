@@ -1,17 +1,21 @@
 'use client';
 
 import { ROUTES } from "@/shared/consts";
+import { useReachGoalCallback, useReachGoalEffect } from "@/shared/yandex-metrika/lib";
 import Link from "next/link";
 import { FC } from 'react';
 import { Quota } from "@app/interfaces";
 import { GreenButton } from "@/shared/ui/buttons";
-import { IoSparkles, IoLockClosed, IoEyeOff, IoCheckmarkCircle } from "react-icons/io5";
+import { IoSparkles, IoCheckmarkCircle } from "react-icons/io5";
 
 interface GuestTariffProps {
     quota: Quota;
 }
 
 export const GuestTariff: FC<GuestTariffProps> = ({ quota }) => {
+    useReachGoalEffect('view-quota-balance-widget');
+    const reachGoal = useReachGoalCallback();
+
     return (
         <div className="px-1.5 py-4">
             <div className="mb-4">
@@ -43,6 +47,12 @@ export const GuestTariff: FC<GuestTariffProps> = ({ quota }) => {
                 className="w-full shadow-lg"
                 as={Link}
                 href={ROUTES.AUTH_REGISTER}
+                onPress={() => {
+                    reachGoal(
+                        'click-quota-balance-register',
+                        {scans_left: quota.balance}
+                    );
+                }}
             >
                 <IoSparkles className="mr-2" size={20} />
                 Создать аккаунт бесплатно

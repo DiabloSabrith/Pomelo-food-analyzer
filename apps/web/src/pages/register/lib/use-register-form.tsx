@@ -1,6 +1,7 @@
 import { authApi, useAuthStore } from "@/entities/auth";
 import { getErrorFromResponse, parseValidationErrors } from "@/shared/api/errors";
 import { ROUTES } from "@/shared/consts";
+import { useReachGoalCallback } from "@/shared/yandex-metrika/lib";
 import { useRouter, useSearchParams } from "next/navigation";
 import React, { useState } from "react";
 import { z } from "zod";
@@ -30,6 +31,7 @@ export const useRegisterForm = () => {
     const authStore = useAuthStore();
     const router = useRouter();
     const redirectUrl = useSearchParams()?.get("redirect_url") ?? ROUTES.HOME;
+    const reachGoal = useReachGoalCallback();
 
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
@@ -72,6 +74,7 @@ export const useRegisterForm = () => {
 
         try {
             await authStore.register({ email, password });
+            reachGoal('register-by-login');
             router.push(redirectUrl);
         } catch (err: any) {
             const error = getErrorFromResponse(err);

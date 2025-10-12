@@ -3,6 +3,7 @@
 import { ROUTES } from "@/shared/consts";
 import { dateDiff } from "@/shared/lib/dates";
 import { midnight } from "@/shared/lib/dates/dates";
+import { useReachGoalCallback, useReachGoalEffect } from "@/shared/yandex-metrika/lib";
 import Link from "next/link";
 import { FC } from 'react';
 import { Quota } from "@app/interfaces";
@@ -14,6 +15,9 @@ interface FreeTariffProps {
 }
 
 export const FreeTariff: FC<FreeTariffProps> = ({ quota }) => {
+    useReachGoalEffect('view-quota-balance-widget');
+    const reachGoal = useReachGoalCallback();
+
     const wait = dateDiff(new Date, midnight);
     const waitString = wait.diffHours > 0 ? `${wait.diffHours}ч` : `${wait.diffMinutes}м`;
 
@@ -48,6 +52,12 @@ export const FreeTariff: FC<FreeTariffProps> = ({ quota }) => {
                 className="w-full shadow-lg"
                 as={Link}
                 href={ROUTES.SUBSCRIPTION}
+                onPress={() => {
+                    reachGoal(
+                        'click-quota-balance-subscription',
+                        {scans_left: quota.balance}
+                    );
+                }}
             >
                 <IoSparkles className="mr-2" size={20} />
                 Pomelo Plus

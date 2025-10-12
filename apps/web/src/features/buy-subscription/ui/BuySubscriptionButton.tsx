@@ -5,6 +5,7 @@ import { useBuySubscription } from "@/features/buy-subscription/lib/use-buy-subs
 import { ROUTES } from "@/shared/consts";
 import { ErrorCard } from "@/shared/ui/error/ErrorCard";
 import { SuccessCard } from "@/shared/ui/success/SuccessCard";
+import { useReachGoalCallback, useReachGoalEffect } from "@/shared/yandex-metrika/lib";
 import { Button } from "@heroui/button";
 import { Modal, ModalContent } from "@heroui/modal";
 import { observer } from "mobx-react-lite";
@@ -18,6 +19,9 @@ export const BuySubscriptionButton: FC = observer(() => {
     const { mutateAsync: buySubscription, isPending, isError, error } = useBuySubscription();
     const [showResult, setShowResult] = useState(false);
 
+    useReachGoalEffect('view-subscription-page');
+    const reachGoal = useReachGoalCallback();
+
     // On mount refetch user because Subscription page is FORCE-STATIC
     // and don't have up-to-date user data
     useEffect(() => {
@@ -25,13 +29,17 @@ export const BuySubscriptionButton: FC = observer(() => {
     }, []);
 
     const handleClick = async () => {
-        if (!authStore.user) router.push(ROUTES.AUTH_LOGIN);
+        if (!authStore.user) router.push(`${ROUTES.AUTH_LOGIN}?redirect_url=${encodeURIComponent(ROUTES.SUBSCRIPTION)}`);
         if (subscription) return;
+
+        reachGoal('click-buy-subscription');
 
         try {
             const result = await buySubscription();
+            reachGoal('subscription-activated');
         } catch (error) {
             console.error("Ошибка покупки:", error);
+            reachGoal('subscription-error');
         }
 
         setShowResult(true);
