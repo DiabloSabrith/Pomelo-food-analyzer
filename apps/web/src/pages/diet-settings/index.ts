@@ -1,1 +1,1 @@
-export { DietSettings } from "./ui/DietSettings";
+export { DietSettings } from "./ui/DietSettingsPage";

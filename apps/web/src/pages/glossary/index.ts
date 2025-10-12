@@ -1,1 +1,1 @@
-export { Glossary } from "./ui/Glossary";
+export { Glossary } from "./ui/GlossaryPage";
