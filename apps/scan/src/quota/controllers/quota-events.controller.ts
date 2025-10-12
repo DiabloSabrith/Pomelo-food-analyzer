@@ -1,5 +1,4 @@
 import {
-    AccountUserCreated,
     BillingSubscriptionDeactivated,
     BillingSubscriptionPurchased,
     ScanStatusChanged
@@ -9,7 +8,6 @@ import {
 } from '@nestjs/common';
 import { EventPattern } from "@nestjs/microservices";
 import { QuotaEventsService } from "@scan/quota/services/quota-events.service";
-import { QuotaService } from '../services';
 
 @Controller()
 export class QuotaEventsController {
@@ -29,7 +27,7 @@ export class QuotaEventsController {
     }
 
     @EventPattern(BillingSubscriptionDeactivated.topic)
-    handleDeactivateSubscription(data: BillingSubscriptionPurchased.Payload) {
+    handleDeactivateSubscription(data: BillingSubscriptionDeactivated.Payload) {
         this.quotaEventsService.handleDeactivateSubscription(data);
     }
 }

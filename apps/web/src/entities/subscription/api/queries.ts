@@ -5,8 +5,8 @@ export const subscriptionQueries = {
     getSubscription: () => queryOptions({
         queryKey: ['subscription'],
         queryFn: subscriptionApi.getQuota,
-        staleTime: 1000 * 60 * 60 * 24, // 1 day
-        retry: false,
+        staleTime: 1000 * 60 * 30, // 30min
+        select: data => data?.subscription,
     }),
 };
 

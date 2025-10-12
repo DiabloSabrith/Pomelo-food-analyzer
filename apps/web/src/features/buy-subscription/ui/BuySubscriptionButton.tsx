@@ -3,6 +3,7 @@ import { useAuthStore } from "@/entities/auth";
 import { useSubscription } from "@/entities/subscription";
 import { useBuySubscription } from "@/features/buy-subscription/lib/use-buy-subscription";
 import { ROUTES } from "@/shared/consts";
+import { SuccessCard } from "@/shared/ui/success/SuccessCard";
 import { Button } from "@heroui/button";
 import { Modal, ModalBody, ModalContent, ModalFooter } from "@heroui/modal";
 import { observer } from "mobx-react-lite";
@@ -14,9 +15,8 @@ export const BuySubscriptionButton: FC = observer(() => {
     const authStore = useAuthStore();
     const { data: subscription } = useSubscription();
     const { mutateAsync: buySubscription, isPending, isError, error } = useBuySubscription();
-
     const [isOpen, setIsOpen] = useState(false);
-
+    console.log(subscription)
     // On mount refetch user because Subscription page is FORCE-STATIC
     // and don't have up-to-date user data
     useEffect(() => {
@@ -46,27 +46,31 @@ export const BuySubscriptionButton: FC = observer(() => {
             <Button
                 size="lg"
                 className="w-full bg-gradient-to-r from-green-400 to-emerald-500 text-black font-semibold text-base shadow-[0_0_25px_rgba(0,255,150,0.25)]"
-                // disabled={!!subscription}
+                disabled={!!subscription}
                 onPress={handleClick}
                 isLoading={isPending}
             >
                 {subscription ? 'У вас уже есть подписка' : 'Получить Pomelo Plus бесплатно'}
             </Button>
 
-            <Modal backdrop="blur" isOpen={isOpen} onClose={handleClose}>
-                <ModalContent>
-                    <ModalBody>
-                        <p>
-                            Спасибо за поддержку Pomelo Plus!
-                            Ваша подписка оформлена, теперь вы можете сканировать продукты без ограничений.
-                        </p>
-                    </ModalBody>
-                    <ModalFooter>
-                        <Button color="primary" onPress={handleClose}>
-                            Сканировать
-                        </Button>
-                    </ModalFooter>
-
+            <Modal
+                classNames={{
+                    base: "p-0 m-0",
+                    wrapper: "p-0 m-0",
+                    closeButton: "hidden",
+                }}
+                backdrop="blur"
+                isOpen={isOpen}
+                onClose={handleClose}
+                placement="center"
+            >
+                <ModalContent className="rounded-3xl w-max">
+                    <SuccessCard
+                        title="Спасибо за покупку!"
+                        message="Ваша подписка оформлена, теперь вы можете сканировать продукты без ограничений!"
+                        buttonText="Сканировать"
+                        onPress={handleClose}
+                    />
                 </ModalContent>
             </Modal>
         </>
