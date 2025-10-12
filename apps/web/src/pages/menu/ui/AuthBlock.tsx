@@ -1,6 +1,6 @@
 import { useAuthStore } from "@/entities/auth";
 import { ROUTES } from "@/shared/consts";
-import { PlugInBackButton } from "@/shared/ui/back-button/ui/PlugInBackButton";
+import { InternalBackButton } from "@/shared/ui/back-button/ui/InternalBackButton";
 import { Skeleton } from "@heroui/react";
 import Image from "next/image";
 import Link from "next/link";
@@ -29,7 +29,7 @@ export const AuthBlock: FC = () => {
                             <>{ !authStore.user ? (<>
 
                                         <div className="flex justify-between sm:justify-start sm:gap-4 w-full">
-                                            <PlugInBackButton />
+                                            <InternalBackButton />
                                         
                                             <div className="space-y-2 text-start">
                                                 <h1 className="text-2xl font-bold text-primary-dark">Войдите в аккаунт</h1>
@@ -46,7 +46,7 @@ export const AuthBlock: FC = () => {
                                     <div className="flex items-center gap-4 sm:flex-row flex-col w-full">
 
                                         <div className="flex items-start justify-between w-full sm:w-auto">
-                                            <PlugInBackButton />
+                                            <InternalBackButton />
                                             <Image className="sm:size-16 size-30 rounded-full sm:hidden block " src={authStore.user?.account.avatar || noUserImage} alt="avatar"/>
                                             <div className="w-12 sm:hidden block"></div>
                                         </div>

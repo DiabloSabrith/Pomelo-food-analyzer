@@ -10,7 +10,7 @@ interface PlugInButtonProps {
     className?: string;
 }
 
-export const PlugInBackButton = ({ 
+export const InternalBackButton = ({ 
     backUrl, 
     fallbackUrl,
     className = " w-14 h-14 backdrop-blur-lg border border-white/40 shadow-lg active:scale-95 active:bg-white/35 transition-all duration-150 z-50"

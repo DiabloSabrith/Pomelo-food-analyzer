@@ -1,3 +1,3 @@
-import { DietSettings } from "@/pages/diet-settings";
+import { DietSettingsPage } from "@/pages/diet-settings";
 
-export default DietSettings;
+export default DietSettingsPage;

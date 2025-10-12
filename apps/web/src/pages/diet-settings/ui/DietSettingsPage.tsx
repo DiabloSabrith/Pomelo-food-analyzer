@@ -1,7 +1,7 @@
 import { ErrorCard } from "@/shared/ui/error/ErrorCard";
 import { FC } from "react";
 
-export const DietSettings: FC = () => {
+export const DietSettingsPage: FC = () => {
     return (<div className="flex justify-center items-center w-full h-full">
         <ErrorCard 
             title="Страница пока не готова"
