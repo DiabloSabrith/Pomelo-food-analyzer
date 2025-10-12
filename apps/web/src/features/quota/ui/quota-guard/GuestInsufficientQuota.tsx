@@ -1,12 +1,12 @@
 'use client';
 import { ROUTES } from "@/shared/consts";
-import { BgBlur } from "@/shared/ui/BgBlur";
 import { ErrorCard } from "@/shared/ui/error/ErrorCard";
-import { useReachGoalEffect } from "@/shared/yandex-metrika/lib";
+import { useReachGoalCallback, useReachGoalEffect } from "@/shared/yandex-metrika/lib";
 import { FC } from 'react';
 
 export const GuestInsufficientQuota: FC = () => {
-    useReachGoalEffect('guest-insufficient-quota');
+    useReachGoalEffect('guest-out-of-scans');
+    const reachGoal = useReachGoalCallback();
 
     return (
         <div className="absolute inset-0 bg-primary-dark flex-center">
@@ -15,6 +15,7 @@ export const GuestInsufficientQuota: FC = () => {
                 message="Чтобы продолжить сканировать товары, нужно создать аккаунт. Это бесплатно ;)"
                 buttonText="Создать аккаунт"
                 href={ROUTES.AUTH_REGISTER}
+                onPress={() => reachGoal('click-register-out-of-scans', {scans_left: 0})}
             />
         </div>
     );

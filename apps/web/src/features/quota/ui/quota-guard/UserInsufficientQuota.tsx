@@ -1,12 +1,12 @@
 'use client';
 import { ROUTES } from "@/shared/consts";
-import { BgBlur } from "@/shared/ui/BgBlur";
 import { ErrorCard } from "@/shared/ui/error/ErrorCard";
-import { useReachGoalEffect } from "@/shared/yandex-metrika/lib";
+import { useReachGoalCallback, useReachGoalEffect } from "@/shared/yandex-metrika/lib";
 import { FC } from 'react';
 
 export const UserInsufficientQuota: FC = () => {
-    useReachGoalEffect('user-insufficient-quota');
+    useReachGoalEffect('user-out-of-scans');
+    const reachGoal = useReachGoalCallback();
 
     return (
         <div className="absolute inset-0 bg-primary-dark flex-center">
@@ -15,6 +15,7 @@ export const UserInsufficientQuota: FC = () => {
                 message="У вас закончился лимит сканирований на сегодня. Приходите завтра или оформите подписку, чтобы сканировать продукты без ограничений!"
                 buttonText="Оформить Pomelo Plus"
                 href={ROUTES.SUBSCRIPTION}
+                onPress={() => reachGoal('click-subscription-out-of-scans', {scans_left: 0})}
             />
         </div>
     );

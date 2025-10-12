@@ -1,5 +1,3 @@
-'use client';
-
 import { FC } from 'react';
 import { Quota } from "@app/interfaces";
 import { GuestTariff } from './GuestTariff';
