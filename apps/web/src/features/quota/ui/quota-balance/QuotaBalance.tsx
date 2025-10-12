@@ -12,7 +12,7 @@ export const QuotaBalance: FC = () => {
     return (
         <Popover placement="bottom" size="lg" isTriggerDisabled={!data}>
             <PopoverTrigger>
-                <div>
+                <div className="cursor-pointer">
                     {data && <div className={twJoin(
                         "px-3 py-1 h-7.5 rounded-full bg-black/40 backdrop-blur-sm text-sm w-max",
                         data.quota.balance === 0 ? "text-accent-coral" : "text-white"

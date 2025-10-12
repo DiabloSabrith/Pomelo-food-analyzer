@@ -24,7 +24,7 @@ export const useBackButton = ({
             const referrer = document.referrer;
             const currentOrigin = window.location.origin;
             const isInternalReferrer = referrer && referrer.startsWith(currentOrigin);
-
+            
             if (window.history.length > 1 && isInternalReferrer) {
                 // If there's history and it's from our app
                 router.back();
