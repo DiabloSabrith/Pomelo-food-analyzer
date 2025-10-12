@@ -7,7 +7,7 @@ import { FC, useEffect } from 'react';
 export const YandexMetrikaNavigationListener: FC = () => {
     const ym = useMetrika()
 
-    // Watch url and send navigation events to metrica
+    // Watch url and send navigation events to metrika
     const pathname = usePathname();
     const searchParams = useSearchParams();
     useEffect(() => {
