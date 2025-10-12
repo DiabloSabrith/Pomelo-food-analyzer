@@ -4,7 +4,7 @@ import { AppModule } from './app.module';
 
 bootstrapMicroservice({
     appModule      : AppModule,
-    serviceName    : 'Prosuct-analyzer',
+    serviceName    : 'Product-analyzer',
     portEnvKey     : 'PRODUCT_ANALYZER_PORT',
     defaultPort    : 3030,
     kafkaConfig    : kafkaConsumers.productAnalyzerService,

@@ -54,7 +54,6 @@ export default function RootLayout({
             </Layout>
         </AppProvider>
 
-
         </body>
         </html>
     );

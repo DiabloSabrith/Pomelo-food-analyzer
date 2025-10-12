@@ -1,6 +1,5 @@
 import { isServer } from "@/shared/lib/utils";
 import { AxiosError, AxiosInstance, InternalAxiosRequestConfig } from "axios";
-import { redirect } from "next/navigation";
 
 export interface ExtendedAxiosRequestConfig extends InternalAxiosRequestConfig {
     _retry?: boolean;

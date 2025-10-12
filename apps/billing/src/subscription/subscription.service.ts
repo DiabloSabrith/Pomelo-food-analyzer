@@ -21,7 +21,6 @@ export class SubscriptionService {
         });
 
         if (existing) return existing;
- 
         const now = new Date();
         const expiresAt = new Date(now);
         expiresAt.setMonth(now.getMonth() + 1);

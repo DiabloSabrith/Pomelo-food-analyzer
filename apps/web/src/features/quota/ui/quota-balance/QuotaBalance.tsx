@@ -31,10 +31,10 @@ export const QuotaBalance: FC = () => {
                 </div>
             </PopoverTrigger>
             <PopoverContent
-                className="w-xs bg-black/50 starting:backdrop-blur-none delay-200 duration-500 tarnsition-all backdrop-blur-sm text-white rounded-2xl">
+                className="w-xs bg-black/50 starting:backdrop-blur-none delay-200 duration-500 transition-all backdrop-blur-sm text-white rounded-2xl">
                 {quota
                     ? <Tariff quota={quota}/>
-                    : <p className="text-accent-coral text-cetner">
+                    : <p className="text-accent-coral text-center">
                         Не удалось загрузить данные. <br/>
                         Попробуйте перезагрузить страницу
                     </p>
