@@ -1,9 +1,11 @@
 import { ROUTES } from "@/shared/consts";
 import { FaBook } from "react-icons/fa6";
 import { FaCircleQuestion } from "react-icons/fa6";
-import { FaPizzaSlice } from "react-icons/fa6";
 import { FaBellConcierge } from "react-icons/fa6";
-import { FaBuffer } from "react-icons/fa6";
+
+// import { FaBuffer } from "react-icons/fa6";
+// import { FaPizzaSlice } from "react-icons/fa6";
+
 
 export const widgets = [
     // {
