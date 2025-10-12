@@ -20,12 +20,12 @@ export const useBackButton = ({
             // If a specific backUrl is provided, navigate to it
             router.push(backUrl);
         } else {
-            // Check if the previous page is from our site
-            const referrer = document.referrer;
-            const currentOrigin = window.location.origin;
-            const isInternalReferrer = referrer && referrer.startsWith(currentOrigin);
-            
-            if (window.history.length > 1 && isInternalReferrer) {
+            // // Check if the previous page is from our site
+            // const referrer = document.referrer;
+            // const currentOrigin = window.location.origin;
+            // const isInternalReferrer = referrer && referrer.startsWith(currentOrigin);
+            //
+            if (window.history.length > 1) {
                 // If there's history and it's from our app
                 router.back();
             } else {

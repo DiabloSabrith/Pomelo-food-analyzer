@@ -24,7 +24,7 @@ export class ScanEntity implements Scan {
         this.type = scan.type || ScanType.FOOD;
         this.status = scan.status || ScanStatus.CREATED;
         this.userId = scan.userId || null;
-        this.guestId = scan.guestId || null;
+        this.guestId = this.userId ? null : (scan.guestId || null); // Only if no userId
 
         this.name = scan.name || '';
         this.photoUrl = scan.photoUrl || '/images/no-scan-photo.png';
