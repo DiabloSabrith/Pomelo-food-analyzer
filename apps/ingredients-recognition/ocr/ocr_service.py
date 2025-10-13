@@ -40,37 +40,6 @@ class OCRService:
                 ]
             )
 
-            if is_ai_analysis_available:
-                analysis_response = await self.client.chat.completions.create(
-                    model="google/gemini-2.0-flash-001",
-                    messages=[
-                        {
-                            "role": "system",
-                            "content": ANALYSIS_PROMPT
-                        },
-                        {
-                            "role": "user",
-                            "content": [
-                                {
-                                    "type": "text",
-                                    "text": "Анализируй фотографию упаковки продукта:"
-                                },
-                                {
-                                    "type": "image_url",
-                                    "image_url": {
-                                        "url": photo_url,
-                                        "detail": "auto"
-                                    }
-                                }
-                            ]
-                        }
-                    ]
-                )
-                analysis_content = analysis_response.choices[0].message.content.strip()
-
-            else:
-                analysis_content = None
-
             content = response.choices[0].message.content.strip()
 
             # Remove ```json and ``` from the content
@@ -80,11 +49,7 @@ class OCRService:
             if not content.startswith("{"):
                 raise ValueError("Not valid JSON:\n" + content)
 
-
             data = json.loads(content)
-
-            # Add AI analysis to the JSON
-            data["aiAnalysis"] = analysis_content
 
             print(data)
 

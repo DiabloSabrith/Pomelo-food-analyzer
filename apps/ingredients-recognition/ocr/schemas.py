@@ -42,7 +42,11 @@ PRODUCT_INFO_SCHEMA = {
                 }
             },
             "required": ["weight", "kcal", "protein", "fat", "carbohydrates"]
+        },
+        "aiAnalysis": {
+            "type": "string",
+            "description": "ИИ-анализ продукта от диетолога-нутрициолога с оценкой вреда/пользы."
         }
     },
-    "required": ["name", "composition", "energyValue"]
+    "required": ["name", "composition", "energyValue", "aiAnalysis"]
 }
