@@ -12,8 +12,6 @@ services:
     volumes:
       - ./apps/api-gateway:/app/apps/api-gateway
       - ./libs:/app/libs
-    environment:
-      - NODE_ENV=development
     env_file:
       - .env
     depends_on:
@@ -31,8 +29,6 @@ services:
       - ./libs:/app/libs
 #      - /app/apps/web/node_modules
       - /app/apps/web/.next
-    environment:
-      - NODE_ENV=development
     env_file:
       - .env
 
@@ -47,7 +43,6 @@ services:
       - ./apps/scan:/app/apps/scan
       - ./libs:/app/libs
     environment:
-      - NODE_ENV=development
       - DATABASE_URL=postgresql://${DB_USER}:${DB_PASSWORD}@${DB_HOST}:5432/${SCAN_DB_NAME}?schema=public
     env_file:
       - .env
@@ -66,7 +61,6 @@ services:
       - ./apps/product-analyzer:/app/apps/product-analyzer
       - ./libs:/app/libs
     environment:
-      - NODE_ENV=development
       - DATABASE_URL=postgresql://${DB_USER}:${DB_PASSWORD}@${DB_HOST}:5432/${PRODUCT_ANALYZER_DB_NAME}?schema=public
     env_file:
       - .env
@@ -87,7 +81,6 @@ services:
       - ./mail-templates:/app/mail-templates
       - ./libs:/app/libs
     environment:
-      - NODE_ENV=development
       - DATABASE_URL=postgresql://${DB_USER}:${DB_PASSWORD}@${DB_HOST}:5432/${ACCOUNT_DB_NAME}?schema=public
     env_file:
       - .env
@@ -121,7 +114,6 @@ services:
       - ./mail-templates:/app/mail-templates
       - ./libs:/app/libs
     environment:
-      - NODE_ENV=development
       - DATABASE_URL=postgresql://${DB_USER}:${DB_PASSWORD}@${DB_HOST}:5432/${BILLING_DB_NAME}?schema=public
     env_file:
       - .env
