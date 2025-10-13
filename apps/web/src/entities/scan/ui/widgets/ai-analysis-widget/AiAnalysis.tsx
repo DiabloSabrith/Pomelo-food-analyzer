@@ -44,7 +44,7 @@ export const AiAnalysis: FC<Props> = memo(({text}) => {
                     }}
                 >
                     <p ref={textRef} >
-                        {text}
+                        {text || 'Нейросети нечего сказать по поводу этого товара.'}
                     </p>
 
                     {/* Overlay */}

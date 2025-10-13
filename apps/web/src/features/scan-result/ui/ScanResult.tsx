@@ -123,12 +123,12 @@ export const ScanResult: FC<ScanResultProps> = memo(({
                             </section>
 
                             {/* AI Analysis */}
-                            {aiAnalysis && <section className="mt-4">
+                            <section className="mt-4">
                                 <AiAnalysisWidget
                                     aiAnalysis={aiAnalysis}
                                     aiAnalysisAvailable={aiAnalysisAvailable}
                                 />
-                            </section>}
+                            </section>
 
                             {/* List of ingredients with description */}
                             <section className="mt-4">
