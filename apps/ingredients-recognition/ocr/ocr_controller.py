@@ -66,3 +66,53 @@ class OCRController(BaseController):
                     "status": "recognition_failed"
                 }
             )
+
+    @EventPattern("scan.composition-submitted.event")
+    async def handle_composition_submitted(self, data):
+        print(f"Received scan.composition-submitted.event: {data}")
+        scan_id = data['scanId']
+        composition = data['composition']
+        type = data['type'] # food or cosmetic
+
+        # AI Analysis is started
+        await self.kafka_connection.send(
+            "scan.status-changed.event",
+            {
+                "scanId": scan_id,
+                "status": "ai_analyzing"
+            }
+        )
+
+        try:
+            analysis_result = await OCRService().analyze_composition(composition)
+
+            # Send AI analysis result
+            await self.kafka_connection.send(
+                "ingredients-recognition.ai-analysed.event",
+                {
+                    "scanId": scan_id,
+                    "aiAnalysis": analysis_result["aiAnalysis"]
+                }
+            )
+
+            # AI Analysis completed
+            await self.kafka_connection.send(
+                "scan.status-changed.event",
+                {
+                    "scanId": scan_id,
+                    "status": "ai_analyzed"
+                }
+            )
+
+        except Exception as e:
+            print("Something went wrong during composition analysis:")
+            print(e)
+
+            # AI Analysis error
+            await self.kafka_connection.send(
+                "scan.status-changed.event",
+                {
+                    "scanId": scan_id,
+                    "status": "ai_analysis_failed"
+                }
+            )
