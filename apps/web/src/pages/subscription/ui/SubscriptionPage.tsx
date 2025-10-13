@@ -11,8 +11,8 @@ import icon from '../assets/donut.png';
 export const SubscriptionPage: NextPage = ({}) => {
     return (
         <Fullscreen>
-            <div className="relative flex flex-col items-center justify-between min-h-svh bg-gradient-to-b from-black via-zinc-950 to-zinc-900 text-white overflow-y-auto">
-                <CloseButton className="absolute top-6 left-6 z-10 bg-black/10" />
+            <div className="relative flex flex-col items-center justify-between h-full bg-gradient-to-b from-black via-zinc-950 to-zinc-900 text-white overflow-y-auto">
+                <CloseButton className="fixed top-6 left-6 z-10 bg-black/10" />
 
                 {/* Highlight  */}
                 <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(0,255,120,0.2),transparent_70%)] pointer-events-none" />
@@ -20,7 +20,7 @@ export const SubscriptionPage: NextPage = ({}) => {
                 {/* Верхний блок */}
                 <div className="relative flex flex-col items-center w-full px-6 pt-8">
                     {/* Beta метка */}
-                    <Chip className="absolute top-5 right-5 bg-black/40 text-white">
+                    <Chip className="fixed top-6 right-6 bg-black/40 text-white">
                         Beta
                     </Chip>
 
@@ -28,17 +28,18 @@ export const SubscriptionPage: NextPage = ({}) => {
                     <Image
                         src={icon}
                         alt="Pomelo Plus"
-                        width={250}
-                        height={250}
+                        width={220}
+                        height={220}
+                        priority
                         className="drop-shadow-[0_0_40px_rgba(0,255,150,0.75)]"
                     />
 
                     {/* Title */}
-                    <h1 className="mt-3 text-4xl font-bold bg-gradient-to-r from-yellow-400 via-orange-400 to-pink-400 bg-clip-text text-transparent">
+                    <h1 className="mt-2 text-4xl font-bold bg-gradient-to-r from-yellow-400 via-orange-400 to-pink-400 bg-clip-text text-transparent">
                         Pomelo&nbsp;Plus
                     </h1>
 
-                    <p className="mt-3 text-sm text-white/70 text-center leading-relaxed mb-6">
+                    <p className="mt-3 text-sm text-white/70 text-center leading-relaxed mb-5">
                         Следите за своим питанием с Pomelo Plus. <br/>
                         Сканируйте все продукты, которые употребляете
                     </p>
@@ -83,12 +84,12 @@ export const SubscriptionPage: NextPage = ({}) => {
                         </div>
                     </div>
 
-                    {/* Отступ перед кнопкой */}
-                    <div className="h-36" />
+                    {/* Gap under button */}
+                    <div className="h-28" />
                 </div>
 
                 {/* Fixed button */}
-                <div className="absolute bottom-0 left-0 w-full px-6 pb-6 bg-gradient-to-t from-black via-black/70 to-transparent backdrop-blur-sm">
+                <div className="fixed bottom-0 left-0 w-full px-6 pb-6 bg-gradient-to-t from-black via-black/70 to-transparent backdrop-blur-sm">
                     <BuySubscriptionButton />
                     <p className="text-[10px] text-center text-pretty text-white/50 mt-3">
                         После завершения бета-теста подписка отключится автоматически.
