@@ -50,3 +50,15 @@ PRODUCT_INFO_SCHEMA = {
     },
     "required": ["name", "composition", "energyValue", "aiAnalysis"]
 }
+
+AI_ANALYSIS_SCHEMA = {
+    "type": "object",
+    "strict": True,
+    "properties": {
+        "aiAnalysis": {
+            "type": "string",
+            "description": "ИИ-анализ состава продукта от диетолога-нутрициолога с оценкой вреда/пользы. Начинается с вердикта (вредно/скорее вредно/нейтрально/скорее полезно/полезно), затем развернутое объяснение на 70-120 слов."
+        }
+    },
+    "required": ["aiAnalysis"]
+}
