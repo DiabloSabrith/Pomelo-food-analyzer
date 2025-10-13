@@ -10,6 +10,20 @@ class OCRService:
             base_url="https://openrouter.ai/api/v1", 
             api_key=os.getenv("OPENROUTER_API_KEY"))
 
+    def _parse_json_response(self, content: str) -> dict:
+        content = content.strip()
+
+        # Remove ```json and ``` from content
+        if content.startswith("```json"):
+            content = content[7:-3].strip()
+        elif content.startswith("```"):
+            content = content[3:-3].strip()
+
+        if not content.startswith("{"):
+            raise ValueError("Not valid JSON:\n" + content)
+
+        return json.loads(content)
+
     async def extract_text(self, photo_url: str, type: str = 'food', is_ai_analysis_available: bool = False) -> dict:
         """
         Обрабатывает изображение с упаковкой продукта и возвращает JSON с названием, составом и пищевой ценностью.
@@ -46,18 +60,10 @@ class OCRService:
                 }
             )
 
-            content = response.choices[0].message.content.strip()
+            content = response.choices[0].message.content
+            data = self._parse_json_response(content)
 
-            # Remove ```json and ``` from the content
-            if content.startswith("```json"):
-                content = content[7:-3].strip()
-
-            if not content.startswith("{"):
-                raise ValueError("Not valid JSON:\n" + content)
-
-            data = json.loads(content)
-
-            print(data)
+            print(f"OCR result: {data}")
 
             return data
 
@@ -88,16 +94,8 @@ class OCRService:
                 }
             )
 
-            content = response.choices[0].message.content.strip()
-
-            # Remove ```json and ``` from the content
-            if content.startswith("```json"):
-                content = content[7:-3].strip()
-
-            if not content.startswith("{"):
-                raise ValueError("Not valid JSON:\n" + content)
-
-            data = json.loads(content)
+            content = response.choices[0].message.content
+            data = self._parse_json_response(content)
 
             print(f"AI Analysis result: {data}")
 

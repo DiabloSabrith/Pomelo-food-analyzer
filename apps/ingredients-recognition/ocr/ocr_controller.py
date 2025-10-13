@@ -5,18 +5,34 @@ import time
 import asyncio
 
 class OCRController(BaseController):
+
+    def __init__(self, kafka_connection):
+        super().__init__(kafka_connection)
+        self.ocr_service = OCRService()
+
+    async def _send_status_update(self, scan_id: str, status: str):
+        """
+        Отправляет обновление статуса сканирования в Kafka.
+        """
+        await self.kafka_connection.send(
+            "scan.status-changed.event",
+            {
+                "scanId": scan_id,
+                "status": status
+            }
+        )
+
     @EventPattern("ingredients-recognition.ping.request")
     async def handle_ping(self, data):
-#         print(f"Received ping message: {data}")
-
+        # print(f"Received ping message: {data}")
         pong_data = {
             "status": "up",
             "service": "ingredients-recognition",
             "requestTime": f"{round(time.time()*1000 - data['startTime'])}ms"
         }
-#         print(f"Send pong reply: {pong_data}")
+        # print(f"Send pong reply: {pong_data}")
 
-        return pong_data  # Auto reply to .reply topic
+        return pong_data # Auto reply to .reply topic
 
     @EventPattern("scan.photo-submitted.event")
     async def handle_photo_submitted(self, data):
@@ -27,13 +43,7 @@ class OCRController(BaseController):
         is_ai_analysis_available = data['isAiAnalysisAvailable']
 
         # Recognition is started
-        await self.kafka_connection.send(
-            "scan.status-changed.event",
-            {
-                "scanId": scan_id,
-                "status": "recognizing"
-            }
-        )
+        await self._send_status_update(scan_id, "recognizing")
 
         try:
             recognition_result = await OCRService().extract_text(photo_url, type, is_ai_analysis_available)
@@ -46,26 +56,14 @@ class OCRController(BaseController):
             )
 
             # Recognition is started
-            await self.kafka_connection.send(
-                "scan.status-changed.event",
-                {
-                    "scanId": scan_id,
-                    "status": "recognized"
-                }
-            )
+            await self._send_status_update(scan_id, "recognized")
 
         except Exception as e:
             print("Something went wrong during text extraction:")
             print(e)
 
             # Recognition error
-            await self.kafka_connection.send(
-                "scan.status-changed.event",
-                {
-                    "scanId": scan_id,
-                    "status": "recognition_failed"
-                }
-            )
+            await self._send_status_update(scan_id, "recognition_failed")
 
     @EventPattern("scan.composition-submitted.event")
     async def handle_composition_submitted(self, data):
@@ -75,44 +73,24 @@ class OCRController(BaseController):
         type = data['type'] # food or cosmetic
 
         # AI Analysis is started
-        await self.kafka_connection.send(
-            "scan.status-changed.event",
-            {
-                "scanId": scan_id,
-                "status": "ai_analyzing"
-            }
-        )
+        await self._send_status_update(scan_id, "ai_analyzing")
 
         try:
-            analysis_result = await OCRService().analyze_composition(composition)
+            ai_analysis_result = await OCRService().analyze_composition(composition)
+            ai_analysis_result["scanId"] = scan_id
 
             # Send AI analysis result
             await self.kafka_connection.send(
                 "ingredients-recognition.ai-analysed.event",
-                {
-                    "scanId": scan_id,
-                    "aiAnalysis": analysis_result["aiAnalysis"]
-                }
+                ai_analysis_result
             )
 
             # AI Analysis completed
-            await self.kafka_connection.send(
-                "scan.status-changed.event",
-                {
-                    "scanId": scan_id,
-                    "status": "ai_analyzed"
-                }
-            )
+            await self._send_status_update(scan_id, "ai_analyzed")
 
         except Exception as e:
-            print("Something went wrong during composition analysis:")
+            print("Something went wrong during composition AI analysis:")
             print(e)
 
             # AI Analysis error
-            await self.kafka_connection.send(
-                "scan.status-changed.event",
-                {
-                    "scanId": scan_id,
-                    "status": "ai_analysis_failed"
-                }
-            )
+            await self._send_status_update(scan_id, "ai_analysis_failed")
