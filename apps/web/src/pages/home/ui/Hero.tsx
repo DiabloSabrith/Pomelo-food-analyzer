@@ -11,7 +11,7 @@ export const Hero: NextPage = ({}) => {
         <div className="flex flex-col gap-8 justify-center items-center h-screen">
 
                 <div>
-                    <Image src={image} alt="Pomelo - приложение для анализа состава продуктов"/>
+                    <Image src={image} alt="Pomelo - приложение для анализа состава продуктов" className="w-lg"/>
                     <p className="font-bold text-shadow-md text-gray-500 text-center px-10 text-sm">
                         Приложение для анализа состава продуктов по фотографии <br/>этикетки с составом
                     </p>
