@@ -73,6 +73,7 @@ class OCRService:
     async def analyze_composition(self, composition: str) -> dict:
         """
         Анализирует текст состава продукта и возвращает JSON с ИИ-анализом.
+        В случае ошибки возвращает пустую строку в поле aiAnalysis.
         """
 
         try:
@@ -95,11 +96,13 @@ class OCRService:
             )
 
             content = response.choices[0].message.content
-            data = self._parse_json_response(content)
+            data = content
 
             print(f"AI Analysis result: {data}")
 
-            return data
+            return {"aiAnalysis": data}
 
         except Exception as e:
-            raise Exception(f"Error during composition analysis: {str(e)}")
+            print("Something went wrong during composition analysing:")
+            print(e)
+            return {"aiAnalysis": ""}

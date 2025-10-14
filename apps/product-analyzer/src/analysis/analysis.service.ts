@@ -1,4 +1,4 @@
-import { ProductAnalyzerAnalyzed } from "@app/contracts";
+import { ProductAnalyzerAnalyzed, ScanCompositionSubmitted } from "@app/contracts";
 import { ScanCompositionChanged } from "@app/contracts/scan/scan-composition.changed";
 import { ScanStatusChanged } from "@app/contracts/scan/scan.status-changed";
 import { ScanType } from "@app/interfaces";
@@ -30,7 +30,7 @@ export class AnalysisService {
         });
     }
 
-    async analyzeComposition(data: ScanCompositionChanged.Payload) {
+    async analyzeComposition(data: ScanCompositionSubmitted.Payload) {
         try {
             // throw new Error('test')
             // Emit the ANALYZING status

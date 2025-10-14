@@ -1,4 +1,4 @@
-import { ScanCreate } from "@app/contracts";
+import { ScanCompositionSubmitted, ScanCreate } from "@app/contracts";
 import { ScanCompositionChanged } from "@app/contracts/scan/scan-composition.changed";
 import { ScanPhotoSubmitted } from "@app/contracts/scan/scan.photo-submitted";
 import { ScanStatusChanged } from "@app/contracts/scan/scan.status-changed";
@@ -138,7 +138,12 @@ export class ScanCreationService {
                 status: ScanStatusChanged.Statuses.ANALYSIS_PENDING,
             }));
 
-            this.kafkaService.emit<void, ScanCompositionChanged.Payload>(ScanCompositionChanged.topic, {
+            await firstValueFrom(this.kafkaService.emit<void, ScanStatusChanged.Payload>(ScanStatusChanged.topic, {
+                scanId: scanEntity.id,
+                status: ScanStatusChanged.Statuses.AI_ANALYSIS_PENDING,
+            }));
+
+            this.kafkaService.emit<void, ScanCompositionSubmitted.Payload>(ScanCompositionSubmitted.topic, {
                 scanId     : scanEntity.id,
                 type       : scanEntity.type,
                 composition: scanEntity.composition,

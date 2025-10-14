@@ -1,3 +1,4 @@
+import { ScanCompositionSubmitted } from "@app/contracts";
 import {ScanCompositionChanged} from "@app/contracts/scan/scan-composition.changed";
 import {ScanType} from "@app/interfaces";
 import {CACHE_MANAGER} from "@nestjs/cache-manager";
@@ -145,9 +146,9 @@ export class AnalysisController {
         console.timeEnd('Analyzing time');
     }
 
-    @EventPattern(ScanCompositionChanged.topic)
+    @EventPattern(ScanCompositionSubmitted.topic)
     async handleCompositionChanged(
-        data: ScanCompositionChanged.Payload,
+        data: ScanCompositionSubmitted.Payload,
     ) {
         await this.analysisService.analyzeComposition(data);
     }
