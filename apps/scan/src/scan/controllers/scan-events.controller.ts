@@ -1,4 +1,9 @@
-import { AccountUserCreated, ProductAnalyzerAnalyzed, ScanStatusChanged, } from "@app/contracts";
+import {
+    AccountUserCreated,
+    IngredientsRecognitionAiAnalysed,
+    ProductAnalyzerAnalyzed,
+    ScanStatusChanged,
+} from "@app/contracts";
 import { IngredientsRecognitionRecognized } from "@app/contracts";
 import { Controller, } from '@nestjs/common';
 import { EventPattern } from "@nestjs/microservices";
@@ -20,6 +25,11 @@ export class ScanEventsController {
     @EventPattern(IngredientsRecognitionRecognized.topic)
     async handleCompositionRecognized(data: IngredientsRecognitionRecognized.Payload) {
         await this.scanEventsService.handleCompositionRecognized(data);
+    }
+
+    @EventPattern(IngredientsRecognitionAiAnalysed.topic)
+    async handleAiAnalyzed(data: IngredientsRecognitionAiAnalysed.Payload) {
+        await this.scanEventsService.handleAiAnalyzed(data);
     }
 
     @EventPattern(ProductAnalyzerAnalyzed.topic)

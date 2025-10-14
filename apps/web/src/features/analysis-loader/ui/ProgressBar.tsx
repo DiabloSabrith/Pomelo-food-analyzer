@@ -3,33 +3,58 @@ import { Progress } from "@heroui/react";
 import React, { FC, memo } from 'react';
 
 const progressByStatus = {
+    // Creating and uploading
     [ScanningStatues.INITIAL]: 0,
     [ScanningStatues.UPLOADING]: 10,
     [ScanningStatues.CREATED]: 20,
+
+    // Recognition
     [ScanningStatues.RECOGNITION_PENDING]: 25,
     [ScanningStatues.RECOGNIZING]: 30,
     [ScanningStatues.RECOGNITION_FAILED]: 100,
-    [ScanningStatues.RECOGNIZED]: 60,
-    [ScanningStatues.ANALYSIS_PENDING]: 70,
-    [ScanningStatues.ANALYZING]: 80,
+    [ScanningStatues.RECOGNIZED]: 50,
+
+    // AI Analysis (parallel to regular analysis)
+    // [ScanningStatues.AI_ANALYSIS_PENDING]: 25,
+    // [ScanningStatues.AI_ANALYZING]: 30,
+    [ScanningStatues.AI_ANALYZED]: 90,
+
+    // Analysis
+    [ScanningStatues.ANALYSIS_PENDING]: 55,
+    [ScanningStatues.ANALYZING]: 60,
+    [ScanningStatues.ANALYZED]: 80,
     [ScanningStatues.ANALYSIS_FAILED]: 100,
-    [ScanningStatues.ANALYZED]: 90,
+
+    // End
     [ScanningStatues.COMPLETED]: 100,
     [ScanningStatues.FAILED]: 100,
 };
 
 const labelByStatus = {
+    // Creating and uploading
     [ScanningStatues.INITIAL]: "Ожидание",
     [ScanningStatues.UPLOADING]: "Отправляем на анализ",
     [ScanningStatues.CREATED]: "В очереди",
+
+    // Recognition
     [ScanningStatues.RECOGNITION_PENDING]: "Ожидание распознавания состава",
     [ScanningStatues.RECOGNIZING]: "Извлечение состава",
     [ScanningStatues.RECOGNITION_FAILED]: "Ошибка извлечения состава",
     [ScanningStatues.RECOGNIZED]: "Состав извлечён",
+
+    // AI Analysis (parallel to regular analysis)
+    [ScanningStatues.AI_ANALYSIS_PENDING]: "Ожидание ИИ анализа",
+    [ScanningStatues.AI_ANALYZING]: "Нейросеть изучает состав",
+    [ScanningStatues.AI_ANALYZED]: "ИИ анализ готов",
+    [ScanningStatues.AI_ANALYSIS_FAILED]: "ИИ нечего сказать о составе",
+
+    // Analysis
     [ScanningStatues.ANALYSIS_PENDING]: "Ожидание анализа",
     [ScanningStatues.ANALYZING]: "Анализ состава",
     [ScanningStatues.ANALYSIS_FAILED]: "Ошибка анализа состава",
     [ScanningStatues.ANALYZED]: "Проанализировано",
+
+    // End
     [ScanningStatues.COMPLETED]: "Завершено",
     [ScanningStatues.FAILED]: "Не удалось проанализировать",
 };
@@ -41,7 +66,7 @@ type ProgressBarProps = {
 export const ProgressBar: FC<ProgressBarProps> = memo(({
     scanningStatus
 }) => {
-
+    console.log(scanningStatus)
     return (
         <Progress
             className="fixed bottom-52 left-6 right-6 w-auto"

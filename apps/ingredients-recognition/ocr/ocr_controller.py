@@ -75,22 +75,15 @@ class OCRController(BaseController):
         # AI Analysis is started
         await self._send_status_update(scan_id, "ai_analyzing")
 
-        try:
-            ai_analysis_result = await OCRService().analyze_composition(composition)
-            ai_analysis_result["scanId"] = scan_id
+        ai_analysis_result = await self.ocr_service.analyze_composition(composition)
+        ai_analysis_result["scanId"] = scan_id
 
-            # Send AI analysis result
-            await self.kafka_connection.send(
-                "ingredients-recognition.ai-analysed.event",
-                ai_analysis_result
-            )
+        # Send AI analysis result
+        await self.kafka_connection.send(
+            "ingredients-recognition.ai-analysed.event",
+            ai_analysis_result
+        )
 
-            # AI Analysis completed
-            await self._send_status_update(scan_id, "ai_analyzed")
-
-        except Exception as e:
-            print("Something went wrong during composition AI analysis:")
-            print(e)
-
-            # AI Analysis error
-            await self._send_status_update(scan_id, "ai_analysis_failed")
+        # AI Analysis completed or failed status event
+        status = "ai_analysis_failed" if ai_analysis_result["aiAnalysis"] == "" else "ai_analyzed"
+        await self._send_status_update(scan_id, status)

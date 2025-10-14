@@ -1,4 +1,4 @@
-import { ProductAnalyzerAnalyzed } from "@app/contracts";
+import { IngredientsRecognitionAiAnalysed, ProductAnalyzerAnalyzed, ScanCompositionSubmitted } from "@app/contracts";
 import {
     IngredientsRecognitionRecognized
 } from "@app/contracts/ingredients-recognition/ingredients-recognition.recognized";
@@ -26,15 +26,15 @@ export class ScanEventsService {
         // Map kafka scan processing status -> db scan status
         const mappedStatus: ScanStatus = {
             [ScanStatusChanged.Statuses.RECOGNITION_FAILED]: ScanStatus.RECOGNITION_FAILED,
+            [ScanStatusChanged.Statuses.AI_ANALYSIS_FAILED]: ScanStatus.AI_ANALYSIS_FAILED,
             [ScanStatusChanged.Statuses.ANALYSIS_FAILED]   : ScanStatus.ANALYSIS_FAILED,
-            [ScanStatusChanged.Statuses.FAILED]            : ScanStatus.ANALYSIS_FAILED,
         }[data.status];
 
         // No status to update in db
         if (!mappedStatus) return;
 
         const scan = await this.scanRepository.update({
-            id: data.scanId,
+            id    : data.scanId,
             status: mappedStatus
         });
         if (!scan) throw new NotFoundException(`Скан с id=${data.scanId} не найден`);
@@ -65,11 +65,35 @@ export class ScanEventsService {
             status: ScanStatusChanged.Statuses.ANALYSIS_PENDING,
         });
 
-        this.kafkaService.emit<void, ScanCompositionChanged.Payload>(ScanCompositionChanged.topic, {
+        this.kafkaService.emit<void, ScanCompositionSubmitted.Payload>(ScanCompositionSubmitted.topic, {
             scanId     : scanEntity.id,
             type       : scanEntity.type,
             composition: scanEntity.composition
         });
+    }
+
+    /**
+     * Handle event when text composition has been analyzed by AI.
+     * Save AiAnalysis.
+     */
+    async handleAiAnalyzed(data: IngredientsRecognitionAiAnalysed.Payload) {
+        const scan = await this.scanRepository.findOne(data.scanId);
+        if (!scan) throw new NotFoundException(`Скан с id=${data.scanId} не найден`);
+
+        const scanEntity = new ScanEntity(scan);
+
+        scanEntity.setAiAnalysis(data.aiAnalysis);
+        const isCompleted = scanEntity.isCompleted();
+        scanEntity.setStatus(isCompleted ? ScanStatus.COMPLETED : ScanStatus.AI_ANALYZED);
+        console.log(isCompleted, scanEntity)
+
+        await this.scanRepository.update(scanEntity);
+
+        if (isCompleted)
+            this.kafkaService.emit<void, ScanStatusChanged.Payload>(ScanStatusChanged.topic, {
+                scanId: scan.id,
+                status: ScanStatusChanged.Statuses.COMPLETED,
+            });
     }
 
     /**
@@ -81,14 +105,18 @@ export class ScanEventsService {
 
         const scanEntity = new ScanEntity(scan);
 
-        scanEntity.setStatus(ScanStatus.COMPLETED);
-        scanEntity.setAnalysis(data.analysisResult);
+        scanEntity.setAnalysis(data.analysisResult)
+        const isCompleted = scanEntity.isCompleted();
+        scanEntity.setStatus(isCompleted ? ScanStatus.COMPLETED : ScanStatus.ANALYZED);
+
+        console.log(isCompleted, scanEntity)
 
         await this.scanRepository.update(scanEntity);
 
-        this.kafkaService.emit<void, ScanStatusChanged.Payload>(ScanStatusChanged.topic, {
-            scanId: scan.id,
-            status: ScanStatusChanged.Statuses.COMPLETED,
-        });
+        if (isCompleted)
+            this.kafkaService.emit<void, ScanStatusChanged.Payload>(ScanStatusChanged.topic, {
+                scanId: scan.id,
+                status: ScanStatusChanged.Statuses.COMPLETED,
+            });
     }
 }

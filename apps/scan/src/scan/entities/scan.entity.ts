@@ -37,6 +37,16 @@ export class ScanEntity implements Scan {
         this.updatedAt = scan.updatedAt || undefined;
     }
 
+    /**
+     * Return true if all required fields are filled and scan is completed.
+     */
+    public isCompleted() {
+        return (
+            this.analysis &&  // Analysis is required
+            typeof this.aiAnalysis == 'string' // AiAnalysis is required, but can be empty string in case of AI_ANALYSIS_FAILED
+        );
+    }
+
     public setStatus(status?: ScanStatus) {
         if (!status) return this;
         this.status = status;

@@ -4,7 +4,6 @@ import { QuotaEntity } from "@scan/quota/entities";
 import { QuotaRepository } from "@scan/quota/repositories";
 import { QuotaService } from "@scan/quota/services/quota.service";
 import { ScanRepository } from "@scan/scan/repositories";
-import { Prisma } from "../../../prisma/generated/client";
 
 @Injectable()
 export class QuotaEventsService {
