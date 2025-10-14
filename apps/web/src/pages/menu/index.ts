@@ -1,1 +1,1 @@
-export {MenuPage} from "./ui/MenuPage";
+export * from "./ui";

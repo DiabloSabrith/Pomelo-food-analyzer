@@ -22,7 +22,7 @@ export const navItems: NavLinkItem[] = [
         component: ({isActive}) => <ScannerButton isActive={isActive}/>
     },
     {
-        title: "Профиль",
+        title: "Меню",
         link : ROUTES.MENU,
         component: () => <FaListUl className="size-6" />
     }
