@@ -19,6 +19,9 @@
 @theme inline {
     --color-background: var(--background);
     --color-foreground: var(--foreground);
+    
+    /* Breakpoints */
+    --breakpoint-pc: 1440px;
 }
 
 body {
