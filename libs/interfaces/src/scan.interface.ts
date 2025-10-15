@@ -9,8 +9,6 @@ export enum ScanStatus {
     CREATED            = "created",
     RECOGNITION_FAILED = "recognition_failed",
     RECOGNIZED         = "recognized",
-    AI_ANALYZED        = "ai_analyzed",
-    AI_ANALYSIS_FAILED = "ai_analysis_failed",
     ANALYZED           = "analyzed",
     ANALYSIS_FAILED    = "analysis_failed",
     COMPLETED          = "completed",

@@ -1,5 +1,4 @@
 import { ScanCompositionSubmitted, ScanCreate } from "@app/contracts";
-import { ScanCompositionChanged } from "@app/contracts/scan/scan-composition.changed";
 import { ScanPhotoSubmitted } from "@app/contracts/scan/scan.photo-submitted";
 import { ScanStatusChanged } from "@app/contracts/scan/scan.status-changed";
 import { S3Service } from "@app/s3";

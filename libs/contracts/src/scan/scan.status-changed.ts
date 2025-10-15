@@ -25,6 +25,7 @@ export namespace ScanStatusChanged {
         ANALYZED: 'analyzed',
 
         COMPLETED: 'completed',
+        AI_ANALYSIS_COMPLETED: 'ai_analysis_completed',
         FAILED: 'failed', // TODO implement retries and failed status
     } as const;
 
