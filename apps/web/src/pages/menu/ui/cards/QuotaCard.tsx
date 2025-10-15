@@ -12,7 +12,7 @@ export const QuotaCard = () => {
         icon={<FaWallet className="size-8 text-accent-green" />}
         title="Кошелёк"
         description="Баланс сканов"
-        value={data?.balance ?? 0}
+        value={String(data?.balance ?? "0")}
         link={ROUTES.SUBSCRIPTION}
         isLoading={isPending}
     />
