@@ -17,16 +17,16 @@ class ScannerStore {
     composition: string = '';
 
     scanningStatus: ScanningStatues = ScanningStatues.INITIAL;
-    // scanResult: Scan | null = null;
-    // isScanResultOpen: boolean = false;
+    scanResult: Scan | null = null;
+    isScanResultOpen: boolean = false;
     scanId: string = '';
     error: ScanError | null = null;
 
     // public photoUploadProgress: number = 0;
 
     // Mock data
-    scanResult: Scan | null = scanResult;
-    isScanResultOpen: boolean = true;
+    // scanResult: Scan | null = scanResult;
+    // isScanResultOpen: boolean = true;
 
     constructor(
         private sseService: SSEService
@@ -67,6 +67,7 @@ class ScannerStore {
             if (!this.photo) throw new Error('Не выбрано фото для сканирования');
 
             runInAction(() => {
+                this.scanResult = null;
                 this.scanningStatus = ScanningStatues.UPLOADING;
                 this.error = null;
             });
@@ -106,6 +107,7 @@ class ScannerStore {
             if (!this.composition) throw new Error('Не введен текст для анализа');
 
             runInAction(() => {
+                this.scanResult = null;
                 this.scanningStatus = ScanningStatues.UPLOADING;
                 this.error = null;
             });
@@ -168,6 +170,7 @@ class ScannerStore {
                 // Close SSE connection if scan is fully completed
                 // and we don't need any updates more
                 if (this.isScanCompleted()) {
+                    console.log('unsubscribe from scan updates');
                     this.sseService.unsubscribe();
                 }
             }),

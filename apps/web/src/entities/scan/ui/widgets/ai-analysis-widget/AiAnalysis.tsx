@@ -35,7 +35,7 @@ export const AiAnalysis: FC<Props> = memo(({text}) => {
     }, [text]);
 
     return (
-        <AiAnalysisCard title="AI Анализ">
+        <AiAnalysisCard title="AI Анализ" isLoading={isLoading}>
             <div className="flex flex-col mt-2">
                 <div
                     className="relative overflow-hidden transition-[height] duration-300 ease-in-out"
@@ -45,21 +45,20 @@ export const AiAnalysis: FC<Props> = memo(({text}) => {
                             : 'auto'
                     }}
                 >
-                    <div ref={textRef}>
-                        {isLoading
+                    <div className="relative">
 
-                            // Loading state
-                            ? <div className="pt-1 space-y-2 duration-200 transition-opacity">
-                                <Skeleton className="h-5 w-full rounded-lg"/>
-                                <Skeleton className="h-5 w-full rounded-lg" />
-                                <Skeleton className="h-5 w-full rounded-lg" />
-                            </div>
+                        <div className={twJoin(
+                            "pt-0.5 space-y-2 duration-300 transition-opacity absolute inset-0 bg-white",
+                            isLoading ? 'opacity-100' : 'opacity-0'
+                        )}>
+                            <Skeleton className="h-4.5 w-full rounded-lg"/>
+                            <Skeleton className="h-4.5 w-full rounded-lg" />
+                            <Skeleton className="h-4.5 w-full rounded-lg" />
+                        </div>
 
-                            // Real AI analysis text
-                            : <p className="starting:opacity-25 opacity-100 duration-200 transition-opacity">
-                                {text}
-                            </p>
-                        }
+                        <p ref={textRef}>
+                            {text || "Нейросети нечего сказать об этом продукте"}
+                        </p>
                     </div>
 
                     {/* Overlay */}
