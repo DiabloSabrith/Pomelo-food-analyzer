@@ -4,6 +4,7 @@
 import { refetchQuota } from "@/entities/quota";
 import { Scan, scanApi, ScanningStatues, ScanStatusChanged, ScanType } from "@/entities/scan";
 import { errorMessageByStatus } from "@/pages/scanner/model/messges";
+import { scanResult } from "@/pages/scanner/model/scan-result-mock";
 import { ScanError } from "@/pages/scanner/model/types";
 import { getErrorFromResponse } from "@/shared/api/errors";
 import { SSEService } from "@/shared/api/sse-service";
@@ -16,16 +17,16 @@ class ScannerStore {
     composition: string = '';
 
     scanningStatus: ScanningStatues = ScanningStatues.INITIAL;
-    scanResult: Scan | null = null;
-    isScanResultOpen: boolean = false;
+    // scanResult: Scan | null = null;
+    // isScanResultOpen: boolean = false;
     scanId: string = '';
     error: ScanError | null = null;
 
     // public photoUploadProgress: number = 0;
 
     // Mock data
-    // scanResult: Scan | null = scanResult;
-    // isScanResultOpen: boolean = true;
+    scanResult: Scan | null = scanResult;
+    isScanResultOpen: boolean = true;
 
     constructor(
         private sseService: SSEService
