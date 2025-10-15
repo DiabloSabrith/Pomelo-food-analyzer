@@ -8,6 +8,7 @@ import { ScanError } from "@/pages/scanner/model/types";
 import { getErrorFromResponse } from "@/shared/api/errors";
 import { SSEService } from "@/shared/api/sse-service";
 import { ROUTES } from "@/shared/consts";
+import { isCancel } from "axios";
 import { action, makeAutoObservable, runInAction } from "mobx";
 
 class ScannerStore {
@@ -70,8 +71,8 @@ class ScannerStore {
             });
 
             const { data } = await scanApi.createScan({
-                photo : this.photo,
-                type  : ScanType.FOOD
+                photo: this.photo,
+                type : ScanType.FOOD
             });
 
             runInAction(() => {
@@ -176,12 +177,25 @@ class ScannerStore {
         );
     }
 
+    // AbortController to cancel getScanResult in case of race condition
+    private getScanResultAbortController: AbortController | null = null;
+
     private getScanResult = async () => {
-        const result = await scanApi.getScanById(this.scanId);
-        runInAction(() => {
-            this.scanResult = result.scan;
-            this.isScanResultOpen = true;
-        });
+        // Cancel previous request if it's still running
+        if (this.getScanResultAbortController) this.getScanResultAbortController.abort();
+        this.getScanResultAbortController = new AbortController();
+        const signal = this.getScanResultAbortController.signal;
+
+        try {
+            const result = await scanApi.getScanById(this.scanId, { signal });
+            runInAction(() => {
+                this.scanResult = result.scan;
+                this.isScanResultOpen = true;
+            });
+        } catch (error) {
+            if (isCancel(error)) return;
+            throw error;
+        }
     }
 
     private isScanCompleted = () => {
