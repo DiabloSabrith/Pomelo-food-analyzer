@@ -23,7 +23,7 @@ export const CommonCard: FC<CommonCardProps> = ({
     isLoading,
 }) => {
 
-    if (isLoading) return <CardSkeleton/>
+    if (isLoading) return <CardSkeleton anyAddInfo={value !== undefined} />
 
     return (
 
@@ -31,14 +31,7 @@ export const CommonCard: FC<CommonCardProps> = ({
             as={Link}
             href={link}
             isPressable
-            className={twJoin(
-                "relative bg-white hover:shadow-md h-full rounded-3xl w-full",
-
-                // "starting:opacity-0 starting:scale-90 opacity-100 scale-100 transition-all duration-500"
-                // "starting:scale-90 scale-100",
-                "starting:opacity-0 opacity-100 starting:translate-y-20 translate-y-0 transition-all duration-500",
-                // "ending:opacity-0 ending:translate-y-4  starting:translate-y-4",
-            )}
+            className="relative bg-white hover:shadow-md h-full rounded-3xl w-full"
         >
             <CardBody>
                 <div className="flex flex-col justify-between gap-4 w-full">

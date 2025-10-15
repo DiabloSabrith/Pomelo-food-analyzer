@@ -1,29 +1,33 @@
 import { Card, CardHeader, Skeleton } from "@heroui/react"
+import { FC } from "react";
 
-export const CardSkeleton = () => {
+type SkeletonProps = {
+    anyAddInfo?: boolean
+};
+
+export const CardSkeleton : FC<SkeletonProps> = ({
+    anyAddInfo = false
+}) => {
     return (
         <Card className="bg-white">
-            <CardHeader>
-                <div className="flex items-start justify-between gap-4">
-                    <div className="space-y-2">
-                        <Skeleton>
-                            <div className="h-6 w-32"></div>
-                        </Skeleton>
-                        <Skeleton>
-                            <div className="h-4 w-48"></div>
-                        </Skeleton>
-                    </div>
-                    <Skeleton >
-                        <div className="size-10 rounded-lg"></div>
+            <CardHeader className="pb-1">
+                <div className="flex items-start gap-4 justify-between w-full">
+                    <Skeleton className="rounded-lg">
+                        <div className="size-10"></div>
                     </Skeleton>
+
+                    { anyAddInfo && 
+                    <Skeleton className="rounded-lg">
+                        <div className="size-10"></div>
+                    </Skeleton> }
                 </div>
             </CardHeader>
-            <div className="p-4">
-                <Skeleton className="h-10 w-32">
+            <div className="flex flex-col gap-2 p-4">
+                <Skeleton className="h-5 w-32 rounded-lg">
                      <div className="h-10 w-20"></div>
                 </Skeleton>
-                <Skeleton>
-                    <div className="mt-2 h-4 w-32"></div>
+                <Skeleton className="rounded-lg">
+                    <div className="h-4 w-32"></div>
                 </Skeleton>
             </div>
         </Card>
