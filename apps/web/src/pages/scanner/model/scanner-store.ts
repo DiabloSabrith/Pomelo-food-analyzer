@@ -140,19 +140,32 @@ class ScannerStore {
 
         this.sseService.subscribe<ScanStatusChanged.Payload>(
             `/scans/${this.scanId}/status-updates`,
-            action((event) => {
+            action(async (event) => {
                 this.scanningStatus = event.status;
 
+                // Fetch base result if scan is completed
                 if (this.scanningStatus === ScanningStatues.COMPLETED) {
-                    this.getScanResult();
+                    await this.getScanResult();
                 }
 
+                // For composition analysis we need to refetch scan when AI analysis will be completed
+                if (this.scanningStatus === ScanningStatues.AI_ANALYSIS_COMPLETED) {
+                    await this.getScanResult();
+                }
+
+                // We've got some error
                 if (
                     this.scanningStatus == ScanningStatues.FAILED ||
                     this.scanningStatus == ScanningStatues.ANALYSIS_FAILED ||
                     this.scanningStatus == ScanningStatues.RECOGNITION_FAILED
                 ) {
                     this.error = errorMessageByStatus[this.scanningStatus];
+                    this.sseService.unsubscribe();
+                }
+
+                // Close SSE connection if scan is fully completed
+                // and we don't need any updates more
+                if (this.isScanCompleted()) {
                     this.sseService.unsubscribe();
                 }
             }),
@@ -171,6 +184,13 @@ class ScannerStore {
         });
     }
 
+    private isScanCompleted = () => {
+        return (
+            typeof this.scanResult?.aiAnalysis == 'string' && // Ai analysis is ready
+            this.scanResult.analysis // Main analysis is ready
+        );
+    }
+
     public closeScanResult = async () => {
         runInAction(() => {
             this.isScanResultOpen = false;
@@ -178,6 +198,7 @@ class ScannerStore {
             this.composition = '';
             this.scanningStatus = ScanningStatues.INITIAL;
             this.scanId = '';
+            this.sseService.unsubscribe();
         });
 
         // User used quota, update it

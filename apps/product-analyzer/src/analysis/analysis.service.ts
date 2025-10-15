@@ -1,5 +1,4 @@
 import { ProductAnalyzerAnalyzed, ScanCompositionSubmitted } from "@app/contracts";
-import { ScanCompositionChanged } from "@app/contracts/scan/scan-composition.changed";
 import { ScanStatusChanged } from "@app/contracts/scan/scan.status-changed";
 import { ScanType } from "@app/interfaces";
 import { Inject, Injectable } from '@nestjs/common';

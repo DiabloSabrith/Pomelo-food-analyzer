@@ -2,7 +2,6 @@ import { IngredientsRecognitionAiAnalysed, ProductAnalyzerAnalyzed, ScanComposit
 import {
     IngredientsRecognitionRecognized
 } from "@app/contracts/ingredients-recognition/ingredients-recognition.recognized";
-import { ScanCompositionChanged } from "@app/contracts/scan/scan-composition.changed";
 import { ScanStatusChanged } from "@app/contracts/scan/scan.status-changed";
 import { ScanStatus } from "@app/interfaces";
 import { Inject, Injectable, NotFoundException } from '@nestjs/common';
@@ -26,7 +25,6 @@ export class ScanEventsService {
         // Map kafka scan processing status -> db scan status
         const mappedStatus: ScanStatus = {
             [ScanStatusChanged.Statuses.RECOGNITION_FAILED]: ScanStatus.RECOGNITION_FAILED,
-            [ScanStatusChanged.Statuses.AI_ANALYSIS_FAILED]: ScanStatus.AI_ANALYSIS_FAILED,
             [ScanStatusChanged.Statuses.ANALYSIS_FAILED]   : ScanStatus.ANALYSIS_FAILED,
         }[data.status];
 
@@ -74,7 +72,7 @@ export class ScanEventsService {
 
     /**
      * Handle event when text composition has been analyzed by AI.
-     * Save AiAnalysis.
+     * Save AiAnalysis and emit event that AI analysis is completed.
      */
     async handleAiAnalyzed(data: IngredientsRecognitionAiAnalysed.Payload) {
         const scan = await this.scanRepository.findOne(data.scanId);
@@ -83,21 +81,18 @@ export class ScanEventsService {
         const scanEntity = new ScanEntity(scan);
 
         scanEntity.setAiAnalysis(data.aiAnalysis);
-        const isCompleted = scanEntity.isCompleted();
-        scanEntity.setStatus(isCompleted ? ScanStatus.COMPLETED : ScanStatus.AI_ANALYZED);
-        console.log(isCompleted, scanEntity)
 
         await this.scanRepository.update(scanEntity);
 
-        if (isCompleted)
-            this.kafkaService.emit<void, ScanStatusChanged.Payload>(ScanStatusChanged.topic, {
-                scanId: scan.id,
-                status: ScanStatusChanged.Statuses.COMPLETED,
-            });
+        this.kafkaService.emit<void, ScanStatusChanged.Payload>(ScanStatusChanged.topic, {
+            scanId: scan.id,
+            status: ScanStatusChanged.Statuses.AI_ANALYSIS_COMPLETED,
+        });
     }
 
     /**
      * Handle event when product has been analyzed.
+     * Save analysis result and emit event that scan is completed.
      */
     async handleAnalyzed(data: ProductAnalyzerAnalyzed.Payload) {
         const scan = await this.scanRepository.findOne(data.scanId);
@@ -106,17 +101,13 @@ export class ScanEventsService {
         const scanEntity = new ScanEntity(scan);
 
         scanEntity.setAnalysis(data.analysisResult)
-        const isCompleted = scanEntity.isCompleted();
-        scanEntity.setStatus(isCompleted ? ScanStatus.COMPLETED : ScanStatus.ANALYZED);
-
-        console.log(isCompleted, scanEntity)
+        scanEntity.setStatus(ScanStatus.COMPLETED);
 
         await this.scanRepository.update(scanEntity);
 
-        if (isCompleted)
-            this.kafkaService.emit<void, ScanStatusChanged.Payload>(ScanStatusChanged.topic, {
-                scanId: scan.id,
-                status: ScanStatusChanged.Statuses.COMPLETED,
-            });
+        this.kafkaService.emit<void, ScanStatusChanged.Payload>(ScanStatusChanged.topic, {
+            scanId: scan.id,
+            status: ScanStatusChanged.Statuses.COMPLETED,
+        });
     }
 }

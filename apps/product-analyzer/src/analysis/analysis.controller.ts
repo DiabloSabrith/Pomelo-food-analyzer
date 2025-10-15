@@ -1,5 +1,4 @@
 import { ScanCompositionSubmitted } from "@app/contracts";
-import {ScanCompositionChanged} from "@app/contracts/scan/scan-composition.changed";
 import {ScanType} from "@app/interfaces";
 import {CACHE_MANAGER} from "@nestjs/cache-manager";
 import {Controller, Get, Inject} from '@nestjs/common';

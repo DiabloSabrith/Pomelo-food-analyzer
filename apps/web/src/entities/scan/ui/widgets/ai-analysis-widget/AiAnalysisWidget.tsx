@@ -12,9 +12,9 @@ type AIAnalysisProps = PropsWithChildren<{
 export const AiAnalysisWidget: FC<AIAnalysisProps> = ({ aiAnalysis, aiAnalysisAvailable }) => {
     const { user } = useAuthStore();
 
-    if (!user) return <Login />
-
-    if (!aiAnalysisAvailable) return <Unavailable />
+    // if (!user) return <Login />
+    //
+    // if (!aiAnalysisAvailable) return <Unavailable />
 
     return <AiAnalysis text={aiAnalysis} />
 };

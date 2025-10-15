@@ -15,14 +15,17 @@ const progressByStatus = {
     [ScanningStatues.RECOGNIZED]: 50,
 
     // AI Analysis (parallel to regular analysis)
+    // It will be loaded using refetch when AI_ANALYSIS_COMPLETED
     // [ScanningStatues.AI_ANALYSIS_PENDING]: 25,
     // [ScanningStatues.AI_ANALYZING]: 30,
-    [ScanningStatues.AI_ANALYZED]: 90,
+    // [ScanningStatues.AI_ANALYZED]: 90,
+    // [ScanningStatues.AI_ANALYZED_FAILED]: 90,
+    // [ScanningStatues.AI_ANALYSIS_COMPLETED]: 90,
 
     // Analysis
     [ScanningStatues.ANALYSIS_PENDING]: 55,
-    [ScanningStatues.ANALYZING]: 60,
-    [ScanningStatues.ANALYZED]: 80,
+    [ScanningStatues.ANALYZING]: 70,
+    [ScanningStatues.ANALYZED]: 90,
     [ScanningStatues.ANALYSIS_FAILED]: 100,
 
     // End
@@ -66,7 +69,6 @@ type ProgressBarProps = {
 export const ProgressBar: FC<ProgressBarProps> = memo(({
     scanningStatus
 }) => {
-    console.log(scanningStatus)
     return (
         <Progress
             className="fixed bottom-52 left-6 right-6 w-auto"
