@@ -1,4 +1,6 @@
+import { ROUTES } from "@/shared/consts";
 import { GreenButton } from "@/shared/ui/buttons";
+import Link from "next/link";
 import { AiAnalysisCard } from "./AiAnalysisCard";
 import React, { FC } from 'react';
 
@@ -11,7 +13,7 @@ export const Unavailable: FC = () => {
                     и получите доступ к <span className="whitespace-nowrap">рекомендациям от ИИ!</span>
                 </p>
 
-                <GreenButton className="w-full mt-4" onPress={() => alert('В разработке')}>
+                <GreenButton className="w-full mt-4" as={Link} href={ROUTES.SUBSCRIPTION}>
                     Оформить
                 </GreenButton>
             </div>

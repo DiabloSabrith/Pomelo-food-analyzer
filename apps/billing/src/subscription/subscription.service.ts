@@ -42,6 +42,8 @@ export class SubscriptionService {
             subscription.expiresAt,
         );
 
+        console.log(`User ${userId} buy subscription ${subscription.id}`);
+
         return subscription;
     }
 

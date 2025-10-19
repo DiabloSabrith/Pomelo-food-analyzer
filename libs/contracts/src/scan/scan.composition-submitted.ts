@@ -7,6 +7,7 @@ export namespace ScanCompositionSubmitted {
         scanId: string;
         type: ScanType;
         composition: string;
+        aiAnalysisRequired: boolean;
     }
 }
 

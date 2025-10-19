@@ -140,7 +140,8 @@ export class AnalysisController {
         await this.analysisService.analyzeComposition({
             type: ScanType.FOOD,
             scanId: "test",
-            composition: composition
+            composition: composition,
+            aiAnalysisRequired: false,
         });
         console.timeEnd('Analyzing time');
     }

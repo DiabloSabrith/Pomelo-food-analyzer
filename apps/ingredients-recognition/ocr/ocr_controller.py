@@ -40,13 +40,13 @@ class OCRController(BaseController):
         scan_id = data['scanId']
         photo_url = data['photoUrl']
         type = data['type'] # food or cosmetic
-        is_ai_analysis_available = data['isAiAnalysisAvailable']
+        aiAnalysisRequired = data['aiAnalysisRequired']
 
         # Recognition is started
         await self._send_status_update(scan_id, "recognizing")
 
         try:
-            recognition_result = await OCRService().extract_text(photo_url, type, is_ai_analysis_available)
+            recognition_result = await OCRService().extract_text(photo_url, type, aiAnalysisRequired)
             recognition_result["scanId"] = scan_id
 
             # Send recognition result
@@ -71,6 +71,10 @@ class OCRController(BaseController):
         scan_id = data['scanId']
         composition = data['composition']
         type = data['type'] # food or cosmetic
+        aiAnalysisRequired = data['aiAnalysisRequired']
+
+        if not aiAnalysisRequired:
+            return
 
         # AI Analysis is started
         await self._send_status_update(scan_id, "ai_analyzing")

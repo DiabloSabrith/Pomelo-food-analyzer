@@ -64,9 +64,10 @@ export class ScanEventsService {
         });
 
         this.kafkaService.emit<void, ScanCompositionSubmitted.Payload>(ScanCompositionSubmitted.topic, {
-            scanId     : scanEntity.id,
-            type       : scanEntity.type,
-            composition: scanEntity.composition
+            scanId            : scanEntity.id,
+            type              : scanEntity.type,
+            composition       : scanEntity.composition,
+            aiAnalysisRequired: false, // Already have AI analysis from ingredients-recognition
         });
     }
 
