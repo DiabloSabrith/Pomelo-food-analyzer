@@ -37,7 +37,7 @@ export const AuthLayout = ({
             <div className="flex-1"></div>
             
             <div className={twJoin(
-                "px-6 py-8 bg-white rounded-t-4xl relative z-10 shadow-2xl",
+                "px-6 pt-8 pb-28 bg-white rounded-t-4xl relative z-10 shadow-2xl",
                 isScrollable && "overflow-y-scroll"
             )}>
                 <div className="w-full max-w-md mx-auto">

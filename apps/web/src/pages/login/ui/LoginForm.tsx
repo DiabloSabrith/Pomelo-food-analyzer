@@ -81,7 +81,7 @@ export const LoginForm = () => {
                     />
                 </div>
 
-                <div className="ml-auto my-2">
+                <div className="ml-auto">
                     <Link
                         href={ROUTES.AUTH_RESET_PASSWORD}
                         className="text-gray-600 hover:text-accent-green text-sm transition-colors duration-100"

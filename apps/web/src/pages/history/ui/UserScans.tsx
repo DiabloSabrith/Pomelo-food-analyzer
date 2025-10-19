@@ -21,7 +21,7 @@ export const UserScans: FC = () => {
               isPending,
               isError,
               error,
-          } = useInfiniteScans({ limit: 4 });
+          } = useInfiniteScans({ limit: 8 });
 
     const { ref } = useInView({
         threshold: 0,
