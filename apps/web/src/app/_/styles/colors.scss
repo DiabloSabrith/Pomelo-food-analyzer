@@ -1,23 +1,11 @@
 @theme {
-    /* Primary */
-    --color-primary: #69a93f;
-    --color-primary-action: #e84c3d;
-
-    /* Backgrounds */
-    --color-light: #fafafa;
-    --color-dark: #111827;
-
-    /* Accent */
-    --color-accent-dark: #1d2432;
-    --color-accent-green: #72ae4b;
-
-    /* Text */
-    --color-title: #383838;
-    --color-suptitle: #38383866;
-    --color-primary: #282828;
-    --color-muted: #575757;
+    --color-accent-green: #7ea54a;
+    --color-accent-coral: #e85a3e;
+    --color-accent-lightgreen: #8bc249;
+    --color-primary-white: #fff7eb;
+    --color-primary-dark: #282828;
 }
 
 .bg-layout {
-    background: linear-gradient(to bottom right, #e2e8f0, #f8fafc);
+    background: linear-gradient(to bottom right, #E2E8F0, #F8FAFC);
 }

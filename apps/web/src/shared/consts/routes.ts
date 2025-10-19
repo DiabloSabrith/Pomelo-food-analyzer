@@ -1,6 +1,5 @@
 export const ROUTES = {
     HOME: '/',
-    HOME2: '/home',
 
     HISTORY      : '/history',
     SCANNER      : '/scanner',
