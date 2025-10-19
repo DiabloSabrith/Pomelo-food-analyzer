@@ -19,27 +19,19 @@
 @theme inline {
     --color-background: var(--background);
     --color-foreground: var(--foreground);
+    
+    /* Breakpoints */
+    --breakpoint-pc: 1440px;
 }
 
 body {
     background: var(--background);
     color: var(--foreground);
     font-family: var(--font-inter), Arial, Helvetica, sans-serif;
-    /*width: 100vw;*/
-    /*height: 100vh;*/
 }
 
-
-
-/*@media (orientation: landscape) {*/
-/*    body {*/
-/*        transform: rotate(-90deg);*/
-/*        transform-origin: left top;*/
-/*        width: 100vh;*/
-/*        height: 100vw;*/
-/*        overflow-x: hidden;*/
-/*        position: absolute;*/
-/*        top: 100%;*/
-/*        left: 0;*/
-/*    }*/
-/*}*/
+.wrapper {
+    margin: 0 auto;
+    max-width: 1440px;
+    width: 100%;
+}
