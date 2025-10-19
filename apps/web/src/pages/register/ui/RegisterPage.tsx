@@ -13,7 +13,7 @@ export const RegisterPage: NextPage = () => {
             >
                 <RegisterForm />
 
-                <div className="flex items-center my-8">
+                <div className="flex items-center my-4">
                     <div className="flex-1 border-t border-gray-300"></div>
                     <span className="px-4 text-gray-500 text-sm">или</span>
                     <div className="flex-1 border-t border-gray-300"></div>
@@ -21,7 +21,7 @@ export const RegisterPage: NextPage = () => {
 
                 <SignInWithGoogle />
 
-                <p className="mt-8 text-gray-600 text-sm text-center">
+                <p className="mt-6 text-gray-600 text-sm text-center">
                     Уже есть аккаунт?{" "}
                     <LoginLink />
                 </p>
