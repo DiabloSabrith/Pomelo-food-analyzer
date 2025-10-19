@@ -43,9 +43,10 @@ export class ScanUpdateService {
 
             // Send data to product-analyzer microservice
             await firstValueFrom(this.kafkaService.emit<void, ScanCompositionSubmitted.Payload>(ScanCompositionSubmitted.topic, {
-                scanId     : scanEntity.id,
-                type       : scanEntity.type,
-                composition: scanEntity.composition
+                scanId            : scanEntity.id,
+                type              : scanEntity.type,
+                composition       : scanEntity.composition,
+                aiAnalysisRequired: true
             }));
         }
 
@@ -65,7 +66,7 @@ export class ScanUpdateService {
                 scanId               : scanEntity.id,
                 type                 : scanEntity.type,
                 photoUrl             : scanEntity.photoUrl,
-                isAiAnalysisAvailable: true
+                aiAnalysisRequired: true
             }));
         }
 

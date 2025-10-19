@@ -2,7 +2,7 @@ import { ScanCompositionSubmitted, ScanCreate } from "@app/contracts";
 import { ScanPhotoSubmitted } from "@app/contracts/scan/scan.photo-submitted";
 import { ScanStatusChanged } from "@app/contracts/scan/scan.status-changed";
 import { S3Service } from "@app/s3";
-import { Inject, Injectable, forwardRef } from '@nestjs/common';
+import { forwardRef, Inject, Injectable } from '@nestjs/common';
 import { ClientKafka } from "@nestjs/microservices";
 import { PrismaService } from "@scan/database/prisma.service";
 import { QuotaRepository } from "@scan/quota/repositories";
@@ -51,7 +51,7 @@ export class ScanCreationService {
             guestId?: string
         },
     ) {
-        const quotaEntity = await this.quotaService.assertQuota({userId: params.userId, guestId: params.guestId});
+        const quotaEntity = await this.quotaService.assertQuota({ userId: params.userId, guestId: params.guestId });
 
         const scanEntity = new ScanEntity({
             ...createScanDto,
@@ -89,10 +89,10 @@ export class ScanCreationService {
             }));
 
             this.kafkaService.emit<void, ScanPhotoSubmitted.Payload>(ScanPhotoSubmitted.topic, {
-                scanId               : scanEntity.id,
-                type                 : scanEntity.type,
-                photoUrl             : scanEntity.photoUrl,
-                isAiAnalysisAvailable: true,
+                scanId            : scanEntity.id,
+                type              : scanEntity.type,
+                photoUrl          : scanEntity.photoUrl,
+                aiAnalysisRequired: true,
             });
         }, 250);
 
@@ -106,7 +106,7 @@ export class ScanCreationService {
         createScanDto: ScanCreate.Request,
         params: { userId?: string, guestId?: string },
     ) {
-        const quotaEntity = await this.quotaService.assertQuota({userId: params.userId, guestId: params.guestId});
+        const quotaEntity = await this.quotaService.assertQuota({ userId: params.userId, guestId: params.guestId });
 
         const scanEntity = new ScanEntity({
             ...createScanDto,
@@ -115,18 +115,21 @@ export class ScanCreationService {
         });
 
         // Join queries to one transaction
-        const result = await this.prismaService.$transaction(async (tx) => {
+        const { result, quota } = await this.prismaService.$transaction(async (tx) => {
             // Save scan to db
             const result = await this.scanRepository.create(scanEntity, tx);
             scanEntity.id = result.id;
 
-            // Decrease quota remaining balance
-            await this.quotaRepository.update(
+            // Decrease quota remaining balance and get updated quota
+            const quota = await this.quotaRepository.update(
                 quotaEntity.spendQuota(),
                 tx
             );
 
-            return result;
+            return {
+                result,
+                quota
+            };
         });
 
         // Use setTimeout to delay the emission of the event
@@ -143,9 +146,10 @@ export class ScanCreationService {
             }));
 
             this.kafkaService.emit<void, ScanCompositionSubmitted.Payload>(ScanCompositionSubmitted.topic, {
-                scanId     : scanEntity.id,
-                type       : scanEntity.type,
-                composition: scanEntity.composition,
+                scanId            : scanEntity.id,
+                type              : scanEntity.type,
+                composition       : scanEntity.composition,
+                aiAnalysisRequired: quota.aiAnalysisAvailable
             });
         }, 250);
 

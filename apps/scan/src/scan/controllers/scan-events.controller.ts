@@ -29,9 +29,6 @@ export class ScanEventsController {
 
     @EventPattern(IngredientsRecognitionAiAnalysed.topic)
     async handleAiAnalyzed(data: IngredientsRecognitionAiAnalysed.Payload) {
-        console.log(
-            'handle'
-        )
         await this.scanEventsService.handleAiAnalyzed(data);
     }
 
