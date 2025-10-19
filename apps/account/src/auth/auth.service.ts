@@ -41,6 +41,8 @@ import { Response } from "express";
 
 @Injectable()
 export class AuthService {
+    private readonly isProduction: boolean;
+
     constructor(
         private readonly userRepository: UserRepository,
         private readonly refreshTokenRepository: RefreshTokenRepository,
@@ -50,6 +52,7 @@ export class AuthService {
         private readonly mailService: MailService,
         private readonly eventsService: EventsService,
     ) {
+        this.isProduction = this.configService.get('NODE_ENV') === 'production';
     }
 
     /**
@@ -238,15 +241,15 @@ export class AuthService {
         res.cookie('access_token', accessToken, {
             httpOnly: true,
             secure  : true,
-            sameSite: 'strict',
+            sameSite: this.isProduction ? 'strict' : 'none',
             expires : accessExpiresAt
         });
 
         res.cookie('refresh_token', refreshToken, {
             httpOnly: true,
             secure  : true,
-            sameSite: 'strict',
-            expires : refreshExpiresAt
+            sameSite: this.isProduction ? 'strict' : 'none',
+            expires : refreshExpiresAt,
         });
 
         return {
@@ -272,7 +275,7 @@ export class AuthService {
         res.cookie('guest_id', guestId, {
             httpOnly: true,
             secure  : true,
-            sameSite: 'strict',
+            sameSite: this.isProduction ? 'strict' : 'none',
             maxAge  : 1000 * 60 * 60 * 24 * 365 * 10
         });
 

@@ -1,5 +1,4 @@
-import { ScanUpdate } from "@app/contracts";
-import { ScanCompositionChanged } from "@app/contracts/scan/scan-composition.changed";
+import { ScanCompositionSubmitted, ScanUpdate } from "@app/contracts";
 import { ScanPhotoSubmitted } from "@app/contracts/scan/scan.photo-submitted";
 import { ScanStatusChanged } from "@app/contracts/scan/scan.status-changed";
 import { ScanStatus } from "@app/interfaces";
@@ -43,10 +42,11 @@ export class ScanUpdateService {
             }));
 
             // Send data to product-analyzer microservice
-            await firstValueFrom(this.kafkaService.emit<void, ScanCompositionChanged.Payload>(ScanCompositionChanged.topic, {
-                scanId     : scanEntity.id,
-                type       : scanEntity.type,
-                composition: scanEntity.composition
+            await firstValueFrom(this.kafkaService.emit<void, ScanCompositionSubmitted.Payload>(ScanCompositionSubmitted.topic, {
+                scanId            : scanEntity.id,
+                type              : scanEntity.type,
+                composition       : scanEntity.composition,
+                aiAnalysisRequired: true
             }));
         }
 
@@ -66,7 +66,7 @@ export class ScanUpdateService {
                 scanId               : scanEntity.id,
                 type                 : scanEntity.type,
                 photoUrl             : scanEntity.photoUrl,
-                isAiAnalysisAvailable: true
+                aiAnalysisRequired: true
             }));
         }
 

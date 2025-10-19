@@ -1,8 +1,7 @@
-import { ProductAnalyzerAnalyzed } from "@app/contracts";
+import { IngredientsRecognitionAiAnalysed, ProductAnalyzerAnalyzed, ScanCompositionSubmitted } from "@app/contracts";
 import {
     IngredientsRecognitionRecognized
 } from "@app/contracts/ingredients-recognition/ingredients-recognition.recognized";
-import { ScanCompositionChanged } from "@app/contracts/scan/scan-composition.changed";
 import { ScanStatusChanged } from "@app/contracts/scan/scan.status-changed";
 import { ScanStatus } from "@app/interfaces";
 import { Inject, Injectable, NotFoundException } from '@nestjs/common';
@@ -27,14 +26,13 @@ export class ScanEventsService {
         const mappedStatus: ScanStatus = {
             [ScanStatusChanged.Statuses.RECOGNITION_FAILED]: ScanStatus.RECOGNITION_FAILED,
             [ScanStatusChanged.Statuses.ANALYSIS_FAILED]   : ScanStatus.ANALYSIS_FAILED,
-            [ScanStatusChanged.Statuses.FAILED]            : ScanStatus.ANALYSIS_FAILED,
         }[data.status];
 
         // No status to update in db
         if (!mappedStatus) return;
 
         const scan = await this.scanRepository.update({
-            id: data.scanId,
+            id    : data.scanId,
             status: mappedStatus
         });
         if (!scan) throw new NotFoundException(`Скан с id=${data.scanId} не найден`);
@@ -65,15 +63,37 @@ export class ScanEventsService {
             status: ScanStatusChanged.Statuses.ANALYSIS_PENDING,
         });
 
-        this.kafkaService.emit<void, ScanCompositionChanged.Payload>(ScanCompositionChanged.topic, {
-            scanId     : scanEntity.id,
-            type       : scanEntity.type,
-            composition: scanEntity.composition
+        this.kafkaService.emit<void, ScanCompositionSubmitted.Payload>(ScanCompositionSubmitted.topic, {
+            scanId            : scanEntity.id,
+            type              : scanEntity.type,
+            composition       : scanEntity.composition,
+            aiAnalysisRequired: false, // Already have AI analysis from ingredients-recognition
+        });
+    }
+
+    /**
+     * Handle event when text composition has been analyzed by AI.
+     * Save AiAnalysis and emit event that AI analysis is completed.
+     */
+    async handleAiAnalyzed(data: IngredientsRecognitionAiAnalysed.Payload) {
+        const scan = await this.scanRepository.findOne(data.scanId);
+        if (!scan) throw new NotFoundException(`Скан с id=${data.scanId} не найден`);
+
+        const scanEntity = new ScanEntity(scan);
+
+        scanEntity.setAiAnalysis(data.aiAnalysis);
+
+        await this.scanRepository.update(scanEntity);
+
+        this.kafkaService.emit<void, ScanStatusChanged.Payload>(ScanStatusChanged.topic, {
+            scanId: scan.id,
+            status: ScanStatusChanged.Statuses.AI_ANALYSIS_COMPLETED,
         });
     }
 
     /**
      * Handle event when product has been analyzed.
+     * Save analysis result and emit event that scan is completed.
      */
     async handleAnalyzed(data: ProductAnalyzerAnalyzed.Payload) {
         const scan = await this.scanRepository.findOne(data.scanId);
@@ -81,8 +101,8 @@ export class ScanEventsService {
 
         const scanEntity = new ScanEntity(scan);
 
+        scanEntity.setAnalysis(data.analysisResult)
         scanEntity.setStatus(ScanStatus.COMPLETED);
-        scanEntity.setAnalysis(data.analysisResult);
 
         await this.scanRepository.update(scanEntity);
 

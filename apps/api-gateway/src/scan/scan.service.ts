@@ -1,10 +1,8 @@
 import { ScanGetScan } from "@app/contracts/scan/scan.get-scan";
 import { ScanStatusChanged } from "@app/contracts/scan/scan.status-changed";
 import { HttpService } from "@nestjs/axios";
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { Injectable } from '@nestjs/common';
 import { finalize, firstValueFrom, Subject } from "rxjs";
-
-// type ScanStatusChangedEvent =
 
 export type ScanStatusChangedEventSubject = Subject<{
     event: typeof ScanStatusChanged.topic,
@@ -25,10 +23,6 @@ export class ScanService {
     }
 
     async streamScanStatus(scanId: string) {
-        // Check if the scan exists
-        // const scan = await this.getOne(scanId);
-        // if (!scan) throw new NotFoundException("Scan not found");
-
         // Create subject to stream scan status updates
         const subject: ScanStatusChangedEventSubject = new Subject();
 
@@ -60,10 +54,11 @@ export class ScanService {
             data: data
         });
 
+        // @Deprecated - close it from frontend side
         // Close the connection if the scan is completed
-        if (status === ScanStatusChanged.Statuses.COMPLETED) {
-            clientSubject.complete();
-        }
+        // if (status === ScanStatusChanged.Statuses.COMPLETED) {
+        //     clientSubject.complete();
+        // }
     }
 
     async getOne(scanId: string) {

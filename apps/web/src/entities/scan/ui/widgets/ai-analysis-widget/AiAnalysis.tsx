@@ -1,17 +1,19 @@
 'use client'
+import { Skeleton } from "@heroui/react";
 import { AiAnalysisCard } from "./AiAnalysisCard";
 import { Button } from "@heroui/button";
-import React, { FC, memo, useLayoutEffect, useRef, useState } from 'react';
+import React, { FC, memo, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { FaAngleDown } from "react-icons/fa6";
 import { twJoin } from "tailwind-merge";
 
 type Props = {
-    text: string;
+    text: string | null;
 }
 
 export const AiAnalysis: FC<Props> = memo(({text}) => {
     const [isOpen, setIsOpen] = useState(false);
     const [shouldCollapse, setShouldCollapse] = useState(false);
+    const isLoading = text === null;
 
     const textRef = useRef<HTMLParagraphElement>(null);
     const [collapsedHeight, setCollapsedHeight] = useState(0);
@@ -29,11 +31,11 @@ export const AiAnalysis: FC<Props> = memo(({text}) => {
 
         setCollapsedHeight(collapsed);
         setFullHeight(full);
-        setShouldCollapse(full > collapsed);
+        setShouldCollapse(full > collapsed || isLoading);
     }, [text]);
 
     return (
-        <AiAnalysisCard title="AI Анализ">
+        <AiAnalysisCard title="AI Анализ" isLoading={isLoading}>
             <div className="flex flex-col mt-2">
                 <div
                     className="relative overflow-hidden transition-[height] duration-300 ease-in-out"
@@ -43,9 +45,21 @@ export const AiAnalysis: FC<Props> = memo(({text}) => {
                             : 'auto'
                     }}
                 >
-                    <p ref={textRef} >
-                        {text}
-                    </p>
+                    <div className="relative">
+
+                        <div className={twJoin(
+                            "pt-0.5 space-y-2 duration-300 transition-opacity absolute inset-0 bg-white",
+                            isLoading ? 'opacity-100' : 'opacity-0'
+                        )}>
+                            <Skeleton className="h-4.5 w-full rounded-lg"/>
+                            <Skeleton className="h-4.5 w-full rounded-lg" />
+                            <Skeleton className="h-4.5 w-full rounded-lg" />
+                        </div>
+
+                        <p ref={textRef}>
+                            {text || "Нейросети нечего сказать об этом продукте"}
+                        </p>
+                    </div>
 
                     {/* Overlay */}
                     {shouldCollapse && <div
@@ -61,14 +75,21 @@ export const AiAnalysis: FC<Props> = memo(({text}) => {
                     radius="full"
                     variant="bordered"
                     className='w-full mt-4 flex items-center'
+                    disabled={isLoading}
+                    isLoading={isLoading}
                 >
-                    {isOpen ? "Свернуть" : "Развернуть"}
+                    {
+                        isLoading
+                            ? <>Размышляет</>
+                            : <>{isOpen ? "Свернуть" : "Развернуть"}</>
+                    }
 
                     <FaAngleDown
                         size={16}
                         className={twJoin(
                             "flex-shrink-0 transition-transform duration-300 ease-in-out",
-                            isOpen ? "rotate-180" : "rotate-0"
+                            isOpen ? "rotate-180" : "rotate-0",
+                            isLoading && "hidden"
                         )}
                     />
                 </Button>}

@@ -4,10 +4,12 @@
 import { refetchQuota } from "@/entities/quota";
 import { Scan, scanApi, ScanningStatues, ScanStatusChanged, ScanType } from "@/entities/scan";
 import { errorMessageByStatus } from "@/pages/scanner/model/messges";
+import { scanResult } from "@/pages/scanner/model/scan-result-mock";
 import { ScanError } from "@/pages/scanner/model/types";
 import { getErrorFromResponse } from "@/shared/api/errors";
 import { SSEService } from "@/shared/api/sse-service";
 import { ROUTES } from "@/shared/consts";
+import { isCancel } from "axios";
 import { action, makeAutoObservable, runInAction } from "mobx";
 
 class ScannerStore {
@@ -65,13 +67,14 @@ class ScannerStore {
             if (!this.photo) throw new Error('Не выбрано фото для сканирования');
 
             runInAction(() => {
+                this.scanResult = null;
                 this.scanningStatus = ScanningStatues.UPLOADING;
                 this.error = null;
             });
 
             const { data } = await scanApi.createScan({
-                photo : this.photo,
-                type  : ScanType.FOOD
+                photo: this.photo,
+                type : ScanType.FOOD
             });
 
             runInAction(() => {
@@ -104,6 +107,7 @@ class ScannerStore {
             if (!this.composition) throw new Error('Не введен текст для анализа');
 
             runInAction(() => {
+                this.scanResult = null;
                 this.scanningStatus = ScanningStatues.UPLOADING;
                 this.error = null;
             });
@@ -140,19 +144,33 @@ class ScannerStore {
 
         this.sseService.subscribe<ScanStatusChanged.Payload>(
             `/scans/${this.scanId}/status-updates`,
-            action((event) => {
+            action(async (event) => {
                 this.scanningStatus = event.status;
 
+                // Fetch base result if scan is completed
                 if (this.scanningStatus === ScanningStatues.COMPLETED) {
-                    this.getScanResult();
+                    await this.getScanResult();
                 }
 
+                // For composition analysis we need to refetch scan when AI analysis will be completed
+                if (this.scanningStatus === ScanningStatues.AI_ANALYSIS_COMPLETED) {
+                    await this.getScanResult();
+                }
+
+                // We've got some error
                 if (
                     this.scanningStatus == ScanningStatues.FAILED ||
                     this.scanningStatus == ScanningStatues.ANALYSIS_FAILED ||
                     this.scanningStatus == ScanningStatues.RECOGNITION_FAILED
                 ) {
                     this.error = errorMessageByStatus[this.scanningStatus];
+                    this.sseService.unsubscribe();
+                }
+
+                // Close SSE connection if scan is fully completed
+                // and we don't need any updates more
+                if (this.isScanCompleted()) {
+                    console.log('unsubscribe from scan updates');
                     this.sseService.unsubscribe();
                 }
             }),
@@ -163,12 +181,32 @@ class ScannerStore {
         );
     }
 
+    // AbortController to cancel getScanResult in case of race condition
+    private getScanResultAbortController: AbortController | null = null;
+
     private getScanResult = async () => {
-        const result = await scanApi.getScanById(this.scanId);
-        runInAction(() => {
-            this.scanResult = result.scan;
-            this.isScanResultOpen = true;
-        });
+        // Cancel previous request if it's still running
+        if (this.getScanResultAbortController) this.getScanResultAbortController.abort();
+        this.getScanResultAbortController = new AbortController();
+        const signal = this.getScanResultAbortController.signal;
+
+        try {
+            const result = await scanApi.getScanById(this.scanId, { signal });
+            runInAction(() => {
+                this.scanResult = result.scan;
+                this.isScanResultOpen = true;
+            });
+        } catch (error) {
+            if (isCancel(error)) return;
+            throw error;
+        }
+    }
+
+    private isScanCompleted = () => {
+        return (
+            typeof this.scanResult?.aiAnalysis == 'string' && // Ai analysis is ready
+            this.scanResult.analysis // Main analysis is ready
+        );
     }
 
     public closeScanResult = async () => {
@@ -178,6 +216,7 @@ class ScannerStore {
             this.composition = '';
             this.scanningStatus = ScanningStatues.INITIAL;
             this.scanId = '';
+            this.sseService.unsubscribe();
         });
 
         // User used quota, update it

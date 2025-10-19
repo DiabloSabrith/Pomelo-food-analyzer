@@ -3,6 +3,8 @@ import { ConfigModule as NestConfigModule } from '@nestjs/config';
 import { z } from 'zod';
 
 const ConfigSchema = z.object({
+    NODE_ENV: z.enum(['development', 'production']).default('production'),
+
     // Postgresql settings
     DB_USER                 : z.string(),
     DB_PASSWORD             : z.string(),

@@ -2,6 +2,7 @@ import { api } from "@/shared/api/api-instanse";
 import { ScanCreate, ScanDelete, ScanGetMyScans, ScanGetScan, ScanStatusChanged, ScanUpdate } from "@app/contracts";
 import type { Scan } from "@app/interfaces";
 import { ScanStatus, ScanType } from "@app/interfaces";
+import { AxiosRequestConfig } from "axios";
 
 export { Scan, ScanStatus, ScanType, ScanStatusChanged };
 
@@ -52,9 +53,10 @@ export const scanApi = {
     /**
      * Get scan by id.
      */
-    getScanById: async (scanId: string) => {
+    getScanById: async (scanId: string,  options?: AxiosRequestConfig) => {
         const result = await api.get<ScanGetScan.Response>(
-            ScanGetScan.getPath(scanId)
+            ScanGetScan.getPath(scanId),
+            options
         );
         return result.data;
     },
