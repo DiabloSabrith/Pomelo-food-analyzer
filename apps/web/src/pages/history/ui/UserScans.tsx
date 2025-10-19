@@ -2,28 +2,31 @@
 
 import { Scan, ScanList } from "@/entities/scan";
 import { ScanResult } from "@/features/scan-result";
-import { useInfiniteScans } from "@/pages/history/lib";
+import { useGroupedInfiniteScans, groupScansByDate } from "@/pages/history/lib";
 import { HistorySkeleton } from "@/pages/history/ui/HistorySkeleton";
+import { EmptyScansState } from "@/pages/history/ui/EmptyScansState";
+import { EndOfScansMessage } from "@/pages/history/ui/EndOfScansMessage";
+import { ErrorState } from "@/pages/history/ui/ErrorState";
 import { useReachGoalCallback } from "@/shared/yandex-metrika/lib";
 import { Spinner } from "@heroui/react";
-import React, { FC, useState } from 'react';
+import React, { FC, useMemo, useState } from 'react';
 import { useInView } from "react-intersection-observer";
 
 export const UserScans: FC = () => {
     const reachGoal = useReachGoalCallback();
 
     const {
-              data,
+              data: groupedScans,
               fetchNextPage,
               hasNextPage,
               isFetchingNextPage,
-              isLoading,
               isPending,
               isError,
               error,
-          } = useInfiniteScans({ limit: 8 });
+              refetch,
+          } = useGroupedInfiniteScans({ limit: 8 });
 
-    const { ref } = useInView({
+    const { ref: loadMoreRef } = useInView({
         threshold: 0,
         rootMargin: '100px',
         onChange: (inView) => {
@@ -41,33 +44,34 @@ export const UserScans: FC = () => {
         reachGoal('open-scan-result-from-history');
     }
 
-    if (isPending) {
-        return <HistorySkeleton/>;
-    }
+    // Loading state
+    if (isPending) return <HistorySkeleton/>;
 
-    const allScans = data?.pages.flatMap(page => page.scans) ?? [];
+    // Error state
+    if (isError) return <ErrorState error={error as Error} onRetry={refetch} />;
+
+    // Empty state
+    if (groupedScans.length === 0) return <EmptyScansState />;
 
     return (
         <>
             <ScanList
-                scans={allScans}
+                groupedScans={groupedScans}
                 onScanSelect={onScanSelect}
             />
 
+            {/* Loading indicator for infinite scroll */}
             {hasNextPage && (
                 <div
-                    ref={ref}
-                    className="h-10 flex justify-center items-center"
+                    ref={loadMoreRef}
+                    className="h-10 flex justify-center items-center mt-8 mb-8"
                 >
                     {isFetchingNextPage && <Spinner />}
                 </div>
             )}
 
-            {!hasNextPage && allScans.length > 0 && (
-                <div className="text-center py-4 text-gray-500">
-                    Больше сканов нет
-                </div>
-            )}
+            {/* End of list message */}
+            {!hasNextPage && groupedScans.length > 0 && <EndOfScansMessage />}
 
             <ScanResult
                 scan={selectedScan}

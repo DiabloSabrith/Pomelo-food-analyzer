@@ -81,7 +81,7 @@ export const ScanResult: FC<ScanResultProps> = memo(({
                     {/* Scan Details */}
                     {scan && analysis?.type === ScanType.FOOD &&
                         <div className={twJoin(
-                            "px-3 pt-9 flex flex-col max-h-[100vh] overflow-x-hidden",
+                            "px-3 pt-9 flex flex-col max-h-[100vh] overflow-x-hidden no-scrollbar",
                             snap === 1 ? "overflow-y-scroll" : "overflow-y-hidden"
                         )}>
 
