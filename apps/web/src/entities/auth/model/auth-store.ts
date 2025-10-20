@@ -107,8 +107,7 @@ export class AuthStore {
     }
 
     async logout() {
-        this.user = null;
-        this.guestId = null;
+        runInAction(() => this.user = null)
         queryClient.clear(); // Clear tanstack query cache
         await authApi.logout();
     }
