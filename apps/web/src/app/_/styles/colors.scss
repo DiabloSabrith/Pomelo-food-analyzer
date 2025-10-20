@@ -1,10 +1,59 @@
 @theme {
-    --color-accent-green: #7ea54a;
-    --color-accent-coral: #e85a3e;
+    /* Primary */
+    --color-primary-green: #69a93f;
+    --color-primary-coral: #e84c3d;
+    --color-primary-action: #fff;
+
+    /* Backgrounds */
+    --color-background-white: #fafafa;
+    --color-background-green: #69a93f;
+    --color-background-dark: #111827;
+
+    /* Accent */
+    --color-accent-dark: #1d2432;
+    --color-accent-green: #72ae4b;
     --color-accent-lightgreen: #8bc249;
-    --color-primary-white: #fff7eb;
-    --color-primary-dark: #282828;
+
+    /* Text */
+    --color-title-black: #383838;
+    --color-title-white: #fff7eb;
+    --color-subtitle-black: #38383866;
+    --color-subtitle-white: #38383866;
+    --color-muted: #575757;
+
+    /* Graphics */
+    --color-data-positive: #69a93f;
+    --color-data-neutral: #e84c3d;
+    --color-data-negative: #f5a524;
+
+    /* System */
+    --color-system-success: --color-primary-green;
+    --color-system-danger: --color-primary-coral;
+    --color-system-warning: #f5a524;
 }
+
+// @theme {
+//     /* Primary */
+//     --color-primary: #69a93f;
+//     --color-primary-danger: #e84c3d;
+//     --color-primary-action: #fff;
+
+//     /* Backgrounds */
+//     --color-light: #fafafa;
+//     --color-dark: #111827;
+
+//     /* Accent */
+//     --color-accent-dark: #1d2432;
+//     --color-accent-green: #72ae4b;
+//     --color-accent-lightgreen: #8bc249;
+
+//     /* Text */
+//     --color-title: #383838;
+//     --color-suptitle: #38383866;
+//     --color-primary: #282828;
+//     --color-muted: #575757;
+//     --color-white-primary: #fff7eb;
+// }
 
 .bg-layout {
     background: linear-gradient(to bottom right, #E2E8F0, #F8FAFC);

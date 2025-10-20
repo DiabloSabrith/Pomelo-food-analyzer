@@ -28,7 +28,7 @@ export const EmptyScansState: FC = () => {
                 <Button
                     as={Link}
                     href={ROUTES.SCANNER}
-                    className="mt-4 bg-accent-green shadow-accent-green"
+                    className="mt-4 bg-accent-green shadow-accent-green text-title-white"
                     size="md"
                     variant="shadow"
                     color="primary"
