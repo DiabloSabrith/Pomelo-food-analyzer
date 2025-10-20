@@ -10,7 +10,7 @@ export const GreenButton: FC<ButtonProps> = (props) => {
             color="primary"
             {...props}
             className={twMerge(
-                "bg-accent-green shadow-accent-green/50",
+                "bg-primary-green shadow-primary-green/50",
                 props.className,
             )}
         >

@@ -67,7 +67,7 @@ export const ScanCard: FC<ScanCardProps> = memo(({
                 </div>
 
                 <div className="flex flex-col col-span-8">
-                    <h1 className="text-base font-bold text-primary-dark truncate">
+                    <h1 className="text-base font-bold text-background-dark truncate">
                         {scan.name || 'Без названия'}
                     </h1>
 

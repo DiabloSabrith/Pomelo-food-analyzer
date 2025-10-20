@@ -34,7 +34,7 @@ export const ErrorCard: FC<ErrorModalProps> = ({
                     height={50}
                 />
 
-                <h4 className="text-accent-coral text-center font-extrabold text-base mt-4">
+                <h4 className="text-primary-coral text-center font-extrabold text-base mt-4">
                     {title}
                 </h4>
 
@@ -45,7 +45,7 @@ export const ErrorCard: FC<ErrorModalProps> = ({
 
             {buttonText &&
                 <Button
-                    className="mt-2 rounded-2xl bg-accent-green text-white shadow-sm"
+                    className="mt-2 rounded-2xl bg-primary-green text-white shadow-sm"
                     onPress={onPress}
                     href={href}
                     as={href ? Link : 'button'}

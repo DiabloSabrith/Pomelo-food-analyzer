@@ -35,15 +35,15 @@ export const FreeTariff: FC<FreeTariffProps> = ({ quota }) => {
 
             <div className="space-y-3 mb-6">
                 <div className="flex items-start gap-3 text-sm text-gray-300">
-                    <IoCheckmarkCircle className="text-accent-green mt-0.5 flex-shrink-0" size={18} />
+                    <IoCheckmarkCircle className="text-primary-green mt-0.5 flex-shrink-0" size={18} />
                     <span>Безлимитные сканы</span>
                 </div>
                 <div className="flex items-start gap-3 text-sm text-gray-300">
-                    <IoCheckmarkCircle className="text-accent-green mt-0.5 flex-shrink-0" size={18} />
+                    <IoCheckmarkCircle className="text-primary-green mt-0.5 flex-shrink-0" size={18} />
                     <span>Нейро-анализ состава</span>
                 </div>
                 <div className="flex items-start gap-3 text-sm text-gray-300">
-                    <IoCheckmarkCircle className="text-accent-green mt-0.5 flex-shrink-0" size={18} />
+                    <IoCheckmarkCircle className="text-primary-green mt-0.5 flex-shrink-0" size={18} />
                     <span>Ускоренное сканирование</span>
                 </div>
             </div>

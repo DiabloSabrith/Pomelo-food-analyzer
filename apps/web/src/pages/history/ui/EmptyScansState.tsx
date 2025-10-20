@@ -9,7 +9,7 @@ import noScans from '../assets/no-scans.png';
 export const EmptyScansState: FC = () => {
     return (
         <div className="flex-center fixed inset-0">
-            <div className="text-primary-dark flex-center flex-col max-w-xs">
+            <div className="text-background-dark flex-center flex-col max-w-xs">
                 <Image
                     alt=""
                     className="w-full"
@@ -28,7 +28,7 @@ export const EmptyScansState: FC = () => {
                 <Button
                     as={Link}
                     href={ROUTES.SCANNER}
-                    className="mt-4 bg-accent-green shadow-accent-green text-title-white"
+                    className="mt-4 bg-primary-green shadow-primary-green text-title-white"
                     size="md"
                     variant="shadow"
                     color="primary"

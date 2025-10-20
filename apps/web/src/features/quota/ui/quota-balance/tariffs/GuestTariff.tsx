@@ -30,15 +30,15 @@ export const GuestTariff: FC<GuestTariffProps> = ({ quota }) => {
 
             <div className="space-y-3 mb-6">
                 <div className="flex items-start gap-3 text-sm text-gray-300">
-                    <IoCheckmarkCircle className="text-accent-green mt-0.5 flex-shrink-0" size={18} />
+                    <IoCheckmarkCircle className="text-primary-green mt-0.5 flex-shrink-0" size={18} />
                     <span>Больше сканирований</span>
                 </div>
                 <div className="flex items-start gap-3 text-sm text-gray-300">
-                    <IoCheckmarkCircle className="text-accent-green mt-0.5 flex-shrink-0" size={18} />
+                    <IoCheckmarkCircle className="text-primary-green mt-0.5 flex-shrink-0" size={18} />
                     <span>Детальный анализ</span>
                 </div>
                 <div className="flex items-start gap-3 text-sm text-gray-300">
-                    <IoCheckmarkCircle className="text-accent-green mt-0.5 flex-shrink-0" size={18} />
+                    <IoCheckmarkCircle className="text-primary-green mt-0.5 flex-shrink-0" size={18} />
                     <span>Настройка диеты</span>
                 </div>
             </div>

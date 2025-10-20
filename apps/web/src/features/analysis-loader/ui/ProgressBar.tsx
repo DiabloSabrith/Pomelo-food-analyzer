@@ -82,7 +82,7 @@ export const ProgressBar: FC<ProgressBarProps> = memo(({
             classNames={{
                 label    : "text-sm font-light text-white mx-auto",
                 track    : "bg-[#e4e4e4]/30 backdrop-blur-sm h-6 shadow-medium",
-                indicator: "bg-accent-lightgreen"
+                indicator: "bg-background-lightgreen"
             }}
             radius="sm"
             label={labelByStatus[validStatus] || "Загрузка..."}
