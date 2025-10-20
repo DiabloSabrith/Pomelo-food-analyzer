@@ -8,9 +8,9 @@ export const ROUTES = {
 
     SUBSCRIPTION   : '/subscription',
 
-    DIET_SETTINGS  : '/diet-settings',
-    GLOSSARY       : '/glossary',
-    HELP           : '/help',
+    DIET    : '/diet',
+    GLOSSARY: '/glossary',
+    HELP    : '/help',
 
     AUTH_LOGIN   : '/auth/login',
     AUTH_REGISTER: '/auth/register',

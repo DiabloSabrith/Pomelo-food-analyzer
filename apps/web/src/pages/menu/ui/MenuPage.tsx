@@ -1,6 +1,6 @@
 import { AuthWidget } from "@/pages/menu/ui/auth-widget/AuthWidget";
 import { Version } from "@/shared/ui/layout/Version"
-import { DietSettingsCard } from "./cards/DietSettingsCard"
+import { DietCard } from "./cards/DietCard"
 import { GlossaryCard } from "./cards/GlossaryCard"
 import { HelpCard } from "./cards/HelpCard"
 import { QuotaCard } from "./cards/QuotaCard"
@@ -21,7 +21,7 @@ export const MenuPage = () => {
                 <div className="grid gap-2 grid-cols-2 grid-rows-auto mt-6">
                     <QuotaCard/>
 
-                    <DietSettingsCard/>
+                    <DietCard/>
 
                     <GlossaryCard/>
 

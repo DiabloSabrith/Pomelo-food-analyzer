@@ -12,6 +12,7 @@ type CommonCardProps = {
     icon: ReactNode;
     isLoading?: boolean;
     delay?: number;
+    onPress?: () => void;
 };
 
 export const CommonCard: FC<CommonCardProps> = ({
@@ -21,6 +22,7 @@ export const CommonCard: FC<CommonCardProps> = ({
     value,
     icon,
     isLoading,
+    onPress,
 }) => {
 
     if (isLoading) return <CardSkeleton anyAddInfo={value !== undefined} />
@@ -32,6 +34,7 @@ export const CommonCard: FC<CommonCardProps> = ({
             href={link}
             isPressable
             className="relative bg-white hover:shadow-md h-full rounded-3xl w-full"
+            onPress={onPress}
         >
             <CardBody>
                 <div className="flex flex-col justify-between gap-4 w-full">
