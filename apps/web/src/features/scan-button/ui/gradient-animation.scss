@@ -1,23 +1,7 @@
-@property --bg-capture-g1-1-x-position {
-    syntax: "<percentage>";
-    inherits: false;
-    initial-value: 20%;
-}
-@property --bg-capture-g1-1-y-position {
-    syntax: "<percentage>";
-    inherits: false;
-    initial-value: 80%;
-}
-@property --bg-capture-g1-2-x-position {
-    syntax: "<percentage>";
-    inherits: false;
-    initial-value: 80%;
-}
-@property --bg-capture-g1-2-y-position {
-    syntax: "<percentage>";
-    inherits: false;
-    initial-value: 20%;
-}
+@property --bg-capture-g1-1-x-position { syntax: "<percentage>"; inherits: false; initial-value: 20%; }
+@property --bg-capture-g1-1-y-position { syntax: "<percentage>"; inherits: false; initial-value: 80%; }
+@property --bg-capture-g1-2-x-position { syntax: "<percentage>"; inherits: false; initial-value: 80%; }
+@property --bg-capture-g1-2-y-position { syntax: "<percentage>"; inherits: false; initial-value: 20%; }
 
 .bg-capture {
     background:
