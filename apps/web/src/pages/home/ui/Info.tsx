@@ -34,6 +34,8 @@ export const Info: NextPage = ({}) => {
                     </ul>
                 </div>
             </div>
+
+            
             
         </div>
     );
