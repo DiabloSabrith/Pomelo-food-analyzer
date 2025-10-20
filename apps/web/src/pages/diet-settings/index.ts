@@ -1,1 +1,0 @@
-export { DietSettingsPage } from "./ui/DietSettingsPage";

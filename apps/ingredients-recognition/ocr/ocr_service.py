@@ -19,10 +19,10 @@ class OCRService:
         elif content.startswith("```"):
             content = content[3:-3].strip()
 
-        if not content.startswith("{"):
-            raise ValueError("Not valid JSON:\n" + content)
-
-        return json.loads(content)
+        try:
+            return json.loads(content)
+        except json.JSONDecodeError as e:
+            raise ParseError(f"JSON decode error: {str(e)}")
 
     async def extract_text(self, photo_url: str, type: str = 'food', is_ai_analysis_available: bool = False) -> dict:
         """
