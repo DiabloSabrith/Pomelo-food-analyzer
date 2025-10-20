@@ -63,7 +63,7 @@ export const ScannerButton: FC<{ isActive: boolean }> = ({
                     >
                         <div className={twJoin(
                             // "bg-gradient-to-br from-green-200/20 via-green-400/20 to-purple-700/20",
-                            "bg-accent-green bg-capture",
+                            "bg-primary-green bg-capture",
                             "absolute inset-2 rounded-full z-20",
                         )}/>
                     </Tooltip>}
@@ -74,10 +74,10 @@ export const ScannerButton: FC<{ isActive: boolean }> = ({
                     >
                         <div className={twJoin(
                             "absolute inset-2 rounded-full",
-                            "bg-accent-coral bg-scan flex-center",
+                            "bg-primary-coral bg-scan flex-center",
                         )}>
                             <FaEye className={twJoin(
-                                "size-12 z-30 text-primary-white",
+                                "size-12 z-30 text-background-white",
                             )}/>
                         </div>
                     </Tooltip>}
@@ -88,7 +88,7 @@ export const ScannerButton: FC<{ isActive: boolean }> = ({
                     >
                         <div className={twJoin(
                             // "bg-gradient-to-br from-green-200/20 via-green-400/20 to-purple-700/20",
-                            "bg-accent-green bg-capture",
+                            "bg-primary-green bg-capture",
                             "absolute inset-2 rounded-full z-20",
                         )}/>
                     </Tooltip>}
@@ -99,10 +99,10 @@ export const ScannerButton: FC<{ isActive: boolean }> = ({
                     >
                         <div className={twJoin(
                             "absolute inset-2 rounded-full",
-                            "bg-accent-coral bg-scan flex-center",
+                            "bg-primary-coral bg-scan flex-center",
                         )}>
                             <FaEye className={twJoin(
-                                "size-12 z-30 text-primary-white",
+                                "size-12 z-30 text-background-white",
                             )}/>
                         </div>
                     </Tooltip>}
@@ -119,7 +119,7 @@ export const ScannerButton: FC<{ isActive: boolean }> = ({
 
                     {/* ----- Disabled ----- */}
                     {buttonType === 'disabled' && <div className={twJoin(
-                        "absolute inset-2 rounded-full flex-center bg-accent-coral",
+                        "absolute inset-2 rounded-full flex-center bg-primary-coral",
                     )}>
                         <FaExclamation className="size-10 text-white"/>
                     </div>}

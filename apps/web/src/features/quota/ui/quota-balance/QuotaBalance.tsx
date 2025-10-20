@@ -17,7 +17,7 @@ export const QuotaBalance: FC = () => {
                     {quota && <div className={twJoin(
                         "px-3 py-1 h-7.5 rounded-full bg-black/40 backdrop-blur-sm text-sm w-max",
                         "flex items-start gap-1.5",
-                        quota.balance === 0 ? "text-accent-coral" : "text-white"
+                        quota.balance === 0 ? "text-primary-coral" : "text-white"
                     )}>
                         <span>Сканов осталось:</span>
                         {
@@ -35,7 +35,7 @@ export const QuotaBalance: FC = () => {
             >
                 {quota
                     ? <Tariff quota={quota}/>
-                    : <p className="text-accent-coral text-center">
+                    : <p className="text-primary-coral text-center">
                         Не удалось загрузить данные. <br/>
                         Попробуйте перезагрузить страницу
                     </p>

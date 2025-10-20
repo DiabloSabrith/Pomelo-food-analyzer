@@ -22,7 +22,7 @@ export const AuthLayout = ({
         <div className={twJoin(
             "bg-white flex flex-col pt-24 h-screen"
         )}>
-            <div className="absolute top-0 left-0 w-full h-screen bg-gradient-to-br from-accent-green via-emerald-500 to-accent-lightgreen">
+            <div className="absolute top-0 left-0 w-full h-screen bg-gradient-to-br from-primary-green via-emerald-500 to-background-lightgreen">
                 <Image
                     src="/images/fresh.png"
                     alt=""

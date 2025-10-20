@@ -115,8 +115,8 @@ export const IngredientItem: FC<{
                         }
 
                         {/* Health harm */}
-                        <section className="rounded-2xl py-1 px-2 mx-2 bg-gradient-to-br from-white to-accent-coral/10">
-                            <h3 className="font-semibold text-base text-accent-coral">Вред</h3>
+                        <section className="rounded-2xl py-1 px-2 mx-2 bg-gradient-to-br from-white to-primary-coral/10">
+                            <h3 className="font-semibold text-base text-primary-coral">Вред</h3>
                             <p className="text-base text-justify">
                                 {ingredient.healthHarm}
                             </p>
@@ -124,8 +124,8 @@ export const IngredientItem: FC<{
 
                         {/* Health Benefit */}
                         <section
-                            className="rounded-2xl py-1 px-2 mx-2 bg-gradient-to-br from-white to-accent-lightgreen/10">
-                            <h3 className="font-semibold text-base text-accent-green">Польза</h3>
+                            className="rounded-2xl py-1 px-2 mx-2 bg-gradient-to-br from-white to-background-lightgreen/10">
+                            <h3 className="font-semibold text-base text-primary-green">Польза</h3>
                             <p className="text-base text-justify">
                                 {ingredient.healthBenefit}
                             </p>

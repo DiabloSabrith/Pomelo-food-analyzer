@@ -21,11 +21,11 @@ export const ProductTags: FC<ProductTagsProps> = memo(({
     const tags = [
         {
             label: hasSugar ? "Сахар" : "Без сахара",
-            color: hasSugar ? "bg-accent-coral/40" : "bg-lime-500/50",
+            color: hasSugar ? "bg-primary-coral/40" : "bg-lime-500/50",
         },
         {
             label: hasFlavors ? "Ароматизаторы" : "Без ароматизаторов",
-            color: hasFlavors ? "bg-accent-coral/40" : "bg-lime-500/50",
+            color: hasFlavors ? "bg-primary-coral/40" : "bg-lime-500/50",
          },
         {
             label: hasColoring ? "Красители" : "Без красителей",
@@ -33,7 +33,7 @@ export const ProductTags: FC<ProductTagsProps> = memo(({
         },
         {
             label: hasPreservatives ? "Консерванты" : "Без консервантов",
-            color: hasPreservatives ? "bg-accent-coral/40" : "bg-lime-500/50",
+            color: hasPreservatives ? "bg-primary-coral/40" : "bg-lime-500/50",
         },
     ];
 

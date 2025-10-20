@@ -40,10 +40,10 @@ export const CommonCard: FC<CommonCardProps> = ({
                 <div className="flex flex-col justify-between gap-4 w-full">
                     <div className="flex items-center justify-between w-full">
                         {icon}
-                        {value !== undefined && <p className="text-2xl font-bold text-primary-dark">{value}</p>}
+                        {value !== undefined && <p className="text-2xl font-bold text-background-dark">{value}</p>}
                     </div>
                     <div>
-                        <h3 className="text-primary-dark font-bold text-lg text-start">
+                        <h3 className="text-background-dark font-bold text-lg text-start">
                             {title}
                         </h3>
 

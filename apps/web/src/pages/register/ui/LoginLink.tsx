@@ -16,7 +16,7 @@ export const LoginLink: FC = () => {
                 pathname: ROUTES.AUTH_LOGIN,
                 query,
             }}
-            className="text-accent-green font-medium transition-colors duration-200 hover:underline"
+            className="text-primary-green font-medium transition-colors duration-200 hover:underline"
         >
             Войти
         </Link>

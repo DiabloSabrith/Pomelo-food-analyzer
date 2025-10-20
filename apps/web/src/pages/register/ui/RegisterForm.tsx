@@ -59,7 +59,7 @@ export const RegisterForm = () => {
 
                         startContent={<FaRegEnvelope
                             size={18}
-                            className={errors?.email ? "text-accent-coral animate-shake" : "text-accent-green"}
+                            className={errors?.email ? "text-primary-coral animate-shake" : "text-primary-green"}
                         />}
                         variant="bordered"
                         size="lg"
@@ -79,7 +79,7 @@ export const RegisterForm = () => {
 
                         startContent={<FaLock
                             size={18}
-                            className={errors?.password ? "text-accent-coral animate-shake" : "text-accent-green"}
+                            className={errors?.password ? "text-primary-coral animate-shake" : "text-primary-green"}
                         />}
                         variant="bordered"
                         size="lg"
@@ -99,7 +99,7 @@ export const RegisterForm = () => {
 
                         startContent={<FaLock
                             size={18}
-                            className={errors?.confirmPassword ? "text-accent-coral animate-shake" : "text-accent-green"}
+                            className={errors?.confirmPassword ? "text-primary-coral animate-shake" : "text-primary-green"}
                         />}
                         variant="bordered"
                         size="lg"
@@ -122,7 +122,7 @@ export const RegisterForm = () => {
                         <Link
                             target="_blank"
                             href={ROUTES.AUTH_TERMS}
-                            className="text-accent-green hover:underline"
+                            className="text-primary-green hover:underline"
                             onPointerDown={(e) => e.stopPropagation()}
                         >
                             условиями

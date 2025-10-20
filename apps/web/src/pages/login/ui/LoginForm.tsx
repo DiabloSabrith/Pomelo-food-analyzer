@@ -53,7 +53,7 @@ export const LoginForm = () => {
 
                         startContent={<FaRegEnvelope
                             size={18}
-                            className={errors?.email ? "text-accent-coral animate-shake" : "text-accent-green"}
+                            className={errors?.email ? "text-primary-coral animate-shake" : "text-primary-green"}
                         />}
                         variant="bordered"
                         size="lg"
@@ -73,7 +73,7 @@ export const LoginForm = () => {
 
                         startContent={<FaLock
                             size={18}
-                            className={errors?.password ? "text-accent-coral animate-shake" : "text-accent-green"}
+                            className={errors?.password ? "text-primary-coral animate-shake" : "text-primary-green"}
                         />}
                         variant="bordered"
                         size="lg"
@@ -84,7 +84,7 @@ export const LoginForm = () => {
                 <div className="ml-auto">
                     <Link
                         href={ROUTES.AUTH_RESET_PASSWORD}
-                        className="text-gray-600 hover:text-accent-green text-sm transition-colors duration-100"
+                        className="text-gray-600 hover:text-primary-green text-sm transition-colors duration-100"
                     >
                         Восстановить пароль
                     </Link>

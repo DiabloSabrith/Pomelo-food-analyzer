@@ -13,7 +13,7 @@ export const QuotaCard = () => {
     const handlePress = () => reachGoal('click-menu-balance');
 
     return <CommonCard
-        icon={<FaWallet className="size-8 text-accent-green" />}
+        icon={<FaWallet className="size-8 text-primary-green" />}
         title="Кошелёк"
         description="Баланс сканов"
         value={String(data?.balance ?? "0")}

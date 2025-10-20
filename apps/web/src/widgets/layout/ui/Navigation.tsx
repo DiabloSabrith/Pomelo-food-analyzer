@@ -47,12 +47,12 @@ export function Navigation() {
                                     e.preventDefault();
                                 }
                             }}
-                            className="flex flex-col justify-center items-center text-center pt-5 text-accent-green"
+                            className="flex flex-col justify-center items-center text-center pt-5 text-primary-green"
                         >
                             <span className={twJoin(
                                 "select-none",
                                 (i == centerIndex) ? "duration-500" : "duration-200",
-                                (active == i && active !== centerIndex) && "-translate-y-2 drop-shadow-2xl drop-shadow-primary-dark",
+                                (active == i && active !== centerIndex) && "-translate-y-2 drop-shadow-2xl drop-shadow-background-dark",
                                 (active == i && active === centerIndex) && "-translate-y-20"
                             )}>
                                 {item.component({isActive: active == i})}
@@ -60,7 +60,7 @@ export function Navigation() {
 
                             <span
                                 className={twJoin(
-                                    "select-none duration-300 text-primary-dark",
+                                    "select-none duration-300 text-background-dark",
                                     i === centerIndex ? "text-lg" : "text-xs",
                                     active == i
                                         ? (active !== centerIndex

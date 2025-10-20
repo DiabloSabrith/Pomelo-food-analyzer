@@ -25,7 +25,7 @@ export const InternalBackButton = ({
             className={className}
             radius="full"
         >
-            <FaArrowLeft className="text-white text-lg drop-shadow-md fill-primary-dark" />
+            <FaArrowLeft className="text-white text-lg drop-shadow-md fill-title-black" />
         </Button>
     );
 };

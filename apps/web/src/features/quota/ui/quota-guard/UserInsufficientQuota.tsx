@@ -9,7 +9,7 @@ export const UserInsufficientQuota: FC = () => {
     const reachGoal = useReachGoalCallback();
 
     return (
-        <div className="absolute inset-0 bg-primary-dark flex-center">
+        <div className="absolute inset-0 bg-background-dark flex-center">
             <ErrorCard
                 title="На сегодня всё"
                 message="У вас закончился лимит сканирований на сегодня. Приходите завтра или оформите подписку, чтобы сканировать продукты без ограничений!"
