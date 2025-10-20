@@ -43,6 +43,15 @@ const nextConfig: NextConfig = {
     //         },
     //     ]
     // },
+    images: {
+        remotePatterns: [
+            // Google auth avatars
+            {
+                protocol: 'https',
+                hostname: 'lh3.googleusercontent.com',
+            },
+        ],
+    },
 };
 
 const withBundleAnalyzer = require('@next/bundle-analyzer')({
