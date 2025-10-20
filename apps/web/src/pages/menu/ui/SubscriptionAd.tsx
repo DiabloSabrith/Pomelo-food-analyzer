@@ -21,11 +21,11 @@ export const SubscriptionAd: FC = () => {
             onClick={handleClick}
         >
             <div className="flex mb-2 flex-col">
-                <h2 className="text-2xl font-bold text-primary-white">Подписка Pomelo Plus</h2>
-                <p className="text-primary-white opacity-80">Бесконечные сканирования и ИИ анализ</p>
+                <h2 className="text-2xl font-bold text-title-white">Подписка Pomelo Plus</h2>
+                <p className="text-title-white opacity-80">Бесконечные сканирования и ИИ анализ</p>
             </div>
             <div>
-                <h3 className="text-4xl font-bold text-primary-white">299р/мес</h3>
+                <h3 className="text-4xl font-bold text-title-white">299р/мес</h3>
             </div>
         </Link>
     );

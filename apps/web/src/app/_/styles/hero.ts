@@ -1,10 +1,10 @@
 import { heroui } from "@heroui/react";
 
 export default heroui({
-    "themes": {
-        "light": {
-            "colors": {
-                "default": {
+    themes: {
+        light: {
+            colors: {
+                default: {
                     "50": "#fafafa",
                     "100": "#f2f2f3",
                     "200": "#ebebec",
@@ -15,38 +15,38 @@ export default heroui({
                     "700": "#8a8a8c",
                     "800": "#656567",
                     "900": "#404041",
-                    "foreground": "#000",
-                    "DEFAULT": "#d4d4d8"
+                    foreground: "#000",
+                    DEFAULT: "#d4d4d8",
                 },
-                "primary": {
-                    "50": "#eff4e8",
-                    "100": "#d8e4c9",
-                    "200": "#c2d4a9",
-                    "300": "#abc589",
-                    "400": "#95b56a",
-                    "500": "#7ea54a",
-                    "600": "#68883d",
-                    "700": "#526b30",
-                    "800": "#3c4e23",
-                    "900": "#263216",
-                    "foreground": "#fff",
-                    "DEFAULT": "#7ea54a"
+                primary: {
+                    "50": "#ecf4e7",
+                    "100": "#d2e5c5",
+                    "200": "#b8d6a4",
+                    "300": "#9ec782",
+                    "400": "#83b861",
+                    "500": "#69a93f",
+                    "600": "#578b34",
+                    "700": "#446e29",
+                    "800": "#32501e",
+                    "900": "#203313",
+                    foreground: "#fff7eb",
+                    DEFAULT: "#69a93f",
                 },
-                "secondary": {
-                    "50": "#eee4f8",
-                    "100": "#d7bfef",
-                    "200": "#bf99e5",
-                    "300": "#a773db",
-                    "400": "#904ed2",
-                    "500": "#7828c8",
-                    "600": "#6321a5",
-                    "700": "#4e1a82",
-                    "800": "#39135f",
-                    "900": "#240c3c",
-                    "foreground": "#fff",
-                    "DEFAULT": "#7828c8"
+                secondary: {
+                    "50": "#fce9e7",
+                    "100": "#f8c9c5",
+                    "200": "#f4aaa3",
+                    "300": "#f08b81",
+                    "400": "#ec6b5f",
+                    "500": "#e84c3d",
+                    "600": "#bf3f32",
+                    "700": "#973128",
+                    "800": "#6e241d",
+                    "900": "#461712",
+                    foreground: "#000",
+                    DEFAULT: "#e84c3d",
                 },
-                "success": {
+                success: {
                     "50": "#e2f8ec",
                     "100": "#b9efd1",
                     "200": "#91e5b5",
@@ -57,10 +57,10 @@ export default heroui({
                     "700": "#0f8341",
                     "800": "#0b5f30",
                     "900": "#073c1e",
-                    "foreground": "#000",
-                    "DEFAULT": "#17c964"
+                    foreground: "#000",
+                    DEFAULT: "#17c964",
                 },
-                "warning": {
+                warning: {
                     "50": "#fef4e4",
                     "100": "#fce4bd",
                     "200": "#fad497",
@@ -71,90 +71,90 @@ export default heroui({
                     "700": "#9f6b17",
                     "800": "#744e11",
                     "900": "#4a320b",
-                    "foreground": "#000",
-                    "DEFAULT": "#f5a524"
+                    foreground: "#000",
+                    DEFAULT: "#f5a524",
                 },
-                "danger": {
-                    "50": "#ffe8e6",
-                    "100": "#ffc7c2",
-                    "200": "#ffa69e",
-                    "300": "#ff857a",
-                    "400": "#ff6557",
-                    "500": "#ff4433",
-                    "600": "#d2382a",
-                    "700": "#a62c21",
-                    "800": "#792018",
-                    "900": "#4d140f",
-                    "foreground": "#000",
-                    "DEFAULT": "#ff4433"
+                danger: {
+                    "50": "#fee1eb",
+                    "100": "#fbb8cf",
+                    "200": "#f98eb3",
+                    "300": "#f76598",
+                    "400": "#f53b7c",
+                    "500": "#f31260",
+                    "600": "#c80f4f",
+                    "700": "#9e0c3e",
+                    "800": "#73092e",
+                    "900": "#49051d",
+                    foreground: "#000",
+                    DEFAULT: "#f31260",
                 },
-                "background": "#ffffff",
-                "foreground": "#000000",
-                "content1": {
-                    "DEFAULT": "#ffffff",
-                    "foreground": "#000"
+                background: "#ffffff",
+                foreground: "#000000",
+                content1: {
+                    DEFAULT: "#ffffff",
+                    foreground: "#000",
                 },
-                "content2": {
-                    "DEFAULT": "#f4f4f5",
-                    "foreground": "#000"
+                content2: {
+                    DEFAULT: "#f4f4f5",
+                    foreground: "#000",
                 },
-                "content3": {
-                    "DEFAULT": "#e4e4e7",
-                    "foreground": "#000"
+                content3: {
+                    DEFAULT: "#e4e4e7",
+                    foreground: "#000",
                 },
-                "content4": {
-                    "DEFAULT": "#d4d4d8",
-                    "foreground": "#000"
+                content4: {
+                    DEFAULT: "#d4d4d8",
+                    foreground: "#000",
                 },
-                "focus": "#006FEE",
-                "overlay": "#000000"
-            }
+                focus: "#006FEE",
+                overlay: "#000000",
+            },
         },
-        "dark": {
-            "colors": {
-                "default": {
-                    "50": "#0d0d0e",
-                    "100": "#19191c",
-                    "200": "#26262a",
-                    "300": "#323238",
-                    "400": "#3f3f46",
-                    "500": "#65656b",
-                    "600": "#8c8c90",
-                    "700": "#b2b2b5",
-                    "800": "#d9d9da",
+        dark: {
+            colors: {
+                default: {
+                    "50": "#15220d",
+                    "100": "#2a4419",
+                    "200": "#3f6526",
+                    "300": "#548732",
+                    "400": "#69a93f",
+                    "500": "#87ba65",
+                    "600": "#a5cb8c",
+                    "700": "#c3ddb2",
+                    "800": "#e1eed9",
                     "900": "#ffffff",
-                    "foreground": "#fff",
-                    "DEFAULT": "#3f3f46"
+                    foreground: "#000",
+                    DEFAULT: "#69a93f",
                 },
-                "primary": {
-                    "50": "#263216",
-                    "100": "#3c4e23",
-                    "200": "#526b30",
-                    "300": "#68883d",
-                    "400": "#7ea54a",
-                    "500": "#95b56a",
-                    "600": "#abc589",
-                    "700": "#c2d4a9",
-                    "800": "#d8e4c9",
-                    "900": "#eff4e8",
-                    "foreground": "#000",
-                    "DEFAULT": "#7ea54a"
+                primary: {
+                    "50": "#203313",
+                    "100": "#32501e",
+                    "200": "#446e29",
+                    "300": "#578b34",
+                    "400": "#69a93f",
+                    "500": "#83b861",
+                    "600": "#9ec782",
+                    "700": "#b8d6a4",
+                    "800": "#d2e5c5",
+                    "900": "#ecf4e7",
+                    foreground: "#000",
+                    DEFAULT: "#69a93f",
                 },
-                "secondary": {
-                    "50": "#240c3c",
-                    "100": "#39135f",
-                    "200": "#4e1a82",
-                    "300": "#6321a5",
-                    "400": "#7828c8",
-                    "500": "#904ed2",
-                    "600": "#a773db",
-                    "700": "#bf99e5",
-                    "800": "#d7bfef",
-                    "900": "#eee4f8",
-                    "foreground": "#fff",
-                    "DEFAULT": "#7828c8"
+                secondary: {
+                    "50": "#461712",
+                    "100": "#6e241d",
+                    "200": "#973128",
+                    "300": "#bf3f32",
+                    "400": "#e84c3d",
+                    "500": "#ec6b5f",
+                    "600": "#f08b81",
+                    "700": "#f4aaa3",
+                    "800": "#f8c9c5",
+                    "900": "#fce9e7",
+                    foreground: "#000",
+                    DEFAULT: "#e84c3d",
                 },
-                "success": {
+                success: {
                     "50": "#073c1e",
                     "100": "#0b5f30",
                     "200": "#0f8341",
@@ -165,10 +165,10 @@ export default heroui({
                     "700": "#91e5b5",
                     "800": "#b9efd1",
                     "900": "#e2f8ec",
-                    "foreground": "#000",
-                    "DEFAULT": "#17c964"
+                    foreground: "#000",
+                    DEFAULT: "#17c964",
                 },
-                "warning": {
+                warning: {
                     "50": "#4a320b",
                     "100": "#744e11",
                     "200": "#9f6b17",
@@ -179,47 +179,47 @@ export default heroui({
                     "700": "#fad497",
                     "800": "#fce4bd",
                     "900": "#fef4e4",
-                    "foreground": "#000",
-                    "DEFAULT": "#f5a524"
+                    foreground: "#000",
+                    DEFAULT: "#f5a524",
                 },
-                "danger": {
-                    "50": "#4d140f",
-                    "100": "#792018",
-                    "200": "#a62c21",
-                    "300": "#d2382a",
-                    "400": "#ff4433",
-                    "500": "#ff6557",
-                    "600": "#ff857a",
-                    "700": "#ffa69e",
-                    "800": "#ffc7c2",
-                    "900": "#ffe8e6",
-                    "foreground": "#000",
-                    "DEFAULT": "#ff4433"
+                danger: {
+                    "50": "#49051d",
+                    "100": "#73092e",
+                    "200": "#9e0c3e",
+                    "300": "#c80f4f",
+                    "400": "#f31260",
+                    "500": "#f53b7c",
+                    "600": "#f76598",
+                    "700": "#f98eb3",
+                    "800": "#fbb8cf",
+                    "900": "#fee1eb",
+                    foreground: "#000",
+                    DEFAULT: "#f31260",
                 },
-                "background": "#000000",
-                "foreground": "#ffffff",
-                "content1": {
-                    "DEFAULT": "#18181b",
-                    "foreground": "#fff"
+                background: "#000000",
+                foreground: "#ffffff",
+                content1: {
+                    DEFAULT: "#18181b",
+                    foreground: "#fff",
                 },
-                "content2": {
-                    "DEFAULT": "#27272a",
-                    "foreground": "#fff"
+                content2: {
+                    DEFAULT: "#27272a",
+                    foreground: "#fff",
                 },
-                "content3": {
-                    "DEFAULT": "#3f3f46",
-                    "foreground": "#fff"
+                content3: {
+                    DEFAULT: "#3f3f46",
+                    foreground: "#fff",
                 },
-                "content4": {
-                    "DEFAULT": "#52525b",
-                    "foreground": "#fff"
+                content4: {
+                    DEFAULT: "#52525b",
+                    foreground: "#fff",
                 },
-                "focus": "#006FEE",
-                "overlay": "#ffffff"
-            }
-        }
+                focus: "#006FEE",
+                overlay: "#ffffff",
+            },
+        },
     },
-    "layout": {
-        "disabledOpacity": "0.5"
-    }
+    layout: {
+        disabledOpacity: "0.5",
+    },
 });
