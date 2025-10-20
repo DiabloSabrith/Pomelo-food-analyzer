@@ -1,6 +1,8 @@
 import { AuthLayout } from '@/widgets/auth-layout';
 import { NextPage } from 'next';
 
+import terms from '../model/terms.json';
+
 export const TermsPage: NextPage = () => {
     return (
         <AuthLayout 
@@ -8,55 +10,14 @@ export const TermsPage: NextPage = () => {
             isScrollable
         >
             <div className="space-y-4 text-gray-700 text-sm leading-relaxed">
-                <section>
-                    <h2 className="font-semibold text-gray-900 mb-2">1. Общие положения</h2>
-                    <p>
-                        Используя приложение Pomelo, вы соглашаетесь с данными условиями использования. 
-                        Приложение предназначено для анализа состава продуктов питания и предоставления 
-                        информации о их пищевой ценности.
-                    </p>
-                </section>
-
-                <section>
-                    <h2 className="font-semibold text-gray-900 mb-2">2. Ответственность пользователя</h2>
-                    <p>
-                        Пользователь обязуется использовать приложение только в законных целях. 
-                        Информация, предоставляемая приложением, носит справочный характер и не заменяет 
-                        консультацию специалиста.
-                    </p>
-                </section>
-
-                <section>
-                    <h2 className="font-semibold text-gray-900 mb-2">3. Точность информации</h2>
-                    <p>
-                        Мы стремимся предоставлять точную информацию о составе продуктов, однако не можем 
-                        гарантировать 100% точность всех данных. Всегда проверяйте информацию на упаковке продукта.
-                    </p>
-                </section>
-
-                <section>
-                    <h2 className="font-semibold text-gray-900 mb-2">4. Обработка данных</h2>
-                    <p>
-                        Мы собираем и обрабатываем данные в соответствии с нашей политикой конфиденциальности. 
-                        Ваши данные используются исключительно для улучшения качества сервиса.
-                    </p>
-                </section>
-
-                <section>
-                    <h2 className="font-semibold text-gray-900 mb-2">5. Ограничение ответственности</h2>
-                    <p>
-                        Разработчики не несут ответственности за любые последствия, возникшие в результате 
-                        использования приложения. Использование осуществляется на свой страх и риск.
-                    </p>
-                </section>
-
-                <section>
-                    <h2 className="font-semibold text-gray-900 mb-2">6. Изменения условий</h2>
-                    <p>
-                        Мы оставляем за собой право изменять данные условия использования. О существенных 
-                        изменениях мы уведомим пользователей через приложение.
-                    </p>
-                </section>
+                {terms.map((term, index) => (
+                    <section key={index}>
+                        <h2 className="font-semibold text-gray-900 mb-2">
+                            {index + 1}. {term.title}
+                        </h2>
+                        <p>{term.text}</p>
+                    </section>
+                ))}
             </div>
         </AuthLayout>
     );
