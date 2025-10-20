@@ -16,13 +16,13 @@ export const MenuGuest: FC = () => {
             <InternalBackButton/>
 
             <div className="space-y-2 text-start">
-                <h1 className="text-2xl font-bold text-primary-dark">
+                <h1 className="text-2xl font-bold text-background-dark">
                     Войдите в аккаунт
                 </h1>
 
                 <p>
                     <Link
-                        className="text-accent-green"
+                        className="text-primary-green"
                         href={ROUTES.AUTH_LOGIN}
                         onClick={handleClick}
                     >
@@ -32,7 +32,7 @@ export const MenuGuest: FC = () => {
                     <span className="mx-2">|</span>
 
                     <Link
-                        className="text-accent-green"
+                        className="text-primary-green"
                         href={ROUTES.AUTH_REGISTER}
                         onNavigate={handleClick}
                     >

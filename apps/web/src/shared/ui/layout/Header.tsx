@@ -16,7 +16,7 @@ export const Header: FC = () => {
             <Link href={ROUTES.HOME} className="flex items-center">
                 <Logo className="size-16"/>
 
-                <div className="ml-2 text-3xl font-extrabold font-nunito text-accent-green">Pomelo</div>
+                <div className="ml-2 text-3xl font-extrabold font-nunito text-primary-green">Pomelo</div>
             </Link>
         </header>
     );

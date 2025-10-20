@@ -15,7 +15,7 @@ export const SubscriptionAd: FC = () => {
         <Link
             href={ROUTES.SUBSCRIPTION}
             className={twJoin(
-                "mb-6 rounded-3xl bg-gradient-to-r from-[color:var(--color-accent-green)] to-[color:var(--color-accent-lightgreen)] shadow-xl",
+                "mb-6 rounded-3xl bg-gradient-to-r from-[color:var(--color-primary-green)] to-[color:var(--color-background-lightgreen)] shadow-xl",
                 "p-4 flex gap-4 justify-between no-underline h-full items-center sm:flex-row flex-col align-items"
             )}
             onClick={handleClick}

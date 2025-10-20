@@ -30,7 +30,7 @@ export const ManualScanner: FC = observer(() => {
 
                     <div className="flex-col items-start gap-6">
                         <h1
-                            className="text-2xl text-primary-dark font-bold font-sans"
+                            className="text-2xl text-background-dark font-bold font-sans"
                         >
                             Анализ состава
                         </h1>

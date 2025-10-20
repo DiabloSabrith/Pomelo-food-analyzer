@@ -27,7 +27,7 @@ export const MenuUser: FC = observer(() => {
                 </div>
 
                 <div className="flex flex-col sm:items-start items-center ">
-                    <h1 className="text-2xl font-bold text-primary-dark text-center text-left">
+                    <h1 className="text-2xl font-bold text-background-dark text-center text-left">
                         {authStore.user?.account.name || ""}
                     </h1>
 
@@ -35,7 +35,7 @@ export const MenuUser: FC = observer(() => {
                         {authStore.user?.email}
                     </p>
 
-                    <p className="text-accent-green cursor-pointer" onClick={handleLogout}>
+                    <p className="text-primary-green cursor-pointer" onClick={handleLogout}>
                         Выйти
                     </p>
                 </div>

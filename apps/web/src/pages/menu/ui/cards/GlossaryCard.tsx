@@ -5,7 +5,7 @@ import { FaBook } from "react-icons/fa6";
 
 export const GlossaryCard = () => {
     return <CommonCard
-        icon={<FaBook className="size-8 text-accent-green" />}
+        icon={<FaBook className="size-8 text-primary-green" />}
         title="Глоссарий"
         description="Список всех добавок"
         link={ROUTES.GLOSSARY}

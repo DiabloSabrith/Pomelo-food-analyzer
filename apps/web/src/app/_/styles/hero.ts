@@ -15,7 +15,7 @@ export default heroui({
                     "700": "#8a8a8c",
                     "800": "#656567",
                     "900": "#404041",
-                    foreground: "#000",
+                    foreground: "#fff7eb",
                     DEFAULT: "#d4d4d8",
                 },
                 primary: {
@@ -43,7 +43,7 @@ export default heroui({
                     "700": "#973128",
                     "800": "#6e241d",
                     "900": "#461712",
-                    foreground: "#000",
+                    foreground: "#fff7eb",
                     DEFAULT: "#e84c3d",
                 },
                 success: {
@@ -57,7 +57,7 @@ export default heroui({
                     "700": "#0f8341",
                     "800": "#0b5f30",
                     "900": "#073c1e",
-                    foreground: "#000",
+                    foreground: "#fff7eb",
                     DEFAULT: "#17c964",
                 },
                 warning: {
@@ -71,7 +71,7 @@ export default heroui({
                     "700": "#9f6b17",
                     "800": "#744e11",
                     "900": "#4a320b",
-                    foreground: "#000",
+                    foreground: "#fff7eb",
                     DEFAULT: "#f5a524",
                 },
                 danger: {
@@ -85,7 +85,7 @@ export default heroui({
                     "700": "#9e0c3e",
                     "800": "#73092e",
                     "900": "#49051d",
-                    foreground: "#000",
+                    foreground: "#fff7eb",
                     DEFAULT: "#f31260",
                 },
                 background: "#ffffff",
