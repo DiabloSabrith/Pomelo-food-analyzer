@@ -7,8 +7,8 @@ import Image from 'next/image';
 export const Info: NextPage = ({}) => {
     return (
         <div className="wrapper flex justify-between items-center py-20 md:gap-20 gap-0">
-            <Image alt="" src={image.src} className="w-2/5 hidden md:block" width={500} height={500} />
-            <div className='flex flex-col gap-6 items-center md:items-start p-4 w-full md:w-3/5'>
+            <Image alt="" src={image.src} className="w-1/2 hidden md:block" width={500} height={500} />
+            <div className='flex flex-col gap-6 items-center md:items-start p-4 w-full md:w-1/2'>
                 <p className='text-subtitle-black text-xs w-full'>О приложении</p>
                 <h2 className='text-4xl font-bold w-full'>Сфотографируйте этикетку <br/>и получите детальный анализ</h2>
                 <p>Pomelo выявляет опасные Е-добавки, сахар, консерванты, красители и аллергены и помогает понять, насколько продукт безопасен для вашего здоровья</p>

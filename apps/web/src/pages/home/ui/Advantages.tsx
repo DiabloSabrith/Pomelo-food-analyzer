@@ -4,11 +4,11 @@ import React from "react";
 
 export const Advantages: NextPage = ({}) => {
     return (
-        <div className="wrapper flex flex-col gap-6 px-4">
+        <div className="wrapper p-4 flex flex-col gap-6">
             <p className='text-subtitle-black text-xs w-full'>О приложении</p>
             <h2 className='text-4xl font-bold w-full'>Сфотографируйте этикетку <br/>и получите детальный анализ</h2>
-            <ul className='flex flex-col lg:flex-row justify-between gap-4 w-full items-center'>
-                <li className="flex flex-col p-4 items-start bg-primary-action rounded-3xl lg:w-70 lg:h-75 w-full">
+            <ul className='flex flex-col md:flex-row justify-between w-full'>
+                <li className="flex flex-col gap-4 p-4 items-start bg-primary-action rounded-3xl">
                     <div className='mb-4'>
                         <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40" fill="none">
                             <rect width="40" height="40" rx="8" fill="#69A93F"/>
@@ -18,7 +18,7 @@ export const Advantages: NextPage = ({}) => {
                     <h4 className="text-xl font-bold">Находит и объясняет опасные Е-добавки</h4>
                     <p>Не все E-добавки опаcны! Узнайте вред и пользу загадочных пищевых добавок</p>
                 </li>
-                <li className="flex flex-col gap-4 p-4 items-start bg-primary-action rounded-3xl lg:w-70 lg:h-75 w-full">
+                <li className="flex flex-col gap-4 p-4 items-start bg-primary-action rounded-3xl">
                     <div className='mb-4'>
                         <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40" fill="none">
                             <rect width="40" height="40" rx="8" fill="#69A93F"/>
@@ -28,7 +28,7 @@ export const Advantages: NextPage = ({}) => {
                     <h4 className="text-xl font-bold">Оценивает и показывает индекс вредности</h4>
                     <p>Понятная оценка качества продукта</p>
                 </li>
-                <li className="flex flex-col gap-4 p-4 items-start bg-primary-action rounded-3xl lg:w-70 lg:h-75 w-full">
+                <li className="flex flex-col gap-4 p-4 items-start bg-primary-action rounded-3xl">
                     <div className='mb-4'>
                         <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40" fill="none">
                             <rect width="40" height="40" rx="8" fill="#69A93F"/>
@@ -38,7 +38,7 @@ export const Advantages: NextPage = ({}) => {
                     <h4 className="text-xl font-bold">Дополнительный ИИ Анализ</h4>
                     <p>Искусственный интеллект даст дополнительные рекомендации, например, суточную норму</p>
                 </li>
-                <li className="flex flex-col gap-4 p-4 items-start bg-primary-action rounded-3xl lg:w-70 lg:h-75 w-full">
+                <li className="flex flex-col gap-4 p-4 items-start bg-primary-action rounded-3xl">
                     <div className='mb-4'>
                         <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40" fill="none">
                             <rect width="40" height="40" rx="8" fill="#69A93F"/>
