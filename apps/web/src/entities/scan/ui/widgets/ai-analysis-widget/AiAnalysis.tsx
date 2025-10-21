@@ -1,5 +1,5 @@
 'use client'
-import { Skeleton } from "@heroui/react";
+import { Skeleton } from "@heroui/skeleton";
 import { AiAnalysisCard } from "./AiAnalysisCard";
 import { Button } from "@heroui/button";
 import React, { FC, memo, useEffect, useLayoutEffect, useRef, useState } from 'react';

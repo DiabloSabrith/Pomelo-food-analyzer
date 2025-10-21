@@ -1,7 +1,7 @@
-import { AUTH_PROXY } from "@api-gateway/auth/auth.proxy";
 import { proxyMiddlewareFactory } from "@api-gateway/common/proxy/proxy-middleware.factory";
 import { MiddlewareConsumer, Module, NestModule, RequestMethod } from '@nestjs/common';
 import { AuthController } from './auth.controller';
+import { AUTH_PROXY } from "./auth.proxy";
 
 @Module({
   controllers: [AuthController],

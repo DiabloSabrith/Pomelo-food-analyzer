@@ -4,7 +4,7 @@ import { CompositionInput } from "@/features/manual-scanner/ui/CompositionInput"
 import { PasteFromClipboard } from "@/features/manual-scanner/ui/PasteFromClipboard";
 import { Header } from "@/shared/ui/layout/Header";
 import { Card, CardBody, CardHeader } from "@heroui/card";
-import { Spacer } from "@heroui/react";
+import { Spacer } from "@heroui/spacer";
 import { observer } from "mobx-react-lite";
 import Image from "next/image";
 import React, { FC } from 'react';

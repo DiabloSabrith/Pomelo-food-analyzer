@@ -1,4 +1,5 @@
-import { Card, CardHeader, Skeleton } from "@heroui/react"
+import { Card, CardHeader } from "@heroui/card";
+import { Skeleton } from "@heroui/skeleton";
 import { FC } from "react";
 
 type SkeletonProps = {

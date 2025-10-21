@@ -1,5 +1,6 @@
 import { Card, CardBody } from "@heroui/card";
-import {  Skeleton, Spacer } from "@heroui/react";
+import { Skeleton } from "@heroui/skeleton";
+import { Spacer } from "@heroui/spacer";
 import React, { FC } from 'react';
 
 export const HistorySkeleton: FC = () => {
