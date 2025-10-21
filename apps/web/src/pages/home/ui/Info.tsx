@@ -1,42 +1,54 @@
 
 import { NextPage } from 'next';
-import Image from 'next/image';
 import React from "react";
-import { BsStars } from "react-icons/bs";
-import twoIphonesWithAppImage from '../assets/info_apps_on_2iphones.png'
-import iphomeWithAppHistoryImage from '../assets/info_apps_on_iphone_history.png'
+import image from '../assets/info-mockup.png'
+import Image from 'next/image';
 
 export const Info: NextPage = ({}) => {
     return (
-        <div className="flex flex-col gap-20 justify-center">
-            <div className="flex flex-col gap-5 justify-center items-center h-full px-2">
-                <Image src={twoIphonesWithAppImage} alt="Pomelo - приложение для анализа состава продуктов" className="w-lg"/>
-                <h4 className='text-primary-green text-center text-xl font-bold text-balance'>Анализируйте состав с Pomelo</h4>
-                <p className='text-center text-balance'>Приложение подскажет вам вредность продуктов и расскажет пользу и вред каждой добавки в составе</p>
+        <div className="wrapper flex justify-between items-center py-20 md:gap-20 gap-0">
+            <Image alt="" src={image.src} className="w-1/2 hidden md:block" width={500} height={500} />
+            <div className='flex flex-col gap-6 items-center md:items-start p-4 w-full md:w-1/2'>
+                <p className='text-subtitle-black text-xs w-full'>О приложении</p>
+                <h2 className='text-4xl font-bold w-full'>Сфотографируйте этикетку <br/>и получите детальный анализ</h2>
+                <p>Pomelo выявляет опасные Е-добавки, сахар, консерванты, красители и аллергены и помогает понять, насколько продукт безопасен для вашего здоровья</p>
+                <Image alt="" src={image.src} className="w-1/2 md:hidden block" width={500} height={500} />
+                <ul className='flex flex-col gap-2'>
+                    <li className="flex gap-4 p-4 items-start bg-primary-action rounded-3xl">
+                        <div>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="8" height="8" viewBox="0 0 8 8" fill="none" className='mt-2 w-2'>
+                                <circle cx="4" cy="4" r="4" fill="#69A93F"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 className='text-lg font-bold'>Сфотографируйте состав продукта</h3>
+                            <p>Сделайте чёткоё фото, на котором будет виден состав</p>
+                        </div>
+                    </li>
+                    <li className="flex gap-4 p-4 items-start bg-primary-action rounded-3xl">
+                        <div>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="8" height="8" viewBox="0 0 8 8" fill="none" className='mt-2 w-2'>
+                                <circle cx="4" cy="4" r="4" fill="#69A93F"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 className='text-lg font-bold'>Получите детальный анализ</h3>
+                            <p>Можно быстро определить опасность продукта с помощью Индекса вредности. Или изучить описание каждого ингредиента в отдельности</p>
+                        </div>
+                    </li>
+                    <li className="flex gap-4 p-4 items-start bg-primary-action rounded-3xl">
+                        <div>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="8" height="8" viewBox="0 0 8 8" fill="none" className='mt-2 w-2'>
+                                <circle cx="4" cy="4" r="4" fill="#69A93F"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 className='text-lg font-bold'>Дополнительный AI Анализ</h3>
+                            <p>Искусственный интеллект даст дополнительные рекомендации, например, суточную норму</p>
+                        </div>
+                    </li>
+                </ul>
             </div>
-            <div className="flex flex-col gap-5 justify-center items-center h-full px-2">
-                <Image src={iphomeWithAppHistoryImage} alt="Pomelo - приложение для анализа состава продуктов" className="w-lg"/>
-                <h4 className='text-primary-green text-center text-xl font-bold text-balance'>Сохраняйте историю</h4>
-                <p className='text-center text-balance'>Все отсканированные продукты будут доступны на вкладке История</p>
-            </div>
-            {/*  don't watch how i make background pls (P.S. i hate tailwild)   */}
-            <div className='flex flex-col gap-2 px-2 pt-25 pb-30' style={{ backgroundImage: 'linear-gradient(to bottom, transparent 0%, var(--color-primary-green) 20%)'}}>
-                <div className='mx-auto max-w-7xl'>
-                    <div className='flex gap-2 justify-start text-background-white align-center'>
-                        <BsStars className='w-10 h-10' />
-                        <p className='text-2xl font-bold text-balance'>ИИ функции</p>
-                    </div>
-
-                    <ul className='flex flex-col gap-1 list-disc list-inside ml-5 text-background-white' >
-                        <li >Анализ состава от ИИ</li>
-                        <li>Помощь в выборе продуктов</li>
-                        <li>Скоро: настройки сканера и редактирование диеты</li>
-                    </ul>
-                </div>
-            </div>
-
-            
-            
         </div>
     );
 };
