@@ -1,7 +1,8 @@
 'use client';
 
 import { useQuota } from "@/entities/quota";
-import { Popover, PopoverContent, PopoverTrigger, Skeleton } from "@heroui/react";
+import { Popover, PopoverContent, PopoverTrigger } from "@heroui/popover";
+import { Skeleton } from "@heroui/skeleton";
 import React, { FC } from 'react';
 import { IoInfinite } from "react-icons/io5";
 import { twJoin } from "tailwind-merge";

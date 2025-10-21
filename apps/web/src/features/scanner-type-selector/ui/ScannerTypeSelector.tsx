@@ -1,6 +1,6 @@
 import { ScanType } from "@/entities/scan";
 import { SetState } from "@/shared/lib/react";
-import { Select, SelectItem } from "@heroui/react";
+import { Select, SelectItem } from "@heroui/select";
 import { FC } from 'react';
 
 

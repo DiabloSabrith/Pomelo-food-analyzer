@@ -1,8 +1,8 @@
 import { ScanningStatues } from "@/entities/scan";
-import { Progress } from "@heroui/react";
+import { Progress } from "@heroui/progress";
 import React, { FC, memo, useEffect, useState } from 'react';
 
-const progressByStatus = {
+const progressByStatus: Record<string, number> = {
     // Creating and uploading
     [ScanningStatues.INITIAL]  : 0,
     [ScanningStatues.UPLOADING]: 10,
@@ -33,7 +33,7 @@ const progressByStatus = {
     [ScanningStatues.FAILED]   : 100,
 };
 
-const labelByStatus = {
+const labelByStatus: Record<string, string> = {
     // Creating and uploading
     [ScanningStatues.INITIAL]  : "Ожидание",
     [ScanningStatues.UPLOADING]: "Отправляем на анализ",

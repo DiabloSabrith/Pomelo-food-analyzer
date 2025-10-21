@@ -16,7 +16,7 @@ export const groupScansByDate = (scans: Scan[]): GroupedScans => {
     let currentGroup: GroupedScans[number] | null = null;
 
     for (const scan of scans) {
-        const date = new Date(scan.createdAt);
+        const date = new Date(scan.createdAt?.toString() || '');
         date.setHours(0, 0, 0, 0);
         const dateKey = date.toISOString();
 

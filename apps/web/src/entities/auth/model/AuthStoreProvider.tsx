@@ -24,7 +24,7 @@ export const AuthStoreProvider: FC<Props> = ({
     // Create store with initial data from the server
     if (!storeRef.current) {
         storeRef.current = new AuthStore(currentUser, guestId);
-        storeRef.current.isLoading = useClientUserFetch;
+        storeRef.current.isLoading = !!useClientUserFetch;
     }
 
     useEffect(() => {

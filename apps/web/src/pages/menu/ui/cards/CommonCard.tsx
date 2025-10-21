@@ -1,6 +1,5 @@
-import { Card, CardBody } from "@heroui/react";
+import { Card, CardBody } from "@heroui/card";
 import Link from "next/link";
-import { twJoin } from "tailwind-merge";
 import { CardSkeleton } from "./CardSkeleton";
 import { FC, ReactNode } from "react";
 
@@ -30,8 +29,8 @@ export const CommonCard: FC<CommonCardProps> = ({
     return (
 
         <Card
-            as={Link}
-            href={link}
+            // as={Link}
+            // href={link}
             isPressable
             className="relative bg-white hover:shadow-md h-full rounded-3xl w-full"
             onPress={onPress}
