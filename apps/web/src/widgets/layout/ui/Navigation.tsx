@@ -28,7 +28,6 @@ export function Navigation() {
             "bottom-navigation h-[70px]",
             "fixed bottom-3 left-3 right-3 bg-white",
             "rounded-3xl shadow-2xl/80 drop-shadow-2xl",
-            "z-20"
         )}>
             <LiquidEffect active={active} />
 

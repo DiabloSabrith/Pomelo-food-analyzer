@@ -2,11 +2,14 @@ import { Metadata } from "next";
 
 export const generateRegisterMetadata = (): Metadata => {
     return {
-        title: "Регистрация | Pomelo",
-        description: "Создайте аккаунт, чтобы сохранять результаты сканирования и настраивать диету",
+        title: "Регистрация",
+        description: "Создайте аккаунт в Pomelo, чтобы сохранять результаты сканирования продуктов и настраивать свою диету",
         openGraph: {
-            title: "Регистрация | Pomelo",
+            title: "Регистрация | Pomelo - анализ состава продуктов",
             description: "Создайте аккаунт, чтобы сохранять результаты сканирования и настраивать диету",
+        },
+        alternates: {
+            canonical: '/auth/register',
         },
     };
 };

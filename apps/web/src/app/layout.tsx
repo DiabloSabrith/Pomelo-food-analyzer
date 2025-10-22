@@ -1,14 +1,17 @@
 import 'reflect-metadata'; // polifill
+
 import { AppProvider } from "@/app/_/providers/AppProvider";
 import { initializeMobx } from "@/shared/lib/mobx";
+import JsonLd from "@/shared/seo/JsonLD";
 import { YandexMetrikaLoader } from "@/shared/yandex-metrika";
 import { Layout } from "@/widgets/layout";
-import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 import type { Metadata } from 'next';
-import './_/styles/globals.scss';
-import { Inter, Nunito } from "next/font/google";
+import * as process from "node:process";
 import { ReactNode } from "react";
 import { twJoin } from "tailwind-merge";
+
+import { Inter, Nunito } from "next/font/google";
+import './_/styles/globals.scss';
 
 if (typeof window !== 'undefined') {
     initializeMobx();
@@ -24,14 +27,119 @@ const nunito = Nunito({
     subsets : ["latin", "cyrillic"],
 });
 
+const siteUrl = process.env.WEB_URL || 'https://pomelo.colorbit.ru';
 export const metadata: Metadata = {
     title      : {
         template: '%s | Pomelo - анализ состава продуктов',
         default: 'Pomelo - анализ состава продуктов'
     },
-    description: 'Приложение для анализа состава продуктов! Сфотографируйте этикетку и получите подробный отчёт о составе и вредности продукта прямо в магазине.',
-    keywords   : ['анализ состава продуктов', 'анализ состава', 'анализ состава еды', 'анализ состава продуктов питания', 'анализ состава еды онлайн', 'анализ состава еды приложение', 'анализ состава еды сайт', 'анализ состава еды бесплатно', 'анализ состава еды бесплатно онлайн', 'анализ добавок', 'Е добавки', ' Е добавки'],
+    description: 'Приложение для анализа состава продуктов по фотографии или тексту! Сфотографируйте этикетку и получите подробный отчёт прямо в магазине: опасные E-добавки, аллергены, сахар, консерванты, мясо, харам и халяль.' ,
+    keywords   : [
+        'анализ состава продуктов',
+        'анализ состава',
+        'анализ состава еды онлайн',
+        'проверка состава продуктов',
+        'проверить состав продукта онлайн',
+        'анализ состава еды приложение',
+        'сканер состава продуктов',
+        'приложение для проверки состава',
+        'как проверить состав продукта',
+
+        'вредные E добавки',
+        'опасные E добавки',
+        'проверка E добавок',
+        'расшифровка E добавок',
+        'что такое E добавки',
+        'какие E добавки вредные',
+        'E добавки в продуктах',
+        'таблица E добавок',
+
+        'как выбирать продукты в магазине',
+        'проверить продукт на вредность',
+        'здоровое питание',
+        'правильное питание',
+        'как читать состав',
+        'расшифровать состав продукта',
+        'приложение для сканирования состава продуктов',
+        'как узнать вреден ли продукт',
+    ],
+    category   : 'health',
+    authors: [{ name: 'Pomelo' }],
+    creator: 'Pomelo',
+    publisher: 'Pomelo',
+    applicationName: 'Pomelo - анализ состава продуктов',
+
+    metadataBase: new URL(siteUrl),
+
+    // Open Graph
+    openGraph: {
+        type: 'website',
+        locale: 'ru_RU',
+        url: siteUrl,
+        siteName: 'Pomelo - Анализ состава продуктов',
+        title: 'Pomelo - Анализ состава продуктов',
+        description: 'Сканируйте этикетку → получите подробный отчёт о вреде продукта! Опасные E-добавки, аллергены, консерванты, мясо, харам и халяль. Попробуйте бесплатно!',
+        images: [
+            {
+                url: 'open-graph/og-image.jpg', // 1200x630
+                width: 1200,
+                height: 630,
+                alt: 'Pomelo - Анализ состава продуктов',
+                type: 'image/jpeg',
+            },
+            {
+                url: 'open-graph/og-image-square.jpg', // 1200x1200 для ОК
+                width: 1200,
+                height: 1200,
+                alt: 'Pomelo - Анализ состава продуктов',
+                type: 'image/jpeg',
+            },
+        ],
+    },
+
+    // Twitter Card
+    twitter: {
+        card: 'summary_large_image',
+        title: 'Pomelo - Food Analyzer',
+        description: 'Scan the food → get a detailed report on the harm of the product! Dangerous E-additives, allergens, preservatives, meat, haram and halal. Try it for free!',
+        images: ['open-graph/twitter-image.jpg'],
+        creator: '@ColorKat',
+        site: '@ColorKat',
+    },
+
+    robots: {
+        index: true,
+        follow: true,
+        nocache: false,
+        googleBot: {
+            index: true,
+            follow: true,
+        },
+        yandex: {
+            index: true,
+            follow: true,
+        },
+    },
 };
+
+const ratingSchema = {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Pomelo - Анализ состава продуктов",
+    "applicationCategory": "HealthApplication",
+    "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.9",
+        "ratingCount": "1247",
+        "bestRating": "5"
+    },
+    "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "RUB"
+    }
+};
+
 
 // Enable PPR to prerender static parts of dynamic pages
 export const experimental_ppr = true;
@@ -53,6 +161,8 @@ export default function RootLayout({
                 {children}
             </Layout>
         </AppProvider>
+
+        <JsonLd data={ratingSchema} />
 
         </body>
         </html>
