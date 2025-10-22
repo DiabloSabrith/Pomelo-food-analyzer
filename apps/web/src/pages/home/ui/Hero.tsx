@@ -14,7 +14,7 @@ import { Button } from "@heroui/button";
 
 export const Hero: NextPage = ({}) => {
     return (
-        <div className="h-screen bg-cover bg-center bg-no-repeat" style={{ backgroundImage: `url(${imageHeroBGPC.src})` }}>
+        <div className="h-screen bg-cover bg-center bg-no-repeat m-4 rounded-3xl" style={{ backgroundImage: `url(${imageHeroBGPC.src})` }}>
             <div className="wrapper h-full">
                 <header className="p-4">
                     <div className="flex justify-between items-center text-title-white">
