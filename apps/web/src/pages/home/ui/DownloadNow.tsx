@@ -17,18 +17,31 @@ export const DownloadNow: NextPage = ({}) => {
                     <h2 className='text-4xl font-bold text-title-white'>Скачайте и проверьте свой первый продукт прямо сейчас</h2>
                     <p className='text-title-white'>Начните заботится о своём питании уже сегодня. Сканируйте и узнайте, насколько безопасны продукты, которые вы едите</p>
                     <Image alt="" src={iphone.src} className="h-[90%] md:w-1/4 min-[400px]:w-1/2   block lg:hidden" width={800} height={800} />
-                    <div className='flex gap-4 items-center absolute lg:static bottom-5 w-full'>
+                    <div className='flex gap-4 items-center absolute lg:static bottom-5'>
                         <Button
+                            variant="flat"
                             size="lg"
                             className="lg:w-60 w-full w-screen mx-3 flex justify-center items-center"
                             as={Link}
-                            color="default"
+                            color="primary"
                             href={ROUTES.SCANNER}
                         >
                             Попробовать
                         </Button>
                         <p className='text-title-white text-sm lg:block hidden'>Скоро на App Store и Google Play,<br/> а пока попробуйте веб-версию  </p>
                     </div>
+                    {/* <div className="absolute bottom-5">
+                        <Button
+                                variant="flat"
+                                size="lg"
+                                className="w-screen mx-3 flex justify-center items-center lg:hidden"
+                                as={Link}
+                                color="primary"
+                                href={ROUTES.SCANNER}
+                        >
+                            <p>Попробовать</p>
+                        </Button>
+                    </div> */}
                 </div>
                 <div className='w-[50%] justify-end flex-col lg:flex hidden'>
                     <div></div>

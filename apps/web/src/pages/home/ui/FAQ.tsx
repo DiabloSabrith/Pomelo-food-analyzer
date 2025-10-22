@@ -1,7 +1,6 @@
 "use client";
 import { Accordion, AccordionItem } from '@heroui/accordion';
 import React, { FC } from "react";
-import { QnA } from '../models';
 
 const PlusIcon = () => {
     return (
@@ -20,8 +19,7 @@ export const FAQ: FC = ({}) => {
             {/* ЧЕРНОВОЙ ВАРИАНТ БЕЗ МОДЕЛИ!!!! */}
                 <div>
                     <Accordion showDivider={false} className='flex flex-wrap w-full items-center gap-4'>
-                        {QnA.map((item) => (
-                            <AccordionItem className='md:w-[48.5%] hover:cursor-pointer w-full bg-primary-action px-4 rounded-2xl ' key={item.id} title={item.question} indicator={({ isOpen }) => (
+                        <AccordionItem className='md:w-[48.5%] w-full bg-primary-action px-4 rounded-2xl' key='a' title="Можно ли использовать приложение офлайн?" indicator={({ isOpen }) => (
                                 <div
                                     style={{
                                     transform: isOpen ? "rotate(45deg)" : "rotate(0deg)",
@@ -31,10 +29,68 @@ export const FAQ: FC = ({}) => {
                                     <PlusIcon />
                                 </div>
                                 )}>
-                                <p>{item.answer}</p>
-                            </AccordionItem>
-                        ))}
-                        
+                            <p>Можно ли использовать приложение офлайн?</p>
+                        </AccordionItem>
+                        <AccordionItem className='md:w-[48.5%] w-full bg-primary-action px-4 rounded-2xl' key='b' title="Насколько точен анализ?" indicator={({ isOpen }) => (
+                                <div
+                                    style={{
+                                    transform: isOpen ? "rotate(45deg)" : "rotate(0deg)",
+                                    transition: "transform 0.2s ease"
+                                    }}
+                                >
+                                    <PlusIcon />
+                                </div>
+                                )}>
+                            <p>Насколько точен анализ?</p>
+                        </AccordionItem>
+                        <AccordionItem className='md:w-[48.5%] w-full bg-primary-action px-4 rounded-2xl' key='c' title="Откуда берутся данные о добавках и вредности?" indicator={({ isOpen }) => (
+                                <div
+                                    style={{
+                                    transform: isOpen ? "rotate(45deg)" : "rotate(0deg)",
+                                    transition: "transform 0.2s ease"
+                                    }}
+                                >
+                                    <PlusIcon />
+                                </div>
+                                )}>
+                            <p>Откуда берутся данные о добавках и вредности?</p>
+                        </AccordionItem>
+                        <AccordionItem className='md:w-[48.5%] w-full bg-primary-action px-4 rounded-2xl' key='d' title="Какие продукты можно сканировать?" indicator={({ isOpen }) => (
+                                <div
+                                    style={{
+                                    transform: isOpen ? "rotate(45deg)" : "rotate(0deg)",
+                                    transition: "transform 0.2s ease"
+                                    }}
+                                >
+                                    <PlusIcon />
+                                </div>
+                                )}>
+                            <p>Какие продукты можно сканировать?</p>
+                        </AccordionItem>
+                        <AccordionItem className='md:w-[48.5%] w-full bg-primary-action px-4 rounded-2xl' key='e' title="Учитывает ли приложение особенности питания?" indicator={({ isOpen }) => (
+                                <div
+                                    style={{
+                                    transform: isOpen ? "rotate(45deg)" : "rotate(0deg)",
+                                    transition: "transform 0.2s ease"
+                                    }}
+                                >
+                                    <PlusIcon />
+                                </div>
+                                )}>
+                            <p>Учитывает ли приложение особенности питания?</p>
+                        </AccordionItem>
+                        <AccordionItem className='md:w-[48.5%] w-full bg-primary-action px-4 rounded-2xl' key='f' title="Безопасно ли хранить мои данные в приложении?" indicator={({ isOpen }) => (
+                                <div
+                                    style={{
+                                    transform: isOpen ? "rotate(45deg)" : "rotate(0deg)",
+                                    transition: "transform 0.2s ease"
+                                    }}
+                                >
+                                    <PlusIcon />
+                                </div>
+                                )}>
+                            <p>Безопасно ли хранить мои данные в приложении?</p>
+                        </AccordionItem>
                     </Accordion>
                 </div>
             
