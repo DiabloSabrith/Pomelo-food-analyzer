@@ -11,15 +11,6 @@ import imageHeroIphone from '../assets/hero-mockup-iphone.png'
 import Link from "next/link";
 import { Button } from "@heroui/button";
 
-
-import imageHeroBGPC from '../assets/hero-bg-pc.png'
-import imageHeroIphone from '../assets/hero-mockup-iphone.png'
-
-import Link from "next/link";
-import { Button } from "@heroui/button";
-
-
-
 export const Hero: NextPage = ({}) => {
     return (
         <div className="h-screen bg-cover bg-center bg-no-repeat m-4 rounded-3xl" style={{ backgroundImage: `url(${imageHeroBGPC.src})` }}>
