@@ -1,4 +1,4 @@
-import { Tooltip as HeroUITooltip } from "@heroui/react";
+import { Tooltip as HeroUITooltip } from "@heroui/tooltip";
 import React, { memo, FC, useState, useEffect } from 'react';
 
 type TooltipProps = {

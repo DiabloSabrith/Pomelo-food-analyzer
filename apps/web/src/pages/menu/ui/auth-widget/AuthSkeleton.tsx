@@ -1,4 +1,4 @@
-import { Skeleton } from "@heroui/react";
+import { Skeleton } from "@heroui/skeleton";
 import { FC } from 'react';
 
 export const AuthSkeleton: FC = () => {

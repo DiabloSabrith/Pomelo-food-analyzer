@@ -40,7 +40,6 @@ export const ScanList: FC<ScanListProps> = ({
                                     <ScanCard
                                         scan={scan}
                                         onClick={onScanSelect}
-                                        showTime={true}
                                     />
                                 </li>
                             ))}

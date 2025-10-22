@@ -1,9 +1,17 @@
 import { ROUTES } from "@/shared/consts";
 import { GreenButton } from "@/shared/ui/buttons/GreenButton";
 
+
 import { NextPage } from 'next';
 import React from "react";
 import Image from "next/image";
+import imageHeroBGPC from '../assets/hero-bg-pc.png'
+import imageHeroIphone from '../assets/hero-mockup-iphone.png'
+
+import Link from "next/link";
+import { Button } from "@heroui/button";
+
+
 import imageHeroBGPC from '../assets/hero-bg-pc.png'
 import imageHeroIphone from '../assets/hero-mockup-iphone.png'
 

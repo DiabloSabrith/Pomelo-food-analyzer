@@ -1,7 +1,7 @@
 import { getIndicatorBgGradientColor, getIndicatorStrokeColor } from "@/entities/scan/model/colors";
 import { Card, CardBody, CardFooter } from "@heroui/card";
-import { CircularProgress } from "@heroui/react";
-import React, {memo, FC} from 'react';
+import { CircularProgress } from "@heroui/progress";
+import React, {memo, FC} from 'react'
 import { twJoin } from "tailwind-merge";
 
 type ADIProps = {

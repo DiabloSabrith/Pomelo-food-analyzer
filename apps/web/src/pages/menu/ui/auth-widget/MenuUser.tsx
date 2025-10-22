@@ -21,8 +21,13 @@ export const MenuUser: FC = observer(() => {
 
                 <div className="flex items-start justify-between w-full sm:w-auto">
                     <InternalBackButton/>
-                    <Image className="sm:size-16 size-30 rounded-full sm:hidden block "
-                           src={authStore.user?.account.avatar || noUserImage} alt="avatar"/>
+                    <Image
+                        className="sm:size-16 size-30 rounded-full sm:hidden block "
+                        width={120}
+                        height={120}
+                        src={authStore.user?.account.avatar || noUserImage}
+                        alt="avatar"
+                    />
                     <div className="w-12 sm:hidden block"></div>
                 </div>
 
@@ -45,6 +50,8 @@ export const MenuUser: FC = observer(() => {
                 className="sm:size-16 size-25 rounded-full sm:block hidden "
                 src={authStore.user?.account.avatar || noUserImage}
                 alt="avatar"
+                width={100}
+                height={100}
             />
         </div>
     );

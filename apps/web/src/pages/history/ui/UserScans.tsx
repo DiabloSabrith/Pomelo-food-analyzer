@@ -8,7 +8,7 @@ import { EmptyScansState } from "@/pages/history/ui/EmptyScansState";
 import { EndOfScansMessage } from "@/pages/history/ui/EndOfScansMessage";
 import { ErrorState } from "@/pages/history/ui/ErrorState";
 import { useReachGoalCallback } from "@/shared/yandex-metrika/lib";
-import { Spinner } from "@heroui/react";
+import { Spinner } from "@heroui/spinner";
 import React, { FC, useMemo, useState } from 'react';
 import { useInView } from "react-intersection-observer";
 

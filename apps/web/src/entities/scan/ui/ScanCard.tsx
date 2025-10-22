@@ -1,7 +1,8 @@
 import { Scan, ScanType } from "@/entities/scan";
 import { Card, CardBody } from "@heroui/card";
 import { Image } from "@heroui/image";
-import { Progress, Spacer } from "@heroui/react";
+import { Progress } from "@heroui/progress";
+import { Spacer } from "@heroui/spacer";
 import { formatDate, formatDateString } from "@/shared/lib/dates/format-date";
 import React, { FC, memo } from 'react';
 import { twJoin } from "tailwind-merge";
@@ -89,9 +90,9 @@ export const ScanCard: FC<ScanCardProps> = memo(({
                     </>}
 
                     {/* Scan creation time */}
-                    <span className="text-xs text-gray-400 ml-auto mt-auto">
-                        {formatDateString(scan.createdAt, 'H:i')}
-                    </span>
+                    {scan.createdAt && <span className="text-xs text-gray-400 ml-auto mt-auto">
+                        {formatDateString(scan.createdAt.toString(), 'H:i')}
+                    </span>}
 
                     {scan.analysis?.type !== ScanType.FOOD &&
                         <p className="text-zinc-500 text-sm font-medium mt-2">

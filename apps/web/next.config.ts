@@ -16,7 +16,7 @@ const nextConfig: NextConfig = {
     },
     // turbopack: {
     //     root: '../../'
-    // }
+    // },
     // webpack(config) {
     //     // Добавляем корень монорепозитория в пути разрешения модулей
     //     config.resolve.modules.push(path.resolve(__dirname, '../..'));
@@ -43,6 +43,15 @@ const nextConfig: NextConfig = {
     //         },
     //     ]
     // },
+    images: {
+        remotePatterns: [
+            // Google auth avatars
+            {
+                protocol: 'https',
+                hostname: 'lh3.googleusercontent.com',
+            },
+        ],
+    },
 };
 
 const withBundleAnalyzer = require('@next/bundle-analyzer')({
