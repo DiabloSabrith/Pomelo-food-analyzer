@@ -47,6 +47,7 @@ export function Navigation() {
                                 }
                             }}
                             className="flex flex-col justify-center items-center text-center pt-5 text-primary-green"
+                            aria-label={item.title}
                         >
                             <span className={twJoin(
                                 "select-none",
