@@ -29,8 +29,8 @@ export const CommonCard: FC<CommonCardProps> = ({
     return (
 
         <Card
-            // as={Link}
-            // href={link}
+            as={Link}
+            href={link}
             isPressable
             className="relative bg-white hover:shadow-md h-full rounded-3xl w-full"
             onPress={onPress}

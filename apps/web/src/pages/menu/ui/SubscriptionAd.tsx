@@ -1,5 +1,6 @@
 'use client';
 
+import { useSubscription } from "@/entities/subscription";
 import { ROUTES } from "@/shared/consts";
 import { useReachGoalCallback, useReachGoalEffect } from "@/shared/yandex-metrika/lib";
 import Link from "next/link";
@@ -8,8 +9,13 @@ import { twJoin } from "tailwind-merge";
 
 export const SubscriptionAd: FC = () => {
     const reachGoal = useReachGoalCallback();
+    const {data: subscription} = useSubscription();
+
     const handleClick = () => reachGoal('click-menu-subscription-widget');
     useReachGoalEffect('view-menu-subscription-widget');
+
+    // TODO: come up with a better way to hide this block without layout shift (and remain force-static)
+    if (subscription?.isActive) return null;
 
     return (
         <Link
