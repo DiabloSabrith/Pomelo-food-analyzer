@@ -2,8 +2,11 @@ import { NextPage } from 'next';
 import React from "react";
 import { Hero } from "./Hero";
 import { Info } from './Info';
-import { Header } from '@/shared/ui/layout/Header';
 import { Advantages } from './Advantages';
+import { YouNeedPomelo } from './YouNeedPomelo';
+import { DownloadNow } from './DownloadNow';
+import { FAQ } from './FAQ';
+import { Footer } from './Footer';
 
 export const HomePage: NextPage = ({}) => {
     return (
@@ -11,7 +14,11 @@ export const HomePage: NextPage = ({}) => {
             <Hero/>
             <Info/>
             <Advantages/>
-            <div className='my-50'></div>
+            <YouNeedPomelo/>
+            <DownloadNow/>
+            <FAQ/>
+            <Footer/>
+            <div className='my-30'></div>
         </div>
     );
 };
