@@ -58,16 +58,18 @@ export const Hero: NextPage = ({}) => {
                                 <p className="2xl:text-sm hidden md:block">Что такое Pomelo?</p>
                                 <h2 className="text-4xl font-bold">Приложение для анализа<br/> состава продуктов по фото</h2>
                                 <p>Сфотографируйте состав — и получите<br/> подробный анализ всех ингредиентов!</p>
-                                <Button
-                                    variant="flat"
-                                    size="lg"
-                                    className="md:w-60 w-full"
-                                    as={Link}
-                                    color="primary"
-                                    href={ROUTES.SCANNER}
-                                >
-                                    Попробовать
-                                </Button>
+                                <div className="mx-3 md:mx-0">
+                                    <Button
+                                        
+                                        size="lg"
+                                        className="md:w-60 w-full"
+                                        as={Link}
+                                        color="default"
+                                        href={ROUTES.SCANNER}
+                                    >
+                                        Попробовать
+                                    </Button>
+                                </div>
                                 <p className="text-sm hidden md:block">Скоро на App Store и Google Play,<br/> а пока попробуйте веб-версию  </p>
                             </div>
                         </div>
