@@ -76,9 +76,10 @@ export const metadata: Metadata = {
         type: 'website',
         locale: 'ru_RU',
         url: siteUrl,
+        logo: '/logo.png',
         siteName: 'Pomelo - Анализ состава продуктов',
         title: 'Pomelo - Анализ состава продуктов',
-        description: 'Сканируйте этикетку → получите подробный отчёт о вреде продукта! Опасные E-добавки, аллергены, консерванты, мясо, харам и халяль. Попробуйте бесплатно!',
+        description: 'Фотографируйте продукты и получайте подробный отчёт о их составе! Опасные E-добавки, аллергены, консерванты, мясо, харам и халяль. Попробуйте бесплатно!',
         images: [
             {
                 url: 'open-graph/og-album.png', // 1200x630
@@ -100,11 +101,11 @@ export const metadata: Metadata = {
     // Twitter Card
     twitter: {
         card: 'summary_large_image',
-        title: 'Pomelo - Food Analyzer',
-        description: 'Scan the food → get a detailed report on the harm of the product! Dangerous E-additives, allergens, preservatives, meat, haram and halal. Try it for free!',
-        images: ['open-graph/album.png'],
+        title: 'Pomelo - Анализ состава продуктов',
+        description: 'Фотографируйте продукты и получайте подробный отчёт о их составе! Опасные E-добавки, аллергены, консерванты, мясо, харам и халяль. Попробуйте бесплатно!',
+        images: ['open-graph/og-album.png'],
         creator: '@ColorKat',
-        site: '@ColorKat',
+        site: '@Pomelo',
     },
 
     robots: {

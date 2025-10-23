@@ -135,6 +135,10 @@ class ScannerStore {
             `/scans/${this.scanId}/status-updates`,
             // On message
             action(async (event) => {
+                // Abort (the first) getScanResult if it's still processing
+                // 'cause we know that there is new update coming and previous result is outdated
+                this.getScanResultAbortController?.abort();
+
                 this.scanningStatus = event.status;
 
                 // Fetch base result if scan is completed
@@ -157,13 +161,6 @@ class ScannerStore {
                     this.error = errorMessageByStatus[this.scanningStatus];
                     this.sseService.unsubscribe();
                 }
-
-                // Close SSE connection if scan is fully completed
-                // and we don't need any updates more
-                if (this.isScanCompleted()) {
-                    console.log('unsubscribe from scan updates');
-                    this.sseService.unsubscribe();
-                }
             }),
             // On error
             action((error) => {
@@ -181,7 +178,7 @@ class ScannerStore {
      * Fetch active scan result and open it if it's completed.
      */
     private getScanResult = async () => {
-        // Cancel previous request if it's still running
+        // Cancel previous request if it's still running, 'cause it's outdated now
         if (this.getScanResultAbortController) this.getScanResultAbortController.abort();
         this.getScanResultAbortController = new AbortController();
         const signal = this.getScanResultAbortController.signal;
@@ -194,12 +191,19 @@ class ScannerStore {
                 this.scanResult = scan;
 
                 // Open scan result UI
-                // If scan is completed (or failed)
+                // If scan is completed (even if no AI analysis yet) or failed
                 if (
                     scan.status === ScanStatus.COMPLETED ||
                     scan.status === ScanStatus.RECOGNITION_FAILED ||
                     scan.status === ScanStatus.ANALYSIS_FAILED
                 ) this.isScanResultOpen = true;
+
+                // Wait for lazy loading AI analysis
+                if (this.isScanFullyCompleted()) {
+                    // Close SSE connection if scan is fully completed (Including AI analysis)
+                    // and we don't need any updates more
+                    this.sseService.unsubscribe();
+                }
             });
         } catch (error) {
             if (isCancel(error)) return; // Skip if request was cancelled by abort controller
@@ -207,11 +211,21 @@ class ScannerStore {
         }
     }
 
-    private isScanCompleted = () => {
-        return (
-            typeof this.scanResult?.aiAnalysis == 'string' && // Ai analysis is ready (null if pending)
+    private isScanFullyCompleted = () => {
+        if (!this.scanResult) return false;
+
+        // Is scan fully completed (including AI analysis)
+        const isCompleted = (
+            typeof this.scanResult.aiAnalysis == 'string' && // Ai analysis is ready (null if pending)
             this.scanResult.analysis // Main analysis is ready
         );
+
+        const isFailed = (
+            this.scanResult.status === ScanStatus.RECOGNITION_FAILED ||
+            this.scanResult.status === ScanStatus.ANALYSIS_FAILED
+        )
+
+        return isCompleted || isFailed;
     }
 
     public closeScanResult = async () => {
