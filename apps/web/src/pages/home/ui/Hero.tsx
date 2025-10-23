@@ -59,11 +59,11 @@ export const Hero: NextPage = ({}) => {
                                 <h2 className="text-4xl font-bold">Приложение для анализа<br/> состава продуктов по фото</h2>
                                 <p>Сфотографируйте состав — и получите<br/> подробный анализ всех ингредиентов!</p>
                                 <Button
-                                    variant="flat"
+                                    variant="solid"
                                     size="lg"
                                     className="md:w-60 w-full"
                                     as={Link}
-                                    color="primary"
+                                    color="default"
                                     href={ROUTES.SCANNER}
                                 >
                                     Попробовать

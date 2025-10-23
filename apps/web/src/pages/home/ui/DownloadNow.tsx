@@ -23,6 +23,7 @@ export const DownloadNow: NextPage = ({}) => {
                             className="lg:w-60 w-full w-screen mx-3 flex justify-center items-center"
                             as={Link}
                             color="default"
+                            variant="solid"
                             href={ROUTES.SCANNER}
                         >
                             Попробовать
