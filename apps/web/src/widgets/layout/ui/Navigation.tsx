@@ -51,7 +51,7 @@ export function Navigation() {
                             <span className={twJoin(
                                 "select-none",
                                 (i == centerIndex) ? "duration-500" : "duration-200",
-                                (active == i && active !== centerIndex) && "-translate-y-2 drop-shadow-2xl drop-shadow-background-dark",
+                                (active == i && active !== centerIndex) && "-translate-y-2 drop-shadow-2xl drop-shadow-background-black",
                                 (active == i && active === centerIndex) && "-translate-y-20"
                             )}>
                                 {item.component({isActive: active == i})}
@@ -59,7 +59,7 @@ export function Navigation() {
 
                             <span
                                 className={twJoin(
-                                    "select-none duration-300 text-background-dark",
+                                    "select-none duration-300 text-title-black",
                                     i === centerIndex ? "text-lg" : "text-xs",
                                     active == i
                                         ? (active !== centerIndex
