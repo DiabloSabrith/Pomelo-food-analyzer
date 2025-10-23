@@ -1,2 +1,2 @@
 export { HelpPage } from "./ui/HelpPage";
-export { generateHelpMetadata } from './model';
+export { generateHelpMetadata } from './model/help-metadata';
