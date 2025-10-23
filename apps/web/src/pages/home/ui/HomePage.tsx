@@ -10,7 +10,7 @@ import { Footer } from './Footer';
 
 export const HomePage: NextPage = ({}) => {
     return (
-        <div>
+        <div className='relative z-10 bg-background-white'>
             <Hero/>
             <Info/>
             <Advantages/>
@@ -18,7 +18,6 @@ export const HomePage: NextPage = ({}) => {
             <DownloadNow/>
             <FAQ/>
             <Footer/>
-            <div className='my-30'></div>
         </div>
     );
 };

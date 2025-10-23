@@ -16,7 +16,7 @@ export const MenuGuest: FC = () => {
             <InternalBackButton/>
 
             <div className="space-y-2 text-start">
-                <h1 className="text-2xl font-bold text-background-dark">
+                <h1 className="text-2xl font-bold text-title-black">
                     Войдите в аккаунт
                 </h1>
 

@@ -30,18 +30,6 @@ export const DownloadNow: NextPage = ({}) => {
                         </Button>
                         <p className='text-title-white text-sm lg:block hidden'>Скоро на App Store и Google Play,<br/> а пока попробуйте веб-версию  </p>
                     </div>
-                    {/* <div className="absolute bottom-5">
-                        <Button
-                                variant="flat"
-                                size="lg"
-                                className="w-screen mx-3 flex justify-center items-center lg:hidden"
-                                as={Link}
-                                color="primary"
-                                href={ROUTES.SCANNER}
-                        >
-                            <p>Попробовать</p>
-                        </Button>
-                    </div> */}
                 </div>
                 <div className='w-[50%] justify-end flex-col lg:flex hidden'>
                     <div></div>
