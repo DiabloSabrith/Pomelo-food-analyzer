@@ -81,14 +81,14 @@ export const metadata: Metadata = {
         description: 'Сканируйте этикетку → получите подробный отчёт о вреде продукта! Опасные E-добавки, аллергены, консерванты, мясо, харам и халяль. Попробуйте бесплатно!',
         images: [
             {
-                url: 'open-graph/og-image.jpg', // 1200x630
+                url: 'open-graph/og-album.png', // 1200x630
                 width: 1200,
                 height: 630,
                 alt: 'Pomelo - Анализ состава продуктов',
                 type: 'image/jpeg',
             },
             {
-                url: 'open-graph/og-image-square.jpg', // 1200x1200 для ОК
+                url: 'open-graph/og-square.png', // 1200x1200 для ОК
                 width: 1200,
                 height: 1200,
                 alt: 'Pomelo - Анализ состава продуктов',
@@ -102,7 +102,7 @@ export const metadata: Metadata = {
         card: 'summary_large_image',
         title: 'Pomelo - Food Analyzer',
         description: 'Scan the food → get a detailed report on the harm of the product! Dangerous E-additives, allergens, preservatives, meat, haram and halal. Try it for free!',
-        images: ['open-graph/twitter-image.jpg'],
+        images: ['open-graph/album.png'],
         creator: '@ColorKat',
         site: '@ColorKat',
     },
