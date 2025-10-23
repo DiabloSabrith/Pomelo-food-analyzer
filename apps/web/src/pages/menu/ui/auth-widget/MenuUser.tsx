@@ -32,7 +32,7 @@ export const MenuUser: FC = observer(() => {
                 </div>
 
                 <div className="flex flex-col sm:items-start items-center ">
-                    <h1 className="text-2xl font-bold text-background-dark text-center text-left">
+                    <h1 className="text-2xl font-bold text-title-black text-center text-left">
                         {authStore.user?.account.name || ""}
                     </h1>
 

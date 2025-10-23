@@ -9,7 +9,7 @@ import noScans from '../assets/no-scans.png';
 export const EmptyScansState: FC = () => {
     return (
         <div className="flex-center fixed inset-0">
-            <div className="text-background-dark flex-center flex-col max-w-xs">
+            <div className="text-title-black flex-center flex-col max-w-xs">
                 <Image
                     alt=""
                     className="w-full"

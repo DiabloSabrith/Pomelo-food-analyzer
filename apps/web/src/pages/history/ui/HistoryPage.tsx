@@ -7,7 +7,7 @@ export const HistoryPage: NextPage = ({}) => {
     return (
         <div className="pt-8 pb-28 min-h-full">
             <h1
-                className="text-lg font-bold text-background-dark text-center md"
+                className="text-lg font-bold text-title-black text-center md"
             >
                 История
             </h1>
