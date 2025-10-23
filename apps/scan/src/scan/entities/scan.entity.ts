@@ -94,7 +94,7 @@ export class ScanEntity implements Scan {
 
         // Hide AI analysis if not available in quota
         if (!quota.aiAnalysisAvailable) {
-            result.aiAnalysis = null;
+            result.aiAnalysis = '';
         }
 
         // Apply permissions for food scans
