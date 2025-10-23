@@ -2,7 +2,7 @@
 'use client'
 
 import { refetchQuota } from "@/entities/quota";
-import { Scan, scanApi, ScanningStatues, ScanStatusChanged, ScanType } from "@/entities/scan";
+import { Scan, scanApi, ScanningStatues, ScanStatus, ScanStatusChanged, ScanType } from "@/entities/scan";
 import { errorMessageByStatus } from "@/pages/scanner/model/messges";
 import { scanResult } from "@/pages/scanner/model/scan-result-mock";
 import { ScanError } from "@/pages/scanner/model/types";
@@ -27,6 +27,9 @@ class ScannerStore {
     // Mock data
     // scanResult: Scan | null = scanResult;
     // isScanResultOpen: boolean = true;
+
+    // AbortController to cancel getScanResult in case of race condition
+    private getScanResultAbortController: AbortController | null = null;
 
     constructor(
         private sseService: SSEService
@@ -63,19 +66,45 @@ class ScannerStore {
      * Create new scan (from photo)
      */
     async createPhotoScan() {
+        if (!this.photo) throw new Error('Не выбрано фото для сканирования');
+
+        await this.createScan({
+            photo: this.photo,
+            type: ScanType.FOOD
+        });
+    }
+
+    /**
+     * Create new scan (from text).
+     */
+    async createManualScan() {
+        if (!this.composition) throw new Error('Не введен текст для анализа');
+
+        await this.createScan({
+            type: ScanType.FOOD,
+            composition: this.composition,
+        });
+    }
+
+    private resetDataBeforeScan() {
+        runInAction(() => {
+            this.scanResult = null;
+            this.scanningStatus = ScanningStatues.UPLOADING;
+            this.error = null;
+            this.sseService.unsubscribe();
+            this.getScanResultAbortController?.abort();
+            this.getScanResultAbortController = null;
+        });
+    }
+
+    /**
+     * Unified scan creation logic.
+     */
+    private async createScan(params: Parameters<typeof scanApi.createScan>[0]) {
         try {
-            if (!this.photo) throw new Error('Не выбрано фото для сканирования');
+            this.resetDataBeforeScan();
 
-            runInAction(() => {
-                this.scanResult = null;
-                this.scanningStatus = ScanningStatues.UPLOADING;
-                this.error = null;
-            });
-
-            const { data } = await scanApi.createScan({
-                photo: this.photo,
-                type : ScanType.FOOD
-            });
+            const { data } = await scanApi.createScan(params);
 
             runInAction(() => {
                 this.scanId = data.scan.id;
@@ -99,51 +128,12 @@ class ScannerStore {
         }
     }
 
-    /**
-     * Create new scan (from text).
-     */
-    async createManualScan() {
-        try {
-            if (!this.composition) throw new Error('Не введен текст для анализа');
-
-            runInAction(() => {
-                this.scanResult = null;
-                this.scanningStatus = ScanningStatues.UPLOADING;
-                this.error = null;
-            });
-
-            const { data } = await scanApi.createScan({
-                type       : ScanType.FOOD,
-                composition: this.composition,
-            });
-
-            runInAction(() => {
-                this.scanId = data.scan.id;
-                this.scanningStatus = ScanningStatues.CREATED;
-            });
-
-            this.subscribeToScanStatusUpdates();
-        } catch (err: any) {
-            runInAction(() => {
-                const error = getErrorFromResponse(err);
-                this.error = error;
-
-                // Add button to buy subscription if 403 error
-                if (error.statusCode === 403) {
-                    this.error.buttonText = 'Купить подписку';
-                    this.error.href = ROUTES.SUBSCRIPTION;
-                }
-
-                this.scanningStatus = ScanningStatues.INITIAL;
-            });
-        }
-    }
-
     private subscribeToScanStatusUpdates() {
         if (!this.scanId) return;
 
         this.sseService.subscribe<ScanStatusChanged.Payload>(
             `/scans/${this.scanId}/status-updates`,
+            // On message
             action(async (event) => {
                 this.scanningStatus = event.status;
 
@@ -152,7 +142,8 @@ class ScannerStore {
                     await this.getScanResult();
                 }
 
-                // For composition analysis we need to refetch scan when AI analysis will be completed
+                // For text-composition analysis we need to
+                // refetch scan when AI analysis will be completed
                 if (this.scanningStatus === ScanningStatues.AI_ANALYSIS_COMPLETED) {
                     await this.getScanResult();
                 }
@@ -174,16 +165,21 @@ class ScannerStore {
                     this.sseService.unsubscribe();
                 }
             }),
+            // On error
             action((error) => {
                 this.sseService.unsubscribe();
                 // this.error = error;
+            }),
+            // On open
+            action(async () => {
+                await this.getScanResult();
             })
         );
     }
 
-    // AbortController to cancel getScanResult in case of race condition
-    private getScanResultAbortController: AbortController | null = null;
-
+    /**
+     * Fetch active scan result and open it if it's completed.
+     */
     private getScanResult = async () => {
         // Cancel previous request if it's still running
         if (this.getScanResultAbortController) this.getScanResultAbortController.abort();
@@ -191,20 +187,29 @@ class ScannerStore {
         const signal = this.getScanResultAbortController.signal;
 
         try {
-            const result = await scanApi.getScanById(this.scanId, { signal });
+            // Fetch scan result
+            const scan = (await scanApi.getScanById(this.scanId, { signal })).scan;
+
             runInAction(() => {
-                this.scanResult = result.scan;
-                this.isScanResultOpen = true;
+                this.scanResult = scan;
+
+                // Open scan result UI
+                // If scan is completed (or failed)
+                if (
+                    scan.status === ScanStatus.COMPLETED ||
+                    scan.status === ScanStatus.RECOGNITION_FAILED ||
+                    scan.status === ScanStatus.ANALYSIS_FAILED
+                ) this.isScanResultOpen = true;
             });
         } catch (error) {
-            if (isCancel(error)) return;
+            if (isCancel(error)) return; // Skip if request was cancelled by abort controller
             throw error;
         }
     }
 
     private isScanCompleted = () => {
         return (
-            typeof this.scanResult?.aiAnalysis == 'string' && // Ai analysis is ready
+            typeof this.scanResult?.aiAnalysis == 'string' && // Ai analysis is ready (null if pending)
             this.scanResult.analysis // Main analysis is ready
         );
     }
