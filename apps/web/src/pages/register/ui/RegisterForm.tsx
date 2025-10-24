@@ -122,7 +122,7 @@ export const RegisterForm = () => {
                         <Link
                             target="_blank"
                             href={ROUTES.AUTH_TERMS}
-                            className="text-primary-green hover:underline"
+                            className="text-primary-green hover:underline rounded-sm"
                             onPointerDown={(e) => e.stopPropagation()}
                         >
                             условиями

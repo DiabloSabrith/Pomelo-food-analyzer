@@ -16,7 +16,7 @@ export const RegistrationLink: FC = () => {
                 pathname: ROUTES.AUTH_REGISTER,
                 query,
             }}
-            className="text-primary-green font-medium transition-colors duration-200 hover:underline"
+            className="text-primary-green font-medium transition-colors duration-200 hover:underline rounded-sm"
         >
             Зарегистрироваться
         </Link>

@@ -84,7 +84,7 @@ export const LoginForm = () => {
                 <div className="ml-auto">
                     <Link
                         href={ROUTES.AUTH_RESET_PASSWORD}
-                        className="text-gray-600 hover:text-primary-green text-sm transition-colors duration-100"
+                        className="text-gray-600 hover:text-primary-green text-sm transition-colors duration-100 rounded-sm"
                     >
                         Восстановить пароль
                     </Link>
