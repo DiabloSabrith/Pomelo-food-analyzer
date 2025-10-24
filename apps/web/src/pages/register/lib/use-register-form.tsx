@@ -30,7 +30,7 @@ type Errors = {
 export const useRegisterForm = () => {
     const authStore = useAuthStore();
     const router = useRouter();
-    const redirectUrl = useSearchParams()?.get("redirect_url") ?? ROUTES.HOME;
+    const redirectUrl = useSearchParams()?.get("redirect_url") ?? ROUTES.SCANNER;
     const reachGoal = useReachGoalCallback();
 
     const [email, setEmail] = useState("");
