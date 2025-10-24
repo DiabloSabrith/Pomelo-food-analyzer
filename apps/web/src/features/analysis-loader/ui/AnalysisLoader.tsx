@@ -16,7 +16,14 @@ export const AnalysisLoader: FC<AnalysisLoaderProps> = memo(({
         scanningStatus === ScanningStatues.FAILED ||
         scanningStatus === ScanningStatues.ANALYSIS_FAILED ||
         scanningStatus === ScanningStatues.RECOGNITION_FAILED ||
-        scanningStatus === ScanningStatues.COMPLETED
+
+        scanningStatus === ScanningStatues.COMPLETED ||
+
+        // Ai analysis is lazy loaded, so we don't show loader for it
+        scanningStatus === ScanningStatues.AI_ANALYSIS_PENDING ||
+        scanningStatus === ScanningStatues.AI_ANALYZING ||
+        scanningStatus === ScanningStatues.AI_ANALYZED ||
+        scanningStatus === ScanningStatues.AI_ANALYSIS_FAILED
     ) return null;
 
     return (
