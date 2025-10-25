@@ -6,7 +6,7 @@ import Image from 'next/image';
 
 export const Info: NextPage = ({}) => {
     return (
-        <div className="wrapper flex justify-between items-center py-20 md:gap-20 gap-0">
+        <div className="container-pc flex justify-between items-center py-20 md:gap-20 gap-0">
             <Image alt="" src={image.src} className="h-[500px] w-[400px] lg:h-[700px] lg:w-[600px] hidden md:block" width={500} height={500} />
             <div className='flex flex-col gap-6 items-center md:items-start p-4 w-full md:w-3/5'>
                 <p className='text-subtitle-black text-[14px] w-full'>О приложении</p>

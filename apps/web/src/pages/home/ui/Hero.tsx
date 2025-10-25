@@ -16,9 +16,9 @@ export const Hero: NextPage = ({}) => {
     return (
         <div className="md:p-5 p-0 h-dvh w-screen">
             <div className="h-full w-full bg-cover bg-center bg-no-repeat rounded-b-3xl md:rounded-t-3xl" style={{ backgroundImage: `url(${imageHeroBGPC.src})` }}>
-                <div className="wrapper h-full">
+                <div className="container-pc h-full">
                     <header className="p-4">
-                        <div className="flex justify-between items-center text-title-white">
+                        <div className="flex justify-between items-center text-white">
                             <Link href={ROUTES.HOME}>
                                 <div className="flex gap-2 items-center">
                                     <Logo />
@@ -57,7 +57,7 @@ export const Hero: NextPage = ({}) => {
                             <div className="flex flex-col p-0.5 gap-4 w-full ">
                                 <p className="2xl:text-sm hidden md:block ">Что такое Pomelo?</p>
                                 <h2 className="sm:text-[48px] text-[30px] font-bold">Приложение для анализа<br/> состава продуктов по фото</h2>
-                                <p className="sm:text-[22px] text-[17px]">Сфотографируйте состав — и получите<br/> подробный анализ всех ингредиентов!</p>
+                                <p className="sm:text-[22px] text-[17px] mb-1">Сфотографируйте состав — и получите<br/> подробный анализ всех ингредиентов!</p>
                                 <div>
                                     <Button
                                         
