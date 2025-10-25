@@ -9,10 +9,16 @@ export class SSEService {
     subscribe<T = any>(
         url: string,
         onUpdate: (state: T) => void,
-        onError: (error: Event) => void)
-    {
+        onError: (error: Event) => void,
+        onOpen?: () => void | Promise<void>
+    ) {
         this.unsubscribe();
         this.eventSource = new EventSource(API_BASE_URL + url);
+
+        // Called when SSE connection is successfully established
+        this.eventSource.onopen = async () => {
+            if (onOpen) await onOpen();
+        };
 
         this.eventSource.onmessage = (event) => {
             const data: T = JSON.parse(event.data);

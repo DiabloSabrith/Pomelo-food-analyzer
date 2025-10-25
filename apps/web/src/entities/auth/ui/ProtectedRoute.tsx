@@ -9,9 +9,18 @@ import { redirect } from "next/navigation";
 import { FC, PropsWithChildren, Suspense } from "react";
 
 type ProtectedRouteProps = PropsWithChildren<{
+    /**
+     * If true shows children while checking auth/permissions (optimistic rendering preferred for SEO and UX).
+     * If false shows loader while checking (pessimistic rendering preferred for security).
+     */
+    optimistic?: boolean;
+
     authOnly?: boolean;
+
     guestOnly?: boolean;
+
     allowedRoles?: Roles[];
+
     allowedPermissions?: Permissions[];
 }>;
 
@@ -45,8 +54,12 @@ const ProtectedRoute: FC<ProtectedRouteProps> = async ({
     return children;
 }
 
-export default async (props: ProtectedRouteProps) => (
-    <Suspense fallback={<PageLoader />}>
-        <ProtectedRoute {...props} />
-    </Suspense>
-)
+// Wrapper with Suspense for PPR
+export default async (props: ProtectedRouteProps) => {
+    const isOptimistic = props.optimistic ?? true;
+    return (
+        <Suspense fallback={isOptimistic ? props.children : <PageLoader />}>
+            <ProtectedRoute {...props} />
+        </Suspense>
+    );
+}

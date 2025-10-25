@@ -37,7 +37,7 @@ import {
 import { ConfigService } from "@nestjs/config";
 import { JwtService } from '@nestjs/jwt';
 import { Cron, CronExpression } from "@nestjs/schedule";
-import { Response } from "express";
+import { CookieOptions, Response } from "express";
 
 @Injectable()
 export class AuthService {
@@ -407,8 +407,14 @@ export class AuthService {
     }
 
     async logout(res: Response) {
-        res.clearCookie('access_token');
-        res.clearCookie('refresh_token');
+        const options: CookieOptions = {
+            httpOnly: true,
+            secure  : true,
+            sameSite: this.isProduction ? 'strict' : 'none',
+        };
+
+        res.clearCookie('access_token', options);
+        res.clearCookie('refresh_token', options);
 
         return {
             success: true,

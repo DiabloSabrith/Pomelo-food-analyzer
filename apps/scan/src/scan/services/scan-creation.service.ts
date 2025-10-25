@@ -112,6 +112,7 @@ export class ScanCreationService {
             ...createScanDto,
             userId : params.userId,
             guestId: params.guestId,
+            aiAnalysis: quotaEntity.aiAnalysisAvailable ? null : "" // Null - AiAnalysis will be performed, "" - AiAnalysis is ready
         });
 
         // Join queries to one transaction
@@ -149,7 +150,7 @@ export class ScanCreationService {
                 scanId            : scanEntity.id,
                 type              : scanEntity.type,
                 composition       : scanEntity.composition,
-                aiAnalysisRequired: quota.aiAnalysisAvailable
+                aiAnalysisRequired: quotaEntity.aiAnalysisAvailable
             });
         }, 250);
 

@@ -31,7 +31,7 @@ export class ScanEntity implements Scan {
         this.composition = scan.composition || '';
         this.energyValue = scan.energyValue || null;
         this.analysis = scan.analysis || null;
-        this.aiAnalysis = scan.aiAnalysis || null;
+        this.aiAnalysis = scan.aiAnalysis ?? null;
 
         this.createdAt = scan.createdAt || undefined
         this.updatedAt = scan.updatedAt || undefined;
@@ -94,7 +94,7 @@ export class ScanEntity implements Scan {
 
         // Hide AI analysis if not available in quota
         if (!quota.aiAnalysisAvailable) {
-            result.aiAnalysis = null;
+            result.aiAnalysis = '';
         }
 
         // Apply permissions for food scans

@@ -17,7 +17,7 @@ export class ScanCrudService {
     }
 
     async findOne(scanId: string, quotaEntity: QuotaEntity) {
-        const scan = await this.scanRepository.findOne(scanId)
+        const scan = await this.scanRepository.findOne(scanId);
 
         if (!scan) throw new NotFoundException(`Скан с id=${scanId} не найден`);
 

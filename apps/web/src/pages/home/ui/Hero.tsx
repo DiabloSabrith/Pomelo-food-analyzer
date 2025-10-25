@@ -1,7 +1,6 @@
 import { ROUTES } from "@/shared/consts";
 import { GreenButton } from "@/shared/ui/buttons/GreenButton";
 
-
 import { NextPage } from 'next';
 import React from "react";
 import Image from "next/image";

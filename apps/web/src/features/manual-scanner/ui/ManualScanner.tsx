@@ -35,7 +35,7 @@ export const ManualScanner: FC = observer(() => {
                             Анализ состава
                         </h1>
 
-                        <p className="text-default-500 text-sm mt-2">
+                        <p className="text-gray-600 text-sm mt-2">
                             Скопируйте текст состава <br/>
                             и вставьте в поле ниже
                         </p>
