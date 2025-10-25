@@ -30,7 +30,7 @@ model User {
 
   // the GuestId that the account is registered with
   originGuestId String?
-  originGuest   Guest?  @relation(fields: [originGuestId], references: [id])
+  originGuest   Guest?  @relation("OriginGuest", fields: [originGuestId], references: [id])
 
   tokenVersion  Int            @default(0) @map("token_version")
   refreshTokens RefreshToken[]
@@ -49,7 +49,7 @@ model Guest {
   userAgent   String?
   ip          String?
 
-  users User[]
+  users User[] @relation("OriginGuest")
 
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")

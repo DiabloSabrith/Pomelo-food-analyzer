@@ -69,13 +69,6 @@ type ProgressBarProps = {
 export const ProgressBar: FC<ProgressBarProps> = memo(({
     scanningStatus
 }) => {
-    const [validStatus, setValidStatus] = useState<ScanningStatues>(scanningStatus);
-
-    useEffect(() => {
-        // Update validStatus only if it exists in the progressByStatus
-        if (scanningStatus in progressByStatus) setValidStatus(scanningStatus);
-    }, [scanningStatus]);
-
     return (
         <Progress
             className="fixed bottom-52 left-6 right-6 w-auto"
@@ -85,8 +78,8 @@ export const ProgressBar: FC<ProgressBarProps> = memo(({
                 indicator: "bg-background-lightgreen"
             }}
             radius="sm"
-            label={labelByStatus[validStatus] || "Загрузка..."}
-            value={progressByStatus[validStatus] || 0}
+            label={labelByStatus[scanningStatus] || "Загрузка..."}
+            value={progressByStatus[scanningStatus] || 0}
         />
     );
 });
