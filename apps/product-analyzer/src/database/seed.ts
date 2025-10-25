@@ -1,6 +1,6 @@
 import { PrismaClient } from "../../prisma/generated/client";
 import ingredients from './other_ingredients.json';
-import parsedAdditives from './parsed_additives.json';
+import parsedAdditives from './E_additives.json';
 
 const prisma = new PrismaClient();
 
