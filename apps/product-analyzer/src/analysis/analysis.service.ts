@@ -72,14 +72,37 @@ export class AnalysisService {
      * @param composition
      * @private
      */
-    private getIngredients(composition: string) {
-        // ingredients = composition.split(/[,;:\.]+|\sи\s/)
-        //     .map((i) => i.trim());
+    public getIngredients(composition: string) {
+        // Remove technical terms from composition string before splitting
+        const technicalTermsPatterns = [
+            /ароматизатор[а-яё]{0,2}(?=\s|,|;|$)/gi,
+            /ароматизатор[а-яё]{0,2}\s+натуральн[а-яё]{0,2}/gi,
+            /натуральн[а-яё]{0,2}\s+ароматизатор[а-яё]{0,2}/gi,
+            /аромат[а-яё]{0,2}(?=\s|,|;|$)/gi,
+            /регулятор[а-яё]{0,2}\s+кислотности/gi,
+            /усилител[а-яё]{0,2}\s+вкуса/gi,
+            /комплексн[а-яё]{0,2}\s+пищев[а-яё]{0,2}\s+добавк[а-яё]{0,2}/gi,
+            /агент[а-яё]{0,2}\s+влагоудерживающ[а-яё]{0,2}/gi,
+            /эмульгатор[а-яё]{0,2}(?=\s|,|;|$)/gi,
+            /подсластител[а-яё]{0,2}(?=\s|,|;|$)/gi,
+            /красител[а-яё]{0,2}(?=\s|,|;|$)/gi,
+            /стабилизатор[а-яё]{0,2}(?=\s|,|;|$)/gi,
+            /консервант[а-яё]{0,2}(?=\s|,|;|$)/gi,
+            /антиокислител[а-яё]{0,2}(?=\s|,|;|$)/gi,
+            /загустител[а-яё]{0,2}(?=\s|,|;|$)/gi,
+            /разрыхлител[а-яё]{0,2}(?=\s|,|;|$)/gi,
+        ];
 
-        return composition
+        let cleanedComposition = composition;
+        for (const pattern of technicalTermsPatterns) {
+            cleanedComposition = cleanedComposition.replace(pattern, '');
+        }
+
+        return cleanedComposition
             .split(
                 /[,;:\[\]\.]+|\sи\s|\sили\s|(?<![EeЕе](?:\s|-)?\d{1,4})\(|\)(?![a-z]{0,5}\))|[()]/
             )
-            .map((i) => i.trim());
+            .map((i) => i.trim())
+            .filter((ingredient) => !!ingredient); // Remove empty strings
     }
 }
