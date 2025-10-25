@@ -11,8 +11,8 @@ export const YouNeedPomelo: NextPage = ({}) => {
             <div className='lg:w-1/2 flex flex-col gap-4 w-full items-center lg:items-start'>
                 <p className='text-subtitle-black text-xs w-full'>Вам точно нужен Pomelo</p>
                 <h2 className='text-3xl font-bold'>Сканируйте состав — выбирайте продукты, безопасные для здоровья</h2>
-                <p className='text-sm mb-10 w-full'>70% продуктов содержат добавки, влияющие на здоровье. Наш сканер помогает осознанно выбирать — без сложных терминов и скрытых ингредиентов</p>
-                <Image alt="" src={image1iphone.src} className="min-[500px]:w-1/2 w-full lg:hidden block mb-10" width={500} height={500} />
+                <p className='text-sm lg:mb-10 mb-0 w-full'>70% продуктов содержат добавки, влияющие на здоровье. Наш сканер помогает осознанно выбирать — без сложных терминов и скрытых ингредиентов</p>
+                <Image alt="" src={image1iphone.src} className="max-[550px]:w-full max-[800px]:w-2/3 max-[1000px]:w-1/2  lg:hidden block " width={500} height={500} />
                 <ul className='flex flex-col gap-6 w-full'>
                     <li className='flex gap-4 items-center'>
                         <div>

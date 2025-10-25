@@ -17,27 +17,24 @@ export const FAQ: FC = ({}) => {
         <div className="wrapper px-4 py-20 flex flex-col gap-4">
             <p className='text-subtitle-black text-xs w-full'>Вопросы</p>
             <h2 className='text-4xl font-bold w-full'>Отвечаем на частые вопросы</h2>
-            {/* ЧЕРНОВОЙ ВАРИАНТ БЕЗ МОДЕЛИ!!!! */}
-                <div>
-                    <Accordion showDivider={false} className='flex flex-wrap w-full items-center gap-4'>
-                        {QnA.map((item) => (
-                            <AccordionItem className='md:w-[48.5%] hover:cursor-pointer w-full bg-primary-action px-4 rounded-2xl ' key={item.id} title={item.question} indicator={({ isOpen }) => (
-                                <div
-                                    style={{
-                                    transform: isOpen ? "rotate(45deg)" : "rotate(0deg)",
-                                    transition: "transform 0.2s ease"
-                                    }}
-                                >
-                                    <PlusIcon />
-                                </div>
-                                )}>
-                                <p>{item.answer}</p>
-                            </AccordionItem>
-                        ))}
-                        
-                    </Accordion>
-                </div>
-            
+            <div>
+                <Accordion showDivider={false} className='flex flex-wrap w-full items-center gap-4'>
+                    {QnA.map((item) => (
+                        <AccordionItem className='md:w-[48.5%] hover:cursor-pointer w-full bg-primary-action px-4 rounded-2xl ' key={item.id} title={item.question} indicator={({ isOpen }) => (
+                            <div
+                                style={{
+                                transform: isOpen ? "rotate(45deg)" : "rotate(0deg)",
+                                transition: "transform 0.2s ease"
+                                }}
+                            >
+                                <PlusIcon />
+                            </div>
+                            )}>
+                            <p>{item.answer}</p>
+                        </AccordionItem>
+                    ))}        
+                </Accordion>
+            </div>
         </div>
     );
 };
