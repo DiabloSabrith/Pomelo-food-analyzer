@@ -2,28 +2,52 @@ import { ScanningStatues } from "@/entities/scan";
 import { Fact } from "@/features/analysis-loader/ui/Fact";
 import { ProgressBar } from "@/features/analysis-loader/ui/ProgressBar";
 import { BgBlur } from "@/shared/ui/BgBlur";
-import React, { FC, memo } from 'react';
+import React, { FC, memo, useEffect, useState } from 'react';
 
 export type AnalysisLoaderProps = {
     scanningStatus: ScanningStatues;
 };
 
+const acceptableStatuses: ScanningStatues[] = [
+    // Creating and uploading
+    ScanningStatues.INITIAL,
+    ScanningStatues.UPLOADING,
+    ScanningStatues.CREATED,
+
+    // Recognition
+    ScanningStatues.RECOGNITION_PENDING,
+    ScanningStatues.RECOGNIZING,
+    ScanningStatues.RECOGNITION_FAILED,
+    ScanningStatues.RECOGNIZED,
+
+    // Analysis
+    ScanningStatues.ANALYSIS_PENDING,
+    ScanningStatues.ANALYZING,
+    ScanningStatues.ANALYZED,
+    ScanningStatues.ANALYSIS_FAILED,
+
+    // End
+    ScanningStatues.COMPLETED,
+    ScanningStatues.FAILED,
+];
+
 export const AnalysisLoader: FC<AnalysisLoaderProps> = memo(({
     scanningStatus
 }) => {
+    const [status, setStatus] = useState<ScanningStatues>(scanningStatus);
+
+    // Update to only acceptable statuses
+    useEffect(() => {
+        if (acceptableStatuses.includes(scanningStatus))
+            setStatus(scanningStatus);
+    }, [scanningStatus]);
+
     if (
-        scanningStatus === ScanningStatues.INITIAL ||
-        scanningStatus === ScanningStatues.FAILED ||
-        scanningStatus === ScanningStatues.ANALYSIS_FAILED ||
-        scanningStatus === ScanningStatues.RECOGNITION_FAILED ||
-
-        scanningStatus === ScanningStatues.COMPLETED ||
-
-        // Ai analysis is lazy loaded, so we don't show loader for it
-        scanningStatus === ScanningStatues.AI_ANALYSIS_PENDING ||
-        scanningStatus === ScanningStatues.AI_ANALYZING ||
-        scanningStatus === ScanningStatues.AI_ANALYZED ||
-        scanningStatus === ScanningStatues.AI_ANALYSIS_FAILED
+        status === ScanningStatues.INITIAL ||
+        status === ScanningStatues.FAILED ||
+        status === ScanningStatues.ANALYSIS_FAILED ||
+        status === ScanningStatues.RECOGNITION_FAILED ||
+        status === ScanningStatues.COMPLETED
     ) return null;
 
     return (
@@ -31,7 +55,7 @@ export const AnalysisLoader: FC<AnalysisLoaderProps> = memo(({
 
             <Fact />
 
-            <ProgressBar scanningStatus={scanningStatus} />
+            <ProgressBar scanningStatus={status} />
 
         </BgBlur>
     );
