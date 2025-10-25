@@ -7,11 +7,11 @@ import image1iphone from '../assets/info-mockup.png'
 
 export const YouNeedPomelo: NextPage = ({}) => {
     return (
-        <div className="wrapper flex justify-between items-center py-20 px-4">
+        <div className="container-pc flex justify-between items-center py-20 px-4">
             <div className='lg:w-[45%] flex flex-col gap-4 w-full items-center lg:items-start'>
                 <p className='text-subtitle-black text-[14px] w-full'>Вам точно нужен Pomelo</p>
                 <h2 className='text-[28px] font-bold'>Сканируйте состав — выбирайте продукты, безопасные для здоровья</h2>
-                <p className='text-sm lg:mb-10 mb-0 w-full'>70% продуктов содержат добавки, влияющие на здоровье. Наш сканер помогает осознанно выбирать — без сложных терминов и скрытых ингредиентов</p>
+                <p className='text-[18px] lg:mb-10 mb-0 w-full'>70% продуктов содержат добавки, влияющие на здоровье. Наш сканер помогает осознанно выбирать — без сложных терминов и скрытых ингредиентов</p>
                 <Image alt="" src={image1iphone.src} className="max-[550px]:w-full max-[800px]:w-2/3 max-[1000px]:w-1/2  lg:hidden block " width={500} height={500} />
                 <ul className='flex flex-col gap-6 w-full'>
                     <li className='flex gap-4 items-center'>
@@ -22,8 +22,8 @@ export const YouNeedPomelo: NextPage = ({}) => {
                             </svg>
                         </div>
                         <div>
-                            <h3 className='text-lg font-bold'>Прозрачность</h3>
-                            <p className='text-sm'>Информация, которую маркетинг скрывает</p>
+                            <h3 className='text-[18px] font-bold'>Прозрачность</h3>
+                            <p className='text-[14px]'>Информация, которую маркетинг скрывает</p>
                         </div>
                     </li>
                     <li className='flex gap-4 items-center'>
@@ -34,8 +34,8 @@ export const YouNeedPomelo: NextPage = ({}) => {
                             </svg>
                         </div>
                         <div>
-                            <h3 className='text-lg font-bold'>Безопасность</h3>
-                            <p className='text-sm'>Мгновенные предупреждения для аллергиков </p>
+                            <h3 className='text-[18px] font-bold'>Безопасность</h3>
+                            <p className='text-[14px]'>Мгновенные предупреждения для аллергиков </p>
                         </div>
                     </li>
                     <li className='flex gap-4 items-center'>
@@ -46,8 +46,8 @@ export const YouNeedPomelo: NextPage = ({}) => {
                             </svg>
                         </div>
                         <div>
-                            <h3 className='text-lg font-bold'>Осознанность</h3>
-                            <p className='text-sm'>Понятные цифры и рекомендации<br/> для повседневных решений</p>
+                            <h3 className='text-[18px] font-bold'>Осознанность</h3>
+                            <p className='text-[14px]'>Понятные цифры и рекомендации<br/> для повседневных решений</p>
                         </div>
                     </li>
                 </ul>

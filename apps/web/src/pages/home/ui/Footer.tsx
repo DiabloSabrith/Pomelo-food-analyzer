@@ -8,7 +8,7 @@ export const Footer: FC = ({}) => {
     return (
         <div className="md:p-6 p-0">
             <div className=" bg-cover bg-center bg-no-repeat rounded-t-3xl md:rounded-b-3xl px-4" style={{ backgroundImage: `url(${imageFooter.src})` }}>
-                <div className="wrapper flex justify-beetween flex-wrap py-4 md:gap-0 gap-12">
+                <div className="container-pc flex justify-beetween flex-wrap py-4 md:gap-0 gap-12">
                 <div className="md:w-[70%] w-full  flex flex-col gap-1 md:mb-8 mb-0">
                     <Link href={ROUTES.HOME}>
                         <div className="flex gap-2 items-center">
@@ -16,10 +16,10 @@ export const Footer: FC = ({}) => {
                             <h1 className="text-4xl font-bold text-white">Pomelo</h1>
                         </div>
                     </Link>
-                    <p className="text-title-white">Приложение для анализа состава продуктов</p>
+                    <p className="text-title-white">Приложение для анализа<br/> состава продуктов</p>
                 </div>
                 <div className="md:w-[30%] w-full text-white md:mb-8 mb-0">
-                    <p>Техподдержка</p>
+                    <p className="text-[16px] font-semibold">Техподдержка</p>
                     <div className="flex gap-2 mt-2">
                         <div>
                             <a href="tiktok.com" target="_blank" className="hover:opacity-80 transition-all duration-200">
@@ -50,11 +50,11 @@ export const Footer: FC = ({}) => {
                     </div>
                 </div>
                 <div className="md:w-[70%] w-full text-title-white opacity-40 flex flex-col gap-1">
-                    <p>ИП Рогов Владислав Владимирович</p>
-                    <p>ИНН: 670301291308</p>
+                    <p className="font-light">ИП Рогов Владислав Владимирович</p>
+                    <p className="font-light">ИНН: 670301291308</p>
                 </div>
                 <div className="md:w-[30%] w-full text-title-white opacity-40 flex flex-col justify-end">
-                    <p>© 2025 Pomelo. Все права защищены</p>
+                    <p className="font-light">© 2025 Pomelo. Все права защищены</p>
                 </div>
             </div>
         </div>

@@ -12,7 +12,7 @@ import iphone from '../assets/dn-one-iphone-mockup-without-bottom.png'
 export const DownloadNow: NextPage = ({}) => {
     return (
         <div className="bg-cover bg-center bg-no-repeat px-4" style={{ backgroundImage: `url(${imageHeroBGPC.src})` }}>
-            <div className='wrapper flex gap-8'>
+            <div className='container-pc flex gap-8'>
                 <div className='lg:w-[70%] w-full flex gap-8 flex-col lg:py-25 pt-25 relative items-center'>
                     <h2 className='text-[40px] font-bold text-white'>Скачайте и проверьте свой первый продукт прямо сейчас</h2>
                     <p className='text-white text-[20px]'>Начните заботится о своём питании уже сегодня. Сканируйте и узнайте, насколько безопасны продукты, которые вы едите</p>
@@ -28,7 +28,7 @@ export const DownloadNow: NextPage = ({}) => {
                         >
                             Попробовать
                         </Button>
-                        <p className='text-white text-sm lg:block hidden'>Скоро на App Store и Google Play,<br/> а пока попробуйте веб-версию  </p>
+                        <p className='text-white text-[15px] lg:block hidden'>Скоро на App Store и Google Play,<br/> а пока попробуйте веб-версию  </p>
                     </div>
                 </div>
                 <div className='w-[60%] justify-end flex-col lg:flex hidden'>
