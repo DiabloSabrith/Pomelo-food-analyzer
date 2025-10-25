@@ -10,7 +10,7 @@ import * as process from "node:process";
 import { ReactNode } from "react";
 import { twJoin } from "tailwind-merge";
 
-import { Inter, Nunito } from "next/font/google";
+import { Inter, Nunito, Onest } from "next/font/google";
 import './_/styles/globals.scss';
 
 if (typeof window !== 'undefined') {
@@ -24,6 +24,11 @@ const inter = Inter({
 
 const nunito = Nunito({
     variable: "--font-nunito",
+    subsets : ["latin", "cyrillic"],
+});
+
+const onest = Onest({
+    variable: "--font-onest",
     subsets : ["latin", "cyrillic"],
 });
 
@@ -148,6 +153,7 @@ export default function RootLayout({
         <html lang="ru" className={twJoin(
             inter.variable,
             nunito.variable,
+            onest.variable
         )}>
         <body className={`antialiased light bg-layout`}>
 

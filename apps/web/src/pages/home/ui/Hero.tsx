@@ -14,8 +14,8 @@ import { Logo } from "./Logo";
 
 export const Hero: NextPage = ({}) => {
     return (
-        <div className="md:p-6 p-0 h-[100dvh] w-screen">
-            <div className="h-full w-full bg-cover bg-center bg-no-repeat rounded-b-3xl" style={{ backgroundImage: `url(${imageHeroBGPC.src})` }}>
+        <div className="md:p-5 p-0 h-dvh w-screen">
+            <div className="h-full w-full bg-cover bg-center bg-no-repeat rounded-b-3xl md:rounded-t-3xl" style={{ backgroundImage: `url(${imageHeroBGPC.src})` }}>
                 <div className="wrapper h-full">
                     <header className="p-4">
                         <div className="flex justify-between items-center text-title-white">
@@ -47,18 +47,18 @@ export const Hero: NextPage = ({}) => {
                     <div className="h-full items-center md:justify-between justify-center md:gap-4 flex relative md:px-10 md:pb-10 p-0 pb-20">
                         <Image 
                             src={imageIphone} alt="Pomelo - приложение для анализа состава продуктов" 
-                            className="absolute z-1 w-1/2 sm:w-1/3 md:hidden"
+                            className="absolute z-1 h-[80%] w-auto md:hidden"
                         />
                         <div 
-                            className="text-title-white md:w-[55%] w-full gap-4 flex-col absolute md:static flex bottom-19
-                            z-2 bg-linear-to-b from-transparent to-primary-green from-10% md:to-transparent pb-10 md:pb-0 md:items-center 
-                            text-center md:justify-center md:text-left pt-70 md:pt-0 rounded-3xl "
+                            className="text-white md:w-[65%] w-full gap-4 flex-col absolute md:static flex bottom-19
+                            z-2 md:bg-none bg-gradient-to-b from-transparent from-[0%] via-primary-green/100 via-[20%] to-primary-green to-[100%] pb-10 md:pb-0 md:items-center 
+                            px-3 md:justify-center md:text-left pt-10 md:pt-0 rounded-3xl "
                         >
                             <div className="flex flex-col p-0.5 gap-4 w-full ">
-                                <p className="2xl:text-sm hidden md:block">Что такое Pomelo?</p>
-                                <h2 className="sm:text-[40px] text-3xl font-bold">Приложение для анализа<br/> состава продуктов по фото</h2>
-                                <p className="sm:text-[22px] text-lg">Сфотографируйте состав — и получите<br/> подробный анализ всех ингредиентов!</p>
-                                <div className="mx-3 md:mx-0">
+                                <p className="2xl:text-sm hidden md:block ">Что такое Pomelo?</p>
+                                <h2 className="sm:text-[48px] text-[30px] font-bold">Приложение для анализа<br/> состава продуктов по фото</h2>
+                                <p className="sm:text-[22px] text-[17px]">Сфотографируйте состав — и получите<br/> подробный анализ всех ингредиентов!</p>
+                                <div>
                                     <Button
                                         
                                         size="lg"
@@ -67,13 +67,13 @@ export const Hero: NextPage = ({}) => {
                                         color="default"
                                         href={ROUTES.SCANNER}
                                     >
-                                        Попробовать
+                                        Сканировать
                                     </Button>
                                 </div>
-                                <p className="text-md hidden md:block">Скоро на App Store и Google Play,<br/> а пока попробуйте веб-версию  </p>
+                                <p className="text-[15px] hidden md:block">Скоро на App Store и Google Play,<br/> а пока попробуйте веб-версию  </p>
                             </div>
                         </div>
-                        <div className="md:flex md:justify-center md:items-center h-full md:w-[45%] hidden w-full">
+                        <div className="md:flex md:justify-center md:items-center h-full md:w-[35%] hidden w-full">
                             <Image src={imageHeroIphone} className="w-full" width={500} alt="Pomelo - приложение для анализа состава продуктов" />
                         </div>
                     </div>

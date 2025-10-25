@@ -15,8 +15,8 @@ const PlusIcon = () => {
 export const FAQ: FC = ({}) => {
     return (
         <div className="wrapper px-4 py-20 flex flex-col gap-4">
-            <p className='text-subtitle-black text-xs w-full'>Вопросы</p>
-            <h2 className='text-4xl font-bold w-full'>Отвечаем на частые вопросы</h2>
+            <p className='text-subtitle-black text-[14px] w-full'>Вопросы</p>
+            <h2 className='text-[28px] font-bold w-full'>Отвечаем на частые вопросы</h2>
             <div>
                 <Accordion showDivider={false} className='flex flex-wrap w-full items-center gap-4'>
                     {QnA.map((item) => (

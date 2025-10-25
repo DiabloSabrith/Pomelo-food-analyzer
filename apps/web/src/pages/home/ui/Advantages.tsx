@@ -5,8 +5,8 @@ import React from "react";
 export const Advantages: NextPage = ({}) => {
     return (
         <div className="wrapper flex flex-col gap-6 px-4">
-            <p className='text-subtitle-black text-xs w-full'>Преймущества Pomelo</p>
-            <h2 className='text-4xl font-bold w-full'>Сфотографируйте этикетку <br/>и получите детальный анализ</h2>
+            <p className='text-subtitle-black text-[14px] w-full'>Преймущества Pomelo</p>
+            <h2 className='text-[28px] font-bold w-full'>Сфотографируйте этикетку <br/>и получите детальный анализ</h2>
             <ul className='flex flex-col lg:flex-row lg:flex  md:grid md:grid-cols-2 justify-between gap-4 w-full items-center'>
                 <li className="flex flex-col p-4 items-start bg-primary-action rounded-3xl lg:w-70 lg:h-75 w-full">
                     <div className='mb-4'>

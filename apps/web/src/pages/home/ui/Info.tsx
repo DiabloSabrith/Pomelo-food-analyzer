@@ -7,10 +7,10 @@ import Image from 'next/image';
 export const Info: NextPage = ({}) => {
     return (
         <div className="wrapper flex justify-between items-center py-20 md:gap-20 gap-0">
-            <Image alt="" src={image.src} className="w-2/5 hidden md:block" width={500} height={500} />
+            <Image alt="" src={image.src} className="h-[500px] w-[400px] lg:h-[700px] lg:w-[600px] hidden md:block" width={500} height={500} />
             <div className='flex flex-col gap-6 items-center md:items-start p-4 w-full md:w-3/5'>
-                <p className='text-subtitle-black text-xs w-full'>О приложении</p>
-                <h2 className='text-4xl font-bold w-full'>Сфотографируйте этикетку <br/>и получите детальный анализ</h2>
+                <p className='text-subtitle-black text-[14px] w-full'>О приложении</p>
+                <h2 className='text-[28px] font-bold w-full'>Сфотографируйте этикетку <br/>и получите детальный анализ</h2>
                 <p>Pomelo выявляет опасные Е-добавки, сахар, консерванты, красители и аллергены и помогает понять, насколько продукт безопасен для вашего здоровья</p>
                 <Image alt="" src={image.src} className="max-[600px]:w-2/3 max-[500px]:w-full md:hidden block" width={500} height={500} />
                 <ul className='flex flex-col gap-2'>
