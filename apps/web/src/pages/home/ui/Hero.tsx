@@ -14,8 +14,8 @@ import { Logo } from "./Logo";
 
 export const Hero: NextPage = ({}) => {
     return (
-        <div className="md:p-6 p-0 rounded-3xl h-[100dvh] w-screen">
-            <div className="h-full w-full bg-cover bg-center bg-no-repeat rounded-3xl" style={{ backgroundImage: `url(${imageHeroBGPC.src})` }}>
+        <div className="md:p-6 p-0 h-[100dvh] w-screen">
+            <div className="h-full w-full bg-cover bg-center bg-no-repeat rounded-b-3xl" style={{ backgroundImage: `url(${imageHeroBGPC.src})` }}>
                 <div className="wrapper h-full">
                     <header className="p-4">
                         <div className="flex justify-between items-center text-title-white">

@@ -6,10 +6,10 @@ import { Logo } from "./Logo";
 
 export const Footer: FC = ({}) => {
     return (
-        <div className="p-6">
-            <div className=" bg-cover bg-center bg-no-repeat rounded-3xl px-4" style={{ backgroundImage: `url(${imageFooter.src})` }}>
-                <div className="wrapper flex justify-beetween flex-wrap py-4">
-                <div className="md:w-[70%] w-full mb-8 flex flex-col gap-1">
+        <div className="md:p-6 p-0">
+            <div className=" bg-cover bg-center bg-no-repeat rounded-t-3xl px-4" style={{ backgroundImage: `url(${imageFooter.src})` }}>
+                <div className="wrapper flex justify-beetween flex-wrap py-4 md:gap-0 gap-12">
+                <div className="md:w-[70%] w-full  flex flex-col gap-1 md:mb-8 mb-0">
                     <Link href={ROUTES.HOME}>
                         <div className="flex gap-2 items-center">
                             <Logo />
@@ -18,7 +18,7 @@ export const Footer: FC = ({}) => {
                     </Link>
                     <p className="text-title-white">Приложение для анализа состава продуктов</p>
                 </div>
-                <div className="md:w-[30%] w-full text-title-white mb-8">
+                <div className="md:w-[30%] w-full text-title-white md:mb-8 mb-0">
                     <p>Техподдержка</p>
                     <div className="flex gap-2 mt-2">
                         <div>
@@ -49,7 +49,7 @@ export const Footer: FC = ({}) => {
                         </div>
                     </div>
                 </div>
-                <div className="md:w-[70%] w-full text-title-white opacity-40 flex flex-col gap-1 md:mb-0 mb-8">
+                <div className="md:w-[70%] w-full text-title-white opacity-40 flex flex-col gap-1">
                     <p>ИП Рогов Владислав Владимирович</p>
                     <p>ИНН: 670301291308</p>
                 </div>
