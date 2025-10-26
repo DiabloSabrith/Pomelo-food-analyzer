@@ -10,7 +10,6 @@ import imageIphone from '../assets/hero-mockup-iphone.png'
 
 import Link from "next/link";
 import { Button } from "@heroui/button";
-import Logo from "@/../public/logo.svg";
 
 export const Hero: NextPage = ({}) => {
     return (
@@ -21,7 +20,7 @@ export const Hero: NextPage = ({}) => {
                         <div className="flex justify-between items-center text-white">
                             <Link href={ROUTES.HOME}>
                                 <div className="flex gap-2 items-center">
-                                    <Logo className="w-12 h-12" />
+                                    <img src="/logo.svg" alt="Pomelo - приложение для анализа состава продуктов" className="w-12 h-12"/>
                                     <h1 className="text-4xl font-bold">Pomelo</h1>
                                 </div>
                             </Link>
