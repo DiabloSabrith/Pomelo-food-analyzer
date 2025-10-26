@@ -57,7 +57,7 @@ export const Hero: NextPage = ({}) => {
                             <div className="flex flex-col p-0.5 gap-4 w-full ">
                                 <p className="2xl:text-sm hidden md:block ">Что такое Pomelo?</p>
                                 <h2 className="text-pretty sm:text-[48px]/14 text-[30px]/9 font-bold ">Приложение для анализа<br/> состава продуктов по фото</h2>
-                                <p className="sm:text-[22px]/7 text-[17px]/7 mb-1">Сфотографируйте состав — и получите<br className="hidden md:block"/> подробный анализ всех ингредиентов!</p>
+                                <p className="sm:text-[22px]/7 text-[17px]/5 mb-3">Сфотографируйте состав — и получите<br className="hidden md:block"/> подробный анализ всех ингредиентов!</p>
                                 <div>
                                     <Button
                                         
