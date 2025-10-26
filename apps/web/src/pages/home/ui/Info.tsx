@@ -11,7 +11,7 @@ export const Info: NextPage = ({}) => {
             <div className='flex flex-col gap-6 items-center md:items-start p-4 w-full md:w-3/5'>
                 <p className='text-subtitle-black text-[14px] w-full'>О приложении</p>
                 <h2 className='text-[28px] font-bold w-full'>Сфотографируйте этикетку <br/>и получите детальный анализ</h2>
-                <p>Pomelo выявляет опасные Е-добавки, сахар, консерванты, красители и аллергены и помогает понять, насколько продукт безопасен для вашего здоровья</p>
+                <p className='text-[18px]'>Pomelo выявляет опасные Е-добавки, сахар, консерванты, красители и аллергены и помогает понять, насколько продукт безопасен для вашего здоровья</p>
                 <Image alt="" src={image.src} className="max-[600px]:w-2/3 max-[500px]:w-full md:hidden block" width={500} height={500} />
                 <ul className='flex flex-col gap-2'>
                     <li className="flex gap-4 p-4 items-start bg-primary-action rounded-3xl">
