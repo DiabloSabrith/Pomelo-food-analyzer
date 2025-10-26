@@ -16,7 +16,7 @@ export const Footer: FC = ({}) => {
                             <h1 className="text-4xl font-bold text-white">Pomelo</h1>
                         </div>
                     </Link>
-                    <p className="text-title-white">Приложение для анализа<br/> состава продуктов</p>
+                    <p className="text-white">Приложение для анализа<br/> состава продуктов</p>
                 </div>
                 <div className="md:w-[30%] w-full text-white md:mb-8 mb-0">
                     <p className="text-[16px] font-semibold">Техподдержка</p>

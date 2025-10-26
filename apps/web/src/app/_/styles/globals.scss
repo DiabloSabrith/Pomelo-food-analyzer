@@ -13,10 +13,6 @@
 :root {
     --background: #ffffff;
     --foreground: #171717;
-    --font-inter: 'Inter', sans-serif;
-    --font-nunito: 'Nunito', sans-serif;
-    --font-onest: 'Onest', sans-serif;
-
 }
 
 @theme inline {
@@ -28,6 +24,7 @@ body {
     background: var(--background);
     color: var(--foreground);
     font-family: var(--font-onest), Arial, Helvetica, sans-serif;
+    line-height: 120%;
     /*width: 100vw;*/
     /*height: 100vh;*/
 }

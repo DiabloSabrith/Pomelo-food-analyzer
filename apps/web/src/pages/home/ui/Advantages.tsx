@@ -6,7 +6,7 @@ export const Advantages: NextPage = ({}) => {
     return (
         <div className="container-pc flex flex-col gap-6 px-4">
             <p className="text-subtitle-black text-[14px] w-full">Преймущества Pomelo</p>
-            <h2 className="text-[28px] font-bold w-full">Сфотографируйте этикетку <br/>и получите детальный анализ</h2>
+            <h2 className="text-pretty text-[28px]/8 font-bold w-full">Сфотографируйте этикетку <br/>и получите детальный анализ</h2>
             <ul className="flex flex-col lg:flex-row lg:flex  md:grid md:grid-cols-2 justify-between gap-4 w-full items-stretch">
                 <li className="flex flex-col gap-10 p-4 items-start bg-primary-action rounded-3xl w-full shadow-md">
                     <div>
