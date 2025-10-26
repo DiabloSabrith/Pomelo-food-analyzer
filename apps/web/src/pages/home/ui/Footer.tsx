@@ -2,49 +2,43 @@ import { ROUTES } from "@/shared/consts";
 import Link from "next/link";
 import { FC } from "react";
 import imageFooter from '../assets/footer-bg.png'
-import { Logo } from "./Logo";
+import logo from "@/../public/logo.svg";
+
+import { FaTiktok } from "react-icons/fa";
+import { FaVk } from "react-icons/fa";
+import { FaInstagram } from "react-icons/fa";
+import Image from "next/image";
 
 export const Footer: FC = ({}) => {
     return (
-        <div className="md:p-6 p-0">
+        <div className="md:p-5 p-0">
             <div className=" bg-cover bg-center bg-no-repeat rounded-t-3xl md:rounded-b-3xl px-4" style={{ backgroundImage: `url(${imageFooter.src})` }}>
                 <div className="container-pc flex justify-beetween flex-wrap py-4 md:gap-0 gap-12">
                 <div className="md:w-[70%] w-full  flex flex-col gap-1 md:mb-8 mb-0">
                     <Link href={ROUTES.HOME}>
                         <div className="flex gap-2 items-center">
-                            <Logo />
+                            <Image src={logo} alt="logo" className="w-12 h-12" />
                             <h1 className="text-4xl font-bold text-white">Pomelo</h1>
                         </div>
                     </Link>
                     <p className="text-white">Приложение для анализа<br/> состава продуктов</p>
                 </div>
                 <div className="md:w-[30%] w-full text-white md:mb-8 mb-0">
-                    <p className="text-[16px] font-semibold">Техподдержка</p>
+                    <p className="text-base font-semibold">Техподдержка</p>
                     <div className="flex gap-2 mt-2">
-                        <div>
-                            <a href="tiktok.com" target="_blank" className="hover:opacity-80 transition-all duration-200">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none">
-                                    <path d="M16.0364 0H15.9636C7.14713 0 0 7.14713 0 15.9636V16.0364C0 24.8529 7.14713 32 15.9636 32H16.0364C24.8529 32 32 24.8529 32 16.0364V15.9636C32 7.14713 24.8529 0 16.0364 0Z" fill="#69A93F"/>
-                                    <path d="M23.7351 11.5766V14.598C23.2071 14.5464 22.5209 14.4265 21.7619 14.1484C20.7709 13.7852 20.0332 13.2885 19.55 12.904V19.0107L19.5377 18.9916C19.5455 19.1127 19.55 19.236 19.55 19.3605C19.55 22.3931 17.0824 24.8618 14.0487 24.8618C11.0149 24.8618 8.54736 22.3931 8.54736 19.3605C8.54736 16.3279 11.0149 13.858 14.0487 13.858C14.3458 13.858 14.6373 13.8816 14.922 13.9276V16.9052C14.6485 16.8077 14.3547 16.755 14.0487 16.755C12.6125 16.755 11.4432 17.9232 11.4432 19.3605C11.4432 20.7978 12.6125 21.966 14.0487 21.966C15.4848 21.966 16.6541 20.7966 16.6541 19.3605C16.6541 19.3067 16.653 19.2529 16.6497 19.199V7.33203H19.6688C19.68 7.58765 19.6901 7.84551 19.7013 8.10112C19.7215 8.6045 19.9009 9.0877 20.2137 9.48345C20.5803 9.94872 21.1218 10.4891 21.8819 10.9207C22.5938 11.3232 23.262 11.497 23.7351 11.5788V11.5766Z" fill="white"/>
-                                </svg>
+                        <div className="bg-primary-green rounded-full p-2 w-8 h-8 hover:opacity-80 transition-opacity duration-200 flex items-center justify-center">
+                            <a href="tiktok.com" target="_blank">
+                                <FaTiktok className="size-5"/>
                             </a>
                         </div>
-                            <div>
-                            <a href="vk.com" target="_blank" className="hover:opacity-80 transition-all duration-200">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none">
-                                    <path d="M16.0364 0H15.9636C7.14712 0 0 7.14713 0 15.9636V16.0364C0 24.8529 7.14712 32 15.9636 32H16.0364C24.8529 32 32 24.8529 32 16.0364V15.9636C32 7.14713 24.8529 0 16.0364 0Z" fill="#69A93F"/>
-                                    <path d="M26.7791 23.1998H24.2721C23.324 23.1998 23.0384 22.4319 21.3389 20.7313C19.8536 19.2998 19.2263 19.1219 18.8506 19.1219C18.331 19.1219 18.1893 19.2647 18.1893 19.9798V22.2341C18.1893 22.8438 17.9915 23.2009 16.3986 23.2009C14.8532 23.0971 13.3546 22.6276 12.0262 21.8311C10.6978 21.0347 9.57766 19.934 8.75798 18.6198C6.81241 16.197 5.4583 13.3541 4.8031 10.3168C4.8031 9.94104 4.94592 9.60048 5.66219 9.60048H8.16695C8.81071 9.60048 9.04252 9.88721 9.29519 10.5497C10.5113 14.1288 12.5865 17.2422 13.4291 17.2422C13.7521 17.2422 13.8927 17.0994 13.8927 16.2941V12.6073C13.7862 10.9254 12.893 10.7836 12.893 10.175C12.9043 10.0145 12.9778 9.86463 13.0978 9.75735C13.2178 9.65007 13.3749 9.59379 13.5357 9.60048H17.473C18.0113 9.60048 18.1893 9.86853 18.1893 10.5123V15.4889C18.1893 16.0261 18.42 16.204 18.5826 16.204C18.9056 16.204 19.1538 16.0261 19.746 15.435C21.0147 13.8868 22.0516 12.1623 22.8242 10.3157C22.9029 10.0937 23.0522 9.90368 23.2492 9.7747C23.4463 9.64573 23.6802 9.58491 23.9151 9.60158H26.4209C27.1724 9.60158 27.3316 9.97729 27.1724 10.5134C26.2607 12.5549 25.133 14.4928 23.8085 16.2941C23.5383 16.7061 23.4306 16.9203 23.8085 17.4037C24.0568 17.7794 24.9356 18.5132 25.5256 19.2108C26.3847 20.0677 27.0977 21.0587 27.6371 22.144C27.8524 22.8427 27.4942 23.1998 26.7791 23.1998Z" fill="white"/>
-                                </svg>
+                        <div className="bg-primary-green rounded-full p-2 w-8 h-8 hover:opacity-80 transition-opacity duration-200 flex items-center justify-center">
+                            <a href="vk.com" target="_blank">
+                                <FaVk className="size-5"/>
                             </a>
                         </div>
-                            <div>
-                            <a href="instagram.com" target="_blank" className="hover:opacity-80 transition-all duration-200">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none">
-                                    <path d="M16.0364 0H15.9636C7.14713 0 0 7.14713 0 15.9636V16.0364C0 24.8529 7.14713 32 15.9636 32H16.0364C24.8529 32 32 24.8529 32 16.0364V15.9636C32 7.14713 24.8529 0 16.0364 0Z" fill="#69A93F"/>
-                                    <path d="M20.9514 6.51025H11.0497C8.31416 6.51025 6.08875 8.73567 6.08875 11.4712V20.5298C6.08875 23.2653 8.31416 25.4907 11.0497 25.4907H20.9514C23.6869 25.4907 25.9123 23.2653 25.9123 20.5298V11.4712C25.9123 8.73567 23.6869 6.51025 20.9514 6.51025ZM7.83881 11.4712C7.83881 9.70095 9.27944 8.26031 11.0497 8.26031H20.9514C22.7216 8.26031 24.1623 9.70095 24.1623 11.4712V20.5298C24.1623 22.3 22.7216 23.7407 20.9514 23.7407H11.0497C9.27944 23.7407 7.83881 22.3 7.83881 20.5298V11.4712Z" fill="white"/>
-                                    <path d="M16.0006 20.6138C18.5444 20.6138 20.6151 18.5442 20.6151 15.9993C20.6151 13.4543 18.5456 11.3848 16.0006 11.3848C13.4557 11.3848 11.3861 13.4543 11.3861 15.9993C11.3861 18.5442 13.4557 20.6138 16.0006 20.6138ZM16.0006 13.1359C17.5803 13.1359 18.8651 14.4207 18.8651 16.0004C18.8651 17.58 17.5803 18.8648 16.0006 18.8648C14.421 18.8648 13.1362 17.58 13.1362 16.0004C13.1362 14.4207 14.421 13.1359 16.0006 13.1359Z" fill="white"/>
-                                    <path d="M21.0419 12.1304C21.7267 12.1304 22.2849 11.5732 22.2849 10.8871C22.2849 10.201 21.7278 9.6438 21.0419 9.6438C20.356 9.6438 19.799 10.201 19.799 10.8871C19.799 11.5732 20.356 12.1304 21.0419 12.1304Z" fill="white"/>
-                                </svg>
+                        <div className="bg-primary-green rounded-full p-2 w-8 h-8 hover:opacity-80 transition-opacity duration-200 flex items-center justify-center">
+                            <a href="instagram.com" target="_blank">
+                                <FaInstagram className="size-5"/>
                             </a>
                         </div>
                     </div>
