@@ -1,0 +1,5 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target" : { "namespace": "android_app", "package_name": "ru.colorbit.pomelo.twa",
+    "sha256_cert_fingerprints": ["B9:E2:39:D9:74:10:DB:E5:D9:35:22:5F:BA:F9:9D:5D:A7:F3:0E:B7:DA:98:31:60:C9:E7:C2:5A:09:F9:FF:6F"] }
+}]
