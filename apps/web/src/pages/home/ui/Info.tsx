@@ -3,7 +3,7 @@ import { NextPage } from 'next';
 import React from "react";
 import image from '../assets/info-mockup.png'
 import Image from 'next/image';
-import { ICircle } from '../assets/icons/ICircle';
+import ICircle from '../assets/icons/CircleIcon.svg';
 
 export const Info: NextPage = ({}) => {
     return (

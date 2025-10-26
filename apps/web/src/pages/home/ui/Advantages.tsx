@@ -1,10 +1,10 @@
 
 import { NextPage } from "next";
 import React from "react";
-import { IDoc } from "../assets/icons/IDoc";
-import { IGraph } from "../assets/icons/IGraph";
-import { IInput } from "../assets/icons/IInput";
-import { IWarning } from "../assets/icons/IWarning";
+import IDoc from "../assets/icons/DocIcon.svg";
+import IGraph from "../assets/icons/GraphIcon.svg";
+import IInput from "../assets/icons/InputIcon.svg";
+import IWarning from "../assets/icons/WarningIcon.svg";
 
 export const Advantages: NextPage = ({}) => {
     return (
