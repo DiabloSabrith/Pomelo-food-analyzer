@@ -4,9 +4,9 @@ import Image from 'next/image';
 import React from "react";
 import image2iphones from '../assets/info-mockup-2.png'
 import image1iphone from '../assets/info-mockup.png'
-import { IDocSearch } from '../assets/icons/IDocSearch';
-import { IGood } from '../assets/icons/IGood';
-import { IEdit } from '../assets/icons/IEdit';
+import IDocSearch from '../assets/icons/DocSearchIcon.svg';
+import IGood from '../assets/icons/GoodIcon.svg';
+import IEdit from '../assets/icons/EditIcon.svg';
 
 export const YouNeedPomelo: NextPage = ({}) => {
     return (

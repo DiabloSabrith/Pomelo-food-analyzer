@@ -2,7 +2,7 @@ import { ROUTES } from "@/shared/consts";
 import Link from "next/link";
 import { FC } from "react";
 import imageFooter from '../assets/footer-bg.png'
-import logo from "@/../public/logo.svg";
+import Logo from "@/../public/logo.svg";
 
 import { FaTiktok } from "react-icons/fa";
 import { FaVk } from "react-icons/fa";
@@ -17,7 +17,7 @@ export const Footer: FC = ({}) => {
                 <div className="md:w-[70%] w-full  flex flex-col gap-1 md:mb-8 mb-0">
                     <Link href={ROUTES.HOME}>
                         <div className="flex gap-2 items-center">
-                            <Image src={logo} alt="logo" className="w-12 h-12" />
+                            <Logo className="w-12 h-12" />
                             <h1 className="text-4xl font-bold text-white">Pomelo</h1>
                         </div>
                     </Link>

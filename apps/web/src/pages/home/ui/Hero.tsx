@@ -10,18 +10,18 @@ import imageIphone from '../assets/hero-mockup-iphone.png'
 
 import Link from "next/link";
 import { Button } from "@heroui/button";
-import logo from "@/../public/logo.svg";
+import Logo from "@/../public/logo.svg";
 
 export const Hero: NextPage = ({}) => {
     return (
-        <div className="md:p-5 p-0 h-dvh w-screen pb-4 md:pb-0">
+        <div className="md:p-5 p-0 h-dvh w-screen pb-4">
             <div className="h-full w-full bg-cover bg-center bg-no-repeat rounded-b-3xl md:rounded-t-3xl" style={{ backgroundImage: `url(${imageHeroBGPC.src})` }}>
                 <div className="container-pc h-full">
                     <header className="p-4">
                         <div className="flex justify-between items-center text-white">
                             <Link href={ROUTES.HOME}>
                                 <div className="flex gap-2 items-center">
-                                    <Image src={logo} alt="logo" className="w-12 h-12" />
+                                    <Logo className="w-12 h-12" />
                                     <h1 className="text-4xl font-bold">Pomelo</h1>
                                 </div>
                             </Link>
