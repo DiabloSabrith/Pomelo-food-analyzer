@@ -10,7 +10,7 @@ import imageIphone from '../assets/hero-mockup-iphone.png'
 
 import Link from "next/link";
 import { Button } from "@heroui/button";
-import { Logo } from "./Logo";
+import logo from "@/../public/logo.svg";
 
 export const Hero: NextPage = ({}) => {
     return (
@@ -21,7 +21,7 @@ export const Hero: NextPage = ({}) => {
                         <div className="flex justify-between items-center text-white">
                             <Link href={ROUTES.HOME}>
                                 <div className="flex gap-2 items-center">
-                                    <Logo />
+                                    <Image src={logo} alt="logo" className="w-12 h-12" />
                                     <h1 className="text-4xl font-bold">Pomelo</h1>
                                 </div>
                             </Link>
@@ -44,10 +44,10 @@ export const Hero: NextPage = ({}) => {
                             </ul>
                         </div>
                     </header>
-                    <div className="h-full items-center md:justify-between justify-center md:gap-4 flex relative  md:pb-10 p-0 pb-20 md:px-4 lg:px-0 px-0">
+                    <div className="h-full items-center md:justify-between justify-center md:gap-4 flex relative  md:pb-10 pb-20 xl:px-0 px-6">
                         <Image 
                             src={imageIphone} alt="Pomelo - приложение для анализа состава продуктов" 
-                            className="absolute z-1 h-[80%] w-auto md:hidden"
+                            className="absolute z-1 max-w-[500px] px-10 w-full md:hidden"
                         />
                         <div 
                             className="text-white md:w-[60%] w-full gap-4 flex-col absolute md:static flex bottom-19
@@ -56,25 +56,22 @@ export const Hero: NextPage = ({}) => {
                         >
                             <div className="flex flex-col p-0.5 gap-4 w-full ">
                                 <p className="2xl:text-sm hidden md:block ">Что такое Pomelo?</p>
-                                <h2 className="text-pretty sm:text-[48px]/14 text-[30px]/9 font-bold ">Приложение для анализа<br/> состава продуктов по фото</h2>
+                                <h2 className="text-pretty sm:text-5xl/14 text-3xl/9 font-bold ">Приложение для анализа<br/> состава продуктов по фото</h2>
                                 <p className="sm:text-[22px]/7 text-[17px]/5 mb-3">Сфотографируйте состав — и получите<br className="hidden md:block"/> подробный анализ всех ингредиентов!</p>
-                                <div>
-                                    <Button
-                                        
-                                        size="lg"
-                                        className="md:w-80 w-full"
-                                        as={Link}
-                                        color="default"
-                                        href={ROUTES.SCANNER}
-                                    >
-                                        Сканировать
-                                    </Button>
-                                </div>
+                                <Button    
+                                    size="lg"
+                                    className="md:w-80 w-full"
+                                    as={Link}
+                                    color="default"
+                                    href={ROUTES.SCANNER}
+                                >
+                                    Сканировать
+                                </Button>
                                 <p className="text-[15px]/5 hidden md:block">Скоро на App Store и Google Play,<br/> а пока попробуйте веб-версию  </p>
                             </div>
                         </div>
                         <div className="md:flex md:justify-center md:items-center h-full md:w-[40%] hidden w-full">
-                            <Image src={imageHeroIphone} className="w-full" width={500} alt="Pomelo - приложение для анализа состава продуктов" />
+                            <Image src={imageHeroIphone} className="w-full" alt="Pomelo - приложение для анализа состава продуктов" />
                         </div>
                     </div>
                 </div>

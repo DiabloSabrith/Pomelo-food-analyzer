@@ -155,7 +155,7 @@ export default function RootLayout({
             nunito.variable,
             onest.variable
         )}>
-        <body className={`antialiased light bg-layout`}>
+        <body className={`antialiased light bg-layout font-onest`}>
 
         <YandexMetrikaLoader />
 
