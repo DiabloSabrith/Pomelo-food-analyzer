@@ -29,8 +29,8 @@ export default heroui({
                     "700": "#446e29",
                     "800": "#32501e",
                     "900": "#203313",
-                    foreground: "#000",
-                    DEFAULT: "#fff",
+                    "foreground": "#fff7eb",
+                    "DEFAULT": "#69a93f",
                 },
                 secondary: {
                     "50": "#fce9e7",
