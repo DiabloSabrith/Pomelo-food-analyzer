@@ -1,11 +1,11 @@
-import type { NextConfig } from "next";
+import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
     reactStrictMode: true,
     webpack(config) {
         // Grab the existing rule that handles SVG imports
         const fileLoaderRule = config.module.rules.find((rule) =>
-            rule.test?.test?.(".svg")
+            rule.test?.test?.('.svg')
         );
 
         config.module.rules.push(
@@ -22,7 +22,7 @@ const nextConfig: NextConfig = {
                 resourceQuery: {
                     not: [...fileLoaderRule.resourceQuery.not, /url/],
                 }, // exclude if *.svg?url
-                use: ["@svgr/webpack"],
+                use: ['@svgr/webpack'],
             }
         );
 
@@ -32,7 +32,7 @@ const nextConfig: NextConfig = {
         return config;
     },
     devIndicators: {
-        position: "top-right",
+        position: 'top-right',
     },
     // transpilePackages: [
     //     '@app/config',
@@ -40,8 +40,8 @@ const nextConfig: NextConfig = {
     //     '@app/interfaces',
     // ],
     experimental: {
-        optimizePackageImports: ["react-icons"],
-        ppr: "incremental",
+        optimizePackageImports: ['react-icons'],
+        ppr: 'incremental',
     },
     // turbopack: {
     //     root: '../../'
@@ -76,15 +76,15 @@ const nextConfig: NextConfig = {
         remotePatterns: [
             // Google auth avatars
             {
-                protocol: "https",
-                hostname: "lh3.googleusercontent.com",
+                protocol: 'https',
+                hostname: 'lh3.googleusercontent.com',
             },
         ],
     },
 };
 
-const withBundleAnalyzer = require("@next/bundle-analyzer")({
-    enabled: process.env.ANALYZE === "true",
+const withBundleAnalyzer = require('@next/bundle-analyzer')({
+    enabled: process.env.ANALYZE === 'true',
     // enabled: true
 });
 

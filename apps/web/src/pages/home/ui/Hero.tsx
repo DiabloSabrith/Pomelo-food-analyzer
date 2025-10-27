@@ -1,15 +1,15 @@
 import { ROUTES } from "@/shared/consts";
-import { GreenButton } from "@/shared/ui/buttons/GreenButton";
 
 import { NextPage } from 'next';
-import React from "react";
 import Image from "next/image";
+import Link from "next/link";
+import { Button } from "@heroui/button";
+import { Logo } from "@/shared/ui/Logo";
+
 import imageHeroBGPC from '../assets/hero-bg-pc.png'
 import imageHeroIphone from '../assets/hero-phones.png'
 import imageIphone from '../assets/hero-mockup-iphone.png'
 
-import Link from "next/link";
-import { Button } from "@heroui/button";
 
 export const Hero: NextPage = ({}) => {
     return (
@@ -20,7 +20,7 @@ export const Hero: NextPage = ({}) => {
                         <div className="flex justify-between items-center text-white">
                             <Link href={ROUTES.HOME}>
                                 <div className="flex gap-2 items-center">
-                                    <img src="/logo.svg" alt="Pomelo - приложение для анализа состава продуктов" className="w-12 h-12"/>
+                                    <Logo className="w-12 h-12"/>
                                     <h1 className="text-4xl font-bold">Pomelo</h1>
                                 </div>
                             </Link>
@@ -75,9 +75,6 @@ export const Hero: NextPage = ({}) => {
                     </div>
                 </div>
             </div>
-
-
-            
         </div>
     );
 };

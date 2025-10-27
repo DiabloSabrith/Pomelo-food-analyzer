@@ -1,8 +1,9 @@
 
 import { NextPage } from 'next';
 import React from "react";
-import image from '../assets/info-mockup.png'
 import Image from 'next/image';
+
+import image from '../assets/info-mockup.png'
 import ICircle from '../assets/icons/CircleIcon.svg';
 
 export const Info: NextPage = ({}) => {
@@ -15,28 +16,22 @@ export const Info: NextPage = ({}) => {
                 <p className='text-lg/6 text-muted'>Pomelo выявляет опасные Е-добавки, сахар, консерванты, красители и аллергены и помогает понять, насколько продукт безопасен для вашего здоровья</p>
                 <Image alt="" src={image} className="max-[600px]:w-2/3 max-[500px]:w-full md:hidden block"  />
                 <ul className='flex flex-col gap-2'>
-                    <li className="flex gap-4 p-4 items-start bg-primary-action rounded-3xl">
-                        <div>
-                            <ICircle/>
-                        </div>
+                    <li className="flex gap-4 p-4 items-start bg-primary-action rounded-3xl shadow-md">
+                        <ICircle/>
                         <div>
                             <h3 className='text-base/5 font-bold mb-1'>Сфотографируйте состав продукта</h3>
                             <p className='text-sm/5 font-regular text-muted'>Сделайте чёткоё фото, на котором будет виден состав</p>
                         </div>
                     </li>
-                    <li className="flex gap-4 p-4 items-start bg-primary-action rounded-3xl">
-                        <div>
-                            <ICircle/>
-                        </div>
+                    <li className="flex gap-4 p-4 items-start bg-primary-action rounded-3xl shadow-md">
+                        <ICircle/>
                         <div>
                             <h3 className='text-base/5 font-bold mb-1'>Получите детальный анализ</h3>
                             <p className='text-sm/5 font-regular text-muted'>Можно быстро определить опасность продукта с помощью Индекса вредности. Или изучить описание каждого ингредиента в отдельности</p>
                         </div>
                     </li>
-                    <li className="flex gap-4 p-4 items-start bg-primary-action rounded-3xl">
-                        <div>
-                            <ICircle/>
-                        </div>
+                    <li className="flex gap-4 p-4 items-start bg-primary-action rounded-3xl shadow-md">
+                        <ICircle/>
                         <div>
                             <h3 className='text-base/5 font-bold mb-1'>Дополнительный AI Анализ</h3>
                             <p className='text-sm/5 font-regular text-muted'>Искусственный интеллект даст дополнительные рекомендации, например, суточную норму</p>
