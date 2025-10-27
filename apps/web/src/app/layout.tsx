@@ -81,7 +81,6 @@ export const metadata: Metadata = {
         type: 'website',
         locale: 'ru_RU',
         url: siteUrl,
-        logo: '/logo.png',
         siteName: 'Pomelo - Анализ состава продуктов',
         title: 'Pomelo - Анализ состава продуктов',
         description: 'Фотографируйте продукты и получайте подробный отчёт о их составе! Опасные E-добавки, аллергены, консерванты, мясо, харам и халяль. Попробуйте бесплатно!',
