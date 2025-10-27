@@ -13,7 +13,6 @@
 :root {
     --background: #ffffff;
     --foreground: #171717;
-    --font-inter: 'Inter';
 }
 
 @theme inline {
@@ -24,15 +23,10 @@
 body {
     background: var(--background);
     color: var(--foreground);
-    font-family: var(--font-inter), Arial, Helvetica, sans-serif;
     /*width: 100vw;*/
     /*height: 100vh;*/
 }
 
-.wrapper {
-    max-width: 1160px;
-    margin: 0 auto;
-}
 
 /*@media (orientation: landscape) {*/
 /*    body {*/

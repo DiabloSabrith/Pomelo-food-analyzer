@@ -30,12 +30,12 @@ export const ManualScanner: FC = observer(() => {
 
                     <div className="flex-col items-start gap-6">
                         <h1
-                            className="text-2xl text-background-dark font-bold font-sans"
+                            className="text-2xl text-title-black font-bold font-sans"
                         >
                             Анализ состава
                         </h1>
 
-                        <p className="text-default-500 text-sm mt-2">
+                        <p className="text-gray-600 text-sm mt-2">
                             Скопируйте текст состава <br/>
                             и вставьте в поле ниже
                         </p>

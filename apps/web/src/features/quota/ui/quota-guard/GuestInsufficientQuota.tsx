@@ -9,7 +9,7 @@ export const GuestInsufficientQuota: FC = () => {
     const reachGoal = useReachGoalCallback();
 
     return (
-        <div className="absolute inset-0 bg-background-dark flex-center">
+        <div className="absolute inset-0 bg-background-black flex-center">
             <ErrorCard
                 title="Войдите в аккаунт"
                 message="Чтобы продолжить сканировать товары, нужно создать аккаунт. Это бесплатно ;)"
