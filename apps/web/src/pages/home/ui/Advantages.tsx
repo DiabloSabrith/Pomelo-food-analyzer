@@ -1,6 +1,7 @@
 
 import { NextPage } from "next";
 import React from "react";
+
 import IDoc from "../assets/icons/DocIcon.svg";
 import IGraph from "../assets/icons/GraphIcon.svg";
 import IInput from "../assets/icons/InputIcon.svg";

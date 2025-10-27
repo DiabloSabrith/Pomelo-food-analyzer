@@ -1,13 +1,13 @@
-
 import { NextPage } from 'next';
-import Image from 'next/image';
-import React from "react";
-import imageHeroBGPC from '../assets/hero-bg-pc.png'
-import { Button } from '@heroui/button';
 import Link from 'next/link';
+import { Button } from '@heroui/button';
+import Image from 'next/image';
+
 import { ROUTES } from '@/shared/consts';
+
 import iphones from '../assets/dn-two-iphones-without-bottom.png'
 import iphone from '../assets/dn-one-iphone-mockup-without-bottom.png'
+import imageHeroBGPC from '../assets/hero-bg-pc.png'
 
 export const DownloadNow: NextPage = ({}) => {
     return (

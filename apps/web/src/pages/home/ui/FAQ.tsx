@@ -1,7 +1,8 @@
 "use client";
-import { Accordion, AccordionItem } from '@heroui/accordion';
-import React, { FC } from "react";
+import { FC } from "react";
 import { QnA } from '../models';
+import { Accordion, AccordionItem } from '@heroui/accordion';
+
 
 const PlusIcon = () => {
     return (

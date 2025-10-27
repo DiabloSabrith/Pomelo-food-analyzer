@@ -1,12 +1,14 @@
-import { ROUTES } from "@/shared/consts";
-import Link from "next/link";
-import { FC } from "react";
-import imageFooter from '../assets/footer-bg.png'
-
 import { FaTiktok } from "react-icons/fa";
 import { FaVk } from "react-icons/fa";
 import { FaInstagram } from "react-icons/fa";
-import Image from "next/image";
+import { Logo } from "@/shared/ui/Logo";
+import { FC } from "react";
+import Link from "next/link";
+
+import { ROUTES } from "@/shared/consts";
+
+import imageFooter from '../assets/footer-bg.png'
+
 
 export const Footer: FC = ({}) => {
     return (
@@ -16,7 +18,7 @@ export const Footer: FC = ({}) => {
                 <div className="md:w-[70%] w-full  flex flex-col gap-1 md:mb-8 mb-0">
                     <Link href={ROUTES.HOME}>
                         <div className="flex gap-2 items-center">
-                            <img src="/logo.svg" alt="Pomelo - приложение для анализа состава продуктов" className="w-12 h-12"/>
+                            <Logo className="w-12 h-12"/>
                             <h1 className="text-4xl font-bold text-white">Pomelo</h1>
                         </div>
                     </Link>
@@ -25,21 +27,15 @@ export const Footer: FC = ({}) => {
                 <div className="md:w-[30%] w-full text-white md:mb-8 mb-0">
                     <p className="text-base font-semibold">Техподдержка</p>
                     <div className="flex gap-2 mt-2">
-                        <div className="bg-primary-green rounded-full p-2 w-8 h-8 hover:opacity-80 transition-opacity duration-200 flex items-center justify-center">
-                            <a href="tiktok.com" target="_blank">
-                                <FaTiktok className="size-5"/>
-                            </a>
-                        </div>
-                        <div className="bg-primary-green rounded-full p-2 w-8 h-8 hover:opacity-80 transition-opacity duration-200 flex items-center justify-center">
-                            <a href="vk.com" target="_blank">
-                                <FaVk className="size-5"/>
-                            </a>
-                        </div>
-                        <div className="bg-primary-green rounded-full p-2 w-8 h-8 hover:opacity-80 transition-opacity duration-200 flex items-center justify-center">
-                            <a href="instagram.com" target="_blank">
-                                <FaInstagram className="size-5"/>
-                            </a>
-                        </div>
+                        <a href="tiktok.com" target="_blank" className="bg-primary-green rounded-full p-2 w-8 h-8 hover:opacity-80 transition-opacity duration-200 flex items-center justify-center">
+                            <FaTiktok className="size-5"/>
+                        </a>
+                        <a href="vk.com" target="_blank" className="bg-primary-green rounded-full p-2 w-8 h-8 hover:opacity-80 transition-opacity duration-200 flex items-center justify-center">
+                            <FaVk className="size-5"/>
+                        </a>
+                        <a href="instagram.com" target="_blank"  className="bg-primary-green rounded-full p-2 w-8 h-8 hover:opacity-80 transition-opacity duration-200 flex items-center justify-center">
+                            <FaInstagram className="size-5"/>
+                        </a>
                     </div>
                 </div>
                 <div className="md:w-[70%] w-full text-title-white opacity-40 flex flex-col gap-1">

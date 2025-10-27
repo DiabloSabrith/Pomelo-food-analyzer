@@ -8,7 +8,7 @@ export const Logo: FC<Partial<ComponentProps<typeof Image>>> = (
     return (
         <Image
             {...props}
-            src="/logo-transparent.png"
+            src="/logo.svg"
             alt="🥭"
             width={100}
             height={100}
