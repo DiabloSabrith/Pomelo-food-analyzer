@@ -16,16 +16,16 @@ const PlusIcon = () => {
 export const FAQ: FC = ({}) => {
     return (
         <div className="container-pc px-4 py-20 flex flex-col gap-4">
-            <p className='text-subtitle-black text-sm w-full'>Вопросы</p>
-            <h2 className='text-pretty text-[28px]/7 font-bold w-full'>Отвечаем на частые вопросы</h2>
+            <p className='text-muted text-sm w-full'>Вопросы</p>
+            <h2 className='text-title-black text-pretty text-[28px]/7 font-bold w-full'>Отвечаем на частые вопросы</h2>
             <div>
                 <Accordion showDivider={false} className='grid gap-4 md:!grid-cols-2 !grid-cols-1 w-full'>
                     {QnA.map((item) => (
                         <AccordionItem className='text-[17px] w-full font-medium hover:cursor-pointer bg-primary-action px-4 rounded-2xl ' key={item.id} title={item.question} indicator={({ isOpen }) => (
                             <div
                                 style={{
-                                transform: isOpen ? "rotate(45deg)" : "rotate(0deg)",
-                                transition: "transform 0.2s ease"
+                                    transform: isOpen ? "rotate(45deg)" : "rotate(0deg)",
+                                    transition: "transform 0.2s ease"
                                 }}
                             >
                                 <PlusIcon />
