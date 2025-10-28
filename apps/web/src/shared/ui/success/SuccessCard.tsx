@@ -7,15 +7,16 @@ import React, { FC, ReactNode } from 'react';
 import successIcon from './success.png';
 
 type SuccessModalProps = {
+    children?: ReactNode;
     title: string;
-    message: string;
-
+    message?: string;
     buttonText?: string;
     onPress?: () => void;
     href?: string;
 }
 
 export const SuccessCard: FC<SuccessModalProps> = ({
+    children,
     title,
     message,
     buttonText,
@@ -36,9 +37,15 @@ export const SuccessCard: FC<SuccessModalProps> = ({
                     {title}
                 </h4>
 
-                <p className="text-[#27272A] mt-1 text-center leading-snug">
-                    {message}
-                </p>
+                {(children ? 
+                    <>
+                        {children}
+                    </>
+                    :
+                    <p className="text-[#27272A] mt-1 text-center leading-snug">
+                        {message}
+                    </p>
+                )}
             </CardBody>
 
             {buttonText &&
