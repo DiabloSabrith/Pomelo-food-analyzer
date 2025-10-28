@@ -7,16 +7,17 @@ import React, { FC, ReactNode } from 'react';
 import warningIcon from './warning.png';
 
 type ErrorModalProps = {
+    children?: ReactNode;
     icon?: ReactNode;
     title: string;
-    message: string;
-
+    message?: string;
     buttonText?: string;
     onPress?: () => void;
     href?: string;
 }
 
 export const ErrorCard: FC<ErrorModalProps> = ({
+    children,
     icon,
     title,
     message,
@@ -38,9 +39,15 @@ export const ErrorCard: FC<ErrorModalProps> = ({
                     {title}
                 </h4>
 
-                <p className="text-[#27272A] mt-1 text-center leading-snug">
-                    {message}
-                </p>
+                {(children ? 
+                    <>
+                        {children}
+                    </>
+                    :
+                    <p className="text-[#27272A] mt-1 text-center leading-snug">
+                        {message}
+                    </p>
+                )}
             </CardBody>
 
             {buttonText &&
