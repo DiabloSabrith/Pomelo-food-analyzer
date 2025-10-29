@@ -6,7 +6,7 @@ import React, { FC, PropsWithChildren, ReactNode } from 'react';
 
 import successIcon from './success.png';
 
-type SuccessModalProps = PropsWithChildren<{
+type ErrorModalProps = PropsWithChildren<{
     icon?: ReactNode;
     title: string;
     message?: string;
@@ -15,7 +15,7 @@ type SuccessModalProps = PropsWithChildren<{
     href?: string;
 }>;
 
-export const SuccessCard: FC<SuccessModalProps> = ({
+export const SuccessCard: FC<ErrorModalProps> = ({
     children,
     title,
     message,
