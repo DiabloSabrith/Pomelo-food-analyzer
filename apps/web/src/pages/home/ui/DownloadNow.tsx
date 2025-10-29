@@ -1,6 +1,6 @@
+import { WhiteButton } from "@/shared/ui/buttons";
 import { NextPage } from 'next';
 import Link from 'next/link';
-import { Button } from '@heroui/button';
 import Image from 'next/image';
 
 import { ROUTES } from '@/shared/consts';
@@ -22,7 +22,7 @@ export const DownloadNow: NextPage = ({}) => {
                         <div className='relative w-full flex justify-center'>
                             <Image alt="" src={iphone} className="w-full px-10 block min-[500px]:w-[400px] lg:hidden" />
                             <div className='flex gap-4 items-center absolute lg:static bottom-5 w-full'>
-                                <Button
+                                <WhiteButton
                                     size="lg"
                                     className="lg:w-60 w-full w-screen flex justify-center items-center shadow-md"
                                     as={Link}
@@ -31,7 +31,7 @@ export const DownloadNow: NextPage = ({}) => {
                                     href={ROUTES.SCANNER}
                                 >
                                     Сканировать
-                                </Button>
+                                </WhiteButton>
                                 <p className='text-white text-[15px]/5 lg:block hidden'>Скоро на App Store и Google Play,<br/> а пока попробуйте веб-версию  </p>
                             </div>
                         </div>

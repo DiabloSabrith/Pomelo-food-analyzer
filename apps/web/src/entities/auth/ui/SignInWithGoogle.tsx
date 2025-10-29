@@ -7,7 +7,8 @@ import { Button } from "@heroui/button";
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import { FC } from 'react';
-import googleIcon from '../assets/google-logo.svg'
+
+import GoogleIcon from '../assets/google-logo.svg';
 
 export const SignInWithGoogle: FC = () => {
     const searchParams = useSearchParams();
@@ -30,7 +31,7 @@ export const SignInWithGoogle: FC = () => {
             size="lg"
             radius="lg"
             className="w-full h-12 font-semibold text-gray-700"
-            startContent={<Image src={googleIcon} alt="" />}
+            startContent={<GoogleIcon />}
             onPress={handleGoogleLogin}
         >
             Войти с помощью Google

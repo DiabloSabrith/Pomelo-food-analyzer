@@ -1,4 +1,5 @@
 import { ROUTES } from "@/shared/consts";
+import { WhiteButton } from "@/shared/ui/buttons";
 
 import { NextPage } from 'next';
 import Image from "next/image";
@@ -57,7 +58,7 @@ export const Hero: NextPage = ({}) => {
                                 <p className="2xl:text-sm hidden md:block ">Что такое Pomelo?</p>
                                 <h2 className="text-pretty sm:text-5xl/14 text-3xl/9 font-bold ">Приложение для анализа<br/> состава продуктов по фото</h2>
                                 <p className="sm:text-[22px]/7 text-[17px]/5 mb-3">Сфотографируйте состав — и получите<br className="hidden md:block"/> подробный анализ всех ингредиентов!</p>
-                                <Button    
+                                <WhiteButton
                                     size="lg"
                                     className="md:w-80 w-full"
                                     as={Link}
@@ -65,7 +66,7 @@ export const Hero: NextPage = ({}) => {
                                     href={ROUTES.SCANNER}
                                 >
                                     Сканировать
-                                </Button>
+                                </WhiteButton>
                                 <p className="text-[15px]/5 hidden md:block">Скоро на App Store и Google Play,<br/> а пока попробуйте веб-версию  </p>
                             </div>
                         </div>
