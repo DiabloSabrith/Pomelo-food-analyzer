@@ -2,19 +2,18 @@ import { Button } from "@heroui/button";
 import { Card, CardBody } from "@heroui/card";
 import Image from "next/image";
 import Link from "next/link";
-import React, { FC, ReactNode } from 'react';
+import React, { FC, PropsWithChildren, ReactNode } from 'react';
 
 import warningIcon from './warning.png';
 
-type ErrorModalProps = {
-    children?: ReactNode;
+type ErrorModalProps = PropsWithChildren<{
     icon?: ReactNode;
     title: string;
     message?: string;
     buttonText?: string;
     onPress?: () => void;
     href?: string;
-}
+}>;
 
 export const ErrorCard: FC<ErrorModalProps> = ({
     children,
@@ -39,15 +38,12 @@ export const ErrorCard: FC<ErrorModalProps> = ({
                     {title}
                 </h4>
 
-                {(children ? 
-                    <>
-                        {children}
-                    </>
-                    :
+                 {
+                    children ??
                     <p className="text-[#27272A] mt-1 text-center leading-snug">
                         {message}
                     </p>
-                )}
+                }
             </CardBody>
 
             {buttonText &&
