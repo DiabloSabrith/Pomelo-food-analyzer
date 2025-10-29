@@ -11,7 +11,7 @@ import { Footer } from './Footer';
 
 export const HomePage: NextPage = ({}) => {
     return (
-        <div className='relative z-10 bg-background-white'>
+        <div className='relative z-10 bg-background-white font-onest'>
             <Hero/>
             <Info/>
             <Advantages/>

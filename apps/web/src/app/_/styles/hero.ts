@@ -5,18 +5,18 @@ export default heroui({
         light: {
             colors: {
                 default: {
-                    "50": "#333333",
-                    "100": "#666666",
-                    "200": "#999999",
-                    "300": "#cccccc",
-                    "400": "#ffffff",
-                    "500": "#ffffff",
-                    "600": "#ffffff",
-                    "700": "#ffffff",
-                    "800": "#ffffff",
-                    "900": "#ffffff",
-                    foreground: "#000",
-                    DEFAULT: "#ffffff",
+                    "50": "#fafafa",
+                    "100": "#f2f2f3",
+                    "200": "#ebebec",
+                    "300": "#e3e3e6",
+                    "400": "#dcdcdf",
+                    "500": "#d4d4d8",
+                    "600": "#afafb2",
+                    "700": "#8a8a8c",
+                    "800": "#656567",
+                    "900": "#404041",
+                    "foreground": "#000",
+                    "DEFAULT": "#d4d4d8"
                 },
                 primary: {
                     "50": "#ecf4e7",

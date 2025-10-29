@@ -19,6 +19,7 @@ export const CompositionInput: FC = () => {
     return (
         <Textarea
             className="w-full max-w-sm"
+            color="default"
             classNames={{
                 // input: 'h-56',
             }}

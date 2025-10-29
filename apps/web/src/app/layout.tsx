@@ -38,7 +38,7 @@ export const metadata: Metadata = {
         template: '%s | Pomelo - анализ состава продуктов',
         default: 'Pomelo - анализ состава продуктов'
     },
-    description: 'Приложение для анализа состава продуктов по фотографии или тексту! Сфотографируйте этикетку и получите подробный отчёт прямо в магазине: опасные E-добавки, аллергены, сахар, консерванты, мясо, харам и халяль.' ,
+    description: 'Приложение для анализа состава продуктов по фотографии или тексту! Сфотографируйте этикетку и получите подробный отчёт прямо в магазине: опасные E-добавки, аллергены, сахар, консерванты, мясо, харам и халяль.',
     keywords   : [
         'анализ состава продуктов',
         'анализ состава',
@@ -154,7 +154,7 @@ export default function RootLayout({
             nunito.variable,
             onest.variable
         )}>
-        <body className={`antialiased light bg-layout font-onest`}>
+        <body className={`antialiased light bg-layout font-inter`}>
 
         <YandexMetrikaLoader />
 
