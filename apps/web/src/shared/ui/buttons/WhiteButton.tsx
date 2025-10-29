@@ -9,7 +9,7 @@ export const WhiteButton: FC<ButtonProps> = (props) => {
             variant="solid"
             {...props}
             className={twMerge(
-                "bg-white",
+                "bg-white font-medium",
                 props.className,
             )}
         >

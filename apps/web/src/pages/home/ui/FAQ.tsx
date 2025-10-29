@@ -1,4 +1,5 @@
 "use client";
+import { Suptitle } from "@/pages/home/ui/components/Suptitle";
 import { FC } from "react";
 import { QnA } from '../models';
 import { Accordion, AccordionItem } from '@heroui/accordion';
@@ -16,7 +17,7 @@ const PlusIcon = () => {
 export const FAQ: FC = ({}) => {
     return (
         <div className="container-pc px-4 py-20 flex flex-col gap-4">
-            <p className='text-muted text-sm w-full'>Вопросы</p>
+            <Suptitle>Вопросы</Suptitle>
             <h2 className='text-title-black text-pretty text-[28px]/7 font-bold w-full'>Отвечаем на частые вопросы</h2>
             <div>
                 <Accordion showDivider={false} className='grid gap-4 md:!grid-cols-2 !grid-cols-1 w-full'>
