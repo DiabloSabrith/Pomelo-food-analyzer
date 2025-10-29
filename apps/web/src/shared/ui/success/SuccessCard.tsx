@@ -6,16 +6,27 @@ import React, { FC, PropsWithChildren, ReactNode } from 'react';
 
 import successIcon from './success.png';
 
-type ErrorModalProps = PropsWithChildren<{
+// discriminated union
+type BaseProps = {
     icon?: ReactNode;
     title: string;
-    message?: string;
     buttonText?: string;
     onPress?: () => void;
     href?: string;
-}>;
+};
 
-export const SuccessCard: FC<ErrorModalProps> = ({
+type WithChildren = PropsWithChildren<BaseProps> & {
+    message?: never;
+};
+
+type WithMessage = BaseProps & {
+    message: string;
+    children?: never;
+};
+
+type SuccessModalProps = WithChildren | WithMessage;
+
+export const SuccessCard: FC<SuccessModalProps> = ({
     children,
     title,
     message,

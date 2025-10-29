@@ -6,14 +6,25 @@ import React, { FC, PropsWithChildren, ReactNode } from 'react';
 
 import warningIcon from './warning.png';
 
-type ErrorModalProps = PropsWithChildren<{
+// discriminated union
+type BaseProps = {
     icon?: ReactNode;
     title: string;
-    message?: string;
     buttonText?: string;
     onPress?: () => void;
     href?: string;
-}>;
+};
+
+type WithChildren = PropsWithChildren<BaseProps> & {
+    message?: never;
+};
+
+type WithMessage = BaseProps & {
+    message: string;
+    children?: never;
+};
+
+type ErrorModalProps = WithChildren | WithMessage;
 
 export const ErrorCard: FC<ErrorModalProps> = ({
     children,
