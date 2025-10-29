@@ -1,2 +1,2 @@
-export {HomePage} from "./ui/HomePage";
+export * from "./ui";
 export {generateHomeMetadata} from "./model/home-metadata";
