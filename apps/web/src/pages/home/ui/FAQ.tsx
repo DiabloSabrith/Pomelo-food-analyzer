@@ -1,9 +1,35 @@
 "use client";
 import { Suptitle } from "@/pages/home/ui/components/Suptitle";
+import { Title } from "@/pages/home/ui/components/Title";
 import { FC } from "react";
-import { QnA } from '../models';
 import { Accordion, AccordionItem } from '@heroui/accordion';
 
+export const QnA: { question: string, answer: string }[] = [
+    {
+        question: "Можно ли использовать приложение офлайн?",
+        answer  : 'Можно ли использовать приложение офлайн?'
+    },
+    {
+        question: "Насколько точен анализ?",
+        answer  : 'Насколько точен анализ?'
+    },
+    {
+        question: "Откуда берутся данные о добавках и вредности?",
+        answer  : 'Откуда берутся данные о добавках и вредности?'
+    },
+    {
+        question: "Какие продукты можно сканировать?",
+        answer  : 'Какие продукты можно сканировать?'
+    },
+    {
+        question: "Учитывает ли приложение особенности питания?",
+        answer  : 'Учитывает ли приложение особенности питания?'
+    },
+    {
+        question: "Безопасно ли хранить мои данные в приложении?",
+        answer  : 'Безопасно ли хранить мои данные в приложении?'
+    },
+];
 
 const PlusIcon = () => {
     return (
@@ -16,25 +42,37 @@ const PlusIcon = () => {
 
 export const FAQ: FC = ({}) => {
     return (
-        <div className="container-pc px-4 py-20 flex flex-col gap-4">
-            <Suptitle>Вопросы</Suptitle>
-            <h2 className='text-title-black text-pretty text-[28px]/7 font-bold w-full'>Отвечаем на частые вопросы</h2>
-            <div>
-                <Accordion showDivider={false} className='grid gap-4 md:!grid-cols-2 !grid-cols-1 w-full'>
+        <div className="md:px-5 px-3 md:mt-30 mt-12">
+            <div className="container-pc">
+                <Suptitle>Вопросы</Suptitle>
+
+                <Title>
+                    Отвечаем на частые вопросы
+                </Title>
+
+                <Accordion
+                    showDivider={false}
+                    className="grid gap-4 md:grid-cols-2 grid-cols-1 w-full md:mt-9 mt-7 px-0"
+                >
                     {QnA.map((item) => (
-                        <AccordionItem className='text-[17px] w-full font-medium hover:cursor-pointer bg-primary-action px-4 rounded-2xl ' key={item.id} title={item.question} indicator={({ isOpen }) => (
-                            <div
-                                style={{
-                                    transform: isOpen ? "rotate(45deg)" : "rotate(0deg)",
-                                    transition: "transform 0.2s ease"
-                                }}
-                            >
-                                <PlusIcon />
-                            </div>
-                            )}>
+                        <AccordionItem
+                            className='text-[17px] w-full font-medium hover:cursor-pointer bg-primary-action rounded-2xl px-4'
+                            key={item.question}
+                            title={item.question}
+                            indicator={({ isOpen }) => (
+                                <div
+                                    style={{
+                                        transform : isOpen ? "rotate(45deg)" : "rotate(0deg)",
+                                        transition: "transform 0.2s ease"
+                                    }}
+                                >
+                                    <PlusIcon/>
+                                </div>
+                            )}
+                        >
                             <p className='text-[15px] font-normal'>{item.answer}</p>
                         </AccordionItem>
-                    ))}        
+                    ))}
                 </Accordion>
             </div>
         </div>
