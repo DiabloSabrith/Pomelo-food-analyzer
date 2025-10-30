@@ -38,7 +38,7 @@ const Item: FC<{ item: { icon: ReactNode, title: string, description: ReactNode 
     }
 }) => (
     <li className='flex gap-4'>
-        {icon}
+        <div className="shrink-0">{icon}</div>
         <div>
             <h3 className='text-title-black text-lg/[1.1] font-semibold'>{title}</h3>
             <p className='text-subtitle-black text-sm/[1.2] mt-2'>{description}</p>
@@ -50,7 +50,7 @@ export const YouNeedPomelo: NextPage = ({}) => {
     return (
         <div className="md:px-5 px-3 md:h-[710px] md:mt-25 mt-16">
             <div className="container-pc flex justify-between items-center h-full">
-                <div className="flex flex-col w-full items-center lg:items-start pb-20">
+                <div className="flex flex-col w-full items-center lg:items-start">
 
                     <Suptitle>Вам точно нужен Pomelo</Suptitle>
 

@@ -1,12 +1,12 @@
-import { ROUTES } from '@/shared/consts';
+import { ROUTES } from "@/shared/consts";
 import { WhiteButton } from "@/shared/ui/buttons";
-import { NextPage } from 'next';
-import Image from 'next/image';
-import Link from 'next/link';
+import { NextPage } from "next";
+import Image from "next/image";
+import Link from "next/link";
 
-import imagePhoneMobile from '../assets/download-phone-mobile.png';
-import imagePhonesDesktop from '../assets/download-phones-desktop.png';
-import imageGreenBg from '../assets/green-bg.png';
+import imagePhoneMobile from "../assets/download-phone-mobile.png";
+import imagePhonesDesktop from "../assets/download-phones-desktop.png";
+import imageGreenBg from "../assets/green-bg.png";
 
 export const DownloadNow: NextPage = ({}) => {
     return (
@@ -34,7 +34,7 @@ export const DownloadNow: NextPage = ({}) => {
                             <div className="flex gap-6 items-center w-full">
                                 <WhiteButton
                                     size="lg"
-                                    className="w-60 flex justify-center items-center shadow-md"
+                                    className="w-60"
                                     as={Link}
                                     href={ROUTES.SCANNER}
                                 >
@@ -61,43 +61,36 @@ export const DownloadNow: NextPage = ({}) => {
             </div>
 
             {/*  Mobile  */}
-            <div className='md:hidden block px-0 mt-16'>
+            <div className="md:hidden block mt-16">
                 <div
-                    className="bg-cover bg-center bg-no-repeat px-3 rounded-3xl"
+                    className="bg-cover bg-center bg-no-repeat rounded-3xl overflow-hidden"
                     style={{ backgroundImage: `url(${imageGreenBg.src})` }}
                 >
-                    <div className='container-pc min-h-dvh lg:min-h-full h-full flex gap-8'>
+                    <div className="relative container-pc pt-10 px-3 max-h-dvh flex flex-col">
+                        <h2 className="text-pretty text-2xl/[1.1] font-bold text-white">
+                            Скачайте и проверьте свой первый продукт прямо сейчас
+                        </h2>
 
-                        <div
-                            className='lg:w-[70%] w-full min-h-dvh lg:min-h-full h-full flex gap-8 flex-col pt-10 relative items-center flex-col justify-between'>
+                        <p className="text-pretty text-white text-[15px]/[1.3] mt-5">
+                            Начните заботится о своём питании уже сегодня.
+                            Сканируйте и узнайте, насколько безопасны
+                            продукты, которые вы едите
+                        </p>
 
-                            <div className='flex flex-col gap-5'>
-                                <h2 className='text-pretty md:text-[40px]/11 text-2xl/7 font-bold text-white'>Скачайте и
-                                    проверьте свой первый продукт прямо сейчас</h2>
-                                <p className='text-pretty text-white sm:text-xl/7 text-[15px]/5 font-light'>Начните
-                                    заботится о своём питании уже сегодня. Сканируйте и узнайте, насколько безопасны
-                                    продукты, которые вы едите</p>
-                            </div>
+                        <Image
+                            alt=""
+                            src={imagePhoneMobile}
+                            className="w-full max-h-[70vh] px-12 mt-8 object-contain"
+                        />
 
-                            <div className='relative w-full flex justify-center'>
-                                <Image
-                                    alt=""
-                                    src={imagePhoneMobile}
-                                       className="w-full px-10 block min-[500px]:w-[400px] lg:hidden"/>
-                                <div className='flex gap-4 items-center absolute lg:static bottom-5 w-full'>
-                                    <WhiteButton
-                                        size="lg"
-                                        className="lg:w-60 w-full w-screen flex justify-center items-center shadow-md"
-                                        as={Link}
-                                        color="default"
-                                        variant="solid"
-                                        href={ROUTES.SCANNER}
-                                    >
-                                        Сканировать
-                                    </WhiteButton>
-                                </div>
-                            </div>
-                        </div>
+                        <WhiteButton
+                            size="lg"
+                            as={Link}
+                            href={ROUTES.SCANNER}
+                            className="absolute left-3 right-3 bottom-5"
+                        >
+                            Сканировать
+                        </WhiteButton>
                     </div>
                 </div>
             </div>
