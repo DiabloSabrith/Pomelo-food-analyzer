@@ -56,7 +56,8 @@ export const FAQ: FC = ({}) => {
                 >
                     {QnA.map((item) => (
                         <AccordionItem
-                            className='text-[17px] w-full font-medium hover:cursor-pointer bg-primary-action rounded-2xl px-4'
+                            // py-5 px-6
+                            className='text-[17px] w-full font-medium cursor-pointer bg-foreground-white rounded-2xl'
                             key={item.question}
                             title={item.question}
                             indicator={({ isOpen }) => (
