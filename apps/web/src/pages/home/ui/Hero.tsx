@@ -6,8 +6,6 @@ import { WhiteButton } from "@/shared/ui/buttons";
 import { NextPage } from 'next';
 import Image from "next/image";
 import Link from "next/link";
-import { Button } from "@heroui/button";
-import { Logo } from "@/shared/ui/Logo";
 
 import imageHeroBGPC from '../assets/hero-bg-pc.png'
 import imageHeroIphone from '../assets/hero-phones.png'
@@ -16,50 +14,114 @@ import imageIphone from '../assets/hero-mockup-iphone.png'
 
 export const Hero: NextPage = ({}) => {
     return (
-        <div className="md:p-5 p-0 h-dvh w-screen pb-4">
-            <div className="h-full w-full bg-cover bg-center bg-no-repeat rounded-b-3xl md:rounded-t-3xl" style={{ backgroundImage: `url(${imageHeroBGPC.src})` }}>
-                <div className="container-pc h-full">
+        <>
+            {/* Desktop */}
+            <div className="p-5 h-dvh w-screen pb-4 md:block hidden">
+                {/* Block with green bg */}
+                <div
+                    className="size-full bg-primary-green bg-cover bg-center bg-no-repeat rounded-3xl px-5"
+                    style={{ backgroundImage: `url(${imageHeroBGPC.src})` }}
+                >
+                    {/* Inner container */}
+                    <div className="relative container-pc h-full py-5">
 
-                    <Header />
+                        <Header/>
 
-                    <div className="h-full items-center md:justify-between justify-center md:gap-4 flex relative  md:pb-10 pb-20 xl:px-0 px-6">
-
-                        <Image 
-                            src={imageIphone}
-                            alt="Pomelo - приложение для анализа состава продуктов"
-                            className="absolute z-1 max-w-[500px] px-10 w-full md:hidden"
-                        />
-
-                        <div 
-                            className={twJoin(
-                                "text-white md:w-[60%] w-full gap-4 flex-col absolute md:static flex bottom-19",
-                                "z-2 md:bg-none bg-gradient-to-b from-transparent from-[0%] via-primary-green/100 via-[20%] to-primary-green to-[100%] pb-4 md:pb-0 md:items-center",
-                                "px-3 md:px-0 md:justify-center md:text-left pt-10 md:pt-0 rounded-3xl"
-                            )}
+                        <div
+                            className="h-full flex lg:flex-row md:flex-col-reverse justify-between items-center xl:gap-x-20 gap-x-8 gap-y-10 pt-20 pb-10"
                         >
-                            <div className="flex flex-col p-0.5 gap-4 w-full ">
-                                <p className="2xl:text-sm hidden md:block font-medium">Что такое Pomelo?</p>
-                                <h2 className="text-pretty sm:text-5xl/[1.1] text-3xl/9 font-bold ">Приложение для анализа<br/> состава продуктов по фото</h2>
-                                <p className="sm:text-[22px]/7 text-[17px]/5 mb-3 font-medium">Сфотографируйте состав — и получите<br className="hidden md:block"/> подробный анализ всех ингредиентов!</p>
+                            <div
+                                className="text-white "
+                            >
+                                <p className="text-sm font-medium">
+                                    Что такое Pomelo?
+                                </p>
+
+                                <h2 className="text-pretty lg:text-5xl/[1.1] md:text-4xl/[1.1] text-3xl/9 font-bold my-5">
+                                    Приложение для анализа<br/>
+                                    состава продуктов по фото
+                                </h2>
+
+                                <p className="lg:text-[22px]/[1.2] sm:text-lg/[1.2] text-[17px]/5 mb-3 font-medium">
+                                    Сфотографируйте состав — и получите<br/>
+                                    подробный анализ всех ингредиентов!
+                                </p>
+
                                 <WhiteButton
                                     size="lg"
-                                    className="md:w-80 w-full"
+                                    className="w-[250px] mt-6"
+                                    as={Link}
+                                    color="default"
+                                    href={ROUTES.SCANNER}
+                                >
+                                    Попробовать
+                                </WhiteButton>
+
+                                <p className="text-[15px]/[1.2] mt-4">
+                                    Скоро в App Store и Google Play!<br/>
+                                    А пока попробуйте веб-версию
+                                </p>
+                            </div>
+
+                            <div className="grow">
+                                <Image
+                                    src={imageHeroIphone}
+                                    className="w-full h-full object-contain"
+                                    alt="Pomelo - приложение для анализа состава продуктов"
+                                    priority
+                                />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {/*  Mobile  */}
+            <div className="h-dvh w-screen pb-4 md:hidden block">
+                <div
+                    className="h-full w-full bg-primary-green bg-cover bg-center bg-no-repeat rounded-b-3xl px-3"
+                    style={{ backgroundImage: `url(${imageHeroBGPC.src})` }}
+                >
+                    <div className="container-pc h-full">
+                        <Header/>
+
+                        <div className="relative h-full flex-center overflow-hidden">
+                            <Image
+                                src={imageIphone}
+                                className="absolute w-full max-h-full h-max top-0 object-contain z-0 px-10 pt-25"
+                                alt="Pomelo - приложение для анализа состава продуктов"
+                                priority
+                            />
+
+                            <div
+                                className={twJoin(
+                                    "relative text-white mt-auto",
+                                    "bg-gradient-to-b from-transparent via-primary-green via-[20%] to-primary-green",
+                                    "pt-20 pb-5 rounded-b-3xl z-[]",
+                                )}
+                            >
+                                <h2 className="text-pretty text-3xl/[1.1] font-bold">
+                                    Приложение для анализа состава продуктов по фото
+                                </h2>
+
+                                <p className="text-[17px]/[1.2] font-medium mt-4">
+                                    Сфотографируйте состав — и получите подробный анализ всех ингредиентов!
+                                </p>
+
+                                <WhiteButton
+                                    size="lg"
+                                    className="w-full mt-6"
                                     as={Link}
                                     color="default"
                                     href={ROUTES.SCANNER}
                                 >
                                     Сканировать
                                 </WhiteButton>
-                                <p className="text-[15px]/5 hidden md:block">Скоро в App Store и Google Play!<br/>А пока попробуйте веб-версию </p>
                             </div>
-                        </div>
-
-                        <div className="md:flex md:justify-center md:items-center h-full md:w-[40%] hidden w-full">
-                            <Image src={imageHeroIphone} className="w-full" alt="Pomelo - приложение для анализа состава продуктов" />
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
+        </>
     );
 };
