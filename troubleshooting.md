@@ -24,3 +24,8 @@ certbot renew --nginx
 ```bash
 sudo nano /etc/letsencrypt/renewal/pomelo.colorbit.ru.conf
 ```
+
+### Fix permission denied
+```bash
+sudo chown -R $USER:$USER /home/colorkat/projects 
+```

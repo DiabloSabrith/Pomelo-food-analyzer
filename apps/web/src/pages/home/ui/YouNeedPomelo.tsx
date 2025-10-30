@@ -21,7 +21,7 @@ const items = [
     {
         icon       : <SecurityIcon/>,
         title      : 'Безопасность',
-        description: <>ПонятнаяМгновенные предупреждения для аллергиков</>
+        description: <>Мгновенные предупреждения для аллергиков </>
     },
     {
         icon       : <EditIcon/>,
@@ -48,7 +48,7 @@ const Item: FC<{ item: { icon: ReactNode, title: string, description: ReactNode 
 
 export const YouNeedPomelo: NextPage = ({}) => {
     return (
-        <div className="md:px-5 px-3 md:h-[710px] md:mt-25 mt-16">
+        <div className="md:px-5 px-3 md:mt-25 mt-16">
             <div className="container-pc flex justify-between items-center h-full">
                 <div className="flex flex-col w-full items-center lg:items-start">
 

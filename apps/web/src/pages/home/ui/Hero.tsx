@@ -1,25 +1,28 @@
-import { twJoin } from "tailwind-merge";
-import { Header } from "./components/Header";
-import { ROUTES } from "@/shared/consts";
-import { WhiteButton } from "@/shared/ui/buttons";
+import { CtaButton } from "@/pages/home/ui/components/CtaButton";
 
 import { NextPage } from 'next';
+import Head from "next/head";
 import Image from "next/image";
-import Link from "next/link";
+import { twJoin } from "tailwind-merge";
 
 import imageGreenBg from '../assets/green-bg.png'
-import imageHeroPhonesDesktop from '../assets/hero-phones-desktop.png'
 import imagePhoneMobile from '../assets/hero-phone-mobile.png'
-
+import imageHeroPhonesDesktop from '../assets/hero-phones-desktop.png'
+import { Header } from "./components/Header";
 
 export const Hero: NextPage = ({}) => {
     return (
         <>
+            <Head>
+                <link rel="preload" as="image" href={imageGreenBg.src} />
+            </Head>
+
             {/* Desktop */}
             <div className="p-5 h-dvh w-screen pb-4 md:block hidden">
                 {/* Block with green bg */}
                 <div
-                    className="size-full bg-primary-green bg-cover bg-center bg-no-repeat rounded-3xl px-5"
+                    className="size-full bg-primary-green bg-cover bg-center bg-no-repeat rounded-3xl px-5 shadow-lg"
+                    // TODO: переделать на img, тк через css картинка загружается без приоритета и появляется на странице спустя время
                     style={{ backgroundImage: `url(${imageGreenBg.src})` }}
                 >
                     {/* Inner container */}
@@ -28,10 +31,10 @@ export const Hero: NextPage = ({}) => {
                         <Header/>
 
                         <div
-                            className="h-full flex lg:flex-row md:flex-col-reverse justify-between items-center xl:gap-x-20 gap-x-8 gap-y-10 pt-20 pb-10"
+                            className="h-full flex xl:flex-row flex-col-reverse justify-between items-center xl:gap-x-20 gap-x-8 gap-y-10 pt-20 pb-10"
                         >
                             <div
-                                className="text-white "
+                                className="text-white"
                             >
                                 <p className="text-sm font-medium">
                                     Что такое Pomelo?
@@ -42,20 +45,14 @@ export const Hero: NextPage = ({}) => {
                                     состава продуктов по фото
                                 </h2>
 
-                                <p className="lg:text-[22px]/[1.2] sm:text-lg/[1.2] text-[17px]/5 mb-3 font-medium">
+                                <p className="lg:text-[22px]/[1.2] sm:text-lg/[1.2] text-[17px]/5 mb-6 font-medium">
                                     Сфотографируйте состав — и получите<br/>
                                     подробный анализ всех ингредиентов!
                                 </p>
 
-                                <WhiteButton
-                                    size="lg"
-                                    className="w-[250px] mt-6"
-                                    as={Link}
-                                    color="default"
-                                    href={ROUTES.SCANNER}
-                                >
-                                    Попробовать
-                                </WhiteButton>
+                                <div className="w-[250px] mt-6">
+                                    <CtaButton />
+                                </div>
 
                                 <p className="text-[15px]/[1.2] mt-4">
                                     Скоро в App Store и Google Play!<br/>
@@ -79,7 +76,7 @@ export const Hero: NextPage = ({}) => {
             {/*  Mobile  */}
             <div className="h-dvh w-screen pb-4 md:hidden block">
                 <div
-                    className="h-full w-full bg-primary-green bg-cover bg-center bg-no-repeat rounded-b-3xl px-3"
+                    className="h-full w-full bg-primary-green bg-cover bg-center bg-no-repeat rounded-b-3xl px-3 shadow-lg"
                     style={{ backgroundImage: `url(${imageGreenBg.src})` }}
                 >
                     <div className="container-pc h-full">
@@ -108,15 +105,9 @@ export const Hero: NextPage = ({}) => {
                                     Сфотографируйте состав — и получите подробный анализ всех ингредиентов!
                                 </p>
 
-                                <WhiteButton
-                                    size="lg"
-                                    className="w-full mt-6"
-                                    as={Link}
-                                    color="default"
-                                    href={ROUTES.SCANNER}
-                                >
-                                    Сканировать
-                                </WhiteButton>
+                                <div className="w-full mt-6">
+                                    <CtaButton />
+                                </div>
                             </div>
                         </div>
                     </div>

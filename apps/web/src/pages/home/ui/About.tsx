@@ -36,7 +36,7 @@ const AboutItem: FC<{item: {title: string, description: ReactNode}}> = ({ item: 
 export const About: NextPage = ({}) => {
     return (
         <div className="md:px-5 px-3 md:mt-30 mt-16">
-            <div className="container-pc flex justify-between items-center lg:gap-20 md:gap-5 gap-0">
+            <div className="container-pc flex justify-between items-center xl:gap-20 lg:gap-8 md:gap-5 gap-0">
                 <div className="hidden md:block w-full h-full">
                     <Image alt="" src={imageAboutPhone} className="h-full object-contain" />
                 </div>
@@ -49,7 +49,7 @@ export const About: NextPage = ({}) => {
                         и получите детальный анализ
                     </Title>
 
-                    <p className='text-subtitle-black text-lg/[1.2] mt-5'>
+                    <p className='text-subtitle-black text-lg/[1.2] mt-5 max-w-[517px]'>
                         Pomelo выявляет опасные Е-добавки, сахар, консерванты, красители и аллергены
                         и помогает понять, насколько продукт безопасен для вашего здоровья
                     </p>
