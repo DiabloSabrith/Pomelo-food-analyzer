@@ -1,16 +1,11 @@
-
-import DocumentIcon from "@/pages/home/assets/icons/DocIcon.svg";
-import GraphIcon from "@/pages/home/assets/icons/GraphIcon.svg";
-import AiAnalysisIcon from "@/pages/home/assets/icons/InputIcon.svg";
-import WarningIcon from "@/pages/home/assets/icons/WarningIcon.svg";
 import { Suptitle } from "@/pages/home/ui/components/Suptitle";
 import { Title } from "@/pages/home/ui/components/Title";
 import { NextPage } from 'next';
 import Image from 'next/image';
-import React, { ReactNode } from "react";
+import React, { FC, ReactNode } from "react";
 
-import image2iphones from '../assets/info-mockup-2.png'
-import image1iphone from '../assets/info-mockup.png'
+import imagePhonesDesktop from '../assets/you-need-pomelo-phones-desktop.png';
+import imagePhoneMobile from '../assets/you-need-pomelo-phone-mobile.png';
 
 import DocumentSearchIcon from '../assets/icons/DocSearchIcon.svg';
 import SecurityIcon from '../assets/icons/SecurityIcon.svg';
@@ -19,23 +14,29 @@ import EditIcon from '../assets/icons/EditIcon.svg';
 
 const items = [
     {
-        icon: <DocumentSearchIcon/>,
-        title: 'Прозрачность',
+        icon       : <DocumentSearchIcon/>,
+        title      : 'Прозрачность',
         description: <>Информация, которую маркетинг скрывает</>
     },
     {
-        icon: <SecurityIcon/>,
-        title: 'Безопасность',
+        icon       : <SecurityIcon/>,
+        title      : 'Безопасность',
         description: <>ПонятнаяМгновенные предупреждения для аллергиков</>
     },
     {
-        icon: <EditIcon/>,
-        title: 'Осознанность',
+        icon       : <EditIcon/>,
+        title      : 'Осознанность',
         description: <>Понятные цифры и рекомендации<br/> для повседневных решений</>
     },
 ];
 
-const Item: FC<{item: {icon: ReactNode, title: string, description: ReactNode}}> = ({ item: { icon, title, description } }) => (
+const Item: FC<{ item: { icon: ReactNode, title: string, description: ReactNode } }> = ({
+    item: {
+        icon,
+        title,
+        description
+    }
+}) => (
     <li className='flex gap-4'>
         {icon}
         <div>
@@ -59,20 +60,22 @@ export const YouNeedPomelo: NextPage = ({}) => {
 
                     <p className='text-subtitle-black text-lg/[1.2] w-full mt-5 text-pretty'>
                         70% продуктов содержат добавки, влияющие на здоровье.
-                        Наш сканер помогает осознанно выбирать — без сложных <br className="md:inline hidden"/> терминов и скрытых ингредиентов
+                        Наш сканер помогает осознанно выбирать — без сложных <br className="md:inline hidden"/> терминов
+                        и скрытых ингредиентов
                     </p>
 
-                    <Image alt="" src={image1iphone} className="max-[550px]:w-full max-[800px]:w-2/3 max-[1000px]:w-1/2  lg:hidden block"  />
+                    <Image alt="" src={imagePhoneMobile}
+                           className="max-[550px]:w-full max-[800px]:w-2/3 max-[1000px]:w-1/2  lg:hidden block"/>
 
                     <ul className='flex flex-col gap-6 w-full lg:mt-10 mt-0'>
                         {items.map(item => (
-                            <Item item={item} key={item.title} />
+                            <Item item={item} key={item.title}/>
                         ))}
                     </ul>
                 </div>
 
                 <div className="hidden lg:block h-full w-full">
-                    <Image alt="" src={image2iphones} className="h-full object-contain" />
+                    <Image alt="" src={imagePhonesDesktop} className="h-full object-contain"/>
                 </div>
             </div>
         </div>

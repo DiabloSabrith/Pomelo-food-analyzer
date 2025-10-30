@@ -3,10 +3,10 @@ import { WhiteButton } from "@/shared/ui/buttons";
 import { NextPage } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import iphone from '../assets/dn-one-iphone-mockup-without-bottom.png'
 
-import iphones from '../assets/dn-two-iphones-without-bottom.png'
-import imageHeroBGPC from '../assets/hero-bg-pc.png'
+import imagePhoneMobile from '../assets/download-phone-mobile.png';
+import imagePhonesDesktop from '../assets/download-phones-desktop.png';
+import imageGreenBg from '../assets/green-bg.png';
 
 export const DownloadNow: NextPage = ({}) => {
     return (
@@ -14,7 +14,7 @@ export const DownloadNow: NextPage = ({}) => {
             {/*  Desktop  */}
             <div
                 className="md:block hidden mx-5 px-5 bg-cover bg-center bg-no-repeat rounded-3xl mt-30"
-                style={{ backgroundImage: `url(${imageHeroBGPC.src})` }}
+                style={{ backgroundImage: `url(${imageGreenBg.src})` }}
             >
                 <div className="relative container-pc flex lg:flex-row flex-col items-center justify-between lg:gap-15">
                     <div
@@ -52,7 +52,7 @@ export const DownloadNow: NextPage = ({}) => {
                     <div className="h-full mt-auto">
                         <Image
                             alt=""
-                            src={iphones}
+                            src={imagePhonesDesktop}
                             className="object-contain h-full"
                             style={{ filter: "drop-shadow(0px 0px 40px rgba(0, 0, 0, 0.25))" }}
                         />
@@ -64,7 +64,7 @@ export const DownloadNow: NextPage = ({}) => {
             {/*  Mobile  */}
             <div className='md:hidden block md:px-4 px-0 md:h-auto min-h-dvh lg:min-h-auto mt-30'>
                 <div className="bg-cover min-h-dvh lg:min-h-full h-full bg-center bg-no-repeat px-4 rounded-3xl"
-                     style={{ backgroundImage: `url(${imageHeroBGPC.src})` }}>
+                     style={{ backgroundImage: `url(${imageGreenBg.src})` }}>
                     <div className='container-pc min-h-dvh lg:min-h-full h-full flex gap-8'>
 
                         <div
@@ -79,7 +79,7 @@ export const DownloadNow: NextPage = ({}) => {
                             </div>
 
                             <div className='relative w-full flex justify-center'>
-                                <Image alt="" src={iphone}
+                                <Image alt="" src={imagePhoneMobile}
                                        className="w-full px-10 block min-[500px]:w-[400px] lg:hidden"/>
                                 <div className='flex gap-4 items-center absolute lg:static bottom-5 w-full'>
                                     <WhiteButton
@@ -100,7 +100,7 @@ export const DownloadNow: NextPage = ({}) => {
 
                         <div className='w-[60%] justify-end flex-col lg:flex hidden'>
                             <div></div>
-                            <Image alt="" src={iphones} className="w-full"
+                            <Image alt="" src={imagePhonesDesktop} className="w-full"
                                    style={{ filter: "drop-shadow(0px 0px 40px rgba(0, 0, 0, 0.25))" }}/>
                         </div>
                     </div>
