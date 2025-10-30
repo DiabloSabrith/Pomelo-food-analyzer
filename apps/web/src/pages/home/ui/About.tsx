@@ -2,11 +2,11 @@
 import { Suptitle } from "@/pages/home/ui/components/Suptitle";
 import { Title } from "@/pages/home/ui/components/Title";
 import { NextPage } from 'next';
-import React, { ReactNode } from "react";
+import React, { FC, ReactNode } from "react";
 import Image from 'next/image';
 import { FaCircle } from "react-icons/fa6";
 
-import image from '../assets/info-mockup.png';
+import imageAboutPhone from '../assets/about-phone.png';
 
 const aboutItems = [
     {
@@ -38,7 +38,7 @@ export const About: NextPage = ({}) => {
         <div className="md:px-5 mt-30">
             <div className="container-pc flex justify-between items-center lg:gap-20 md:gap-5 gap-0">
                 <div className="hidden md:block w-full h-full">
-                    <Image alt="" src={image} className="h-full object-contain" />
+                    <Image alt="" src={imageAboutPhone} className="h-full object-contain" />
                 </div>
 
                 <div className='flex flex-col items-center md:items-start w-full lg:min-w-[600px]'>
@@ -54,7 +54,7 @@ export const About: NextPage = ({}) => {
                         и помогает понять, насколько продукт безопасен для вашего здоровья
                     </p>
 
-                    <Image alt="" src={image} className="max-[600px]:w-2/3 max-[500px]:w-full md:hidden block"  />
+                    <Image alt="" src={imageAboutPhone} className="max-[600px]:w-2/3 max-[500px]:w-full md:hidden block"  />
 
                     <ul className="flex flex-col gap-2 mt-8">
                         {aboutItems.map(aboutItem => (

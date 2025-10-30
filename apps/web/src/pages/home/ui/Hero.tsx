@@ -7,9 +7,9 @@ import { NextPage } from 'next';
 import Image from "next/image";
 import Link from "next/link";
 
-import imageHeroBGPC from '../assets/hero-bg-pc.png'
-import imageHeroIphone from '../assets/hero-phones.png'
-import imageIphone from '../assets/hero-mockup-iphone.png'
+import imageGreenBg from '../assets/green-bg.png'
+import imageHeroPhonesDesktop from '../assets/hero-phones-desktop.png'
+import imagePhoneMobile from '../assets/hero-phone-mobile.png'
 
 
 export const Hero: NextPage = ({}) => {
@@ -20,7 +20,7 @@ export const Hero: NextPage = ({}) => {
                 {/* Block with green bg */}
                 <div
                     className="size-full bg-primary-green bg-cover bg-center bg-no-repeat rounded-3xl px-5"
-                    style={{ backgroundImage: `url(${imageHeroBGPC.src})` }}
+                    style={{ backgroundImage: `url(${imageGreenBg.src})` }}
                 >
                     {/* Inner container */}
                     <div className="relative container-pc h-full py-5">
@@ -65,7 +65,7 @@ export const Hero: NextPage = ({}) => {
 
                             <div className="grow">
                                 <Image
-                                    src={imageHeroIphone}
+                                    src={imageHeroPhonesDesktop}
                                     className="w-full h-full object-contain"
                                     alt="Pomelo - приложение для анализа состава продуктов"
                                     priority
@@ -80,14 +80,14 @@ export const Hero: NextPage = ({}) => {
             <div className="h-dvh w-screen pb-4 md:hidden block">
                 <div
                     className="h-full w-full bg-primary-green bg-cover bg-center bg-no-repeat rounded-b-3xl px-3"
-                    style={{ backgroundImage: `url(${imageHeroBGPC.src})` }}
+                    style={{ backgroundImage: `url(${imageGreenBg.src})` }}
                 >
                     <div className="container-pc h-full">
                         <Header/>
 
                         <div className="relative h-full flex-center overflow-hidden">
                             <Image
-                                src={imageIphone}
+                                src={imagePhoneMobile}
                                 className="absolute w-full max-h-full h-max top-0 object-contain z-0 px-10 pt-25"
                                 alt="Pomelo - приложение для анализа состава продуктов"
                                 priority
