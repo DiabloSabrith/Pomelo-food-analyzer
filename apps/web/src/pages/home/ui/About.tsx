@@ -35,7 +35,7 @@ const AboutItem: FC<{item: {title: string, description: ReactNode}}> = ({ item: 
 
 export const About: NextPage = ({}) => {
     return (
-        <div className="md:px-5 mt-30">
+        <div className="md:px-5 px-3 md:mt-30 mt-16">
             <div className="container-pc flex justify-between items-center lg:gap-20 md:gap-5 gap-0">
                 <div className="hidden md:block w-full h-full">
                     <Image alt="" src={imageAboutPhone} className="h-full object-contain" />
@@ -54,7 +54,11 @@ export const About: NextPage = ({}) => {
                         и помогает понять, насколько продукт безопасен для вашего здоровья
                     </p>
 
-                    <Image alt="" src={imageAboutPhone} className="max-[600px]:w-2/3 max-[500px]:w-full md:hidden block"  />
+                    <Image
+                        alt=""
+                        src={imageAboutPhone}
+                        className="w-fulll md:hidden block object-contain px-2 my-13"
+                    />
 
                     <ul className="flex flex-col gap-2 mt-8">
                         {aboutItems.map(aboutItem => (

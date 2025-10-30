@@ -48,7 +48,7 @@ const Item: FC<{ item: { icon: ReactNode, title: string, description: ReactNode 
 
 export const YouNeedPomelo: NextPage = ({}) => {
     return (
-        <div className="md:px-5 md:h-[710px] mt-25">
+        <div className="md:px-5 px-3 md:h-[710px] md:mt-25 mt-16">
             <div className="container-pc flex justify-between items-center h-full">
                 <div className="flex flex-col w-full items-center lg:items-start pb-20">
 
@@ -64,16 +64,21 @@ export const YouNeedPomelo: NextPage = ({}) => {
                         и скрытых ингредиентов
                     </p>
 
-                    <Image alt="" src={imagePhoneMobile}
-                           className="max-[550px]:w-full max-[800px]:w-2/3 max-[1000px]:w-1/2  lg:hidden block"/>
+                    {/* Mobile */}
+                    <Image
+                        alt=""
+                        src={imagePhoneMobile}
+                        className="lg:hidden block mt-12 object-contain h-full px-5"
+                    />
 
-                    <ul className='flex flex-col gap-6 w-full lg:mt-10 mt-0'>
+                    <ul className='flex flex-col gap-6 w-full lg:mt-10 mt-15'>
                         {items.map(item => (
                             <Item item={item} key={item.title}/>
                         ))}
                     </ul>
                 </div>
 
+                {/* Desktop */}
                 <div className="hidden lg:block h-full w-full">
                     <Image alt="" src={imagePhonesDesktop} className="h-full object-contain"/>
                 </div>

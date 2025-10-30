@@ -60,11 +60,12 @@ export const DownloadNow: NextPage = ({}) => {
                 </div>
             </div>
 
-            {/* TODO */}
             {/*  Mobile  */}
-            <div className='md:hidden block md:px-4 px-0 md:h-auto min-h-dvh lg:min-h-auto mt-30'>
-                <div className="bg-cover min-h-dvh lg:min-h-full h-full bg-center bg-no-repeat px-4 rounded-3xl"
-                     style={{ backgroundImage: `url(${imageGreenBg.src})` }}>
+            <div className='md:hidden block px-0 mt-16'>
+                <div
+                    className="bg-cover bg-center bg-no-repeat px-3 rounded-3xl"
+                    style={{ backgroundImage: `url(${imageGreenBg.src})` }}
+                >
                     <div className='container-pc min-h-dvh lg:min-h-full h-full flex gap-8'>
 
                         <div
@@ -79,7 +80,9 @@ export const DownloadNow: NextPage = ({}) => {
                             </div>
 
                             <div className='relative w-full flex justify-center'>
-                                <Image alt="" src={imagePhoneMobile}
+                                <Image
+                                    alt=""
+                                    src={imagePhoneMobile}
                                        className="w-full px-10 block min-[500px]:w-[400px] lg:hidden"/>
                                 <div className='flex gap-4 items-center absolute lg:static bottom-5 w-full'>
                                     <WhiteButton
@@ -92,16 +95,8 @@ export const DownloadNow: NextPage = ({}) => {
                                     >
                                         Сканировать
                                     </WhiteButton>
-                                    <p className='text-white text-[15px]/5 lg:block hidden'>Скоро на App Store и Google
-                                        Play,<br/> а пока попробуйте веб-версию </p>
                                 </div>
                             </div>
-                        </div>
-
-                        <div className='w-[60%] justify-end flex-col lg:flex hidden'>
-                            <div></div>
-                            <Image alt="" src={imagePhonesDesktop} className="w-full"
-                                   style={{ filter: "drop-shadow(0px 0px 40px rgba(0, 0, 0, 0.25))" }}/>
                         </div>
                     </div>
                 </div>
