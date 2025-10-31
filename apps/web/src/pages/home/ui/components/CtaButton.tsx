@@ -1,10 +1,9 @@
 'use client';
 
 import AppQrCode from "@/pages/home/assets/app-qr-code.svg";
-import { OpenOnPhoneButton } from "@/pages/home/ui/components/OpenOnPhoneButton";
-import { ROUTES } from "@/shared/consts";
+import { ROUTES, siteUrl } from "@/shared/consts";
 import { checkIsMobile } from "@/shared/lib/adaptability";
-import { WhiteButton } from "@/shared/ui/buttons";
+import { GreenButton, WhiteButton } from "@/shared/ui/buttons";
 import { Button } from "@heroui/button";
 import { Card, CardBody } from "@heroui/card";
 import { Modal, ModalContent } from "@heroui/modal";
@@ -47,27 +46,32 @@ export const CtaButton: FC = () => {
             {/*  Modal with QR  */}
             <Modal size="md"  isOpen={isOpen} onClose={onClose}>
                 <ModalContent className="rounded-3xl w-max">
-                    <Card className="w-full h-full p-2">
-                        <CardBody className="flex items-center leading-6">
-                            <h4 className="text-3xl font-nunito text-primary-green text-center font-extrabold">
+                    <Card className="w-full h-full pt-5 pb-5 px-5">
+                        <CardBody className="flex items-center leading-6 p-0">
+                            <h4 className="text-4xl font-onest text-title-black text-center font-extrabold">
                                 Pomelo на телефоне
                             </h4>
 
-                            <AppQrCode className="size-80"/>
+                            <AppQrCode className="size-80 mt-5"/>
 
-                            <p className="text-subtitle-black mt-2 text-center leading-snug text-pretty">
-                                Отсканируйте QR-код, чтобы открыть приложение на телефоне, так им будет удобнее
-                                пользоваться
+                            <p className="text-sm text-muted mt-1 text-center">
+                                {siteUrl}
+                            </p>
+
+                            <p className="text-subtitle-black mt-5 text-center leading-snug text-pretty font-medium">
+                                Отсканируйте QR-код, чтобы открыть приложение на телефоне,
+                                так им будет удобнее пользоваться
                             </p>
                         </CardBody>
 
-                        <Button
-                            className="relative mt-2 rounded-2xl bg-primary-green text-white shadow-sm"
+                        <GreenButton
+                            className="relative mt-7 shadow-sm"
+                            size="lg"
                             href={ROUTES.SCANNER}
                             as={Link}
                         >
                             Открыть здесь
-                        </Button>
+                        </GreenButton>
                     </Card>
                 </ModalContent>
             </Modal>

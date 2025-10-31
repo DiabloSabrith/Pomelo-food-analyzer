@@ -1,6 +1,7 @@
 import 'reflect-metadata'; // polifill
 
 import { AppProvider } from "@/app/_/providers/AppProvider";
+import { siteUrl } from "@/shared/consts";
 import { initializeMobx } from "@/shared/lib/mobx";
 import JsonLd from "@/shared/seo/JsonLD";
 import { YandexMetrikaLoader } from "@/shared/yandex-metrika";
@@ -32,7 +33,6 @@ const onest = Onest({
     subsets : ["latin", "cyrillic"],
 });
 
-const siteUrl = process.env.WEB_URL || 'https://pomelo.colorbit.ru';
 export const metadata: Metadata = {
     title      : {
         template: '%s | Pomelo - анализ состава продуктов',

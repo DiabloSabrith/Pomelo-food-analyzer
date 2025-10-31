@@ -1,7 +1,6 @@
 import { CtaButton } from "@/pages/home/ui/components/CtaButton";
 
 import { NextPage } from 'next';
-import Head from "next/head";
 import Image from "next/image";
 import { twJoin } from "tailwind-merge";
 
@@ -13,10 +12,6 @@ import { Header } from "./components/Header";
 export const Hero: NextPage = ({}) => {
     return (
         <>
-            <Head>
-                <link rel="preload" as="image" href={imageGreenBg.src} />
-            </Head>
-
             {/* Desktop */}
             <div className="p-5 h-dvh w-screen pb-4 md:block hidden">
                 {/* Block with green bg */}
