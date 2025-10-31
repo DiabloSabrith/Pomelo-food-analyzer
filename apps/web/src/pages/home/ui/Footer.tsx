@@ -11,15 +11,15 @@ import { FaHeadset } from "react-icons/fa6";
 
 import imageFooter from '../assets/footer-bg.png'
 
-const CircleLink: FC<{Icon: ReactNode, href: string}> = ({Icon, href}) => (
-    <Link
-        href={href}
-        target="_blank"
-        className="bg-primary-green rounded-full p-2 size-8 hover:bg-primary-green/80 flex-center"
-    >
-        <Icon className="size-5"/>
-    </Link>
-);
+// const CircleLink: FC<{Icon: ReactNode, href: string}> = ({Icon, href}) => (
+//     <Link
+//         href={href}
+//         target="_blank"
+//         className="bg-primary-green rounded-full p-2 size-8 hover:bg-primary-green/80 flex-center"
+//     >
+//         <Icon className="size-5"/>
+//     </Link>
+// );
 
 export const Footer: FC = ({}) => {
     return (
