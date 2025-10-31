@@ -6,7 +6,7 @@ import React, { FC, PropsWithChildren, ReactNode } from 'react';
 
 import warningIcon from './warning.png';
 
-// discriminated union
+// Discriminated union
 type BaseProps = {
     icon?: ReactNode;
     title: string;
@@ -24,9 +24,9 @@ type WithMessage = BaseProps & {
     children?: never;
 };
 
-type ErrorModalProps = WithChildren | WithMessage;
+type ErrorCardProps = WithChildren | WithMessage;
 
-export const ErrorCard: FC<ErrorModalProps> = ({
+export const ErrorCard: FC<ErrorCardProps> = ({
     children,
     icon,
     title,

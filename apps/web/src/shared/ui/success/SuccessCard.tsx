@@ -6,7 +6,7 @@ import React, { FC, PropsWithChildren, ReactNode } from 'react';
 
 import successIcon from './success.png';
 
-// discriminated union
+// Discriminated union
 type BaseProps = {
     icon?: ReactNode;
     title: string;
@@ -24,9 +24,9 @@ type WithMessage = BaseProps & {
     children?: never;
 };
 
-type SuccessModalProps = WithChildren | WithMessage;
+type SuccessCardProps = WithChildren | WithMessage;
 
-export const SuccessCard: FC<SuccessModalProps> = ({
+export const SuccessCard: FC<SuccessCardProps> = ({
     children,
     title,
     message,
