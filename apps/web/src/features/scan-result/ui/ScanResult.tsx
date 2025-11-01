@@ -55,7 +55,7 @@ export const ScanResult: FC<ScanResultProps> = memo(({
             <Drawer.Portal>
                 <Drawer.Overlay className="fixed inset-0 bg-black/40 z-30 transition-all"/>
                 <Drawer.Content
-                    className="fixed flex flex-col bg-white/80 backdrop-blur-xl rounded-t-4xl overflow-hidden bottom-0 left-0 right-0 h-full max-h-[97%] mx-[-1px] z-30"
+                    className="container-mobile fixed flex flex-col bg-white/80 backdrop-blur-xl rounded-t-4xl overflow-hidden bottom-0 left-0 right-0 h-full max-h-[97%] mx-[-1px] z-30"
                 >
                     {/* Handle for dragging */}
                     <div

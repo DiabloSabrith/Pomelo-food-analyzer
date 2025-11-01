@@ -53,7 +53,7 @@ export const BuySubscriptionButton: FC = observer(() => {
         <>
             <Button
                 size="lg"
-                className="w-full bg-gradient-to-r from-green-400 to-emerald-500 text-black font-semibold text-base shadow-[0_0_25px_rgba(0,255,150,0.25)]"
+                className="w-full max-w-sm mx-auto bg-gradient-to-r from-green-400 to-emerald-500 text-black font-semibold text-base shadow-[0_0_25px_rgba(0,255,150,0.25)]"
                 disabled={!!subscription}
                 onPress={handleClick}
                 isLoading={isPending || isSubscriptionPending}

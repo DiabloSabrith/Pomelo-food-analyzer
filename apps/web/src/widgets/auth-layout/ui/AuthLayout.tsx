@@ -20,7 +20,7 @@ export const AuthLayout = ({
 
     return (
         <div className={twJoin(
-            "bg-white flex flex-col pt-24 h-screen"
+            "flex flex-col pt-24 h-screen"
         )}>
             <div className="absolute top-0 left-0 w-full h-screen bg-gradient-to-br from-primary-green via-emerald-500 to-background-lightgreen">
                 <Image
@@ -37,7 +37,7 @@ export const AuthLayout = ({
             <div className="flex-1"></div>
             
             <div className={twJoin(
-                "px-6 pt-8 pb-28 bg-white rounded-t-4xl relative z-10 shadow-2xl",
+                "px-6 pt-8 pb-10 bg-white rounded-t-4xl relative z-10 shadow-2xl container-mobile",
                 isScrollable && "overflow-y-scroll"
             )}>
                 <div className="w-full max-w-md mx-auto">

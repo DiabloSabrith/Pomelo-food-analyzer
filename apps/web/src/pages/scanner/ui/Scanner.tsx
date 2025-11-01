@@ -108,7 +108,7 @@ export const Scanner: FC = observer(() => {
                 />
 
                 {/* Buttons */}
-                <div className="fixed left-4 right-4 bottom-25 flex justify-around z-10 pointer-events-none">
+                <div className="fixed left-4 right-4 bottom-25 flex justify-around z-10 pointer-events-none container-navigation">
                     <SelectPhotoFromGallery />
 
                     <div className="w-16"/>

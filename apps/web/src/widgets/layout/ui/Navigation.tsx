@@ -1,4 +1,5 @@
 'use client';
+import { ROUTES } from "@/shared/consts";
 import { navItems } from "@/widgets/layout/model";
 import { LiquidEffect } from "@/widgets/layout/ui/LiquidEffect";
 import Link from "next/link";
@@ -7,6 +8,13 @@ import { useEffect, useState } from "react";
 import { twJoin } from "tailwind-merge";
 
 import './Navigation.scss';
+
+const ROUTES_WITHOUT_NAVIGATION = [
+    ROUTES.AUTH_REGISTER,
+    ROUTES.AUTH_LOGIN,
+    ROUTES.AUTH_TERMS,
+    ROUTES.SUBSCRIPTION,
+];
 
 export const getActiveIndex = (pathname: string | null) => {
     const index = navItems.findIndex((item) => item.link == pathname);
@@ -23,9 +31,13 @@ export function Navigation() {
         setActive(getActiveIndex(pathname));
     }, [pathname]);
 
+    // Hive navigation on specific routes
+    const shouldHide = ROUTES_WITHOUT_NAVIGATION.some(route => pathname?.startsWith(route));
+    if (shouldHide) return null;
+
     return (
         <nav className={twJoin(
-            "bottom-navigation h-[70px]",
+            "bottom-navigation h-[70px] container-navigation",
             "fixed bottom-3 left-3 right-3 bg-white",
             "rounded-3xl shadow-2xl/80 drop-shadow-2xl",
         )}>

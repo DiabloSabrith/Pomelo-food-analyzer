@@ -8,7 +8,7 @@ export const Header: FC = () => {
 
     return (
         <header className={twJoin(
-            "fixed top-3 left-3 right-3 h-18",
+            "fixed top-3 left-3 right-3 h-18 container-mobile",
             "bg-white shadow-medium rounded-3xl",
             "flex items-center",
             "px-2"
