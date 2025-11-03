@@ -1,1 +1,2 @@
-export {checkIsMobile} from './check-is-mobile';
+export {getDeviceInfo} from './get-device-info';
+export {useDeviceInfo} from './use-device-info';

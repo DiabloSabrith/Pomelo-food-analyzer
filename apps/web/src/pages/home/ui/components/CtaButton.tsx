@@ -2,9 +2,8 @@
 
 import AppQrCode from "@/pages/home/assets/app-qr-code.svg";
 import { ROUTES, siteUrl } from "@/shared/consts";
-import { checkIsMobile } from "@/shared/lib/adaptability";
+import { useDeviceInfo } from "@/shared/lib/adaptability";
 import { GreenButton, WhiteButton } from "@/shared/ui/buttons";
-import { Button } from "@heroui/button";
 import { Card, CardBody } from "@heroui/card";
 import { Modal, ModalContent } from "@heroui/modal";
 import { useDisclosure } from "@heroui/react";
@@ -12,12 +11,8 @@ import Link from "next/link";
 import React, { FC, useEffect, useState } from 'react';
 
 export const CtaButton: FC = () => {
-    const [isMobile, setIsMobile] = useState(true);
+    const {isMobile} = useDeviceInfo();
     const { isOpen, onOpen, onClose } = useDisclosure();
-
-    useEffect(() => {
-        setIsMobile(checkIsMobile());
-    }, []);
 
     // Mobile button (Link to scanner)
     if (isMobile) return (

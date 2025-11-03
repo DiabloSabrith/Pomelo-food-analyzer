@@ -10,6 +10,7 @@ import { twJoin } from "tailwind-merge";
 import './Navigation.scss';
 
 const ROUTES_WITHOUT_NAVIGATION = [
+    ROUTES.HOME,
     ROUTES.AUTH_REGISTER,
     ROUTES.AUTH_LOGIN,
     ROUTES.AUTH_TERMS,
@@ -32,7 +33,7 @@ export function Navigation() {
     }, [pathname]);
 
     // Hive navigation on specific routes
-    const shouldHide = ROUTES_WITHOUT_NAVIGATION.some(route => pathname?.startsWith(route));
+    const shouldHide = ROUTES_WITHOUT_NAVIGATION.some(route => pathname === route);
     if (shouldHide) return null;
 
     return (
