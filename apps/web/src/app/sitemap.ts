@@ -1,85 +1,87 @@
-import { ROUTES } from "@/shared/consts";
+import { ROUTES, siteUrl } from "@/shared/consts";
 import { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-    const baseUrl = "https://pomelo.colorbit.ru";
+    const buildDate = process.env.BUILD_DATE
+        ? new Date(process.env.BUILD_DATE)
+        : new Date();
 
     return [
         {
-            url: `${baseUrl}${ROUTES.HOME}`,
-            lastModified: new Date(),
+            url: `${siteUrl}${ROUTES.HOME}`,
+            lastModified: buildDate,
             changeFrequency: "weekly",
             priority: 1.0,
         },
         {
-            url: `${baseUrl}${ROUTES.MENU}`,
-            lastModified: new Date(),
+            url: `${siteUrl}${ROUTES.MENU}`,
+            lastModified: buildDate,
             changeFrequency: "monthly",
             priority: 0.9,
         },
         {
-            url: `${baseUrl}${ROUTES.AUTH_LOGIN}`,
-            lastModified: new Date(),
+            url: `${siteUrl}${ROUTES.AUTH_LOGIN}`,
+            lastModified: buildDate,
             changeFrequency: "monthly",
             priority: 0.1,
         },
         {
-            url: `${baseUrl}${ROUTES.AUTH_REGISTER}`,
-            lastModified: new Date(),
+            url: `${siteUrl}${ROUTES.AUTH_REGISTER}`,
+            lastModified: buildDate,
             changeFrequency: "monthly",
             priority: 0.1,
         },
         {
-            url: `${baseUrl}${ROUTES.AUTH_RESET_PASSWORD}`,
-            lastModified: new Date(),
+            url: `${siteUrl}${ROUTES.AUTH_RESET_PASSWORD}`,
+            lastModified: buildDate,
             changeFrequency: "monthly",
             priority: 0.1,
         },
         {
-            url: `${baseUrl}${ROUTES.AUTH_TERMS}`,
-            lastModified: new Date(),
+            url: `${siteUrl}${ROUTES.AUTH_TERMS}`,
+            lastModified: buildDate,
             changeFrequency: "monthly",
             priority: 0.2,
         },
         {
-            url: `${baseUrl}${ROUTES.DIET}`,
-            lastModified: new Date(),
+            url: `${siteUrl}${ROUTES.DIET}`,
+            lastModified: buildDate,
             changeFrequency: "monthly",
             priority: 0.8,
         },
         {
-            url: `${baseUrl}${ROUTES.GLOSSARY}`,
-            lastModified: new Date(),
+            url: `${siteUrl}${ROUTES.GLOSSARY}`,
+            lastModified: buildDate,
             changeFrequency: "monthly",
             priority: 0.7,
         },
         {
-            url: `${baseUrl}${ROUTES.HELP}`,
-            lastModified: new Date(),
+            url: `${siteUrl}${ROUTES.HELP}`,
+            lastModified: buildDate,
             changeFrequency: "monthly",
             priority: 0.6,
         },
         {
-            url: `${baseUrl}${ROUTES.HISTORY}`,
-            lastModified: new Date(),
+            url: `${siteUrl}${ROUTES.HISTORY}`,
+            lastModified: buildDate,
             changeFrequency: "monthly",
             priority: 0.2,
         },
         {
-            url: `${baseUrl}${ROUTES.PROFILE}`,
-            lastModified: new Date(),
+            url: `${siteUrl}${ROUTES.PROFILE}`,
+            lastModified: buildDate,
             changeFrequency: "monthly",
             priority: 0.1,
         },
         {
-            url: `${baseUrl}${ROUTES.SCANNER}`,
-            lastModified: new Date(),
+            url: `${siteUrl}${ROUTES.SCANNER}`,
+            lastModified: buildDate,
             changeFrequency: "monthly",
             priority: 0.7,
         },
         {
-            url: `${baseUrl}${ROUTES.SUBSCRIPTION}`,
-            lastModified: new Date(),
+            url: `${siteUrl}${ROUTES.SUBSCRIPTION}`,
+            lastModified: buildDate,
             changeFrequency: "monthly",
             priority: 0.6,
         },
