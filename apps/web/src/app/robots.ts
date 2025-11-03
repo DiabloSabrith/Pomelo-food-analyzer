@@ -15,12 +15,12 @@ export default function robots(): MetadataRoute.Robots {
                 ROUTES.AUTH_TERMS,
                 ROUTES.GLOSSARY,
                 ROUTES.HELP,
+                ROUTES.SUBSCRIPTION
             ],
             disallow: [
                 ROUTES.PROFILE,
                 ROUTES.DIET,
-                ROUTES.HISTORY,
-                ROUTES.SUBSCRIPTION,
+                ROUTES.HISTORY
             ],
         },
         sitemap: "https://pomelo.colorbit.ru" + "/sitemap.xml",
