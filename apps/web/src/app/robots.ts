@@ -1,4 +1,4 @@
-import { ROUTES } from "@/shared/consts";
+import { ROUTES, siteUrl } from "@/shared/consts";
 import { MetadataRoute } from "next";
 
 export default function robots(): MetadataRoute.Robots {
@@ -23,6 +23,6 @@ export default function robots(): MetadataRoute.Robots {
                 ROUTES.SUBSCRIPTION,
             ],
         },
-        sitemap: "https://pomelo.colorbit.ru" + "/sitemap.xml",
+        sitemap: siteUrl + "/sitemap.xml",
     };
 }

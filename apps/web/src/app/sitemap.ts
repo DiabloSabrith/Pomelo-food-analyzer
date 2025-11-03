@@ -1,8 +1,8 @@
-import { ROUTES } from "@/shared/consts";
+import { ROUTES, siteUrl } from "@/shared/consts";
 import { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-    const baseUrl = "https://pomelo.colorbit.ru";
+    const baseUrl = siteUrl;
 
     return [
         {
