@@ -89,16 +89,16 @@ export const ScanCard: FC<ScanCardProps> = memo(({
                         />
                     </>}
 
-                    {/* Scan creation time */}
-                    {scan.createdAt && <span className="text-xs text-gray-400 ml-auto mt-auto">
-                        {formatDateString(scan.createdAt.toString(), 'H:i')}
-                    </span>}
-
                     {scan.analysis?.type !== ScanType.FOOD &&
                         <p className="text-zinc-500 text-sm font-medium mt-2">
                             Не удалось проанализировать состав продукта
                         </p>
                     }
+
+                    {/* Scan creation time */}
+                    {scan.createdAt && <span className="text-xs text-gray-400 ml-auto mt-auto">
+                        {formatDateString(scan.createdAt.toString(), 'H:i')}
+                    </span>}
                 </div>
             </CardBody>
         </Card>
