@@ -29,6 +29,7 @@ export const CloseButton = ({
                 'bg-black/40 backdrop-blur-lg border border-black/20 shadow-lg',
                 className
             )}
+            aria-label="Закрыть"
         >
             <FaXmark className="text-gray-300 text-2xl"/>
         </Button>

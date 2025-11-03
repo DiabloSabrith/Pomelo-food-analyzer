@@ -37,9 +37,9 @@ const AdvantageItem: FC<{item: {icon: ReactNode, title: string, description: Rea
     <li className="flex flex-col gap-10 p-6 items-start bg-foreground-white rounded-medium shadow-card-sm">
         {icon}
         <div>
-            <h4 className="text-title-black text-base/[1.1] font-semibold mb-3.5 text-pretty">
+            <h3 className="text-title-black text-base/[1.1] font-semibold mb-3.5 text-pretty">
                 {title}
-            </h4>
+            </h3>
             <p className="text-subtitle-black text-sm/[1.2] text-pretty">
                 {description}
             </p>

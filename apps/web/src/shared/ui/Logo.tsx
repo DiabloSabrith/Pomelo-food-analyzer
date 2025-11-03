@@ -12,6 +12,7 @@ export const Logo: FC<Partial<ComponentProps<typeof Image>>> = (
             alt="🥭"
             width={100}
             height={100}
+            priority
         />
     );
 }

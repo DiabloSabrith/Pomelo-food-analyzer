@@ -16,10 +16,17 @@ export const Hero: NextPage = ({}) => {
             <div className="p-5 h-dvh w-screen pb-4 md:block hidden">
                 {/* Block with green bg */}
                 <div
-                    className="size-full bg-primary-green bg-cover bg-center bg-no-repeat rounded-3xl px-5 shadow-lg"
-                    // TODO: переделать на img, тк через css картинка загружается без приоритета и появляется на странице спустя время
-                    style={{ backgroundImage: `url(${imageGreenBg.src})` }}
+                    className="relative size-full bg-primary-green rounded-3xl px-5 shadow-lg overflow-hidden"
                 >
+                    {/* Background image */}
+                    <Image
+                        src={imageGreenBg}
+                        className="absolute inset-0 size-full object-cover rounded-3xl"
+                        alt=""
+                        priority
+                        fetchPriority="high"
+                    />
+
                     {/* Inner container */}
                     <div className="relative container-pc h-full py-5">
 
@@ -61,6 +68,7 @@ export const Hero: NextPage = ({}) => {
                                     className="w-full h-full object-contain"
                                     alt="Pomelo - приложение для анализа состава продуктов"
                                     priority
+                                    fetchPriority="high"
                                 />
                             </div>
                         </div>
@@ -71,9 +79,17 @@ export const Hero: NextPage = ({}) => {
             {/*  Mobile  */}
             <div className="h-dvh w-screen pb-4 md:hidden block">
                 <div
-                    className="h-full w-full bg-primary-green bg-cover bg-center bg-no-repeat rounded-b-3xl px-3 shadow-lg"
-                    style={{ backgroundImage: `url(${imageGreenBg.src})` }}
+                    className="relative size-full bg-primary-green rounded-b-3xl px-3 shadow-lg overflow-hidden"
                 >
+                    {/* Background image */}
+                    <Image
+                        src={imageGreenBg}
+                        className="absolute inset-0 size-full object-cover rounded-b-3xl"
+                        alt=""
+                        priority
+                        fetchPriority="high"
+                    />
+
                     <div className="container-pc h-full">
                         <Header/>
 
@@ -83,6 +99,7 @@ export const Hero: NextPage = ({}) => {
                                 className="absolute w-full max-h-full h-max top-0 object-contain z-0 px-10 pt-25"
                                 alt="Pomelo - приложение для анализа состава продуктов"
                                 priority
+                                fetchPriority="high"
                             />
 
                             <div
