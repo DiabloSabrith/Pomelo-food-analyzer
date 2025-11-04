@@ -1,0 +1,63 @@
+{
+  "expo": {
+    "name": "Pomelo",
+    "slug": "pomelo",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#69A93F" 
+    },
+
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "ru.colorbit.pomelo", 
+      "infoPlist": {
+        "NSCameraUsageDescription": "Камера нужна для сканирования и фотографирования товаров",
+        "NSPhotoLibraryAddUsageDescription": "Сохранение фото (при необходимости)"
+      }
+    },
+    
+
+    "android": {
+      "package": "ru.colorbit.pomelo", 
+      "permissions": [
+        "CAMERA",
+        "READ_EXTERNAL_STORAGE", 
+        "WRITE_EXTERNAL_STORAGE"
+      ],
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#69A93F"
+      },
+      "edgeToEdgeEnabled": true,
+      "predictiveBackGestureEnabled": false
+    },
+
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+
+    "plugins": [ 
+      [
+        "expo-build-properties", 
+        {
+          "ios": {
+            "deploymentTarget": "13.0"
+          }
+        }
+      ]
+    ],
+
+    "extra": {
+      "eas": {
+        "projectId": "pomelo-app-12345" 
+      }
+    }
+  }
+}

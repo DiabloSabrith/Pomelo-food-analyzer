@@ -1,0 +1,15 @@
+{
+  "expo": {
+    "extra": {
+      "eas": {
+        "projectId": "b8409c7b-894f-4a3a-84fe-2538d2f87877"
+      }
+    },
+    "ios": {
+      "bundleIdentifier": "ru.colorbit.pomelo",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    }
+  }
+}
