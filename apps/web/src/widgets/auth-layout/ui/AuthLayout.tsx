@@ -29,6 +29,7 @@ export const AuthLayout = ({
                     fill
                     className="object-cover"
                     priority
+                    fetchPriority="high"
                 />
 
                 <CircleBackButton backUrl={backUrl} />

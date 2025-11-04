@@ -62,7 +62,7 @@ export const Torch: FC<TorchProps> = ({
     }, [isFlashEnabled, hasTorch]);
 
     return (
-        <div className="fixed top-4 h-12 flex-center right-4">
+        <div className="fixed top-4 h-12 flex-center right-4 z-10">
             <Button
                 radius="full"
                 isIconOnly
