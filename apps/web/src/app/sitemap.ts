@@ -30,7 +30,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         {
             url: `${siteUrl}${ROUTES.AUTH_RESET_PASSWORD}`,
             lastModified: new Date("2025-11-03"),
-            changeFrequency: "never",
+            changeFrequency: "weekly",
             priority: 0.1,
         },
         {
