@@ -13,6 +13,7 @@ import {
     AccountSendEmailConfirmation,
     AccountSendResetPassword
 } from "@app/contracts";
+import { AxiosError } from "axios";
 
 export const authApi = {
     /**
@@ -25,11 +26,15 @@ export const authApi = {
             );
             return result.data;
         } catch (error) {
+            // Display errors except 401 Unauthorized
+            if (error instanceof AxiosError && error.response?.status !== 401) {
+                console.error(error);
+            }
             return null;
         }
     },
 
-    // ===== Authentification ===== //
+    // ===== Authentication ===== //
 
     /**
      * Authenticate guest user by browser fingerprint.
