@@ -1,6 +1,6 @@
 import { ScanType } from "@/entities/scan";
 import { SetState } from "@/shared/lib/react";
-import { Select, SelectItem } from "@heroui/react";
+import { Select, SelectItem } from "@heroui/select";
 import { FC } from 'react';
 
 
@@ -18,8 +18,9 @@ export const ScannerTypeSelector: FC<{
 }) => {
     return (
         <Select
+            aria-label="Выбор типа сканера"
             disabledKeys={[ScanType.COSMETIC]}
-            selectedKeys={scannerType}
+            selectedKeys={[scannerType]}
             size="sm"
             placeholder="Еда"
             radius="full"
@@ -30,7 +31,12 @@ export const ScannerTypeSelector: FC<{
                 value: "text-center",
                 popoverContent: "w-32"
             }}
-            onChange={(e) => {setScannerType(e.target.value as ScanType)}}
+            onSelectionChange={(keys) => {
+                const newType = [...keys][0] as ScanType;
+                if (newType) {
+                    setScannerType(newType);
+                }
+            }}
         >
             {options.map((option) => (
                 <SelectItem

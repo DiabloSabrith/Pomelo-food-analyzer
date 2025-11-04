@@ -1,0 +1,15 @@
+FROM node:23-alpine
+
+WORKDIR /app
+
+COPY package*.json ./
+
+RUN npm install --verbose
+
+COPY . .
+
+# Run in development mode
+CMD cd apps/billing && \
+    npx prisma generate && \
+    npx prisma migrate deploy && \
+    npm run start:dev billing

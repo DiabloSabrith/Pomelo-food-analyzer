@@ -1,5 +1,4 @@
-import { ProductAnalyzerAnalyzed } from "@app/contracts";
-import { ScanCompositionChanged } from "@app/contracts/scan/scan-composition.changed";
+import { ProductAnalyzerAnalyzed, ScanCompositionSubmitted } from "@app/contracts";
 import { ScanStatusChanged } from "@app/contracts/scan/scan.status-changed";
 import { ScanType } from "@app/interfaces";
 import { Inject, Injectable } from '@nestjs/common';
@@ -30,8 +29,9 @@ export class AnalysisService {
         });
     }
 
-    async analyzeComposition(data: ScanCompositionChanged.Payload) {
+    async analyzeComposition(data: ScanCompositionSubmitted.Payload) {
         try {
+            // throw new Error('test')
             // Emit the ANALYZING status
             this.emitStatus(data.scanId, ScanStatusChanged.Statuses.ANALYZING);
 
@@ -64,7 +64,6 @@ export class AnalysisService {
             }, 50);
 
             console.warn("Error during analysis:", error);
-            throw new Error(error);
         }
     }
 
@@ -73,14 +72,40 @@ export class AnalysisService {
      * @param composition
      * @private
      */
-    private getIngredients(composition: string) {
-        // ingredients = composition.split(/[,;:\.]+|\sи\s/)
-        //     .map((i) => i.trim());
+    public getIngredients(composition: string) {
+        // Remove technical terms from composition string before splitting
+        const technicalTermsPatterns = [
+            /ароматизатор[а-яё]{0,2}(?=\s|,|;|$)/gi,
+            /ароматизатор[а-яё]{0,2}\s+натуральн[а-яё]{0,2}/gi,
+            /натуральн[а-яё]{0,2}\s+ароматизатор[а-яё]{0,2}/gi,
+            /аромат[а-яё]{0,2}(?=\s|,|;|$)/gi,
+            /регулятор[а-яё]{0,2}\s+кислотности/gi,
+            /усилител[а-яё]{0,2}\s+вкуса/gi,
+            /комплексн[а-яё]{0,2}\s+пищев[а-яё]{0,2}\s+добавк[а-яё]{0,2}/gi,
+            /агент[а-яё]{0,2}\s+влагоудерживающ[а-яё]{0,2}/gi,
+            /эмульгатор[а-яё]{0,2}(?=\s|,|;|$)/gi,
+            /подсластител[а-яё]{0,2}(?=\s|,|;|$)/gi,
+            /красител[а-яё]{0,2}(?=\s|,|;|$)/gi,
+            /стабилизатор[а-яё]{0,2}(?=\s|,|;|$)/gi,
+            /консервант[а-яё]{0,2}(?=\s|,|;|$)/gi,
+            /антиокислител[а-яё]{0,2}(?=\s|,|;|$)/gi,
+            /антиоксидант[а-яё]{0,2}(?=\s|,|;|$)/gi,
+            /загустител[а-яё]{0,2}(?=\s|,|;|$)/gi,
+            /разрыхлител[а-яё]{0,2}(?=\s|,|;|$)/gi,
+            /Parfum(?=\s|,|;|$)/gi,
+            /null(?=\s|,|;|$)/gi,
+        ];
 
-        return composition
+        let cleanedComposition = composition;
+        for (const pattern of technicalTermsPatterns) {
+            cleanedComposition = cleanedComposition.replace(pattern, '');
+        }
+
+        return cleanedComposition
             .split(
                 /[,;:\[\]\.]+|\sи\s|\sили\s|(?<![EeЕе](?:\s|-)?\d{1,4})\(|\)(?![a-z]{0,5}\))|[()]/
             )
-            .map((i) => i.trim());
+            .map((i) => i.trim())
+            .filter((ingredient) => !!ingredient); // Remove empty strings
     }
 }

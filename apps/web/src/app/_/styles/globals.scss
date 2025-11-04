@@ -3,6 +3,8 @@
 @use "./colors.scss";
 @use "./scrollbar.scss";
 @use "./utils.scss";
+@use "./animations.scss";
+@use "./shadows.scss";
 
 @plugin './hero.ts';
 /* Note: You may need to change the path to fit your project structure */
@@ -11,30 +13,24 @@
 
 :root {
     --background: #ffffff;
-    --foreground: #171717;
-    --font-inter: 'Inter';
+    --foreground: var(--color-subtitle-black);
 }
 
 @theme inline {
     --color-background: var(--background);
     --color-foreground: var(--foreground);
-}
-
-@theme {
-    --color-accent-green: #7ea54a;
-    --color-accent-coral: #e85a3e;
-    --color-accent-lightgreen: #8bc249;
-    --color-primary-white: #fff7eb;
-    --color-primary-dark: #282828;
+    --radius-medium: 18px;
 }
 
 body {
     background: var(--background);
     color: var(--foreground);
-    font-family: var(--font-inter), Arial, Helvetica, sans-serif;
     /*width: 100vw;*/
     /*height: 100vh;*/
 }
+
+
+
 
 /*@media (orientation: landscape) {*/
 /*    body {*/

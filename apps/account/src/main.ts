@@ -1,19 +1,11 @@
-import { ValidationPipe } from "@nestjs/common";
-import { ConfigService } from "@nestjs/config";
-import { NestFactory } from '@nestjs/core';
-import cookieParser from "cookie-parser";
+import { bootstrapMicroservice } from "@app/bootstrap";
+import { kafkaConsumers } from "@app/kafka";
 import { AppModule } from './app.module';
 
-async function bootstrap() {
-    const app = await NestFactory.create(AppModule);
-    const configService = app.get(ConfigService);
-    const port = configService.get<number>('ACCOUNT_PORT', 3010);
-
-    app.useGlobalPipes(new ValidationPipe({ transform: true }));
-    app.use(cookieParser());
-
-    await app.listen(port);
-
-    console.log("Application is running on: http://localhost:" + port);
-}
-bootstrap();
+bootstrapMicroservice({
+    appModule  : AppModule,
+    serviceName: 'Account',
+    portEnvKey : 'ACCOUNT_PORT',
+    defaultPort: 3010,
+    kafkaConfig: kafkaConsumers.account
+});

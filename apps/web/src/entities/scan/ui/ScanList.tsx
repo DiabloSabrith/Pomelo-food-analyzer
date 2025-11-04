@@ -1,76 +1,52 @@
 'use client';
 import { Scan } from "@/entities/scan";
 import { ScanCard } from "@/entities/scan/ui/ScanCard";
-import { ROUTES } from "@/shared/consts";
-import { Button } from "@heroui/button";
-import { Image } from "@heroui/image";
-import { Link } from "@heroui/link";
 import React, { FC } from 'react';
-
-import noScans from '../assets/no-scans.png';
+import { twJoin } from "tailwind-merge";
 
 type ScanListProps = {
-    scans: Scan[];
+    groupedScans: {
+        date: string;
+        label: string;
+        scans: Scan[];
+    }[];
     onScanSelect: (scan: Scan) => void;
 }
 
 export const ScanList: FC<ScanListProps> = ({
-    scans,
-    onScanSelect
+    groupedScans,
+    onScanSelect,
 }) => {
     return (
         <div className="px-2">
+            <div className="flex flex-col gap-y-1">
+                {groupedScans.map((group) => (
+                    <div key={group.date}>
+                        {/* Divider with date */}
+                        <div className="sticky top-0 z-10 py-2 w-full mx-auto [&.is-stuck]:bg-red-500">
+                            <h3 className={twJoin(
+                                "text-white bg-black/30 backdrop-blur-sm rounded-full",
+                                " px-3 py-0.5",
+                                "text-md font-semibold text-center"
+                            )}>
+                                {group.label}
+                            </h3>
+                        </div>
 
-            {scans.length === 0 && (
-                <div className="flex-center fixed inset-0">
-                    <div className="text-primary-dark flex-center flex-col max-w-xs">
-                        <Image
-                            alt=""
-                            className="w-full"
-                            src={noScans.src}
-                        />
-
-                        <h2 className="text-xl font-extrabold text-center font-nunito">
-                            Сканов пока нет
-                        </h2>
-
-                        <p className="mt-2 text-base text-zink-500 text-center">
-                            Фотографируй этикетки с составом <br/>
-                            и получай детальный анализ продуктов
-                        </p>
-
-                        <Button
-                            as={Link}
-                            href={ROUTES.SCANNER}
-                            className="mt-4 bg-accent-green shadow-accent-green"
-                            size="md"
-                            variant="shadow"
-                            color="primary"
-                        >
-                            Начать сканирование
-                        </Button>
+                        {/* List of scans for this date */}
+                        <ul className="flex flex-col gap-y-3">
+                            {group.scans.map((scan) => (
+                                <li key={scan.id}>
+                                    <ScanCard
+                                        scan={scan}
+                                        onClick={onScanSelect}
+                                    />
+                                </li>
+                            ))}
+                        </ul>
                     </div>
-                </div>
-            )}
-
-            {scans.length > 0 &&
-                <ul className="flex flex-col gap-y-3">
-                    {scans.map((scan) => (
-                        <li key={scan.id} className="">
-                            <ScanCard
-                                scan={scan}
-                                onClick={onScanSelect}
-                            />
-                        </li>
-                    ))}
-
-                    <li className="">
-                        <p className="text-lg font-semibold text-center mt-4">
-                            Продолжайте сканировать, чтобы следить за своим здоровьем :)
-                        </p>
-                    </li>
-                </ul>
-            }
+                ))}
+            </div>
         </div>
     );
 }

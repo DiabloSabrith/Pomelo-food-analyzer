@@ -1,71 +1,32 @@
-import { GreenButton } from "@/shared/ui/buttons/GreenButton";
-import { Button } from "@heroui/button";
-import { Card, CardBody, CardHeader } from "@heroui/card";
-import { Form } from "@heroui/form";
-import { Input } from "@heroui/input";
+import { ProtectedRoute, SignInWithGoogle } from "@/entities/auth";
+import { RegistrationLink } from "./RegistrationLink";
+import { AuthLayout } from '@/widgets/auth-layout';
 import { NextPage } from 'next';
+import { LoginForm } from './LoginForm';
 
-export const LoginPage: NextPage = ({}) => {
+export const LoginPage: NextPage = () => {
 
     return (
-        <div
-            className="flex-center size-full px-3 py-16"
-        >
-            <Card
-                shadow="sm"
-                className="w-full max-w-sm rounded-3xl z-0 bg-accent-green"
+        <ProtectedRoute guestOnly>
+            <AuthLayout
+                title="Войдите в аккаунт"
+                description="Чтобы настроить сканнер, например, добавить предупреждения о сахаре или аллергенах"
             >
-                <CardHeader className="text-white flex flex-col items-start">
-                    <h2 className="text-xl font-bold">
-                        Авторизация
-                    </h2>
+                <LoginForm />
 
-                    <p className="text-xs text-pretty">
-                        Сохраняйте сканы и настраивайте свою диету
-                    </p>
-                </CardHeader>
+                <div className="flex items-center my-4">
+                    <div className="flex-1 border-t border-gray-300"></div>
+                    <span className="px-4 text-gray-500 text-sm">или</span>
+                    <div className="flex-1 border-t border-gray-300"></div>
+                </div>
 
-                <CardBody className="bg-white rounded-t-3xl">
-                    <Form
-                        className="w-full flex flex-col gap-4"
-                        // onSubmit={(e) => {
-                        //     e.preventDefault();
-                        //     let data = Object.fromEntries(new FormData(e.currentTarget));
-                        //
-                        // }}
-                    >
-                        <Input
-                            isRequired
-                            errorMessage="Некорректный email"
-                            label="Почта"
-                            labelPlacement="outside"
-                            name="email"
-                            placeholder="Введите вашу почту"
-                            type="email"
-                        />
+                <SignInWithGoogle />
 
-                        <Input
-                            isRequired
-                            errorMessage="Пароль должен быть не менее 6 символов"
-                            label="Пароль"
-                            labelPlacement="outside"
-                            name="password"
-                            placeholder="Введите пароль"
-                            type="text"
-                        />
-
-                        <div className="w-full flex justify-between gap-2">
-                            <Button type="reset" variant="light">
-                                Регистрация
-                            </Button>
-
-                            <GreenButton color="primary" type="submit">
-                                Войти
-                            </GreenButton>
-                        </div>
-                    </Form>
-                </CardBody>
-            </Card>
-        </div>
+                <p className="mt-8 text-center text-gray-600 text-sm">
+                    Нет аккаунта?{" "}
+                    <RegistrationLink />
+                </p>
+            </AuthLayout>
+        </ProtectedRoute>
     );
 };

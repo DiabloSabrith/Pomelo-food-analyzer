@@ -4,7 +4,7 @@ import { CompositionInput } from "@/features/manual-scanner/ui/CompositionInput"
 import { PasteFromClipboard } from "@/features/manual-scanner/ui/PasteFromClipboard";
 import { Header } from "@/shared/ui/layout/Header";
 import { Card, CardBody, CardHeader } from "@heroui/card";
-import { Spacer } from "@heroui/react";
+import { Spacer } from "@heroui/spacer";
 import { observer } from "mobx-react-lite";
 import Image from "next/image";
 import React, { FC } from 'react';
@@ -13,7 +13,6 @@ import manualScannerIcon from "../assets/manual-scanner-green.png";
 
 export const ManualScanner: FC = observer(() => {
 
-    const {} = useManualScannerDeps();
 
     useScannerButton();
 
@@ -31,12 +30,12 @@ export const ManualScanner: FC = observer(() => {
 
                     <div className="flex-col items-start gap-6">
                         <h1
-                            className="text-2xl text-primary-dark font-bold font-sans"
+                            className="text-2xl text-title-black font-bold font-sans"
                         >
                             Анализ состава
                         </h1>
 
-                        <p className="text-default-500 text-sm mt-2">
+                        <p className="text-gray-600 text-sm mt-2">
                             Скопируйте текст состава <br/>
                             и вставьте в поле ниже
                         </p>

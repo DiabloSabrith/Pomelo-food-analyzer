@@ -28,6 +28,10 @@ model User {
   provider   String // email | google | github | vk etc.
   providerId String // Social ID or email (for unique)
 
+  // the GuestId that the account is registered with
+  originGuestId String?
+  originGuest   Guest?  @relation("OriginGuest", fields: [originGuestId], references: [id])
+
   tokenVersion  Int            @default(0) @map("token_version")
   refreshTokens RefreshToken[]
 
@@ -36,6 +40,19 @@ model User {
   createdAt        DateTime  @default(now()) @map("created_at")
 
   @@unique([provider, providerId])
+}
+
+model Guest {
+  id          String  @id @default(uuid())
+  fingerprint String?
+  ja3         String?
+  userAgent   String?
+  ip          String?
+
+  users User[] @relation("OriginGuest")
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
 }
 
 model Account {

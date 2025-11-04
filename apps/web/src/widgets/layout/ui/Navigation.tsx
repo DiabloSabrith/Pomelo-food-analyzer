@@ -1,4 +1,5 @@
 'use client';
+import { ROUTES } from "@/shared/consts";
 import { navItems } from "@/widgets/layout/model";
 import { LiquidEffect } from "@/widgets/layout/ui/LiquidEffect";
 import Link from "next/link";
@@ -7,6 +8,14 @@ import { useEffect, useState } from "react";
 import { twJoin } from "tailwind-merge";
 
 import './Navigation.scss';
+
+const ROUTES_WITHOUT_NAVIGATION = [
+    ROUTES.HOME,
+    ROUTES.AUTH_REGISTER,
+    ROUTES.AUTH_LOGIN,
+    ROUTES.AUTH_TERMS,
+    ROUTES.SUBSCRIPTION,
+];
 
 export const getActiveIndex = (pathname: string | null) => {
     const index = navItems.findIndex((item) => item.link == pathname);
@@ -23,9 +32,13 @@ export function Navigation() {
         setActive(getActiveIndex(pathname));
     }, [pathname]);
 
+    // Hive navigation on specific routes
+    const shouldHide = ROUTES_WITHOUT_NAVIGATION.some(route => pathname === route);
+    if (shouldHide) return null;
+
     return (
         <nav className={twJoin(
-            "bottom-navigation h-[70px]",
+            "bottom-navigation h-[70px] container-navigation",
             "fixed bottom-3 left-3 right-3 bg-white",
             "rounded-3xl shadow-2xl/80 drop-shadow-2xl",
         )}>
@@ -46,12 +59,12 @@ export function Navigation() {
                                     e.preventDefault();
                                 }
                             }}
-                            className="flex flex-col justify-center items-center text-center pt-5 text-accent-green"
+                            className="flex flex-col justify-center items-center text-center pt-5 text-primary-green"
                         >
                             <span className={twJoin(
                                 "select-none",
                                 (i == centerIndex) ? "duration-500" : "duration-200",
-                                (active == i && active !== centerIndex) && "-translate-y-2 drop-shadow-2xl drop-shadow-primary-dark",
+                                (active == i && active !== centerIndex) && "-translate-y-2 drop-shadow-2xl drop-shadow-background-black",
                                 (active == i && active === centerIndex) && "-translate-y-20"
                             )}>
                                 {item.component({isActive: active == i})}
@@ -59,7 +72,7 @@ export function Navigation() {
 
                             <span
                                 className={twJoin(
-                                    "select-none duration-300 text-primary-dark",
+                                    "select-none duration-300 text-title-black",
                                     i === centerIndex ? "text-lg" : "text-xs",
                                     active == i
                                         ? (active !== centerIndex

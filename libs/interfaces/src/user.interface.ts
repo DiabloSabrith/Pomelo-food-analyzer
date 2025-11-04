@@ -11,6 +11,8 @@ export interface User {
 
     roles: Role[];
 
+    originGuestId: string;
+
     provider: string;
     providerId: string;
     tokenVersion: number;
@@ -32,5 +34,6 @@ export type PublicUser = Pick<
 }
 
 export type FullUserProfile = PublicUser & {
+    email: string
     permissions: string[];
 }

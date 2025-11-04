@@ -1,4 +1,4 @@
-import {ScanCompositionChanged} from "@app/contracts/scan/scan-composition.changed";
+import { ScanCompositionSubmitted } from "@app/contracts";
 import {ScanType} from "@app/interfaces";
 import {CACHE_MANAGER} from "@nestjs/cache-manager";
 import {Controller, Get, Inject} from '@nestjs/common';
@@ -132,22 +132,22 @@ export class AnalysisController {
         composition = "вода природная минеральная столовая питьевая; регулятор кислотности - лимонная кислота; комплексная пищевая добавка Смесь подсластителей (цикламат натрия, аспартам, сахаринат натрия, ацесульфам калия); ароматизатор натуральный Дюшес, консервант - бензоат натрия; комплексная пищевая добавка Раствор красителя Цвет шоколада (краситель: сахарный колер IV, E150d, консерванты: сорбат калия E202, бензоат натрия E211); ароматизатор Сахарный.";
         // Картофельное пюре ролтон
         // composition = "картофельные хлопья (картофель 99 %, эмульгатор Е471; стабилизатор Е450i; регулятор кислотности К330; консерванты Е223; краситель Е100), продукт молокосодержащий (молочная сываортка, мальтодекстрин, заменитель молочного жира), соль (соль пищевая экстра, агент антислеживающий Е536), гренки (мука пшеничная, масло растительное, соль, дрожжи), лук жареный (лук, масло раститетльное, мука пшеничная, соль), усилитель вкуса и аромата (E621), сахар, чеснок сушеный, куркума, ароматизатор (носители Е551, Е1450), петрушка, лук сушеный зеленый";
-
-
         // composition = "вода природная минеральная столовая питьевая; регулятор кислотности - лимонная кислота; комплексная пищевая добавка Смесь подсластителей (цикламат натрия, аспартам, сахаринат натрия, ацесульфам калия); ароматизатор натуральный Дюшес, консервант - бензоат натрия; комплексная пищевая добавка Раствор красителя Цвет шоколада (краситель: сахарный колер IV, E150d, консерванты: сорбат калия E202, бензоат натрия E211); ароматизатор Сахарный.";
+        composition = "ароматизаторы (ар-1, ар-2), консервант Бензоат натрия, агент влагоудерживающий Глицерин, регулятор кислотности Лимонная кислота, подсластители Цикламат натрия, Ацесульфам калия, Сахаринат натрия, Сукралоза, краситель Сахарный колер IV, вода питьевая.";
 
         console.time('Analyzing time');
         await this.analysisService.analyzeComposition({
             type: ScanType.FOOD,
             scanId: "test",
-            composition: composition
+            composition: composition,
+            aiAnalysisRequired: false,
         });
         console.timeEnd('Analyzing time');
     }
 
-    @EventPattern(ScanCompositionChanged.topic)
+    @EventPattern(ScanCompositionSubmitted.topic)
     async handleCompositionChanged(
-        data: ScanCompositionChanged.Payload,
+        data: ScanCompositionSubmitted.Payload,
     ) {
         await this.analysisService.analyzeComposition(data);
     }

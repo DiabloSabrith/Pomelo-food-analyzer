@@ -14,7 +14,8 @@ Using LocalAuthGuard we check email+password and return access_token.
 - Password reset (also using jwt + revoke all tokens)
 - DB tables: users (all auth info), account (additional info about user), roles + permissions
 - Auto roles and permissions seeding
-- libs/auth - decorators @Auth, @Role, @Permission for protecting endpoints
+- libs/auth - decorators @Auth, @Role, @Permission and etc for protecting endpoints
+- Guest authorization. Pass `{fingerprint: 'browser fingerprint'}` to `/auth/guest` to create unique guestId (using it you can set limits for one guest that are hard to bypass as far as fingerprint stays the same.). 
 
 ### How to use it (Backend)?
 To use it you should proxy all routes in your microservice (api-gateway for example).
@@ -31,3 +32,11 @@ Use NEXT_PUBLIC_API_URL env var to get address of api.
 All endpoints described by [`contract` files](../../libs/contracts/src/account).
 
 Jwt tokens are stored in httpOnly cookies, so you won't worry about providing them for every request.
+
+#### Guest auth
+Use fingerprintJS to identify guest users even when cookies will be deleted.
+Pass it to `/auth/guest` and create guest_id cookie.
+If guest delete this cookie, you can restore guestId by browser fingerprint.
+But be careful, there might be collisions :(
+If you don't mind if guest can lose guestId when clear cookies, then you can 
+pass `fingerprint: ''`, then guestId will be the same as far as cookie guestId exists

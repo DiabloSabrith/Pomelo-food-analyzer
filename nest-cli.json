@@ -35,6 +35,42 @@
         "tsConfigPath": "apps/api-gateway/tsconfig.app.json"
       }
     },
+    "scan": {
+      "type": "application",
+      "root": "apps/scan",
+      "entryFile": "main",
+      "sourceRoot": "apps/scan/src",
+      "compilerOptions": {
+        "tsConfigPath": "apps/scan/tsconfig.app.json"
+      }
+    },
+    "product-analyzer": {
+      "type": "application",
+      "root": "apps/product-analyzer",
+      "entryFile": "main",
+      "sourceRoot": "apps/product-analyzer/src",
+      "compilerOptions": {
+        "tsConfigPath": "apps/product-analyzer/tsconfig.app.json"
+      }
+    },
+    "billing": {
+      "type": "application",
+      "root": "apps/billing",
+      "entryFile": "main",
+      "sourceRoot": "apps/billing/src",
+      "compilerOptions": {
+        "tsConfigPath": "apps/billing/tsconfig.app.json"
+      }
+    },
+    "bootstrap": {
+      "type": "library",
+      "root": "libs/bootstrap",
+      "entryFile": "index",
+      "sourceRoot": "libs/bootstrap/src",
+      "compilerOptions": {
+        "tsConfigPath": "libs/bootstrap/tsconfig.lib.json"
+      }
+    },
     "auth": {
       "type": "library",
       "root": "libs/auth",
@@ -122,15 +158,6 @@
         "tsConfigPath": "libs/metrics/tsconfig.lib.json"
       }
     },
-    "product-analyzer": {
-      "type": "application",
-      "root": "apps/product-analyzer",
-      "entryFile": "main",
-      "sourceRoot": "apps/product-analyzer/src",
-      "compilerOptions": {
-        "tsConfigPath": "apps/product-analyzer/tsconfig.app.json"
-      }
-    },
     "response-formatters": {
       "type": "library",
       "root": "libs/response-formatters",
@@ -147,15 +174,6 @@
       "sourceRoot": "libs/s3/src",
       "compilerOptions": {
         "tsConfigPath": "libs/s3/tsconfig.lib.json"
-      }
-    },
-    "scan": {
-      "type": "application",
-      "root": "apps/scan",
-      "entryFile": "main",
-      "sourceRoot": "apps/scan/src",
-      "compilerOptions": {
-        "tsConfigPath": "apps/scan/tsconfig.app.json"
       }
     },
     "utils": {

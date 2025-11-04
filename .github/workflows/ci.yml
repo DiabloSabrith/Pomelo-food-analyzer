@@ -34,29 +34,37 @@ jobs:
       - name: Install npm deps
         run: npm ci
 
+      # Api-gateway
       - name: Build Api-gateway
         run: npm run build api-gateway
 
+      # Account
       - name: Generate Prisma Client for Account
         run: npx prisma generate
         working-directory: ./apps/account
-
       - name: Build Account
         run: npm run build account
 
+      # Scan
       - name: Generate Prisma Client for Scan
         run: npx prisma generate
         working-directory: ./apps/scan
-
       - name: Build Scan
         run: npm run build scan
 
+      # Product analyzer
       - name: Generate Prisma Client for Product Analyzer
         run: npx prisma generate
         working-directory: ./apps/product-analyzer
-
       - name: Build Product-analyzer
         run: npm run build product-analyzer
+
+      # Billing
+      - name: Generate Prisma Client for Billing
+        run: npx prisma generate
+        working-directory: ./apps/billing
+      - name: Build Billing
+        run: npm run build billing
 
       # (Отключено) Линтинг и тесты JS/TS
       # - name: Linter

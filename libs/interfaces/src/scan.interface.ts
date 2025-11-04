@@ -9,6 +9,7 @@ export enum ScanStatus {
     CREATED            = "created",
     RECOGNITION_FAILED = "recognition_failed",
     RECOGNIZED         = "recognized",
+    ANALYZED           = "analyzed",
     ANALYSIS_FAILED    = "analysis_failed",
     COMPLETED          = "completed",
 }
@@ -23,7 +24,8 @@ export type EnergyValue = {
 
 export interface Scan {
     id: string
-    userId: string;
+    userId: string | null;
+    guestId: string | null;
 
     type: ScanType;
     status: ScanStatus

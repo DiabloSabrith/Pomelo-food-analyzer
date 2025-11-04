@@ -1,5 +1,26 @@
 ## Pomelo - анализ состава продуктов
 
+Link to the website: [Pomelo - Food analyzer](https://pomelo.colorbit.ru)
+
+This is an app for analyzing product ingredients using photos or text!
+Take a photo of the composition label and get a detailed report:
+- dangerous E-additives
+- allergens
+- sugar
+- preservatives
+- meat
+- alcohol
+- haram, and halal.
+
+Technologies used:
+Typescript, React, NextJS, Mobx, Tanstack-query, Tailwind, HeroUI,
+NestJS, Python, Kafka, Docker, Prisma, PostgreSQL, Redis, MinIO, Grafana, Prometheus, Loki, Promtail,
+Microservices, Monorepository.
+
+### Prerequisites
+Setup WSL 2 (for example Ubuntu) and install Docker. In setting select WSL 2 integration with Ubuntu.
+WSL 2 + Docker setup guide: https://dev.to/kristarking/setting-up-docker-on-windows-with-wsl2-3cje
+
 ### Installation
 
 1. Clone repository
@@ -24,16 +45,14 @@ docker compose -f docker-compose.prod.yml up --build
 
 6. Ping all microservices through kafka: open in browser [http://localhost:3000/ping](http://localhost:3000/ping)
 
+### Troubleshooting
+If you face issues try to look for solutions in [troubleshooting.md](./troubleshooting.md)
+
 ## Installation on MacOS (colima)
 ```bash
 colima start --cpu 6 --memory 6
 docker compose up --build
 ```
-
-### Troubleshooting
-For development mode you should disable docker WSL2 in Docker desktop settings
-(**Use the WSL 2 based engine**)
-for correct file sharing and hot reload working.
 
 ### Microservices
 All microservices are located in the `./apps` directory.

@@ -1,12 +1,8 @@
-import { ScanCreate, ScanGetScansByUserId, ScanUpdate } from "@app/contracts";
 import { ScanGetScan } from "@app/contracts/scan/scan.get-scan";
-import { ScanGetScans } from "@app/contracts/scan/scan.get-scans";
 import { ScanStatusChanged } from "@app/contracts/scan/scan.status-changed";
 import { HttpService } from "@nestjs/axios";
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { Injectable } from '@nestjs/common';
 import { finalize, firstValueFrom, Subject } from "rxjs";
-
-// type ScanStatusChangedEvent =
 
 export type ScanStatusChangedEventSubject = Subject<{
     event: typeof ScanStatusChanged.topic,
@@ -27,10 +23,6 @@ export class ScanService {
     }
 
     async streamScanStatus(scanId: string) {
-        // Check if the scan exists
-        const scan = await this.getOne(scanId);
-        if (!scan) throw new NotFoundException("Scan not found");
-
         // Create subject to stream scan status updates
         const subject: ScanStatusChangedEventSubject = new Subject();
 
@@ -62,22 +54,11 @@ export class ScanService {
             data: data
         });
 
+        // @Deprecated - close it from frontend side
         // Close the connection if the scan is completed
-        if (status === ScanStatusChanged.Statuses.COMPLETED) {
-            clientSubject.complete();
-        }
-    }
-
-    async getAll() {
-        // Redirect request to scan service
-        const response = await firstValueFrom(
-            this.httpService.get<
-                ScanGetScans.Response,
-                ScanGetScans.Request
-            >(ScanGetScans.url)
-        );
-
-        return response.data;
+        // if (status === ScanStatusChanged.Statuses.COMPLETED) {
+        //     clientSubject.complete();
+        // }
     }
 
     async getOne(scanId: string) {
@@ -87,49 +68,6 @@ export class ScanService {
                 ScanGetScan.Response,
                 ScanGetScan.Request
             >(ScanGetScan.getUrl(scanId))
-        );
-
-        return response.data;
-    }
-
-    async getScansByUserId(userId: string) {
-        // Redirect request to scan service
-        const response = await firstValueFrom(
-            this.httpService.get<
-                ScanGetScansByUserId.Response,
-                ScanGetScansByUserId.Request
-            >(ScanGetScansByUserId.getUrl(userId))
-        );
-
-        return response.data;
-    }
-
-    async create(request: Request) {
-        // Redirect request (with image form data)
-        const response = await firstValueFrom(
-            this.httpService.post<ScanCreate.Response>(
-                ScanCreate.url,
-                request,
-                {
-                    headers: request.headers as any,
-                    responseType: 'json',
-                },
-            )
-        );
-
-        return response.data;
-    }
-
-    async update(scanId: string, updateScanDto: ScanUpdate.Request) {
-        // Redirect request to scan service
-        const response = await firstValueFrom(
-            this.httpService.patch<
-                ScanUpdate.Response,
-                ScanUpdate.Request
-            >(
-                ScanUpdate.getUrl(scanId),
-                updateScanDto
-            )
         );
 
         return response.data;

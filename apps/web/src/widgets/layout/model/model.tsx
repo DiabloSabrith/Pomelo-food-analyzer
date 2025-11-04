@@ -1,6 +1,7 @@
 import { ScannerButton } from "@/features/scan-button";
 import { ROUTES } from "@/shared/consts";
 import { ReactNode } from "react";
+import { FaHistory } from "react-icons/fa";
 import { FaListUl, FaUser } from "react-icons/fa6";
 
 export type NavLinkItem = {
@@ -13,16 +14,16 @@ export const navItems: NavLinkItem[] = [
     {
         title: "История",
         link : ROUTES.HISTORY,
-        component: () => <FaListUl className="size-6" />
+        component: () => <FaHistory className="size-6" />
     },
     {
-        title: "Сканнер",
+        title: "Сканер",
         link : ROUTES.SCANNER,
         component: ({isActive}) => <ScannerButton isActive={isActive}/>
     },
     {
-        title: "Профиль",
-        link : ROUTES.PROFILE,
-        component: () => <FaUser className="size-6" />
+        title: "Меню",
+        link : ROUTES.MENU,
+        component: () => <FaListUl className="size-6" />
     }
 ];

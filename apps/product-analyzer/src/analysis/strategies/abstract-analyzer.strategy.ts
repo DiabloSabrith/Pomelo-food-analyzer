@@ -51,10 +51,10 @@ export abstract class AbstractAnalyzerStrategy implements IAnalyzerStrategy {
             let ingredientEntity: IngredientEntity;
 
             let targetIngredient =
-                // Try to extract the code from the additive
+                // Try to extract the code from the additive (E-123)
                 ingredient.match(/([EeЕе])(?:\s|-)?\d{1,4}(?:\([a-z]{0,5}\)|[a-z]{0,4})?/)?.[0] ??
-                // Remove additive category prefix
-                ingredient.replace(/кр.с.тел.|к.нсервант.?|.мульгат.р.?|ант..ксидант.?|ант..к.сл.тел.|ста..л.затор.?|регулятор.?\sк.сл.тн.сти|.агуст.тел.|фиксатор.?\s.краски|п.дсл.ст.тел.|влаг.удер..вающи.\s.гент|ра.рыхл.тел./ig, '');
+                // Original ingredient if no code found
+                ingredient;
 
             // Fuzzy search
             const matchedIngredients = this.fuseIngredientsInstance.search(targetIngredient);
@@ -83,10 +83,14 @@ export abstract class AbstractAnalyzerStrategy implements IAnalyzerStrategy {
             ingredientEntities.push(ingredientEntity);
         });
 
-        // Remove duplicates by id
-        return ingredientEntities.filter((obj1, i, arr) =>
-            arr.findIndex(obj2 => (obj2.code === obj1.code)) === i
-        );
+        return ingredientEntities
+            // Remove duplicates by id
+            .filter((obj1, i, arr) =>
+                arr.findIndex(obj2 => (obj2.code === obj1.code)) === i
+            )
+            // Sort by danger
+            .sort((a, b) => b.danger - a.danger)
+        ;
     }
 
     /**

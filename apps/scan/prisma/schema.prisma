@@ -24,7 +24,33 @@ model Scan {
   energyValue Json?    @map("energy_value")
   analysis    Json?
   aiAnalysis  String?  @map("ai_analysis")
-  userId      String   @map("user_id")
+  userId      String?  @map("user_id")
+  guestId     String?  @map("guest_id")
   updatedAt   DateTime @updatedAt @map("updated_at")
   createdAt   DateTime @default(now()) @map("created_at")
+}
+
+// Quotas for users and guests
+model Quota {
+  id String @id @default(uuid())
+
+  // Identify quota by guest or user id (only one of them is set)
+  userId  String? @unique @map("user_id")
+  guestId String? @unique @map("guest_id")
+
+  // Available scans count
+  balance Int @default(0)
+
+  // Guest - 0, user - 3, subscriber - N
+  dailyRefill Int @default(0) @map("daily_refill")
+
+  // Permissions
+  aiAnalysisAvailable Boolean @default(false) @map("ai_analysis_available")
+  showAllIngredients  Boolean @default(false) @map("show_all_ingredients")
+
+  updatedAt DateTime @updatedAt @map("updated_at")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@index([userId])
+  @@index([guestId])
 }

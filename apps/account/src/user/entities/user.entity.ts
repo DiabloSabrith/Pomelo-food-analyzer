@@ -16,6 +16,8 @@ export class UserEntity implements User {
 
     roles: Role[];
 
+    originGuestId: string;
+
     emailConfirmedAt?: Date | string;
     createdAt?: Date | string;
     updatedAt?: Date | string;
@@ -34,10 +36,12 @@ export class UserEntity implements User {
         this.provider = user.provider ?? '';
         this.providerId = user.providerId ?? '';
 
-        this.accountId = user.accountId || undefined;
+        this.accountId = user.accountId ?? undefined;
         this.account = new AccountEntity(user.account ?? {});
 
         this.roles = user.roles ?? [];
+
+        this.originGuestId = user.originGuestId ?? '';
 
         this.emailConfirmedAt = user.emailConfirmedAt || undefined;
         this.createdAt = user.createdAt || undefined
@@ -102,6 +106,7 @@ export class UserEntity implements User {
     public getFullProfile(): FullUserProfile {
         return {
             ...this.getPublicProfile(),
+            email: this.email,
             permissions: this.getPermissions(),
         };
     }

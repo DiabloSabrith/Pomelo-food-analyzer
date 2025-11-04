@@ -5,7 +5,7 @@ import { ManualScanner, ManualScannerDepsContext } from "@/features/manual-scann
 import { ClearComposition } from "@/features/manual-scanner/ui/ClearComposition";
 import { PhotoScanner, PhotoScannerDepsContext, RetakePhoto } from "@/features/photo-scanner";
 import { SelectPhotoFromGallery } from "@/features/photo-scanner/ui/SelectPhotoFromGallery";
-import { useScannerButtonContext } from "@/features/scan-button/context/ScannerButtonContext";
+import { useScannerButtonDeps } from "@/features/scan-button/deps";
 import { ScanResult } from "@/features/scan-result";
 import { ScannerMode, ScannerModeSwitch } from "@/features/scanner-mode-switch";
 import { ScanError } from "@/pages/scanner/ui/ScanError";
@@ -20,7 +20,7 @@ export const Scanner: FC = observer(() => {
     const {
               registerClickHandler: registerScannerButtonClickHandler,
               setButtonType       : setScannerButtonType
-          } = useScannerButtonContext();
+          } = useScannerButtonDeps();
 
     const [scannerMode, setScannerMode] = useState<ScannerMode>('photo');
     const defaultScannerButtonType = scannerMode == 'photo' ? 'capture-photo' : 'enter-text';
@@ -78,19 +78,20 @@ export const Scanner: FC = observer(() => {
             />
 
             <div className="size-full relative">
-
                 {scannerMode == 'photo' && <PhotoScanner/>}
 
                 {scannerMode == 'manual' && <ManualScanner/>}
 
+                {/* TODO: Надо бы отрефакторить */}
                 {scannerStore.error && <ScanError
-                    title="Что-то пошло не так"
-                    message={scannerStore.error}
-                    buttonTitle="Вернуться назад"
-                    onPress={() => {
+                    title={scannerStore.error.title}
+                    message={scannerStore.error.message}
+                    buttonText={scannerStore.error.buttonText || 'Вернуться назад'}
+                    onPress={scannerStore.error.onPress ?? (() => {
                         setScannerButtonType(defaultScannerButtonType);
                         scannerStore.reset();
-                    }}
+                    })}
+                    href={scannerStore.error.href}
                 />}
 
                 <AnalysisLoader
@@ -107,8 +108,8 @@ export const Scanner: FC = observer(() => {
                 />
 
                 {/* Buttons */}
-                <div className="fixed left-4 right-4 bottom-25 flex justify-around z-10 pointer-events-none">
-                    <SelectPhotoFromGallery/>
+                <div className="fixed left-4 right-4 bottom-25 flex justify-around z-10 pointer-events-none container-navigation">
+                    <SelectPhotoFromGallery />
 
                     <div className="w-16"/>
 

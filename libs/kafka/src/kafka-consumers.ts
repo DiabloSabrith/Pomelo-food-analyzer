@@ -1,12 +1,6 @@
 import { kafkaAddress } from "@app/kafka/config";
 import { KafkaOptions, MicroserviceOptions, Transport } from "@nestjs/microservices";
 
-interface KafkaConsumers {
-    apiGatewayService: MicroserviceOptions;
-    scanService: MicroserviceOptions;
-    productAnalyzerService: MicroserviceOptions;
-}
-
 const createKafkaMicroserviceOptions = (serviceName: string): KafkaOptions => ({
     transport: Transport.KAFKA,
     options: {
@@ -51,8 +45,10 @@ const createKafkaMicroserviceOptions = (serviceName: string): KafkaOptions => ({
     },
 });
 
-export const kafkaConsumers: KafkaConsumers = {
+export const kafkaConsumers = {
     apiGatewayService: createKafkaMicroserviceOptions('api-gateway'),
+    account: createKafkaMicroserviceOptions('account'),
     scanService: createKafkaMicroserviceOptions('scan'),
-    productAnalyzerService: createKafkaMicroserviceOptions('product-analyzer')
+    productAnalyzerService: createKafkaMicroserviceOptions('product-analyzer'),
+    billing: createKafkaMicroserviceOptions('billing'),
 };

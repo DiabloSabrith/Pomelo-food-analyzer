@@ -1,7 +1,7 @@
 import { AcrobaticLoader } from "@/shared/ui/loaders/AcrobaticLoader";
-import { FC } from 'react';
+import { FC, memo } from 'react';
 
-export const PageLoader: FC = () => {
+export const PageLoader: FC = memo(() => {
 
     return (
         <div
@@ -11,7 +11,7 @@ export const PageLoader: FC = () => {
             {/*    classNames={{*/}
             {/*        // circle1: "border-4",*/}
             {/*        // circle2: "border-4",*/}
-            {/*        label: "text-lg font-semibold text-primary-dark mt-2",*/}
+            {/*        label: "text-lg font-semibold text-title-black mt-2",*/}
             {/*    }}*/}
             {/*    size="lg"*/}
             {/*    color="default"*/}
@@ -21,9 +21,9 @@ export const PageLoader: FC = () => {
 
             <AcrobaticLoader />
 
-            <p className="absolute bottom-4 flex font-semibold text-primary-dark mt-2">
+            <p className="absolute bottom-4 flex font-semibold text-title-black mt-2">
                 Загрузка...
             </p>
         </div>
     );
-}
+});

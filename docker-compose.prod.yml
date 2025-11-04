@@ -11,8 +11,6 @@ services:
     #    command: npm run start:dev --workspace=api-gateway
     ports:
       - ${API_GATEWAY_PORT}:${API_GATEWAY_PORT}
-    environment:
-      - NODE_ENV=production
     env_file:
       - .env
     depends_on:
@@ -46,7 +44,6 @@ services:
     ports:
       - ${SCAN_PORT}:${SCAN_PORT}
     environment:
-      - NODE_ENV=production
       - DATABASE_URL=postgresql://${DB_USER}:${DB_PASSWORD}@${DB_HOST}:5432/${SCAN_DB_NAME}?schema=public
     env_file:
       - .env
@@ -70,7 +67,6 @@ services:
     ports:
       - ${PRODUCT_ANALYZER_PORT}:${PRODUCT_ANALYZER_PORT}
     environment:
-      - NODE_ENV=production
       - DATABASE_URL=postgresql://${DB_USER}:${DB_PASSWORD}@${DB_HOST}:5432/${PRODUCT_ANALYZER_DB_NAME}?schema=public
     env_file:
       - .env
@@ -95,12 +91,18 @@ services:
     ports:
       - ${ACCOUNT_PORT}:${ACCOUNT_PORT}
     environment:
-      - NODE_ENV=production
       - DATABASE_URL=postgresql://${DB_USER}:${DB_PASSWORD}@${DB_HOST}:5432/${ACCOUNT_DB_NAME}?schema=public
     env_file:
       - .env
     depends_on:
       - db
+      - kafka
+    healthcheck:
+      test: [ "CMD", "curl", "-f", "http://localhost:3010/health" ]
+      start_period: 20s
+      interval: 10s
+      timeout: 3s
+      retries: 3
 
   ingredients-recognition:
     container_name: ingredients-recognition
@@ -115,7 +117,29 @@ services:
     depends_on:
       - kafka
 
-# ===== Additional Services ===== #
+  billing:
+    container_name: billing
+    restart: always
+    build:
+      context: .
+      dockerfile: ./apps/billing/Dockerfile.prod
+    ports:
+      - ${BILLING_PORT}:${BILLING_PORT}
+    environment:
+      - DATABASE_URL=postgresql://${DB_USER}:${DB_PASSWORD}@${DB_HOST}:5432/${BILLING_DB_NAME}?schema=public
+    env_file:
+      - .env
+    depends_on:
+      - db
+      - kafka
+    healthcheck:
+      test: [ "CMD", "curl", "-f", "http://localhost:3050/health" ]
+      start_period: 20s
+      interval: 10s
+      timeout: 3s
+      retries: 3
+
+  # ===== Additional Services ===== #
 
   db:
     container_name: db

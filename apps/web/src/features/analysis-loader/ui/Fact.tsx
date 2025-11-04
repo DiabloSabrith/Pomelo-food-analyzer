@@ -1,7 +1,6 @@
 import { arrayRand } from "@/shared/lib/arrays";
-import Image from "next/image";
 import { FC, memo } from 'react';
-import avocado from '../assets/avocado.svg';
+import AvocadoSVG from '../assets/avocado.svg';
 import facts from './facts.json';
 
 export const Fact: FC = memo(() => {
@@ -11,11 +10,7 @@ export const Fact: FC = memo(() => {
         <div
             className="relative p-4 w-sm rounded-3xl bg-[#CAE7A8] max-w-xs shadow-large z-0"
         >
-            <Image
-                className="size-16 absolute -bottom-4 -right-3 -z-[1]"
-                src={avocado}
-                alt=""
-            />
+            <AvocadoSVG className="size-16 absolute -bottom-4 -right-3 -z-[1]" />
 
             <p className="text-lg text-balance ">
                 {fact}

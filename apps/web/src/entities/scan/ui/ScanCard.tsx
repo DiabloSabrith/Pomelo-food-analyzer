@@ -1,11 +1,13 @@
 import { Scan, ScanType } from "@/entities/scan";
 import { Card, CardBody } from "@heroui/card";
 import { Image } from "@heroui/image";
-import { Progress, Spacer } from "@heroui/react";
+import { Progress } from "@heroui/progress";
+import { Spacer } from "@heroui/spacer";
+import { formatDate, formatDateString } from "@/shared/lib/dates/format-date";
 import React, { FC, memo } from 'react';
 import { twJoin } from "tailwind-merge";
 import { getIndicatorBgColor, getTextColor } from "../model/colors";
-import { ProductTags } from "./widgets/ProductTags";
+import { ProductTags } from "@/entities/scan";
 
 interface ScanCardProps {
     scan: Scan;
@@ -14,7 +16,7 @@ interface ScanCardProps {
 
 export const ScanCard: FC<ScanCardProps> = memo(({
     scan,
-    onClick
+    onClick,
 }) => {
 
     const adi = scan.analysis?.type === ScanType.FOOD && scan.analysis?.additivesDangerIndex || 0;
@@ -52,7 +54,6 @@ export const ScanCard: FC<ScanCardProps> = memo(({
                 <div className="col-span-4 aspect-square">
                     <Image
                         src={scan.photoUrl || '/images/no-scan-photo.png'}
-                        // fallbackSrc={noPhoto.src}
                         isBlurred
                         alt={scan.name || 'Фото продукта'}
                         className="aspect-square object-center object-cover z-0 rounded-2xl"
@@ -67,15 +68,9 @@ export const ScanCard: FC<ScanCardProps> = memo(({
                 </div>
 
                 <div className="flex flex-col col-span-8">
-                    <h1 className="text-base font-bold text-primary-dark truncate">
+                    <h1 className="text-base font-bold text-title-black truncate">
                         {scan.name || 'Без названия'}
                     </h1>
-                    {/*<p className="text-default-500 line-clamp-4 leading-tight text-xs">*/}
-                    {/*    {scan.composition}*/}
-                    {/*</p>*/}
-                    {/*{scan.analysis?.type === ScanType.FOOD && <p className="text-orange-500">*/}
-                    {/*    {scan.analysis.additivesDangerIndex} из 100*/}
-                    {/*</p>}*/}
 
                     <Spacer x={8}/>
 
@@ -99,14 +94,13 @@ export const ScanCard: FC<ScanCardProps> = memo(({
                             Не удалось проанализировать состав продукта
                         </p>
                     }
+
+                    {/* Scan creation time */}
+                    {scan.createdAt && <span className="text-xs text-gray-400 ml-auto mt-auto">
+                        {formatDateString(scan.createdAt.toString(), 'H:i')}
+                    </span>}
                 </div>
             </CardBody>
-
-            {/*<CardFooter className="text-small flex flex-col gap-2">*/}
-            {/*    <b>{scan.id}</b>*/}
-            {/*    <p className="text-default-500">{scan.composition}</p>*/}
-            {/*</CardFooter>*/}
-
         </Card>
     );
 });

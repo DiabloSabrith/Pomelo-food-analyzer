@@ -8,7 +8,7 @@ export const Header: FC = () => {
 
     return (
         <header className={twJoin(
-            "fixed top-3 left-3 right-3 h-18",
+            "fixed top-3 left-3 right-3 h-18 container-mobile",
             "bg-white shadow-medium rounded-3xl",
             "flex items-center",
             "px-2"
@@ -16,7 +16,7 @@ export const Header: FC = () => {
             <Link href={ROUTES.HOME} className="flex items-center">
                 <Logo className="size-16"/>
 
-                <div className="ml-2 text-3xl font-extrabold font-nunito text-accent-green">Pomelo</div>
+                <div className="ml-2 text-3xl font-extrabold font-nunito text-primary-green">Pomelo</div>
             </Link>
         </header>
     );

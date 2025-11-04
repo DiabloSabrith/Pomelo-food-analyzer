@@ -4,7 +4,6 @@ include:
 services:
   api-gateway:
     container_name: api-gateway
-    restart: always
     build:
       context: .
       dockerfile: ./apps/api-gateway/Dockerfile.dev
@@ -13,8 +12,6 @@ services:
     volumes:
       - ./apps/api-gateway:/app/apps/api-gateway
       - ./libs:/app/libs
-    environment:
-      - NODE_ENV=development
     env_file:
       - .env
     depends_on:
@@ -32,14 +29,11 @@ services:
       - ./libs:/app/libs
 #      - /app/apps/web/node_modules
       - /app/apps/web/.next
-    environment:
-      - NODE_ENV=development
     env_file:
       - .env
 
   scan:
     container_name: scan
-    restart: always
     build:
       context: .
       dockerfile: ./apps/scan/Dockerfile.dev
@@ -49,7 +43,6 @@ services:
       - ./apps/scan:/app/apps/scan
       - ./libs:/app/libs
     environment:
-      - NODE_ENV=development
       - DATABASE_URL=postgresql://${DB_USER}:${DB_PASSWORD}@${DB_HOST}:5432/${SCAN_DB_NAME}?schema=public
     env_file:
       - .env
@@ -59,7 +52,6 @@ services:
 
   product-analyzer:
     container_name: product-analyzer
-    restart: always
     build:
       context: .
       dockerfile: ./apps/product-analyzer/Dockerfile.dev
@@ -69,7 +61,6 @@ services:
       - ./apps/product-analyzer:/app/apps/product-analyzer
       - ./libs:/app/libs
     environment:
-      - NODE_ENV=development
       - DATABASE_URL=postgresql://${DB_USER}:${DB_PASSWORD}@${DB_HOST}:5432/${PRODUCT_ANALYZER_DB_NAME}?schema=public
     env_file:
       - .env
@@ -80,7 +71,6 @@ services:
 
   account:
     container_name: account
-    restart: always
     build:
       context: .
       dockerfile: ./apps/account/Dockerfile.dev
@@ -91,11 +81,11 @@ services:
       - ./mail-templates:/app/mail-templates
       - ./libs:/app/libs
     environment:
-      - NODE_ENV=development
       - DATABASE_URL=postgresql://${DB_USER}:${DB_PASSWORD}@${DB_HOST}:5432/${ACCOUNT_DB_NAME}?schema=public
     env_file:
       - .env
     depends_on:
+      - kafka
       - db
 
   ingredients-recognition:
@@ -111,6 +101,25 @@ services:
       - .env
     depends_on:
       - kafka
+
+  billing:
+    container_name: billing
+    build:
+      context: .
+      dockerfile: ./apps/billing/Dockerfile.dev
+    ports:
+      - ${BILLING_PORT}:${BILLING_PORT}
+    volumes:
+      - ./apps/billing:/app/apps/billing
+      - ./mail-templates:/app/mail-templates
+      - ./libs:/app/libs
+    environment:
+      - DATABASE_URL=postgresql://${DB_USER}:${DB_PASSWORD}@${DB_HOST}:5432/${BILLING_DB_NAME}?schema=public
+    env_file:
+      - .env
+    depends_on:
+      - kafka
+      - db
 
   # === Additional services === #
 
@@ -132,7 +141,6 @@ services:
       - "6379:6379"
     volumes:
       - redis-data:/data
-    restart: always
 
   kafka:
     image: apache/kafka-native:4.0.0

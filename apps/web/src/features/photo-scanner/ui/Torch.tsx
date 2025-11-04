@@ -62,20 +62,22 @@ export const Torch: FC<TorchProps> = ({
     }, [isFlashEnabled, hasTorch]);
 
     return (
-        <Button
-            radius="full"
-            isIconOnly
-            aria-label="Toggle flash"
-            className={twJoin(
-                "fixed top-7 right-7 size-12 bg-white shadow-xl z-10 ",
-                isFlashEnabled
-                    ? "text-lime-500"
-                    : "text-slate-800"
-            )}
-            onPress={toggleFlash}
-            isDisabled={!hasTorch}
-        >
-            <FaBolt className="size-8"/>
-        </Button>
+        <div className="fixed top-4 h-12 flex-center right-4">
+            <Button
+                radius="full"
+                isIconOnly
+                aria-label="Toggle flash"
+                className={twJoin(
+                    "h-7 w-20 bg-white shadow-xl z-10 ",
+                    isFlashEnabled
+                        ? "text-lime-500"
+                        : "text-slate-800"
+                )}
+                onPress={toggleFlash}
+                isDisabled={!hasTorch}
+            >
+                <FaBolt className="size-5"/>
+            </Button>
+        </div>
     );
 }

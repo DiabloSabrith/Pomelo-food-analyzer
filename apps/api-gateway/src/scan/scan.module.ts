@@ -1,10 +1,19 @@
-import { Module } from '@nestjs/common';
+import { proxyMiddlewareFactory } from "@api-gateway/common/proxy/proxy-middleware.factory";
+import { SCAN_PROXY } from "@api-gateway/scan/scan.proxy";
+import { ScanService } from "@api-gateway/scan/scan.service";
+import { microserviceUrls } from "@app/config";
+import { MiddlewareConsumer, Module, RequestMethod } from '@nestjs/common';
 import { ScanController } from './scan.controller';
-import {ScanService} from "@api-gateway/scan/scan.service";
 
 @Module({
   controllers: [ScanController],
   providers: [ScanService],
   exports: [ScanService]
 })
-export class ScanModule {}
+export class ScanModule {
+    configure(consumer: MiddlewareConsumer) {
+        consumer
+            .apply(proxyMiddlewareFactory(microserviceUrls.scan))
+            .forRoutes(...SCAN_PROXY);
+    }
+}

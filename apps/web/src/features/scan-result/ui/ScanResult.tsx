@@ -1,6 +1,17 @@
 'use client';
 
-import { ADI, Allergens, Composition, Ingredients, ProductTags, Scan, ScanType } from "@/entities/scan";
+import { useQuota } from "@/entities/quota";
+import {
+    ADI,
+    AiAnalysisWidget,
+    Allergens,
+    Composition,
+    Ingredients,
+    ProductTags,
+    Scan,
+    ScanType
+} from "@/entities/scan";
+import { useDeviceInfo } from "@/shared/lib/adaptability";
 import { FC, memo, useState } from 'react';
 import { FaXmark } from "react-icons/fa6";
 import { twJoin } from "tailwind-merge";
@@ -21,15 +32,22 @@ export const ScanResult: FC<ScanResultProps> = memo(({
     close,
     snapPoints = defaultSnapPoints,
 }) => {
+    const { isMobile } = useDeviceInfo();
+    snapPoints = isMobile ? snapPoints : [1];
+
     const [snap, setSnap] = useState<number | string | null>(snapPoints[0]);
     const analysis = scan?.analysis;
+    const aiAnalysis = scan?.aiAnalysis ?? null;
+
+    // Quota permissions
+    const { data: quota } = useQuota();
+    const showAllIngredients = Boolean(quota?.showAllIngredients);
+    const aiAnalysisAvailable = Boolean(quota?.aiAnalysisAvailable);
 
     return (
         <Drawer.Root
             open={isScanResultOpen}
-            onClose={() => {
-                close();
-            }}
+            onClose={close}
             snapPoints={snapPoints}
             activeSnapPoint={snap}
             setActiveSnapPoint={setSnap}
@@ -37,13 +55,13 @@ export const ScanResult: FC<ScanResultProps> = memo(({
             autoFocus
         >
             <Drawer.Portal>
-                <Drawer.Overlay className="fixed inset-0 bg-black/40 z-30 transition-all"/>
+                <Drawer.Overlay className="fixed inset-0 bg-black/40 z-30" />
                 <Drawer.Content
-                    className="fixed flex flex-col bg-white/80 backdrop-blur-xl rounded-t-4xl overflow-hidden bottom-0 left-0 right-0 h-full max-h-[97%] mx-[-1px] z-30"
+                    className="container-mobile fixed flex flex-col bg-white/80 backdrop-blur-xl rounded-t-4xl overflow-hidden bottom-0 left-0 right-0 h-full max-h-[97%] mx-[-1px] z-30"
                 >
                     {/* Handle for dragging */}
                     <div
-                        className="p-2 w-full absolute left-0 top-0 cursor-grab"
+                        className="p-2 w-full absolute left-0 top-0 cursor-grab z-[1]"
                     >
                         <div className="w-24 h-1 bg-[#767676] mx-auto rounded-full"/>
                     </div>
@@ -53,11 +71,11 @@ export const ScanResult: FC<ScanResultProps> = memo(({
                         onClick={close}
                         className={twJoin(
                             "absolute top-0 right-0 p-4 rounded-full hover:bg-gray-100 text-[#767676]",
-                            "aspect-square",
+                            "aspect-square cursor-pointer",
                             "transition-opacity duration-400 z-10",
                             snap === 1 ? "opacity-100" : "opacity-0"
                         )}
-                        aria-label="Закрыть анализ"
+                        aria-label="Закрыть результат сканирования"
                     >
                         <FaXmark size={28}/>
                     </button>
@@ -65,7 +83,7 @@ export const ScanResult: FC<ScanResultProps> = memo(({
                     {/* Scan Details */}
                     {scan && analysis?.type === ScanType.FOOD &&
                         <div className={twJoin(
-                            "px-3 pt-9 flex flex-col max-h-[100vh] overflow-x-hidden",
+                            "px-3 pt-9 flex flex-col max-h-[100vh] overflow-x-hidden no-scrollbar",
                             snap === 1 ? "overflow-y-scroll" : "overflow-y-hidden"
                         )}>
 
@@ -106,18 +124,25 @@ export const ScanResult: FC<ScanResultProps> = memo(({
                                 <Allergens allergens={analysis.allergens}/>
                             </section>
 
+                            {/* AI Analysis */}
+                            <section className="mt-4">
+                                <AiAnalysisWidget
+                                    aiAnalysis={aiAnalysis}
+                                    aiAnalysisAvailable={aiAnalysisAvailable}
+                                />
+                            </section>
+
                             {/* List of ingredients with description */}
                             <section className="mt-4">
                                 <Ingredients
                                     ingredients={analysis.ingredients}
+                                    showAllIngredients={showAllIngredients}
                                 />
                             </section>
 
                             {/* Composition */}
                             <section className="mt-4 px-2">
-                                <Composition
-                                    composition={scan.composition}
-                                />
+                                <Composition composition={scan.composition}/>
                             </section>
 
                             {/* Disclaimer */}

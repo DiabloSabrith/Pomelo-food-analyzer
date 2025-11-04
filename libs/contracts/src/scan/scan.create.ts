@@ -10,9 +10,6 @@ export namespace ScanCreate {
         @IsEnum(ScanType)
         type: ScanType;
 
-        @IsString()
-        userId: string;
-
         // Just for documentation
         // `photo` must be passed in FormData, but validation is in FileInterceptor
         @IsOptional()

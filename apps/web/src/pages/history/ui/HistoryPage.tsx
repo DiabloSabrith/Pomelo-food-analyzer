@@ -5,9 +5,9 @@ import React, { Suspense } from 'react';
 
 export const HistoryPage: NextPage = ({}) => {
     return (
-        <div className="pt-8 pb-28 min-h-full">
+        <div className="pt-8 pb-28 min-h-full container-mobile">
             <h1
-                className="text-lg font-bold text-primary-dark text-center md"
+                className="text-lg font-bold text-title-black text-center md"
             >
                 История
             </h1>
