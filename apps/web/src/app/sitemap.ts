@@ -42,7 +42,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         {
             url: `${siteUrl}${ROUTES.GLOSSARY}`,
             lastModified: new Date("2025-11-03"),
-            changeFrequency: "monthly",
+            changeFrequency: "weekly",
             priority: 0.7,
         },
         {
