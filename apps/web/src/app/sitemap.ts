@@ -40,12 +40,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
             priority: 0.2,
         },
         {
-            url: `${siteUrl}${ROUTES.DIET}`,
-            lastModified: new Date("2025-11-03"),
-            changeFrequency: "weekly",
-            priority: 0.8,
-        },
-        {
             url: `${siteUrl}${ROUTES.GLOSSARY}`,
             lastModified: new Date("2025-11-03"),
             changeFrequency: "monthly",
@@ -56,18 +50,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
             lastModified: new Date("2025-11-03"),
             changeFrequency: "monthly",
             priority: 0.6,
-        },
-        {
-            url: `${siteUrl}${ROUTES.HISTORY}`,
-            lastModified: new Date("2025-11-03"),
-            changeFrequency: "never",
-            priority: 0.2,
-        },
-        {
-            url: `${siteUrl}${ROUTES.PROFILE}`,
-            lastModified: new Date("2025-11-03"),
-            changeFrequency: "never",
-            priority: 0.1,
         },
         {
             url: `${siteUrl}${ROUTES.SCANNER}`,
