@@ -243,16 +243,14 @@ export class AuthService {
         res.cookie('access_token', accessToken, {
             httpOnly: true,
             secure  : true,
-            sameSite: this.isProduction ? 'lax' : 'none',
-            path    : '/',
+            sameSite: this.isProduction ? 'strict' : 'none',
             expires : accessExpiresAt
         });
 
         res.cookie('refresh_token', refreshToken, {
             httpOnly: true,
             secure  : true,
-            sameSite: this.isProduction ? 'lax' : 'none',
-            path    : '/',
+            sameSite: this.isProduction ? 'strict' : 'none',
             expires : refreshExpiresAt,
         });
 
@@ -279,8 +277,7 @@ export class AuthService {
         res.cookie('guest_id', guestId, {
             httpOnly: true,
             secure  : true,
-            sameSite: this.isProduction ? 'lax' : 'none',
-            path    : '/',
+            sameSite: this.isProduction ? 'strict' : 'none',
             maxAge  : 1000 * 60 * 60 * 24 * 365 * 10
         });
 
@@ -415,8 +412,7 @@ export class AuthService {
         const options: CookieOptions = {
             httpOnly: true,
             secure  : true,
-            sameSite: this.isProduction ? 'lax' : 'none',
-            path    : '/',
+            sameSite: this.isProduction ? 'strict' : 'none',
         };
 
         res.clearCookie('access_token', options);
