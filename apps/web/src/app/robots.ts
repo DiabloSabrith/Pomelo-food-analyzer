@@ -5,18 +5,6 @@ export default function robots(): MetadataRoute.Robots {
     return {
         rules: {
             userAgent: "*",
-            allow: [
-                ROUTES.HOME,
-                ROUTES.AUTH_LOGIN,
-                ROUTES.AUTH_REGISTER,
-                ROUTES.SCANNER,
-                ROUTES.AUTH_RESET_PASSWORD,
-                ROUTES.MENU,
-                ROUTES.AUTH_TERMS,
-                ROUTES.GLOSSARY,
-                ROUTES.HELP,
-                ROUTES.SUBSCRIPTION
-            ],
             disallow: [
                 ROUTES.PROFILE,
                 ROUTES.DIET,
