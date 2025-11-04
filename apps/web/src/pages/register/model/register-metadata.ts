@@ -1,3 +1,4 @@
+import { ROUTES } from "@/shared/consts";
 import { Metadata } from "next";
 
 export const generateRegisterMetadata = (): Metadata => {
@@ -9,7 +10,7 @@ export const generateRegisterMetadata = (): Metadata => {
             description: "Создайте аккаунт, чтобы сохранять результаты сканирования и настраивать диету",
         },
         alternates: {
-            canonical: '/auth/register',
+            canonical: ROUTES.AUTH_REGISTER,
         },
     };
 };
