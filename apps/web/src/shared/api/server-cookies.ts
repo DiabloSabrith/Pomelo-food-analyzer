@@ -9,7 +9,7 @@ export async function getServerCookies(): Promise<string | null> {
 
     const { cookies } = await import('next/headers');
     const cookieString = (await cookies()).toString();
-    console.log(cookieString)
+
     return cookieString || null;
 }
 
