@@ -11,6 +11,7 @@ import {
     Scan,
     ScanType
 } from "@/entities/scan";
+import { useDeviceInfo } from "@/shared/lib/adaptability";
 import { FC, memo, useState } from 'react';
 import { FaXmark } from "react-icons/fa6";
 import { twJoin } from "tailwind-merge";
@@ -31,6 +32,9 @@ export const ScanResult: FC<ScanResultProps> = memo(({
     close,
     snapPoints = defaultSnapPoints,
 }) => {
+    const { isMobile } = useDeviceInfo();
+    snapPoints = isMobile ? snapPoints : [1];
+
     const [snap, setSnap] = useState<number | string | null>(snapPoints[0]);
     const analysis = scan?.analysis;
     const aiAnalysis = scan?.aiAnalysis ?? null;
@@ -43,9 +47,7 @@ export const ScanResult: FC<ScanResultProps> = memo(({
     return (
         <Drawer.Root
             open={isScanResultOpen}
-            onClose={() => {
-                close();
-            }}
+            onClose={close}
             snapPoints={snapPoints}
             activeSnapPoint={snap}
             setActiveSnapPoint={setSnap}
@@ -53,9 +55,9 @@ export const ScanResult: FC<ScanResultProps> = memo(({
             autoFocus
         >
             <Drawer.Portal>
-                <Drawer.Overlay className="fixed inset-0 bg-black/40 z-30 transition-all"/>
+                <Drawer.Overlay className="fixed inset-0 bg-black/40 z-30" />
                 <Drawer.Content
-                    className="fixed flex flex-col bg-white/80 backdrop-blur-xl rounded-t-4xl overflow-hidden bottom-0 left-0 right-0 h-full max-h-[97%] mx-[-1px] z-30"
+                    className="container-mobile fixed flex flex-col bg-white/80 backdrop-blur-xl rounded-t-4xl overflow-hidden bottom-0 left-0 right-0 h-full max-h-[97%] mx-[-1px] z-30"
                 >
                     {/* Handle for dragging */}
                     <div
@@ -69,11 +71,11 @@ export const ScanResult: FC<ScanResultProps> = memo(({
                         onClick={close}
                         className={twJoin(
                             "absolute top-0 right-0 p-4 rounded-full hover:bg-gray-100 text-[#767676]",
-                            "aspect-square",
+                            "aspect-square cursor-pointer",
                             "transition-opacity duration-400 z-10",
                             snap === 1 ? "opacity-100" : "opacity-0"
                         )}
-                        aria-label="Закрыть анализ"
+                        aria-label="Закрыть результат сканирования"
                     >
                         <FaXmark size={28}/>
                     </button>

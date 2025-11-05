@@ -99,6 +99,11 @@ export const ScanCard: FC<ScanCardProps> = memo(({
                             Не удалось проанализировать состав продукта
                         </p>
                     }
+
+                    {/* Scan creation time */}
+                    {scan.createdAt && <span className="text-xs text-gray-400 ml-auto mt-auto">
+                        {formatDateString(scan.createdAt.toString(), 'H:i')}
+                    </span>}
                 </div>
             </CardBody>
         </Card>

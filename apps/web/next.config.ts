@@ -1,10 +1,11 @@
 import type { NextConfig } from 'next';
+import { NextJsWebpackConfig } from "next/dist/server/config-shared";
 
 const nextConfig: NextConfig = {
     reactStrictMode: true,
-    webpack(config) {
+    webpack(config: any) {
         // Grab the existing rule that handles SVG imports
-        const fileLoaderRule = config.module.rules.find((rule) =>
+        const fileLoaderRule = config.module.rules.find((rule: any) =>
             rule.test?.test?.('.svg')
         );
 

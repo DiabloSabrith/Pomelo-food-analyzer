@@ -8,7 +8,7 @@ import { SubscriptionAd } from "./SubscriptionAd"
 
 export const MenuPage = () => {
     return (
-        <div className="min-h-screen p-6 pb-24">
+        <div className="min-h-screen p-6 pb-24 container-mobile">
 
             <div className="mx-auto max-w-3xl">
                 <AuthWidget />

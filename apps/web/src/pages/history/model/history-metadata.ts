@@ -1,3 +1,4 @@
+import { ROUTES } from "@/shared/consts";
 import type { Metadata } from 'next';
 
 export async function generateHistoryMetadata(): Promise<Metadata> {
@@ -5,7 +6,7 @@ export async function generateHistoryMetadata(): Promise<Metadata> {
         title: 'История сканирований',
         description: 'Список продуктов, которые вы недавно сканировали, и результат анализа их состава',
         alternates: {
-            canonical: '/history',
+            canonical: ROUTES.HISTORY,
         },
     };
 }

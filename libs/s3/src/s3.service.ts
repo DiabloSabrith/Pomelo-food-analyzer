@@ -17,7 +17,7 @@ export class S3Service {
                 accessKeyId: this.configService.get<string>('S3_ACCESS_KEY', ''),
                 secretAccessKey: this.configService.get<string>('S3_SECRET_KEY', ''),
             },
-            forcePathStyle: true, // Important for MinIO compatibility
+            // forcePathStyle: true, // Important for MinIO compatibility
         });
         this.bucketName = this.configService.get<string>('S3_BUCKET_NAME', '');
         this.apiUrl = this.configService.get<string>('API_URL', '')
@@ -47,6 +47,8 @@ export class S3Service {
 
         // const url = `${this.s3Client.config.bucketEndpoint}/${this.bucketName}/${filePath}`;
         const url = `${this.apiUrl}/storage/${filePath}`;
+        // const url = `https://${this.bucketName}.storage.yandexcloud.net/${filePath}`;
+
         return {filePath, url};
     }
 

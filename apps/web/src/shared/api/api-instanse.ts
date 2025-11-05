@@ -1,4 +1,5 @@
 import { refreshManager } from "@/shared/api/auth-refresh-manager";
+import { getServerCookies } from "@/shared/api/server-cookies";
 import { isServer } from "@/shared/lib/utils";
 import { microserviceUrls } from "@shared/config/src/microservice-urls";
 import axios, { AxiosError, AxiosInstance, InternalAxiosRequestConfig } from "axios";
@@ -37,9 +38,7 @@ api.interceptors.request.use(
     async (config: InternalAxiosRequestConfig) => {
         if (!isServer) return config;
 
-        // TODO: Вынести в отдельный модуль, чтобы не импортить next/headers динамически в каждом запросе
-        const { cookies } = await import('next/headers');
-        const cookieString = (await cookies()).toString();
+        const cookieString = await getServerCookies();
         if (cookieString) config.headers.Cookie = cookieString;
 
         return config;

@@ -89,7 +89,7 @@ export const SubscriptionPage: NextPage = ({}) => {
                 </div>
 
                 {/* Fixed button */}
-                <div className="fixed bottom-0 left-0 w-full px-6 pb-6 bg-gradient-to-t from-black via-black/70 to-transparent backdrop-blur-sm">
+                <div className="fixed bottom-0 w-full flex flex-col items-center px-6 pb-6 bg-gradient-to-t from-black via-black/70 to-transparent backdrop-blur-sm">
                     <BuySubscriptionButton />
                     <p className="text-[10px] text-center text-pretty text-white/50 mt-3">
                         После завершения бета-теста подписка отключится автоматически.

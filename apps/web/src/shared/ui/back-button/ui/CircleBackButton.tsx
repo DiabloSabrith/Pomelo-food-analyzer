@@ -24,6 +24,7 @@ export const CircleBackButton = ({
             variant="flat"
             className={className}
             radius="full"
+            aria-label="Назад"
         >
             <FaArrowLeft className="text-white text-lg drop-shadow-md" />
         </Button>
