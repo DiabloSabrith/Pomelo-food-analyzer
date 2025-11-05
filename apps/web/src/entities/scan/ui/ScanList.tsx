@@ -19,7 +19,7 @@ export const ScanList: FC<ScanListProps> = ({
 }) => {
     return (
         <div className="px-2">
-            <div className="flex flex-col gap-y-1">
+            <div className="flex flex-col gap-y-1 relative z-0">
                 {groupedScans.map((group) => (
                     <div key={group.date}>
                         {/* Divider with date */}
@@ -34,7 +34,7 @@ export const ScanList: FC<ScanListProps> = ({
                         </div>
 
                         {/* List of scans for this date */}
-                        <ul className="flex flex-col gap-y-3">
+                        <ul className="flex flex-col gap-y-3 z-0">
                             {group.scans.map((scan) => (
                                 <li key={scan.id}>
                                     <ScanCard
