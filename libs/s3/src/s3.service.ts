@@ -8,21 +8,22 @@ export class S3Service {
     private s3Client: S3Client;
     private bucketName: string;
     private apiUrl: string;
-    private s3PublicUrl: string;
+    private endpoint: string;
 
     constructor(private configService: ConfigService) {
+        this.bucketName = this.configService.get<string>('S3_BUCKET_NAME', '');
+        this.apiUrl = this.configService.get<string>('API_URL', '');
+        this.endpoint = this.configService.get<string>('S3_ENDPOINT', '')
+
         this.s3Client = new S3Client({
-            endpoint: this.configService.get<string>('S3_ENDPOINT', ''),
-            region: this.configService.get<string>('S3_REGION', 'auto'),
+            endpoint   : this.endpoint,
+            region     : this.configService.get<string>('S3_REGION', 'auto'),
             credentials: {
-                accessKeyId: this.configService.get<string>('S3_ACCESS_KEY', ''),
+                accessKeyId    : this.configService.get<string>('S3_ACCESS_KEY', ''),
                 secretAccessKey: this.configService.get<string>('S3_SECRET_KEY', ''),
             },
             // forcePathStyle: true, // Important for MinIO compatibility
         });
-        this.bucketName = this.configService.get<string>('S3_BUCKET_NAME', '');
-        this.apiUrl = this.configService.get<string>('API_URL', '')
-        this.s3PublicUrl = this.configService.get<string>('S3_PUBLIC_URL', '')
     }
 
     /**
@@ -39,9 +40,9 @@ export class S3Service {
         const filePath = `${pathPrefix}${fileName}`;
 
         const command = new PutObjectCommand({
-            Bucket: this.bucketName,
-            Key: filePath,
-            Body: file.buffer,
+            Bucket     : this.bucketName,
+            Key        : filePath,
+            Body       : file.buffer,
             ContentType: file.mimetype,
         });
 
@@ -53,9 +54,9 @@ export class S3Service {
         // const url = `${this.apiUrl}/storage/${filePath}`;
 
         // Yandex cloud storage public URL
-        const url = `${this.s3PublicUrl}/${filePath}`;
+        const url = `${this.endpoint}/pomelo/${filePath}`;
 
-        return {filePath, url};
+        return { filePath, url };
     }
 
     /**
@@ -66,14 +67,14 @@ export class S3Service {
     async getFileStream(filePath: string) {
         const command = new GetObjectCommand({
             Bucket: this.bucketName,
-            Key: filePath,
+            Key   : filePath,
         });
 
         const response = await this.s3Client.send(command);
         return new StreamableFile(
             response.Body as any,
             {
-                type: response.ContentType || 'application/octet-stream',
+                type       : response.ContentType || 'application/octet-stream',
                 disposition: 'inline'
             }
         );
@@ -82,7 +83,7 @@ export class S3Service {
     async deleteFile(filePath: string): Promise<void> {
         const command = new DeleteObjectCommand({
             Bucket: this.bucketName,
-            Key: filePath,
+            Key   : filePath,
         });
 
         await this.s3Client.send(command);
