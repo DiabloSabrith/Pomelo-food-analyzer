@@ -133,8 +133,6 @@ export class AuthService {
                     createdAt       : new Date(),
                     updatedAt       : new Date(),
                 }));
-
-
             }
         }
 

@@ -1,4 +1,4 @@
-export const siteUrl = process.env.WEB_URL || 'https://pomelo.colorbit.ru';
+export const siteUrl = process.env.NEXT_PUBLIC_WEB_URL || 'https://pomelo.colorbit.ru';
 
 export const ROUTES = {
     HOME: '/',
