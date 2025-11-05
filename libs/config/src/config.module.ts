@@ -17,6 +17,7 @@ const ConfigSchema = z.object({
 
     // S3 settings
     S3_ENDPOINT   : z.url(),
+    S3_PUBLIC_URL : z.url(),
     S3_REGION     : z.string(),
     S3_ACCESS_KEY : z.string(),
     S3_SECRET_KEY : z.string(),
