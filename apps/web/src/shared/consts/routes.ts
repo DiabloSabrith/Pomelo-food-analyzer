@@ -3,6 +3,10 @@ export const siteUrl = process.env.WEB_URL || 'https://pomelo.colorbit.ru';
 export const ROUTES = {
     HOME: '/',
 
+    HOME_FAQ          : '/#faq',
+    HOME_DOWNLOAD     : '/#download',
+    HOME_SUPPORT      : '/#footer',
+
     HISTORY: '/history',
     SCANNER: '/scanner',
     PROFILE: '/profile',

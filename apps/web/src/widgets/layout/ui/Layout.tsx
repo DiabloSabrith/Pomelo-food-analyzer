@@ -7,7 +7,7 @@ export const Layout: FC<{children: ReactNode}> = ({children}) => {
         <div className={twJoin(
             "relative h-dvh w-dvw",
         )}>
-            <main className="h-dvh w-dvw overflow-x-hidden overflow-y-auto z-0">
+            <main className="h-dvh w-dvw scroll-smooth overflow-x-hidden overflow-y-auto z-0">
                 {children}
             </main>
 
