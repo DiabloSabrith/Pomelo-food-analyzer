@@ -17,7 +17,7 @@ export class S3Service {
                 accessKeyId: this.configService.get<string>('S3_ACCESS_KEY', ''),
                 secretAccessKey: this.configService.get<string>('S3_SECRET_KEY', ''),
             },
-            // forcePathStyle: true, // Important for MinIO compatibility
+            forcePathStyle: true, // Important for MinIO compatibility
         });
         this.bucketName = this.configService.get<string>('S3_BUCKET_NAME', '');
         this.apiUrl = this.configService.get<string>('API_URL', '')
