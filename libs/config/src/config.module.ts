@@ -25,6 +25,7 @@ const ConfigSchema = z.object({
     // Ports and URLs of all microservices
     WEB_URL                     : z.url(),
     API_URL                     : z.url(),
+    NEXT_PUBLIC_WEB_URL         : z.url(),
     NEXT_PUBLIC_API_URL         : z.url(),
     WEB_HOST                    : z.url(),
     WEB_PORT                    : z.coerce.number().int().min(1).max(65535),

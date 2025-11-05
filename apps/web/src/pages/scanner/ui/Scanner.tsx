@@ -1,5 +1,6 @@
 'use client';
 
+import { ScanningStatues } from "@/entities/scan";
 import { AnalysisLoader } from "@/features/analysis-loader";
 import { ManualScanner, ManualScannerDepsContext } from "@/features/manual-scanner";
 import { ClearComposition } from "@/features/manual-scanner/ui/ClearComposition";

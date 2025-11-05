@@ -36,7 +36,7 @@ export const QnA: { question: string, answer: string }[] = [
 
 export const FAQ: FC = ({}) => {
     return (
-        <div className="md:px-5 px-3 md:mt-30 mt-12">
+        <div className="md:px-5 px-3 md:mt-30 mt-12" id="faq">
             <div className="mx-auto max-w-xl flex flex-col items-center">
                 <Suptitle>Вопросы</Suptitle>
 

@@ -1,19 +1,22 @@
 'use client';
 
 import { API_BASE_URL } from "@/shared/api/api-instanse";
+import { ROUTES, siteUrl } from "@/shared/consts";
 import { useReachGoalCallback } from "@/shared/yandex-metrika/lib";
 import { AccountGoogleAuth } from "@app/contracts";
 import { Button } from "@heroui/button";
-import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import { FC } from 'react';
 
 import GoogleIcon from '../assets/google-logo.svg';
 
+const defaultRedirectUrl = siteUrl + ROUTES.HOME;
+
 export const SignInWithGoogle: FC = () => {
     const searchParams = useSearchParams();
-    const redirectUrl = searchParams?.get('redirect_url');
+    const redirectUrl = searchParams?.get('redirect_url') ?? defaultRedirectUrl;
     const reachGoal = useReachGoalCallback();
+
 
     const handleGoogleLogin = () => {
         reachGoal('login-by-google');

@@ -53,9 +53,11 @@ export const AnalysisLoader: FC<AnalysisLoaderProps> = memo(({
     return (
         <BgBlur>
 
-            <Fact />
+            <div className="relative size-full flex-center container-mobile">
+                <Fact />
 
-            <ProgressBar scanningStatus={status} />
+                <ProgressBar scanningStatus={status} />
+            </div>
 
         </BgBlur>
     );
