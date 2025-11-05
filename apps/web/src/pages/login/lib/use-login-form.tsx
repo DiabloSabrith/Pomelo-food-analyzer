@@ -1,4 +1,5 @@
 import { authApi, useAuthStore } from "@/entities/auth";
+import { refetchQuota } from "@/entities/quota";
 import { getErrorFromResponse, parseValidationErrors } from "@/shared/api/errors";
 import { ROUTES } from "@/shared/consts";
 import { useReachGoalCallback } from "@/shared/yandex-metrika/lib";
@@ -64,6 +65,10 @@ export const useLoginForm = () => {
         try {
             await authStore.login({ email, password });
             reachGoal('login-by-login');
+
+            // Refetch quota because auth user has different limits
+            await refetchQuota();
+
             router.push(redirectUrl);
         } catch (err: any) {
             const error = getErrorFromResponse(err);
