@@ -16,17 +16,17 @@ export const Header: FC = () => {
 
             <ul className="gap-8 hidden md:flex">
                 <li>
-                    <Link href={ROUTES.HOME}>
+                    <Link href={ROUTES.HOME_DOWNLOAD} scroll={false}>
                         Скачать
                     </Link>
                 </li>
                 <li>
-                    <Link href={ROUTES.HOME}>
+                    <Link href={ROUTES.HOME_FAQ} scroll={false}>
                         Частые вопросы
                     </Link>
                 </li>
                 <li>
-                    <Link href={ROUTES.HOME}>
+                    <Link href={ROUTES.HOME_SUPPORT} scroll={false}>
                         Связаться с нами
                     </Link>
                 </li>

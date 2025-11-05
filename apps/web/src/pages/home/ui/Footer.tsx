@@ -23,7 +23,7 @@ import imageFooter from '../assets/footer-bg.png'
 
 export const Footer: FC = ({}) => {
     return (
-        <div className="md:p-5 p-0 md:mt-30 mt-17">
+        <div className="md:p-5 p-0 md:mt-30 mt-17" id="footer">
             <div
                 className="bg-cover bg-center bg-no-repeat rounded-t-3xl md:rounded-b-3xl md:px-5 px-3 pb-5 pt-6 shadow-2xl"
                 style={{ backgroundImage: `url(${imageFooter.src})` }}

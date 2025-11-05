@@ -15,6 +15,7 @@ export const DownloadNow: NextPage = ({}) => {
             <div
                 className="md:block hidden mx-5 px-5 bg-cover bg-center bg-no-repeat rounded-3xl mt-30 shadow-lg"
                 style={{ backgroundImage: `url(${imageGreenBg.src})` }}
+                id="download"
             >
                 <div className="relative container-pc flex lg:flex-row flex-col items-center justify-between lg:gap-15">
                     <div
