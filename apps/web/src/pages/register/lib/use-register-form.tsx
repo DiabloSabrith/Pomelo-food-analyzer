@@ -76,8 +76,10 @@ export const useRegisterForm = () => {
         try {
             await authStore.register({ email, password });
             reachGoal('register-by-login');
-            // Refetch quota after successful registration
+
+            // Refetch quota because auth user has different limits
             await refetchQuota();
+            
             router.push(redirectUrl);
         } catch (err: any) {
             const error = getErrorFromResponse(err);

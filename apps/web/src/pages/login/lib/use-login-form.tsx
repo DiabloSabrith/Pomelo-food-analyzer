@@ -65,8 +65,10 @@ export const useLoginForm = () => {
         try {
             await authStore.login({ email, password });
             reachGoal('login-by-login');
-            // Refetch quota after successful login
+
+            // Refetch quota because auth user has different limits
             await refetchQuota();
+
             router.push(redirectUrl);
         } catch (err: any) {
             const error = getErrorFromResponse(err);
