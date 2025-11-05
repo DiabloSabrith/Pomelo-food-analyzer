@@ -1,4 +1,5 @@
 import { authApi, useAuthStore } from "@/entities/auth";
+import { refetchQuota } from "@/entities/quota";
 import { getErrorFromResponse, parseValidationErrors } from "@/shared/api/errors";
 import { ROUTES } from "@/shared/consts";
 import { useReachGoalCallback } from "@/shared/yandex-metrika/lib";
@@ -75,6 +76,8 @@ export const useRegisterForm = () => {
         try {
             await authStore.register({ email, password });
             reachGoal('register-by-login');
+            // Refetch quota after successful registration
+            await refetchQuota();
             router.push(redirectUrl);
         } catch (err: any) {
             const error = getErrorFromResponse(err);
