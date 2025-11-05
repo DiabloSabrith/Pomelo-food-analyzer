@@ -54,7 +54,7 @@ export class S3Service {
         // const url = `${this.apiUrl}/storage/${filePath}`;
 
         // Yandex cloud storage public URL
-        const url = `${this.endpoint}/pomelo/${filePath}`;
+        const url = `${this.endpoint}/${this.bucketName}/${filePath}`;
 
         return { filePath, url };
     }

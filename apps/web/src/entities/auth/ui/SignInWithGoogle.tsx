@@ -17,7 +17,6 @@ export const SignInWithGoogle: FC = () => {
     const redirectUrl = searchParams?.get('redirect_url') ?? defaultRedirectUrl;
     const reachGoal = useReachGoalCallback();
 
-    console.log(redirectUrl)
 
     const handleGoogleLogin = () => {
         reachGoal('login-by-google');

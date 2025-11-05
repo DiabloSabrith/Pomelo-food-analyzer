@@ -26,7 +26,7 @@ export const Header: FC = () => {
                     </Link>
                 </li>
                 <li>
-                    <Link href={ROUTES.HOME_SUPPORT} >
+                    <Link href={ROUTES.HOME_SUPPORT}>
                         Связаться с нами
                     </Link>
                 </li>
