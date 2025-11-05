@@ -34,8 +34,9 @@ export const ScanResult: FC<ScanResultProps> = memo(({
 }) => {
     const { isMobile } = useDeviceInfo();
     snapPoints = isMobile ? snapPoints : [1];
-
     const [snap, setSnap] = useState<number | string | null>(snapPoints[0]);
+    const activeSnapPoint = isMobile ? snap : snapPoints[0];
+
     const analysis = scan?.analysis;
     const aiAnalysis = scan?.aiAnalysis ?? null;
 
@@ -49,7 +50,7 @@ export const ScanResult: FC<ScanResultProps> = memo(({
             open={isScanResultOpen}
             onClose={close}
             snapPoints={snapPoints}
-            activeSnapPoint={snap}
+            activeSnapPoint={activeSnapPoint}
             setActiveSnapPoint={setSnap}
             fadeFromIndex={0}
             autoFocus
@@ -73,7 +74,7 @@ export const ScanResult: FC<ScanResultProps> = memo(({
                             "absolute top-0 right-0 p-4 rounded-full hover:bg-gray-100 text-[#767676]",
                             "aspect-square cursor-pointer",
                             "transition-opacity duration-400 z-10",
-                            snap === 1 ? "opacity-100" : "opacity-0"
+                            activeSnapPoint === 1 ? "opacity-100" : "opacity-0"
                         )}
                         aria-label="Закрыть результат сканирования"
                     >
@@ -84,7 +85,7 @@ export const ScanResult: FC<ScanResultProps> = memo(({
                     {scan && analysis?.type === ScanType.FOOD &&
                         <div className={twJoin(
                             "px-3 pt-9 flex flex-col max-h-[100vh] overflow-x-hidden no-scrollbar",
-                            snap === 1 ? "overflow-y-scroll" : "overflow-y-hidden"
+                            activeSnapPoint === 1 ? "overflow-y-scroll" : "overflow-y-hidden"
                         )}>
 
                             {/* Title */}
@@ -92,7 +93,7 @@ export const ScanResult: FC<ScanResultProps> = memo(({
                                 <h1 className={twJoin(
                                     "relative text-xl font-bold mb-2 text-balance",
                                     "leading-tight shrink-0 transition-all duration-300 overflow-hidden",
-                                    snap === 1 ? "max-h-24" : "max-h-7"
+                                    activeSnapPoint === 1 ? "max-h-24" : "max-h-7"
                                 )}>
                                     <span className={twJoin(
                                         "absolute",
