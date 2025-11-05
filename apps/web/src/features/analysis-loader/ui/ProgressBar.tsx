@@ -71,7 +71,7 @@ export const ProgressBar: FC<ProgressBarProps> = memo(({
 }) => {
     return (
         <Progress
-            className="fixed bottom-52 left-6 right-6 w-auto"
+            className="absolute bottom-40 left-6 right-6 w-auto"
             classNames={{
                 label    : "text-sm font-light text-white mx-auto",
                 track    : "bg-[#e4e4e4]/30 backdrop-blur-sm h-6 shadow-medium",
