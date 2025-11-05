@@ -13,7 +13,6 @@ import { twJoin } from "tailwind-merge";
 
 import { Inter, Nunito, Onest } from "next/font/google";
 import './_/styles/globals.scss';
-import SmoothScroll from '@/shared/lib/ui/use-smooth-scroll';
 
 if (typeof window !== 'undefined') {
     initializeMobx();
@@ -161,7 +160,6 @@ export default function RootLayout({
 
         <AppProvider>
             <Layout>
-                <SmoothScroll/>
                 {children}
             </Layout>
         </AppProvider>
