@@ -18,7 +18,9 @@ jobs:
           script: |
             git config --global --add safe.directory /home/colorkat/pomelo
             cd /home/colorkat/pomelo
-            git pull
+            git fetch origin master
+            git reset --hard origin/master
+            git clean -fd
             docker compose -f docker-compose.prod.yml build
             docker compose -f docker-compose.prod.yml --profile monitoring up -d
             docker image prune -f
