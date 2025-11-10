@@ -1,6 +1,6 @@
 include:
   - ./monitoring/docker-compose.yml
-
+  - ./apps/mobile/docker-compose.yml
 services:
   api-gateway:
     container_name: api-gateway

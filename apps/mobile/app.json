@@ -7,28 +7,25 @@
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "newArchEnabled": true,
-
     "splash": {
       "image": "./assets/splash.png",
       "resizeMode": "contain",
-      "backgroundColor": "#69A93F" 
+      "backgroundColor": "#69A93F"
     },
-
     "ios": {
       "supportsTablet": false,
-      "bundleIdentifier": "ru.colorbit.pomelo", 
+      "bundleIdentifier": "ru.colorbit.pomelo",
+      "deploymentTarget": "15.1",
       "infoPlist": {
         "NSCameraUsageDescription": "Камера нужна для сканирования и фотографирования товаров",
         "NSPhotoLibraryAddUsageDescription": "Сохранение фото (при необходимости)"
       }
     },
-    
-
     "android": {
-      "package": "ru.colorbit.pomelo", 
+      "package": "ru.colorbit.pomelo",
       "permissions": [
         "CAMERA",
-        "READ_EXTERNAL_STORAGE", 
+        "READ_EXTERNAL_STORAGE",
         "WRITE_EXTERNAL_STORAGE"
       ],
       "adaptiveIcon": {
@@ -38,26 +35,14 @@
       "edgeToEdgeEnabled": true,
       "predictiveBackGestureEnabled": false
     },
-
     "web": {
       "favicon": "./assets/favicon.png"
     },
-
-    "plugins": [ 
-      [
-        "expo-build-properties", 
-        {
-          "ios": {
-            "deploymentTarget": "13.0"
-          }
-        }
-      ]
-    ],
-
     "extra": {
       "eas": {
-        "projectId": "pomelo-app-12345" 
+        "projectId": "2285c20f-a250-4be6-ab64-bb0a0fa6ac6a"
       }
-    }
+    },
+    "owner": "sabrith"
   }
 }

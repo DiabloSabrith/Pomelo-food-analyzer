@@ -1,0 +1,19 @@
+# Лёгкий Node для dev
+FROM node:23-alpine
+
+WORKDIR /app
+
+# wget нужен для healthcheck
+RUN apk add --no-cache wget
+
+# Ставим зависимости
+COPY package*.json ./
+RUN npm ci
+
+# Копируем код
+COPY . .
+
+# Expo dev-server
+ENV EXPO_NO_TELEMETRY=1
+ENV CHOKIDAR_USEPOLLING=1
+CMD ["npx", "expo", "start", "--non-interactive", "--host", "0.0.0.0"]

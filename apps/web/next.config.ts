@@ -7,9 +7,10 @@ const withPWA = require('next-pwa')({
   skipWaiting: true,
   disable: process.env.NODE_ENV === 'development',
   fallbacks: {
-    document: '/caching-fallback/fallback.html',
+    document: '/offline',
   },
-  runtimeCaching: require(path.join(process.cwd(), 'app/-/caching/runtime-caching.js')),
+runtimeCaching: require(path.join(process.cwd(), 'src', 'app', '_', 'caching', 'runtime-caching.js')),
+
 });
 
 const nextConfig: NextConfig = {

@@ -1,0 +1,31 @@
+services:
+  mobile:
+    container_name: mobile
+    build:
+      context: ./apps/mobile
+      dockerfile: Dockerfile.dev   # если переименовал; иначе Dockerfile
+      args:
+        WEB_URL: ${WEB_URL}
+    env_file:
+      - ./.env                      # файл .env в корне
+    environment:
+      - WEB_URL=${WEB_URL}
+      - EXPO_NO_TELEMETRY=1
+      - CHOKIDAR_USEPOLLING=1
+    profiles: [mobile]
+    restart: unless-stopped
+    ports:
+      - "19000:19000"
+      - "19001:19001"
+      - "19002:19002"
+      - "8081:8081"
+      - "19006:19006"
+    volumes:
+      - ./apps/mobile:/app
+      - /app/node_modules
+    healthcheck:
+      test: ["CMD", "sh", "-lc", "wget -qO- http://localhost:19000/status || wget -qO- http://localhost:8081/status"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    command: ["npx", "expo", "start", "--non-interactive", "--host", "0.0.0.0"]

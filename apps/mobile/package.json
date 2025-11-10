@@ -1,0 +1,30 @@
+{
+  "name": "mobile-app",
+  "version": "1.0.0",
+  "main": "index.ts",
+  "scripts": {
+    "start": "expo start",
+    "android": "expo run:android",
+    "ios": "expo run:ios",
+    "web": "expo start --web",
+    "prebuild:android": "cross-env CI=1 expo prebuild -p android --no-install",
+    "build:android:apk": "npm run prebuild:android && cd android && (gradlew.bat assembleRelease || ./gradlew assembleRelease)",
+    "build:android:aab": "npm run prebuild:android && cd android && (gradlew.bat bundleRelease || ./gradlew bundleRelease)"
+  },
+  "dependencies": {
+    "expo": "~54.0.20",
+    "expo-status-bar": "~3.0.8",
+    "react": "19.1.0",
+    "react-native": "0.81.5",
+    "react-native-config": "^1.5.10",
+    "react-native-safe-area-context": "^5.6.2",
+    "react-native-webview": "^13.16.0"
+  },
+  "devDependencies": {
+    "@types/react": "~19.1.0",
+    "cross-env": "^10.1.0",
+    "expo-build-properties": "^1.0.9",
+    "typescript": "~5.9.2"
+  },
+  "private": true
+}

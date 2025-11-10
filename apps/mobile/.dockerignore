@@ -1,0 +1,17 @@
+node_modules
+dist
+build
+.next
+android/.gradle
+android/.cxx
+android/build
+android/app/build
+ios/Pods
+.git
+.gitignore
+Dockerfile
+docker-compose.yml
+npm-debug.log*
+yarn.lock
+pnpm-lock.yaml
+.env

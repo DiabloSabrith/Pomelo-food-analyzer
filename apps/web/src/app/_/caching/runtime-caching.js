@@ -6,7 +6,7 @@ module.exports = [
       cacheName: 'images',
       expiration: {
         maxEntries: 20,
-        maxAgeSeconds: 60 * 60, // 1 час
+        maxAgeSeconds: 60 * 60, // 1 hour
       },
     },
   },
@@ -17,7 +17,7 @@ module.exports = [
       cacheName: 'static-assets',
       expiration: {
         maxEntries: 20,
-        maxAgeSeconds: 60 * 60, // 1 час
+        maxAgeSeconds: 60 * 60, // 1 hour
       },
     },
   },
@@ -28,7 +28,7 @@ module.exports = [
       cacheName: 'next-static',
       expiration: {
         maxEntries: 10,
-        maxAgeSeconds: 60 * 60, // 1 час
+        maxAgeSeconds: 60 * 60, // 1 hour
       },
     },
   }
