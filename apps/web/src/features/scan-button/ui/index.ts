@@ -1,1 +1,0 @@
-export {ScannerButton} from './ScannerButton';
