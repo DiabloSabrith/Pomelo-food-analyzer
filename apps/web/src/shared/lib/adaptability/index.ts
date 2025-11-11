@@ -1,1 +1,0 @@
-export {checkIsMobile} from './check-is-mobile';

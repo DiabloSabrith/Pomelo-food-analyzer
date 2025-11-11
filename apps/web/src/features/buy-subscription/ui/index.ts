@@ -1,1 +1,0 @@
-export {BuySubscriptionButton} from './BuySubscriptionButton';

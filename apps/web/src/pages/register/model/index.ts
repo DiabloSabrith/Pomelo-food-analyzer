@@ -1,1 +1,0 @@
-export {generateRegisterMetadata} from './register-metadata';
